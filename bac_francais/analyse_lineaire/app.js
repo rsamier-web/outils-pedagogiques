@@ -324,6 +324,7 @@ function TextPane() {
         <h2>${data.titre}</h2>
         <div className="by">${data.auteur} · ${data.date}</div>
         ${data.texte.map((bloc, bi) => html`<div key=${bi} className="stanza" role="group" aria-label=${bloc.strophe || "Bloc " + (bi + 1)}>
+          ${bloc.intertitre ? html`<div className="intertitre">${bloc.intertitre}</div>` : null}
           ${bloc.vers.map((v) => {
             n++; const num = n; const mi = mvDe(num);
             const debut = showMvt && mi >= 0 && mv[mi].vers[0] === num;

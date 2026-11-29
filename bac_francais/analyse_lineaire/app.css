@@ -123,6 +123,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit;w
 .verse.ok{background:var(--pos-tint);box-shadow:inset 3px 0 0 var(--pos)}
 .verse.ko{background:var(--neg-tint);box-shadow:inset 3px 0 0 var(--neg)}
 .verse.miss{box-shadow:inset 3px 0 0 var(--warn);background:var(--warn-tint)}
+.intertitre{font-family:var(--f-ui);font-weight:600;font-size:.85rem;color:var(--muted);margin:.2rem 0 .25rem 2.4rem;letter-spacing:.04em}
 .sign{font-style:italic;color:var(--muted);text-align:right;margin-top:.5rem;font-size:.92rem}
 .pick-banner{margin:.6rem 1rem 0;padding:.45rem .7rem;border:1px solid var(--accent);background:var(--accent-tint);border-radius:4px;font-size:.88rem;font-family:var(--f-ui)}
 

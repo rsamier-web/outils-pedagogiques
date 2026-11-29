@@ -59,6 +59,7 @@ p(`## 3. Le texte`, "");
 p(`### ${D.titre}`, "");
 let n = 0;
 for (const st of D.texte) {
+  if (st.intertitre) p(`**${st.intertitre}**`, "");
   for (const v of st.vers) {
     n++;
     p(`\`${String(n).padStart(2, " ")}\`  ${v}  `);
