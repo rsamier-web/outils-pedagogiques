@@ -10,6 +10,8 @@ export const QUIZ_THEMES = [
   { id: "soi", t: "Ch. 3 · Soi, non-soi, greffes et réponses immunitaires", c: 3 },
   { id: "barrieres", t: "Ch. 4 · Voies d’entrée et barrières naturelles", c: 4 },
   { id: "inflam", t: "Ch. 4 · Inflammation, phagocytose, fièvre, médicaments", c: 4 },
+  { id: "vaccin", t: "Ch. 7 · Vaccination et mémoire immunitaire", c: 7 },
+  { id: "serum", t: "Ch. 7 · Sérothérapie et sérovaccination", c: 7 },
 ];
 
 const Q = (th, q, o, a, e) => ({ th, q, o, a, e });
@@ -115,8 +117,8 @@ export const QUIZ = [
   Q("souches", "Que prouve l’expérience de Till et McCulloch ?", ["Les globules rouges viennent du foie", "La moelle osseuse contient des cellules souches qui produisent toutes les cellules du sang", "Le thymus produit les globules rouges", "Les rayons renforcent l’immunité"], 1, "L’injection de moelle reconstitue toutes les lignées."),
   Q("souches", "Les cellules souches myéloïdes donnent…", ["les lymphocytes B et T", "les globules rouges, les plaquettes, les granulocytes, les monocytes et les mastocytes", "uniquement des macrophages", "des neurones"], 1, "La lignée myéloïde ; les lymphocytes viennent de la lignée lymphoïde."),
   Q("souches", "Les cellules souches lymphoïdes donnent…", ["les globules rouges", "les plaquettes", "les lymphocytes B et T", "les monocytes"], 2, "La lignée lymphoïde."),
-  Q("souches", "Où les lymphocytes T achèvent-ils leur maturation ?", ["Dans la moelle osseuse", "Dans le thymus", "Dans la rate", "Dans le foie"], 1, "« T » comme thymus."),
-  Q("souches", "Que signifie le « B » de lymphocyte B ?", ["Bactérie", "Bone marrow (moelle osseuse)", "Bouche", "Bronches"], 1, "Ils naissent et mûrissent dans la moelle osseuse."),
+  Q("souches", "Où les lymphocytes T achèvent-ils leur maturation ?", ["Dans la moelle osseuse", "Dans le thymus", "Dans la rate", "Dans le foie"], 1, "« T » comme thymus."),
+  Q("souches", "Que signifie le « B » de lymphocyte B ?", ["Bactérie", "Bone marrow (moelle osseuse)", "Bouche", "Bronches"], 1, "Ils naissent et mûrissent dans la moelle osseuse."),
   Q("souches", "Après leur maturation, les lymphocytes migrent vers…", ["les organes lymphoïdes secondaires", "l’estomac", "les poumons", "la peau uniquement"], 0, "Ganglions, rate… où les réponses immunitaires sont engagées."),
 
   // ---------- soi ----------
@@ -151,7 +153,7 @@ export const QUIZ = [
   Q("barrieres", "Le pH de la peau, dû à la sueur et au sébum, est de…", ["1", "3 à 5", "7", "10"], 1, "Une peau acide freine beaucoup de microbes."),
   Q("barrieres", "L’acidité du suc gastrique est une barrière…", ["mécanique", "biochimique", "biologique", "lymphatique"], 1, "Une barrière chimique."),
   Q("barrieres", "La flore commensale de l’intestin est une barrière…", ["mécanique", "biochimique", "biologique", "inflammatoire"], 2, "Des êtres vivants qui occupent la place des pathogènes."),
-  Q("barrieres", "« Commensal » signifie que…", ["chacun peut tirer bénéfice de l’autre sans lui nuire", "le microbe détruit son hôte", "le microbe est toujours pathogène", "l’hôte digère le microbe"], 0, "Une cohabitation sans dommage."),
+  Q("barrieres", "« Commensal » signifie que…", ["chacun peut tirer bénéfice de l’autre sans lui nuire", "le microbe détruit son hôte", "le microbe est toujours pathogène", "l’hôte digère le microbe"], 0, "Une cohabitation sans dommage."),
   Q("barrieres", "Les vomissements et la diarrhée…", ["affaiblissent toujours les défenses", "expulsent les pathogènes et nous protègent", "sont des barrières biologiques", "n’ont aucun rôle"], 1, "Ce sont des mécanismes d’expulsion (barrières mécaniques)."),
 
   // ---------- inflam ----------
@@ -174,4 +176,37 @@ export const QUIZ = [
   Q("inflam", "Lequel est un antalgique opiacé fort ?", ["Le paracétamol", "L’ibuprofène", "La morphine", "La codéine"], 2, "Morphine et fentanyl sont forts ; codéine et tramadol sont faibles."),
   Q("inflam", "Comment agit un anti-inflammatoire ?", ["Il tue les bactéries", "Il empêche la synthèse de certains médiateurs de l’inflammation", "Il augmente la vasodilatation", "Il remplace les globules blancs"], 1, "Il limite la vasodilatation, la douleur et la chaleur."),
   Q("inflam", "Ton frère a une plaie infectée et purulente. Quel médicament agit sur la cause, les bactéries ?", ["Un antalgique", "Un anti-inflammatoire", "Un antibiotique (si le médecin le juge utile)", "Un antiviral"], 2, "Antalgique et anti-inflammatoire soulagent ; l’antibiotique s’attaque aux bactéries."),
+  // ---------- vaccin (ch. 7) ----------
+  Q("vaccin", "La vaccination est une technique…", ["curative, qui soigne une maladie déclarée", "préventive, qui protège avant la rencontre avec le microbe", "qui apporte des anticorps tout prêts", "qui tue les microbes déjà présents"], 1, "On vaccine avant le contact avec le microbe : c’est une technique préventive."),
+  Q("vaccin", "Un vaccin contient…", ["des anticorps tout prêts", "des globules blancs d’un donneur", "des microbes, morceaux de microbes ou toxines rendus inoffensifs", "des antibiotiques"], 2, "Ce sont des antigènes inoffensifs : ils déclenchent la réponse immunitaire sans rendre malade."),
+  Q("vaccin", "Après le premier contact avec un antigène, les anticorps apparaissent au bout d’environ…", ["quelques minutes", "une semaine", "six mois", "dix ans"], 1, "La réponse primaire est lente : environ une semaine."),
+  Q("vaccin", "Grâce à quelles cellules la réponse secondaire est-elle plus rapide ?", ["Les globules rouges", "Les plaquettes", "Les lymphocytes B et T mémoire", "Les mastocytes"], 2, "Les cellules mémoire, formées lors du premier contact, réagissent tout de suite."),
+  Q("vaccin", "Par rapport à la réponse primaire, la réponse secondaire est…", ["plus lente et plus faible", "plus rapide, plus forte et plus durable", "identique", "non spécifique"], 1, "C’est tout l’intérêt de la mémoire immunitaire."),
+  Q("vaccin", "Pourquoi fait-on un rappel de vaccin ?", ["Parce que le premier vaccin était périmé", "Parce que le taux d’anticorps diminue avec le temps", "Pour soigner les effets secondaires", "Pour changer de microbe"], 1, "Le rappel relance une réponse secondaire quand les anticorps ont diminué."),
+  Q("vaccin", "Contre le tétanos, un rappel est recommandé…", ["chaque année", "tous les 10 ans", "une seule fois dans la vie", "à chaque blessure seulement"], 1, "En Belgique : tous les 10 ans à partir de 15 ans."),
+  Q("vaccin", "Un adjuvant est ajouté à un vaccin pour…", ["tuer le microbe", "renforcer la réaction immunitaire", "remplacer l’antigène", "le colorer"], 1, "Il stimule la réponse au vaccin."),
+  Q("vaccin", "Un vaccin qui contient le microbe vivant mais affaibli est un vaccin…", ["inactivé", "atténué", "à ARN messager", "anatoxine"], 1, "Atténué = affaibli. Exemple : rougeole-oreillons-rubéole."),
+  Q("vaccin", "Le vaccin antitétanique contient…", ["la bactérie vivante", "des anticorps", "l’anatoxine tétanique (toxine rendue inoffensive)", "de l’ARN messager"], 2, "C’est la toxine qui rend malade : le vaccin apprend à la neutraliser."),
+  Q("vaccin", "Les vaccins à ARNm contre la Covid-19 font fabriquer par nos cellules…", ["le virus entier", "la protéine Spike, inoffensive", "des anticorps directement", "des globules blancs"], 1, "La cellule lit l’ARNm et fabrique la protéine Spike, qui active le système immunitaire."),
+  Q("vaccin", "Où va l’ARN messager du vaccin dans la cellule ?", ["Dans le noyau, où il s’intègre à l’ADN", "Il reste dans le cytoplasme puis est détruit", "Dans les mitochondries", "Il sort aussitôt de la cellule"], 1, "L’ARNm n’entre pas dans le noyau et ne modifie pas le génome."),
+  Q("vaccin", "Un vecteur viral est…", ["le coronavirus affaibli", "un virus rendu inoffensif qui transporte un gène", "un anticorps", "une bactérie modifiée"], 1, "Par exemple un adénovirus, qui apporte le gène de la protéine Spike."),
+  Q("vaccin", "Dans un vaccin à vecteur viral, le gène de Spike est d’abord…", ["traduit dans le noyau", "transcrit en ARN dans le noyau", "détruit dans le cytoplasme", "intégré au génome de la cellule"], 1, "L’ADN du vecteur entre dans le noyau, où le gène est transcrit en ARN, puis traduit dans le cytoplasme."),
+  Q("vaccin", "L’immunité collective, c’est…", ["le fait que chacun fabrique ses anticorps", "la protection d’une population quand une grande partie est immunisée", "une vaccination obligatoire", "une immunité transmise par la mère"], 1, "Le microbe ne circule plus assez pour atteindre les personnes non protégées."),
+  Q("vaccin", "Qui bénéficie le plus de l’immunité collective ?", ["Les personnes vaccinées", "Les personnes qui ne peuvent pas être vaccinées (bébés, malades)", "Les médecins", "Personne"], 1, "Elles sont protégées par la vaccination des autres."),
+  Q("vaccin", "En Belgique, quel vaccin est légalement obligatoire ?", ["Tétanos", "Grippe", "Poliomyélite", "Covid-19"], 2, "Les autres vaccins du calendrier sont fortement recommandés."),
+  // ---------- serum (ch. 7) ----------
+  Q("serum", "Le sérum est…", ["un vaccin liquide", "un concentré d’anticorps tout prêts extrait de plasma", "une solution d’antibiotiques", "un microbe affaibli"], 1, "Il apporte des anticorps spécifiques d’un antigène."),
+  Q("serum", "On utilise la sérothérapie quand…", ["on veut protéger quelqu’un pendant 10 ans", "la maladie est déclarée ou le risque est immédiat", "la personne est déjà vaccinée", "on veut créer une mémoire immunitaire"], 1, "Il est alors trop tard pour attendre l’effet d’un vaccin."),
+  Q("serum", "L’immunité apportée par un sérum est…", ["active, lente et durable", "passive, immédiate et temporaire", "active et immédiate", "passive et définitive"], 1, "Les anticorps viennent d’ailleurs et disparaissent en quelques semaines."),
+  Q("serum", "Pourquoi la sérothérapie ne remplace-t-elle pas la vaccination ?", ["Elle est trop lente", "Elle ne crée pas de mémoire immunitaire", "Elle rend malade", "Elle ne contient pas d’anticorps"], 1, "L’organisme n’a fabriqué ni anticorps ni cellules mémoire."),
+  Q("serum", "Quelle maladie fait exception : on peut encore vacciner après la contamination ?", ["Le tétanos déclaré", "La rage", "La grippe", "Le sida"], 1, "Le virus de la rage progresse lentement vers le cerveau : le vaccin a le temps d’agir."),
+  Q("serum", "Le patient qui reçoit le plasma d’une personne guérie bénéficie d’une immunité…", ["active", "passive", "collective", "innée"], 1, "Il reçoit des anticorps fabriqués par quelqu’un d’autre."),
+  Q("serum", "La personne guérie dont on prélève le plasma (convalescente) a bénéficié d’une immunité…", ["passive", "active", "innée seulement", "artificielle"], 1, "Son propre système immunitaire a fabriqué de nouveaux anticorps."),
+  Q("serum", "Le grand essai RECOVERY (2021) a montré que le plasma de convalescent, chez les patients hospitalisés pour la Covid-19…", ["divisait la mortalité par deux", "ne réduisait pas la mortalité", "remplaçait le vaccin", "provoquait la maladie"], 1, "24 % de décès dans les deux groupes : pas de bénéfice."),
+  Q("serum", "La sérovaccination, c’est…", ["deux vaccins injectés au même endroit", "un sérum et un vaccin injectés à deux endroits du corps", "un sérum injecté deux fois", "un vaccin suivi d’un antibiotique"], 1, "Sérum et vaccin sont injectés à deux endroits différents, puis le vaccin est rappelé."),
+  Q("serum", "Dans la sérovaccination antitétanique du cours, les rappels de vaccin ont lieu…", ["après 1 et 2 semaines", "après 4 et 8 semaines", "après 6 mois et 1 an", "après 10 et 20 ans"], 1, "Deux injections de vaccin seul après 4 et après 8 semaines."),
+  Q("serum", "D’après le graphique, combien de temps le sérum antitétanique protège-t-il ?", ["Quelques heures", "Environ 3 semaines", "Environ 1 an", "Toute la vie"], 1, "Ses anticorps passent sous le seuil de protection vers la 3e semaine."),
+  Q("serum", "Après chaque rappel, les anticorps vaccinaux augmentent fortement parce que…", ["le sérum agit encore", "les cellules mémoire déclenchent une réponse secondaire", "le vaccin contient plus d’anticorps", "la toxine a disparu"], 1, "C’est la mémoire immunitaire."),
+  Q("serum", "Pourquoi injecte-t-on le sérum et le vaccin en même temps à un blessé non protégé ?", ["Pour qu’il n’y ait aucune période sans protection", "Pour que le sérum active le vaccin", "Pour éviter la fièvre", "Parce que le vaccin seul est dangereux"], 0, "Le sérum protège tout de suite, le vaccin prend le relais quand le sérum disparaît."),
+  Q("serum", "Le sérum antitétanique contient…", ["l’anatoxine tétanique", "des antitoxines (anticorps) antitétaniques", "la bactérie Clostridium tetani tuée", "des globules blancs"], 1, "Des anticorps qui neutralisent la toxine tétanique."),
 ];

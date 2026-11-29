@@ -3,6 +3,7 @@ import { Pandemies, Microbiote, Tailles, Cellules, Bacterie, Phage, Scissiparite
 import { Echanges, Lymph, Leucocytes, Hemogramme, Hematopoiese, Souches, Till, LYMPH, HEMATO } from "./ch2.jsx";
 import { Greffes, SoiNonSoi, Antigenes, DeuxReponses } from "./ch3.jsx";
 import { VoiesEntree, Barrieres, Inflammation, Phagocytose, Fievre, Medicaments, Defense } from "./ch4.jsx";
+import { Memoire, VaccinClassique, TypesVaccins, ArnmVecteur, Collective, ActivePassive, Serovaccination, Plasma } from "./ch7.jsx";
 import { Photos, LabelFig } from "./common.jsx";
 
 const D = {
@@ -11,6 +12,7 @@ const D = {
   echanges: Echanges, lymph: Lymph, leucocytes: Leucocytes, hemogramme: Hemogramme, hematopoiese: Hematopoiese, souches: Souches, till: Till,
   greffes: Greffes, soi: SoiNonSoi, antigenes: Antigenes, deux_reponses: DeuxReponses,
   voies: VoiesEntree, barrieres: Barrieres, inflammation: Inflammation, phagocytose: Phagocytose, fievre: Fievre, medicaments: Medicaments, defense: Defense,
+  memoire: Memoire, vaccin_classique: VaccinClassique, types_vaccins: TypesVaccins, arnm_vecteur: ArnmVecteur, collective: Collective, active_passive: ActivePassive, serovaccination: Serovaccination, plasma: Plasma,
 };
 export const DIAGRAM_IDS = Object.keys(D);
 export function Diagram({ id, props }) {

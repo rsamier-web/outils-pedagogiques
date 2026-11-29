@@ -88,7 +88,7 @@ function App() {
     <AppCtx.Provider value={ctx}>
       <div className="app">
         <aside className={"side" + (menu ? " open" : "")} aria-label="Navigation">
-          <div className="brand"><strong>Biologie S5 · UAA5</strong><span>L’organisme humain se protège · chapitres 1 à 4</span></div>
+          <div className="brand"><strong>Biologie S5 · UAA5</strong><span>L’organisme humain se protège · chapitres 1 à 4 et 7</span></div>
           <ul className="nav">
             {NAV.map(([id, lab, ic]) => <li key={id}><button aria-current={route.page === id ? "page" : undefined} onClick={() => go(id)}><Icon n={ic} />{lab}{id === "memo" && due > 0 && <span className="count" aria-label={due + " cartes à revoir"}>{due}</span>}</button></li>)}
           </ul>

@@ -16,7 +16,7 @@ export default function Home() {
   return <>
     <div className="card">
       <h1>Biologie S5 · L’organisme humain se protège</h1>
-      <T>Cette application t’aide à **comprendre**, **mémoriser** et **utiliser** les notions des quatre premiers chapitres de l’UAA5 (sciences générales, 5e secondaire) : les micro-organismes, les composants du système immunitaire, le soi et le non-soi, et la réponse immunitaire innée.</T>
+      <T>Cette application t’aide à **comprendre**, **mémoriser** et **utiliser** les notions des chapitres 1 à 4 et 7 de l’UAA5 (sciences générales, 5e secondaire) : les micro-organismes, les composants du système immunitaire, le soi et le non-soi, la réponse immunitaire innée, puis la vaccination et la sérothérapie.</T>
       <div className="grid3">
         <div className="stat"><b>{nSeen}/{ALL_LESSONS.length}</b><span>leçons parcourues</span></div>
         <div className="stat"><b>{due}</b><span>cartes mémoire à revoir aujourd’hui</span></div>
@@ -49,13 +49,13 @@ export default function Home() {
       <div className="card">
         <h2>Ce que tu dois savoir faire</h2>
         <Box kind="retenir" label="Connaître">
-          <T>Décrire comment l’organisme est sans cesse exposé aux micro-organismes, les barrières naturelles et le mécanisme de la réaction inflammatoire ; expliquer le rôle de la fièvre ; connaître le vocabulaire (système lymphatique, leucocytes, soi, non-soi, antigène, phagocytose…).</T>
+          <T>Décrire comment l’organisme est sans cesse exposé aux micro-organismes, les barrières naturelles et le mécanisme de la réaction inflammatoire ; expliquer le rôle de la fièvre ; connaître le vocabulaire (système lymphatique, leucocytes, soi, non-soi, antigène, phagocytose, anticorps, mémoire immunitaire, sérum…) ; décrire le principe de la vaccination et de la sérothérapie.</T>
         </Box>
         <Box kind="info" label="Appliquer">
-          <T>Comparer antalgique, anti-inflammatoire et antibiotique ; comparer les analyses de sang d’une personne saine et d’une personne malade ; identifier les modes de transmission de maladies courantes ; expliquer le rejet d’une greffe ; légender et réaliser des schémas.</T>
+          <T>Comparer antalgique, anti-inflammatoire et antibiotique ; comparer les analyses de sang d’une personne saine et d’une personne malade ; identifier les modes de transmission de maladies courantes ; expliquer le rejet d’une greffe ; exploiter le graphique d’une sérovaccination ; légender et réaliser des schémas.</T>
         </Box>
         <Box kind="attention" label="Transférer">
-          <T>Expliquer comment l’organisme se protège après une agression (bactérie du tétanos, virus de la grippe…) ; expliquer les risques de l’abus d’antibiotiques pour l’individu, la collectivité et l’environnement.</T>
+          <T>Expliquer comment l’organisme se protège après une agression (bactérie du tétanos, virus de la grippe…) ; expliquer les risques de l’abus d’antibiotiques pour l’individu, la collectivité et l’environnement ; choisir entre vaccin, sérum ou sérovaccination dans une situation concrète.</T>
         </Box>
       </div>
     </div>

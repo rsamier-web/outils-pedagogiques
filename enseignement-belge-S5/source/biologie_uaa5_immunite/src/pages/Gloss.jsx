@@ -17,7 +17,7 @@ export default function Gloss() {
   return <>
     <div className="card">
       <h1>Glossaire</h1>
-      <T>Tout le vocabulaire difficile des chapitres 1 à 4 : une définition simple et un exemple. Écoute chaque mot, puis mémorise-le avec les cartes mémoire.</T>
+      <T>Tout le vocabulaire difficile des chapitres 1 à 4 et 7 : une définition simple et un exemple. Écoute chaque mot, puis mémorise-le avec les cartes mémoire.</T>
       <div className="row">
         <input type="search" placeholder="Rechercher un mot…" value={q} onChange={e => setQ(e.target.value)} aria-label="Rechercher dans le glossaire" style={{ flex: "1 1 14rem" }} />
         <select value={th} onChange={e => setTh(e.target.value)} aria-label="Thème"><option value="tous">Tous les thèmes ({GLOSSAIRE.length})</option>{Object.entries(THEMES_G).map(([k, v]) => <option key={k} value={k}>{v} ({GLOSSAIRE.filter(g => g.theme === k).length})</option>)}</select>

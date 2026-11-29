@@ -1,4 +1,4 @@
-# Biologie S5 · UAA5 « L’organisme humain se protège » (chapitres 1 à 4)
+# Biologie S5 · UAA5 « L’organisme humain se protège » (chapitres 1 à 4 et 7)
 
 Sources de l’application `enseignement-belge-S5/biologie_uaa5_immunite.html` (React, un seul fichier HTML autonome, utilisable hors ligne sauf les photographies).
 
@@ -11,11 +11,11 @@ node build.mjs            # écrit ../../biologie_uaa5_immunite.html
 
 ## Contenu
 
-- `src/content/cours.js` : 27 leçons en pages courtes (texte + schéma, « À retenir », question de vérification)
-- `src/content/glossaire.js` : 152 termes (définition simple + exemple)
+- `src/content/cours.js` : 34 leçons en pages courtes (texte + schéma, « À retenir », question de vérification)
+- `src/content/glossaire.js` : 181 termes (définition simple + exemple)
 - `src/content/flashcards.js` : cartes mémoire (vocabulaire dans les deux sens, notions par chapitre, schémas à légender)
-- `src/content/quiz.js` (141 questions), `exercices.js` (9 familles, 48 exercices + 9 exercices résolus), `evaluations.js` (6 évaluations corrigées)
-- `src/diagrams/` : 29 schémas interactifs (pas-à-pas, curseurs, légendes à masquer, jeu « Où est… ? »)
+- `src/content/quiz.js` (172 questions), `exercices.js` (12 familles, 68 exercices + 12 exercices résolus), `evaluations.js` (8 évaluations corrigées)
+- `src/diagrams/` : 37 schémas interactifs (dont, pour le chapitre 7, mémoire immunitaire, vaccin classique, ARN messager / vecteur viral, simulation d’immunité collective, sérovaccination antitétanique interactive) (pas-à-pas, curseurs, légendes à masquer, jeu « Où est… ? »)
 
 ## Illustrations et sources
 
@@ -26,6 +26,9 @@ node build.mjs            # écrit ../../biologie_uaa5_immunite.html
   elles sont chargées depuis Internet et remplacées par un texte hors connexion.
 - Contenu scientifique : cours de M. Haye (UAA5, 5e sciences générales), complété par les fiches de la SSMG (mongeneraliste.be)
   et, pour les formats d’évaluation formative, par le module Essentia 5 (Plantyn).
+- Chapitre 7 : graphique de sérovaccination redessiné d’après le cours (p. 41) ; vaccin polio seul obligatoire en Belgique
+  (Sécurité sociale, ONE) ; Programme national d’immunisation du Maroc ; essai RECOVERY (The Lancet, 2021) pour le plasma
+  de convalescent ; mortalité du tétanos actualisée (GBD 2019 via le Manuel MSD ; OMS 2018 pour le tétanos néonatal).
 - Chiffre Covid-19 : plus de 7 millions de décès déclarés à l’OMS ; environ 22,1 millions de décès en excès selon les
   Statistiques sanitaires mondiales 2026 de l’OMS.
 

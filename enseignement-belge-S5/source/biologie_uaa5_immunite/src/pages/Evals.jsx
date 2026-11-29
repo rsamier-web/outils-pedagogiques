@@ -70,7 +70,7 @@ export default function Evals() {
   if (ev) return <Sheet ev={ev} />;
   return <>
     <div className="card"><h1>Bibliothèque d’évaluations corrigées</h1>
-      <T>Ces évaluations suivent la structure des évaluations de sciences du 3e degré en Fédération Wallonie-Bruxelles : des questions pour **connaître** (définitions, schémas à légender), pour **appliquer** (exploiter des documents, des analyses, des expériences) et pour **transférer** (expliquer une situation nouvelle). Elles portent sur les chapitres 1 à 4 de l’UAA5.</T>
+      <T>Ces évaluations suivent la structure des évaluations de sciences du 3e degré en Fédération Wallonie-Bruxelles : des questions pour **connaître** (définitions, schémas à légender), pour **appliquer** (exploiter des documents, des analyses, des expériences) et pour **transférer** (expliquer une situation nouvelle). Elles portent sur les chapitres 1 à 4 et 7 de l’UAA5.</T>
       <T>En mode entraînement, tu peux ouvrir le corrigé question par question. En mode examen, travaille d’abord seul avec le chronomètre, puis affiche le corrigé et note-toi avec le barème.</T>
     </div>
     <div className="toc">{EVALUATIONS.map(e => <button key={e.id} onClick={() => go("evaluations", e.id)}><b>{e.titre}</b><span>{e.type} · {e.duree} · sur {e.total} points · {e.questions.length} questions</span></button>)}</div>

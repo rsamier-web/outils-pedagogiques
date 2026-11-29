@@ -146,7 +146,7 @@ export const COURS = [
               "Les [[bactéries]] sont des êtres vivants [[unicellulaires]] et [[procaryotes]] : leur cellule n’a **pas de noyau**. Leur ADN, un chromosome en forme de boucle, baigne directement dans le cytoplasme.",
               "Une bactérie mesure environ **1 à 10 µm** : environ 10 fois moins qu’une cellule animale.",
               "De l’extérieur vers l’intérieur, on trouve souvent une capsule, puis la [[paroi]] et la membrane plasmique, qui entourent le cytoplasme (avec les ribosomes, le chromosome et parfois des [[plasmides]]). Des [[pili]] et un [[flagelle]] permettent de se fixer et de se déplacer.",
-              "Utilise le bouton « Je m’entraîne » pour légender le schéma de mémoire.",
+              "Utilise le bouton « Je m’entraîne » pour légender le schéma de mémoire.",
             ],
             visuel: { diagram: "bacterie" },
             retenir: ["Bactérie : procaryote unicellulaire, 1 à 10 µm, ADN libre dans le cytoplasme.", "Légendes : capsule, paroi, membrane plasmique, cytoplasme, chromosome (ADN), plasmide, ribosomes, pili, flagelle."],
@@ -407,15 +407,15 @@ export const COURS = [
           {
             titre: "La maturation des lymphocytes",
             blocs: [
-              "Les lymphocytes B et T naissent tous dans la moelle osseuse. Seuls les **lymphocytes B** y achèvent leur [[maturation]] : « B » comme bone marrow, moelle osseuse en anglais.",
-              "Les **lymphocytes T** migrent vers le **thymus** pour y mûrir : « T » comme thymus.",
+              "Les lymphocytes B et T naissent tous dans la moelle osseuse. Seuls les **lymphocytes B** y achèvent leur [[maturation]] : « B » comme bone marrow, moelle osseuse en anglais.",
+              "Les **lymphocytes T** migrent vers le **thymus** pour y mûrir : « T » comme thymus.",
               "La maturation consiste à devenir capable de défendre l’organisme : [[immunocompétent]]. Ensuite, les lymphocytes migrent vers les organes lymphoïdes secondaires, où les réponses immunitaires seront engagées.",
             ],
             visuel: { diagram: "hematopoiese" }, full: true,
             retenir: ["LB : naissance et maturation dans la moelle osseuse.", "LT : naissance dans la moelle osseuse, maturation dans le thymus.", "Puis migration vers les organes lymphoïdes secondaires."],
           },
         ],
-        check: { q: "Où les lymphocytes T achèvent-ils leur maturation ?", o: ["Dans la moelle osseuse", "Dans la rate", "Dans le thymus", "Dans les ganglions"], a: 2, e: "« T » comme thymus. Les lymphocytes B, eux, mûrissent dans la moelle osseuse (bone marrow)." },
+        check: { q: "Où les lymphocytes T achèvent-ils leur maturation ?", o: ["Dans la moelle osseuse", "Dans la rate", "Dans le thymus", "Dans les ganglions"], a: 2, e: "« T » comme thymus. Les lymphocytes B, eux, mûrissent dans la moelle osseuse (bone marrow)." },
       },
     ],
   },
@@ -444,7 +444,7 @@ export const COURS = [
               "Plus le donneur est différent du receveur, plus le rejet est rapide : c’est pourquoi la xénogreffe est rejetée avant l’allogreffe.",
             ],
             visuel: { diagram: "greffes" },
-            retenir: ["Condition : les cellules du greffon doivent être reconnues comme « soi » par le receveur (identité génétique)."],
+            retenir: ["Condition : les cellules du greffon doivent être reconnues comme « soi » par le receveur (identité génétique)."],
           },
         ],
         check: { q: "Pourquoi une isogreffe réussit-elle ?", o: ["Parce que le greffon est plus petit.", "Parce que de vrais jumeaux ont les mêmes gènes, donc les mêmes marqueurs : le greffon est reconnu comme soi.", "Parce que le receveur prend des antibiotiques.", "Parce que les deux individus sont de la même espèce."], a: 1, e: "Être de la même espèce ne suffit pas (l’allogreffe est rejetée) : il faut une identité génétique, comme chez de vrais jumeaux." },
@@ -456,7 +456,7 @@ export const COURS = [
             titre: "Soi et non-soi",
             blocs: [
               "L’[[immunité]] repose sur la capacité de **reconnaître** le [[soi]] et le [[non-soi]], de **tolérer** le soi et de **rejeter** le non-soi.",
-              "Toutes les cellules de notre corps proviennent d’une même cellule de départ, le [[zygote]]. Sur leur membrane se trouve donc la même « carte d’identité biologique » : des molécules propres à l’individu, les [[marqueurs du soi]].",
+              "Toutes les cellules de notre corps proviennent d’une même cellule de départ, le [[zygote]]. Sur leur membrane se trouve donc la même « carte d’identité biologique » : des molécules propres à l’individu, les [[marqueurs du soi]].",
               "Les **marqueurs majeurs** sont les molécules du complexe majeur d’histocompatibilité, le [[CMH]], appelé **HLA** chez l’humain (Human Leucocyte Antigens). Ce sont des [[glycoprotéines]] : des protéines enchâssées dans la membrane, sur lesquelles sont fixés des sucres.",
               "Leur combinaison est **unique** à chaque individu : deux personnes ont très rarement les mêmes marqueurs HLA. La compatibilité entre un donneur et un receveur n’est donc jamais de 100 %, ce qui peut entraîner le rejet d’une greffe.",
             ],
@@ -578,7 +578,7 @@ export const COURS = [
           {
             titre: "Mise en situation et les quatre signes",
             blocs: [
-              "Ton petit frère s’est blessé en roller. Quelques jours plus tard, sa plaie est **gonflée**, **rouge**, elle lui fait **mal** et du pus s’en écoule. Le médecin nettoie la plaie et prescrit un anti-inflammatoire. « Pourquoi un médicament, puisque je ne suis pas malade ? »",
+              "Ton petit frère s’est blessé en roller. Quelques jours plus tard, sa plaie est **gonflée**, **rouge**, elle lui fait **mal** et du pus s’en écoule. Le médecin nettoie la plaie et prescrit un anti-inflammatoire. « Pourquoi un médicament, puisque je ne suis pas malade ? »",
               "Quand les barrières naturelles sont franchies, la [[réaction inflammatoire]] forme la **deuxième ligne de défense**. Présente dès la naissance, elle est **stéréotypée** et constante dans le temps : elle est la même quel que soit le microbe. C’est une réponse **non spécifique**.",
               "Elle est locale et brève, mais elle peut se généraliser et devenir chronique.",
               "Ses quatre manifestations sont la **rougeur**, la **chaleur**, le **gonflement** et la **douleur**. Clique sur chacune pour voir son explication.",
@@ -601,8 +601,8 @@ export const COURS = [
           {
             titre: "Expliquer à ton petit frère",
             blocs: [
-              "Voici une réponse possible : « Quand tu es tombé, ta peau s’est ouverte et des bactéries sont entrées. Ton corps s’est défendu : c’est la réaction inflammatoire. Des cellules de garde ont donné l’alerte avec des messagers chimiques. Tes vaisseaux sanguins se sont élargis : ta plaie est devenue rouge et chaude. Du liquide et des globules blancs sont sortis des vaisseaux : ta plaie a gonflé, ce qui appuie sur les nerfs et fait mal. Les globules blancs mangent les bactéries ; le pus, ce sont des globules blancs morts et des bactéries. »",
-              "« Tu n’es pas malade, mais ton corps se défend. L’anti-inflammatoire diminue la rougeur, le gonflement et la douleur ; c’est surtout le nettoyage de la plaie qui élimine les bactéries. »",
+              "Voici une réponse possible : « Quand tu es tombé, ta peau s’est ouverte et des bactéries sont entrées. Ton corps s’est défendu : c’est la réaction inflammatoire. Des cellules de garde ont donné l’alerte avec des messagers chimiques. Tes vaisseaux sanguins se sont élargis : ta plaie est devenue rouge et chaude. Du liquide et des globules blancs sont sortis des vaisseaux : ta plaie a gonflé, ce qui appuie sur les nerfs et fait mal. Les globules blancs mangent les bactéries ; le pus, ce sont des globules blancs morts et des bactéries. »",
+              "« Tu n’es pas malade, mais ton corps se défend. L’anti-inflammatoire diminue la rougeur, le gonflement et la douleur ; c’est surtout le nettoyage de la plaie qui élimine les bactéries. »",
               "Le [[pus]] est le mélange de globules blancs morts ou affaiblis, de cellules mortes de l’épiderme et de microbes.",
             ],
             visuel: { diagram: "inflammation" },
@@ -697,6 +697,184 @@ export const COURS = [
           },
         ],
         check: { q: "Dans quel ordre les défenses interviennent-elles ?", o: ["Réponse adaptative, barrières, inflammation", "Inflammation, barrières, réponse adaptative", "Barrières, inflammation, réponse adaptative", "Barrières, réponse adaptative, inflammation"], a: 2, e: "Les barrières empêchent l’entrée ; si elles sont franchies, l’inflammation agit immédiatement ; la réponse adaptative, plus lente, vient ensuite." },
+      },
+    ],
+  },
+  {
+    id: "C7", n: 7, titre: "La vaccination et la sérothérapie", sous: "Mémoire immunitaire · vaccins classiques, à ARN messager et à vecteur viral · immunité collective · sérum · plasma de convalescent · sérovaccination",
+    lecons: [
+      {
+        id: "c7a", titre: "La vaccination et la mémoire immunitaire", resume: "Pourquoi un vaccin protège pendant des années.",
+        pages: [
+          {
+            titre: "Qu’est-ce que la vaccination ?",
+            blocs: [
+              "La [[vaccination]] est une technique **préventive** : on injecte une préparation, le [[vaccin]], qui contient des microbes, des morceaux de microbes ou des [[toxines]] **rendus inoffensifs**.",
+              "Ces [[antigènes]] ne rendent pas malade, mais ils déclenchent la [[réponse immunitaire adaptative|adaptative]] : l’organisme produit des [[anticorps]] spécifiques et, surtout, il installe une [[mémoire immunitaire]].",
+              "Au **premier contact** avec un antigène, les anticorps n’apparaissent qu’après **environ une semaine** : c’est la [[réponse primaire]]. Lors d’un **nouveau contact**, la réaction est **plus rapide et plus forte** grâce aux [[cellules mémoire]] : c’est la [[réponse secondaire]].",
+              "Avance pas à pas dans le graphique pour voir les deux réponses.",
+            ],
+            visuel: { diagram: "memoire" },
+            retenir: ["Vaccination = injection préventive d’antigènes rendus inoffensifs → anticorps spécifiques + mémoire immunitaire.", "2e contact : réponse secondaire plus rapide, plus forte, plus durable."],
+          },
+          {
+            titre: "Pourquoi faut-il des rappels ?",
+            blocs: [
+              "Le taux d’anticorps **diminue avec le temps**. Pour certains vaccins, la protection devient insuffisante : un [[rappel]] (une nouvelle dose) est alors nécessaire.",
+              "Chaque rappel provoque une réponse secondaire : le taux d’anticorps remonte haut et longtemps, et de nouvelles cellules mémoire se forment.",
+              "**Exemple** : contre le tétanos, en Belgique, un rappel est recommandé **tous les 10 ans** chez toute personne de plus de 15 ans.",
+            ],
+            visuel: { diagram: "memoire" },
+            retenir: ["Le rappel relance une réponse secondaire : il « rafraîchit » la protection quand les anticorps ont diminué."],
+          },
+        ],
+        check: { q: "Pourquoi une personne vaccinée ne tombe-t-elle pas malade quand elle rencontre le vrai microbe ?", o: ["Le vaccin tue tous les microbes du corps pendant des années", "Ses cellules mémoire déclenchent une réponse secondaire rapide et forte", "Le vaccin rend la peau imperméable aux microbes", "Elle reçoit des anticorps tout prêts à chaque contact"], a: 1, e: "Grâce aux lymphocytes B et T mémoire formés après la vaccination, la réponse secondaire élimine le microbe avant qu’il ne rende malade." },
+      },
+      {
+        id: "c7b", titre: "Comment fonctionne un vaccin classique", resume: "Des antigènes inoffensifs pour entraîner le système immunitaire.",
+        pages: [
+          {
+            titre: "Les étapes d’un vaccin classique",
+            blocs: [
+              "**1. Récupérer l’antigène** : soit l’agresseur entier, **tué** ([[inactivé]]) ou **affaibli** ([[atténué]]), soit **un morceau de l’agresseur** qui porte ses antigènes, soit sa toxine rendue inoffensive (une [[anatoxine]]).",
+              "**2. Préparer le vaccin** : on ajoute souvent des [[adjuvants]], qui renforcent la réaction de l’organisme.",
+              "**3. Injecter le vaccin.**",
+              "**4. Laisser l’organisme réagir** : la réponse innée donne l’alerte, puis la réponse adaptative fabrique des anticorps et des **lymphocytes B et T mémoire**.",
+            ],
+            visuel: { diagram: "vaccin_classique" },
+            retenir: ["Antigène inoffensif (+ adjuvant) → injection → réponse adaptative → anticorps + LB et LT mémoire."],
+          },
+          {
+            titre: "Les grandes familles de vaccins",
+            blocs: [
+              "Il existe plusieurs sortes de vaccins, mais **tous ont le même but** : présenter un antigène au système immunitaire sans provoquer la maladie.",
+              "Les vaccins **vivants atténués** donnent une protection forte et longue, mais ne conviennent pas aux personnes dont l’immunité est très affaiblie. Les vaccins **inactivés**, **sous-unitaires** et les **anatoxines** demandent souvent plusieurs doses et des rappels.",
+              "**Les vaccins que tu connais peut-être** : Covid-19, tétanos, diphtérie, coqueluche, polio, rougeole, oreillons, rubéole, grippe, méningite C, hépatite B, papillomavirus (HPV)…",
+            ],
+            visuel: { diagram: "types_vaccins" },
+            full: true,
+            retenir: ["Vivant atténué · inactivé · anatoxine · sous-unitaire · ARN messager · vecteur viral : un même but, présenter un antigène sans rendre malade."],
+          },
+        ],
+        check: { q: "À quoi servent les adjuvants ajoutés à un vaccin ?", o: ["À tuer le microbe dans le vaccin", "À renforcer la réaction immunitaire au vaccin", "À remplacer les anticorps", "À conserver le vaccin au froid"], a: 1, e: "Les adjuvants stimulent la réaction de l’organisme : la réponse immunitaire au vaccin est plus forte." },
+      },
+      {
+        id: "c7c", titre: "Les vaccins à ARN messager et à vecteur viral", resume: "L’exemple des vaccins contre la Covid-19.",
+        pages: [
+          {
+            titre: "Faire fabriquer l’antigène par nos cellules",
+            blocs: [
+              "Ces vaccins n’apportent pas l’antigène lui-même, mais **les instructions pour le fabriquer** : le [[gène]] de la [[protéine Spike]]. C’est cette protéine qui permet au coronavirus SARS-CoV-2 d’entrer dans nos cellules et de s’y multiplier.",
+              "**Vaccin à [[ARN messager]]** (Pfizer-BioNTech, Moderna) : l’ARNm, enfermé dans une enveloppe de lipides, entre dans les cellules proches du point d’injection et **reste dans le cytoplasme**. La cellule le lit et fabrique des protéines Spike, puis l’ARNm est détruit.",
+              "**Vaccin à [[vecteur viral]]** (AstraZeneca, Janssen) : un virus rendu inoffensif transporte le gène de Spike. Son [[ADN]] **entre dans le noyau**, y est transcrit en ARN, puis traduit dans le cytoplasme en protéines Spike.",
+              "Dans les deux cas, les protéines Spike, **inoffensives**, activent le système immunitaire. **Ni l’ARNm ni l’ADN du vecteur ne modifient le génome** de la cellule.",
+            ],
+            visuel: { diagram: "arnm_vecteur" },
+            retenir: ["ARNm : reste dans le cytoplasme. Vecteur viral : son ADN entre dans le noyau.", "Les deux font fabriquer la protéine Spike, qui active la réponse immunitaire ; le génome n’est pas modifié."],
+          },
+        ],
+        check: { q: "Quelle différence entre un vaccin à ARN messager et un vaccin à vecteur viral ?", o: ["Seul le vaccin à ARNm contient le gène de la protéine Spike", "L’ARNm reste dans le cytoplasme, alors que l’ADN du vecteur entre dans le noyau", "Le vaccin à vecteur viral contient le vrai coronavirus", "L’ARNm modifie l’ADN de la cellule"], a: 1, e: "Les deux apportent le gène de Spike, mais l’ARNm est lu directement dans le cytoplasme, alors que l’ADN du vecteur doit d’abord être transcrit dans le noyau." },
+      },
+      {
+        id: "c7d", titre: "Vacciner pour soi et pour les autres", resume: "Vaccins obligatoires, recommandés et immunité collective.",
+        pages: [
+          {
+            titre: "Une nécessité collective",
+            blocs: [
+              "Les maladies infectieuses sont souvent **contagieuses**. Quand une grande partie de la population est vaccinée, le microbe ne trouve plus assez de personnes à infecter et l’épidémie s’arrête : c’est l’[[immunité collective]].",
+              "Elle protège aussi les personnes **qui ne peuvent pas être vaccinées** : nouveau-nés, personnes très malades ou dont l’immunité est affaiblie.",
+              "Lance la simulation avec une faible [[couverture vaccinale]], puis augmente-la : observe à partir de quel pourcentage l’épidémie s’éteint d’elle-même.",
+            ],
+            visuel: { diagram: "collective" },
+            retenir: ["Immunité collective : si assez de personnes sont vaccinées, le microbe circule peu, ce qui protège aussi les personnes non vaccinées."],
+          },
+          {
+            titre: "Obligatoires, réglementés ou recommandés",
+            blocs: [
+              "Pour des maladies graves, **certains vaccins sont obligatoires**. La liste dépend du pays et change avec le temps.",
+              "**En Belgique**, seul le vaccin contre la **poliomyélite** est légalement obligatoire ; les autres vaccins du calendrier de la Fédération Wallonie-Bruxelles sont fortement recommandés et gratuits, et certains sont exigés pour fréquenter un milieu d’accueil de la petite enfance.",
+              "**Au Maroc**, le Programme national d’immunisation (PNI) offre gratuitement les vaccins du calendrier national contre une douzaine de maladies : tuberculose (BCG), poliomyélite, diphtérie, tétanos, coqueluche, hépatite B, Haemophilus influenzae b, rotavirus, pneumocoque, rougeole, rubéole et papillomavirus (HPV).",
+              "D’autres vaccins sont **imposés dans certaines situations** (hépatite B pour certaines professions de santé, vaccins exigés pour entrer dans certains pays…) ou simplement **conseillés**, chez nous ou lors de voyages.",
+            ],
+            table: { head: ["Statut", "Exemples"], rows: [["Obligatoire", "Poliomyélite (Belgique)"], ["Réglementé (profession, milieu d’accueil, voyage)", "Hépatite B (soignants), fièvre jaune (certains pays)"], ["Recommandé", "Tétanos, diphtérie, coqueluche, rougeole-oreillons-rubéole, HPV, grippe…"]] },
+            retenir: ["Vacciner protège la personne vaccinée et les autres : c’est pourquoi certains vaccins sont obligatoires ou réglementés."],
+            note: "Sources : Sécurité sociale belge et ONE (vaccin polio seul obligatoire en Belgique) ; ministère de la Santé du Maroc (PNI, Semaine de la vaccination 2026).",
+          },
+        ],
+        check: { q: "Un bébé de 2 mois ne peut pas encore être vacciné contre la rougeole. Qu’est-ce qui le protège le mieux ?", o: ["Des antibiotiques en continu", "Une forte couverture vaccinale autour de lui (immunité collective)", "Rester au chaud", "Une injection de vaccin contre la grippe"], a: 1, e: "Si presque toutes les personnes autour de lui sont vaccinées, le virus ne circule pas et ne peut pas l’atteindre." },
+      },
+      {
+        id: "c7e", titre: "La sérothérapie", resume: "Des anticorps tout prêts, quand il faut agir tout de suite.",
+        pages: [
+          {
+            titre: "Injecter des anticorps tout prêts",
+            blocs: [
+              "Lorsqu’une maladie est **déclarée**, il est **trop tard pour vacciner** : la réponse adaptative mettrait des semaines à se mettre en place.",
+              "On injecte alors au malade un **concentré d’anticorps « tout prêts »**, extrait de plasma : le [[sérum]]. Il est **spécifique** de l’antigène responsable de la maladie. C’est la [[sérothérapie]].",
+              "L’[[immunité passive]] obtenue est **immédiate mais temporaire** : les anticorps du sérum disparaissent en quelques semaines, et l’organisme n’a fabriqué ni anticorps ni cellules mémoire. La sérothérapie **ne remplace donc pas** la vaccination, qui donne une [[immunité active]] et durable.",
+              "Compare les deux courbes en cochant et décochant chaque traitement.",
+            ],
+            visuel: { diagram: "active_passive" },
+            retenir: ["Sérum = concentré d’anticorps spécifiques, extrait de plasma.", "Sérothérapie : immunité passive, immédiate mais temporaire, curative. Vaccination : immunité active, lente mais durable, préventive."],
+          },
+          {
+            titre: "Le cas particulier de la rage",
+            blocs: [
+              "La [[rage]] est une exception : on peut vacciner **après** la morsure d’un animal suspect. Le virus progresse lentement le long des nerfs vers le cerveau, ce qui laisse au vaccin le temps d’agir avant les premiers symptômes.",
+              "Pour les morsures les plus graves, le médecin associe au vaccin un **sérum antirabique** : les anticorps du sérum protègent tout de suite, en attendant que le vaccin fasse effet.",
+              "Une fois les symptômes apparus, la rage est presque toujours mortelle : il faut consulter **immédiatement** après une morsure, une griffure ou un léchage sur une plaie par un animal suspect. La rage du chien est encore présente au Maroc.",
+            ],
+            visuel: { diagram: "active_passive" },
+            retenir: ["Rage : vaccination possible après la morsure (incubation longue), avec un sérum pour les expositions graves."],
+            note: "Sources : Institut Pasteur (prophylaxie post-exposition de la rage) ; Vidal (rage canine endémique au Maroc).",
+          },
+        ],
+        check: { q: "Pourquoi la sérothérapie n’assure-t-elle pas une protection à long terme ?", o: ["Parce que le sérum contient des microbes affaiblis", "Parce que les anticorps injectés disparaissent et qu’aucune cellule mémoire n’est formée", "Parce que le sérum est éliminé par la fièvre", "Parce que le sérum ne contient pas d’anticorps"], a: 1, e: "L’organisme n’a rien fabriqué lui-même : les anticorps étrangers sont dégradés en quelques semaines et il n’y a pas de mémoire immunitaire." },
+      },
+      {
+        id: "c7f", titre: "Le plasma de convalescent", resume: "Un exemple de sérothérapie contre la Covid-19.",
+        pages: [
+          {
+            titre: "Soigner avec le plasma des personnes guéries",
+            blocs: [
+              "Une personne infectée par un nouveau virus n’a pas d’anticorps au départ. Son système immunitaire en fabrique peu à peu : elle guérit grâce à une **immunité active**. On dit qu’elle est [[convalescente]].",
+              "Son [[plasma]], la partie liquide du sang, contient alors des anticorps spécifiques du virus. Par une [[transfusion]], on peut le donner à un autre malade infecté par le même virus : celui-ci bénéficie d’une **immunité passive**.",
+              "Au début de la pandémie de Covid-19, ces recherches semblaient prometteuses. Le grand essai britannique **RECOVERY** (plus de 11 000 patients hospitalisés, publié en 2021) n’a toutefois montré **aucune baisse de la mortalité** avec le plasma de convalescent. Aujourd’hui, la vaccination reste le meilleur moyen de se protéger.",
+            ],
+            visuel: { diagram: "plasma" },
+            retenir: ["Plasma de convalescent = anticorps d’une personne guérie (immunité active) transfusés à un malade (immunité passive)."],
+            note: "Source : RECOVERY Collaborative Group, The Lancet, mai 2021.",
+          },
+        ],
+        check: { q: "Le malade qui reçoit le plasma d’une personne guérie bénéficie…", o: ["d’une immunité active, car il fabrique ses anticorps", "d’une immunité passive, car il reçoit des anticorps tout prêts", "d’une vaccination", "d’une greffe de moelle osseuse"], a: 1, e: "Les anticorps ont été fabriqués par une autre personne : l’immunité du receveur est passive (et temporaire)." },
+      },
+      {
+        id: "c7g", titre: "Un exemple de sérovaccination : le tétanos", resume: "Sérum et vaccin en même temps, en urgence.",
+        pages: [
+          {
+            titre: "Le tétanos, une maladie grave",
+            blocs: [
+              "Le [[tétanos]] est une maladie infectieuse grave : selon le cours, **40 à 50 %** des personnes infectées en meurent. Elle se développe quand une blessure est contaminée par la bactérie **Clostridium tetani**, présente dans les objets rouillés, mais aussi dans la terre, la poussière, les détritus de rue et les excréments.",
+              "Le tétanos tue encore des dizaines de milliers de personnes par an dans le monde, surtout dans les pays où la vaccination est insuffisante. Une grande partie de ces décès concerne le **tétanos néonatal** (le bébé est infecté à la naissance) et le tétanos maternel.",
+              "En Belgique, la vaccination est généralisée depuis **1959** et un rappel est recommandé **tous les 10 ans** après 15 ans. La maladie ne s’observe plus qu’occasionnellement, surtout chez des personnes âgées qui ont oublié leurs rappels : près de la moitié des plus de 50 ans ne sont plus couverts.",
+            ],
+            visuel: { photos: ["tetani"] },
+            retenir: ["Tétanos : bactérie Clostridium tetani, entrée par une plaie souillée ; prévention par la vaccination et des rappels tous les 10 ans."],
+            note: "Le cours cite 213 000 décès par an (Planetoscope, 2021). Les estimations récentes sont plus basses : environ 35 000 décès en 2019 (Global Burden of Disease, cité par le Manuel MSD) et environ 25 000 nouveau-nés morts du tétanos néonatal en 2018 (OMS).",
+          },
+          {
+            titre: "La sérovaccination antitétanique",
+            blocs: [
+              "Une personne qui n’est plus couverte par le vaccin se blesse en jardinant. Le médecin pratique une [[sérovaccination]] : il injecte, **à deux endroits du corps**, un **sérum antitétanique** et un **vaccin antitétanique**. Deux injections de **vaccin seul** suivent **après 4 et après 8 semaines**.",
+              "Le **sérum** apporte des [[antitoxines]] (anticorps contre la toxine tétanique) : la protection est **immédiate**, mais les anticorps du sérum disparaissent en **environ 3 semaines**.",
+              "Le **vaccin** contient l’**anatoxine** tétanique : l’organisme fabrique lui-même ses anticorps. Ils augmentent **lentement** pendant les premières semaines, puis **beaucoup plus vite et plus fort** après chaque rappel (réponse secondaire).",
+              "Déplace le curseur : à chaque semaine, la personne reste protégée, d’abord grâce au sérum, puis grâce à ses propres anticorps.",
+            ],
+            visuel: { diagram: "serovaccination" },
+            retenir: ["Sérovaccination = sérum (protection immédiate, temporaire) + vaccin (protection lente, durable). Les deux se relaient : aucune période sans protection."],
+          },
+        ],
+        check: { q: "Pourquoi injecte-t-on à la fois un sérum et un vaccin à un blessé non vacciné contre le tétanos ?", o: ["Pour doubler la dose d’antigène", "Le sérum protège tout de suite pendant que le vaccin met en place une protection durable", "Le vaccin empêche le sérum d’être rejeté", "Le sérum tue la bactérie et le vaccin soigne la plaie"], a: 1, e: "Le sérum couvre les premières semaines (immunité passive) ; le vaccin, plus lent, prend le relais et installe la mémoire (immunité active)." },
       },
     ],
   },
