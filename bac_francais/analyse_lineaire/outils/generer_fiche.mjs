@@ -14,6 +14,7 @@ let D = null;
 vm.runInNewContext(fs.readFileSync(source, "utf8"), { AL_ENREGISTRER: (d) => { D = d; } });
 if (!D) throw new Error("Le fichier n'appelle pas AL_ENREGISTRER(...)");
 
+const U = D.forme === "prose" ? "l." : "v.";
 const gloss = Object.fromEntries(D.glossaire.map((g) => [g.id, g]));
 const affiche = (id, txt) => {
   if (txt) return txt;
@@ -88,13 +89,13 @@ p("");
 
 D.mouvements.forEach((m, i) => {
   const [a, b] = m.vers;
-  p(`### Mouvement ${i + 1} : ${m.titre} (v. ${a}-${b})`, "");
+  p(`### Mouvement ${i + 1} : ${m.titre} (${U} ${a}-${b})`, "");
   if (m.sousTitre) p(`*${m.sousTitre}.* ${md(m.idee)}`, "");
   for (const pt of m.points) {
     const suite = pt.vers.every((x, k) => k === 0 || x === pt.vers[k - 1] + 1);
-    const vv = pt.vers.length === 1 ? `v. ${pt.vers[0]}`
-      : suite ? `v. ${pt.vers[0]}-${pt.vers[pt.vers.length - 1]}`
-      : `v. ${pt.vers.slice(0, -1).join(", ")} et ${pt.vers[pt.vers.length - 1]}`;
+    const vv = pt.vers.length === 1 ? `${U} ${pt.vers[0]}`
+      : suite ? `${U} ${pt.vers[0]}-${pt.vers[pt.vers.length - 1]}`
+      : `${U} ${pt.vers.slice(0, -1).join(", ")} et ${pt.vers[pt.vers.length - 1]}`;
     p(`**« ${pt.citation} »** (${vv}) · *${pt.procedes.join(", ")}*`, "");
     p(md(pt.texte), "");
   }
@@ -120,10 +121,10 @@ if (D.arts?.length) {
 
 // 5. Tableau des procédés
 p("## 5. Tableau récapitulatif des procédés", "");
-p("| Procédé | Citation (vers) | Explication | Analyse (effet) |");
+p("| Procédé | Citation | Explication | Analyse (effet) |");
 p("|---|---|---|---|");
 for (const r of D.procedes) {
-  p(`| **${cell(r.nom)}** | « ${cell(r.citation)} » (v. ${cell(r.vers)}) | ${cell(r.explication)} | ${cell(r.effet)} |`);
+  p(`| **${cell(r.nom)}** | « ${cell(r.citation)} » (${U} ${cell(r.vers)}) | ${cell(r.explication)} | ${cell(r.effet)} |`);
 }
 p("");
 

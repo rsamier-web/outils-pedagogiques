@@ -224,7 +224,7 @@ Avec « Le Mal », qui parle aussi des soldats morts, mais de façon violente et
 
 ## 5. Tableau récapitulatif des procédés
 
-| Procédé | Citation (vers) | Explication | Analyse (effet) |
+| Procédé | Citation | Explication | Analyse (effet) |
 |---|---|---|---|
 | **Présentatif** | « C’est un trou de verdure… c’est un petit val » (v. 1, 4) | Tournure « c’est » qui présente quelque chose. | Le poète montre le paysage comme un tableau. La reprise forme un cadre autour du quatrain. |
 | **Personnification** | « où chante une rivière ; la montagne fière » (v. 1, 3) | On donne des actions ou des sentiments humains à une chose. | La nature est vivante, joyeuse, presque humaine. |

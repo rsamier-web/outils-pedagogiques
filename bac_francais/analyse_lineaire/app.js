@@ -42,11 +42,12 @@ function chargerTexte(entree) {
 /* ---------- Outils ---------- */
 const melange = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const lettres = "ABCDEFGH";
+let UNITE = "v.";
 const versLabel = (vs) => {
   if (!vs || !vs.length) return "";
-  if (vs.length === 1) return "v. " + vs[0];
+  if (vs.length === 1) return UNITE + " " + vs[0];
   const suite = vs.every((x, k) => k === 0 || x === vs[k - 1] + 1);
-  return suite ? `v. ${vs[0]}-${vs[vs.length - 1]}` : "v. " + vs.slice(0, -1).join(", ") + " et " + vs[vs.length - 1];
+  return suite ? `${UNITE} ${vs[0]}-${vs[vs.length - 1]}` : UNITE + " " + vs.slice(0, -1).join(", ") + " et " + vs[vs.length - 1];
 };
 // « 2-3, 6-7, 13 » -> [2,3,6,7,13]
 const parseVers = (s) => {
@@ -58,6 +59,8 @@ const parseVers = (s) => {
   });
   return out;
 };
+// Espaces insécables devant ; : ? ! » et après « (typographie française)
+const insecables = (t) => String(t).replace(/ ([;:?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 const range = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
 const normalise = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -167,7 +170,7 @@ function App() {
     const t = textes.find((x) => x.id === texteId);
     if (!t || !t.fichier) return;
     setData(null); setErreur(null); setHL([]); setRep(null);
-    chargerTexte(t).then(setData).catch((e) => setErreur(e.message));
+    chargerTexte(t).then((d) => { UNITE = d.forme === "prose" ? "l." : "v."; setData(d); }).catch((e) => setErreur(e.message));
   }, [texteId]);
 
   useEffect(() => {
@@ -320,7 +323,7 @@ function TextPane() {
     <div className="pane-head"><span className="pane-title">Texte</span><span className="muted small">${data.auteur}, ${data.oeuvre}</span></div>
     ${rep ? html`<div className="pick-banner">Clique sur les ${prose ? "lignes" : "vers"} pour les sélectionner, puis valide dans l’exercice.</div>` : null}
     <div className="pane-body" ref=${ref}>
-      <div className="poem">
+      <div className=${"poem" + (prose ? " prose" : "")}>
         <h2>${data.titre}</h2>
         <div className="by">${data.auteur} · ${data.date}</div>
         ${data.texte.map((bloc, bi) => html`<div key=${bi} className="stanza" role="group" aria-label=${bloc.strophe || "Bloc " + (bi + 1)}>
@@ -341,7 +344,7 @@ function TextPane() {
               <div className=${cls} data-n=${num} style=${showMvt && mi >= 0 ? { ...st, borderLeft: "3px solid var(--mc)" } : st}
                 onClick=${rep ? toggle : undefined} role=${rep ? "checkbox" : undefined} aria-checked=${rep ? rep.sel.has(num) : undefined} tabIndex=${rep ? 0 : undefined}
                 onKeyDown=${rep ? (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } } : undefined}>
-                <span className="n">${num}</span><span>${v}</span>
+                <span className="n">${num}</span><span>${insecables(v)}</span>
               </div>
             <//>`;
           })}
@@ -553,7 +556,7 @@ function Procedes() {
     <div className="tbl-wrap"><table className="tbl">
       <thead><tr><th>Procédé</th><th>Citation</th><th>Explication</th><th>Analyse (effet)</th></tr></thead>
       <tbody>${liste.map((p) => html`<tr key=${p.i} className=${actif === p.i ? "active" : ""} tabIndex="0" onClick=${() => { setActif(p.i); setHL(parseVers(p.vers)); }} onKeyDown=${(e) => { if (e.key === "Enter") { setActif(p.i); setHL(parseVers(p.vers)); } }}>
-        <td data-l="Procédé"><b>${p.nom}</b></td><td data-l="Citation" className="q">« ${p.citation} »<div className="muted small" style=${{ fontStyle: "normal" }}>v. ${p.vers}</div></td><td data-l="Explication"><${Rich} s=${p.explication} /></td><td data-l="Analyse (effet)"><${Rich} s=${p.effet} /></td></tr>`)}</tbody>
+        <td data-l="Procédé"><b>${p.nom}</b></td><td data-l="Citation" className="q">« ${p.citation} »<div className="muted small" style=${{ fontStyle: "normal" }}>${UNITE} ${p.vers}</div></td><td data-l="Explication"><${Rich} s=${p.explication} /></td><td data-l="Analyse (effet)"><${Rich} s=${p.effet} /></td></tr>`)}</tbody>
     </table></div>
   </div></div>`;
 }

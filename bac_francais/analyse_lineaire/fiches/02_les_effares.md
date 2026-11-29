@@ -240,7 +240,7 @@ Victor Hugo, dans *Les Misérables* (1862), avec Cosette et Gavroche, et dans se
 
 ## 5. Tableau récapitulatif des procédés
 
-| Procédé | Citation (vers) | Explication | Analyse (effet) |
+| Procédé | Citation | Explication | Analyse (effet) |
 |---|---|---|---|
 | **Antithèse de couleurs** | « Noirs dans la neige ; le lourd pain blond » (v. 1, 6) | Opposition du noir et du blanc ou du doré. | Les enfants sont l’ombre, le pain est la lumière : tableau contrasté de la misère. |
 | **Opposition dehors / dedans** | « soupirail qui s’allume ; trou clair ; vent d’hiver » (v. 2, 9, 36) | Le poème oppose l’extérieur froid et l’intérieur chaud. | La grille sépare deux mondes : les pauvres dehors, l’abondance dedans. |

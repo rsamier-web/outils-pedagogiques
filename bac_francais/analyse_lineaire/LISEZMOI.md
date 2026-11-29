@@ -36,6 +36,10 @@ analyse_lineaire/
   outils/generer_fiche.mjs
 ```
 
+## Textes en prose
+
+Pour un texte en prose, mettre `forme: "prose"` et une entrée par ligne. L’application parle alors de « lignes » (l.) au lieu de « vers » (v.). Les numéros sont ceux de l’application : pour l’oral, vérifier qu’ils correspondent au texte distribué par le professeur, ou couper les lignes comme sur la photocopie.
+
 ## Ajouter un texte
 
 1. Copier `textes/_modele.js`, par exemple sous le nom `textes/02_les_effares.js`, puis le remplir. `01_dormeur_du_val.js` sert d’exemple complet.

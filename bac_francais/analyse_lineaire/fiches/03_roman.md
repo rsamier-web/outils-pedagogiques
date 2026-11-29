@@ -248,7 +248,7 @@ Les deux. Il est lyrique quand il exprime les sensations et l’ivresse (« Nuit
 
 ## 5. Tableau récapitulatif des procédés
 
-| Procédé | Citation (vers) | Explication | Analyse (effet) |
+| Procédé | Citation | Explication | Analyse (effet) |
 |---|---|---|---|
 | **Présent de vérité générale** | « On n’est pas sérieux, quand on a dix-sept ans. » (v. 1, 31) | Présent qui exprime une vérité valable pour tous et en tout temps. | Le vers sonne comme un proverbe : l’adolescence a droit à la légèreté. |
 | **Interjection** | « foin des bocks et de la limonade » (v. 2) | Mot ou expression qui exprime un sentiment vif (« foin de » = au diable). | Le jeune homme rejette les cafés et le monde des adultes. |
