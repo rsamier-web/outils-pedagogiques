@@ -9,7 +9,7 @@ window.AL_CATALOGUE = {
       oeuvre: "Rimbaud, Cahier de Douai",
       textes: [
         { id: "dormeur-du-val", numero: 1, titre: "Le Dormeur du val", auteur: "Rimbaud", fichier: "01_dormeur_du_val.js", fiche: "fiches/01_dormeur_du_val.md" },
-        { id: "les-effares", numero: 2, titre: "Les Effarés", auteur: "Rimbaud", fichier: null },
+        { id: "les-effares", numero: 2, titre: "Les Effarés", auteur: "Rimbaud", fichier: "02_les_effares.js", fiche: "fiches/02_les_effares.md" },
         { id: "roman", numero: 3, titre: "Roman", auteur: "Rimbaud", fichier: null },
         { id: "hareng-saur", numero: 4, titre: "Le Hareng saur", auteur: "Charles Cros", fichier: null }
       ]

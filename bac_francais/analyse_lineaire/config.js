@@ -3,7 +3,7 @@
    changer ces réglages, puis le catalogue (textes/catalogue.js). */
 window.AL_CONFIG = {
   titre: "Analyses linéaires",
-  version: "1",                       // à changer après une mise à jour des textes (vide le cache)
+  version: "2",                       // à changer après une mise à jour des textes (vide le cache)
   prefixeStockage: "al-bac",          // différent pour chaque copie, sinon la progression est partagée
   retour: { href: "../index.html", label: "Bac de français" },
 
