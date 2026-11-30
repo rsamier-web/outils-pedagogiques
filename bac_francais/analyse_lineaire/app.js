@@ -119,7 +119,8 @@ const ONGLETS = [
   { id: "glossaire", label: "Glossaire" },
   { id: "quiz", label: "Quiz" },
   { id: "exercices", label: "Exercices" },
-  { id: "oral", label: "L’épreuve" }
+  { id: "oral", label: "L’épreuve" },
+  { id: "export", label: "Exporter" }
 ];
 const tousLesTextes = () => CATALOGUE.parcours.flatMap((p) => p.textes.map((t) => ({ ...t, parcours: p })));
 
@@ -382,7 +383,7 @@ function Popover({ g, rect, el: ancre, close }) {
 /* ---------- Volet des outils ---------- */
 function ToolPane() {
   const { onglet, setOnglet, data } = useAL();
-  const Vue = { analyse: Analyse, procedes: Procedes, glossaire: Glossaire, quiz: Quiz, exercices: Exercices, oral: Oral }[onglet];
+  const Vue = { analyse: Analyse, procedes: Procedes, glossaire: Glossaire, quiz: Quiz, exercices: Exercices, oral: Oral, export: Export }[onglet];
   return html`<section className="pane" aria-label="Analyse et entraînement">
     <div className="pane-head">
       <div className="tabs" role="tablist">
@@ -818,6 +819,289 @@ function Oral() {
       <div className="box stack">${E.checklist.map((c, k) => html`<label key=${k} className="check"><input type="checkbox" checked=${!!coche[k]} onChange=${(e) => setProg((p) => ({ ...p, checklist: { ...(p.checklist || {}), [k]: e.target.checked } }))} /><span><${Rich} s=${c} /></span></label>`)}</div>` : null}
     ${E.source ? html`<p className="muted small"><${Rich} s=${E.source} /></p>` : null}
     ${entree && entree.fiche ? html`<a className="btn" style=${{ alignSelf: "flex-start" }} href=${entree.fiche} download><${Ico} n="dl"/> Télécharger la fiche complète (Markdown)</a>` : null}
+  </div></div>`;
+}
+
+/* =====================================================================
+   Onglet « Exporter » : Word (.doc), PDF (impression), texte brut.
+   Le document est construit en « blocs », puis rendu en HTML ou en texte.
+   ===================================================================== */
+const SECTIONS_EXPORT = [
+  { id: "texte", label: "Le texte avec les lignes numérotées" },
+  { id: "analyse", label: "L’analyse linéaire (introduction, mouvements, conclusion)" },
+  { id: "entretien", label: "La préparation de l’entretien et les liens avec les arts" },
+  { id: "procedes", label: "Le tableau des procédés" },
+  { id: "glossaire", label: "Le glossaire" },
+  { id: "quiz", label: "Le quiz (20 QCM)" },
+  { id: "correction", label: "La correction du quiz" }
+];
+
+// Mélange déterministe : mêmes lettres que dans les fiches Markdown
+function ordreDeterministe(n, graine) {
+  let x = graine * 9301 + 49297;
+  const rnd = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+  const idx = [...Array(n).keys()];
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+
+function construireBlocs(D, opts) {
+  const U = D.forme === "prose" ? "l." : "v.";
+  const B = [];
+  const vlab = (vs) => {
+    if (vs.length === 1) return `${U} ${vs[0]}`;
+    const suite = vs.every((x, k) => k === 0 || x === vs[k - 1] + 1);
+    return suite ? `${U} ${vs[0]}-${vs[vs.length - 1]}` : `${U} ${vs.slice(0, -1).join(", ")} et ${vs[vs.length - 1]}`;
+  };
+  B.push({ t: "h1", s: `${D.auteur}, « ${D.titre} »` });
+  B.push({ t: "p", s: `*${D.oeuvre}* · ${D.date}`, c: "sous" });
+  B.push({ t: "h2", s: "Objet d’étude et parcours" });
+  B.push({ t: "p", s: `**Objet d’étude :** ${D.objetEtude.titre}` });
+  B.push({ t: "p", s: `**Parcours :** « ${D.parcours.titre} » (${D.parcours.oeuvre})` });
+  B.push({ t: "p", s: `**Enjeu du parcours.** ${D.parcours.enjeu}` });
+  B.push({ t: "p", s: `**Enjeu de l’objet d’étude.** ${D.objetEtude.enjeu}` });
+
+  if (opts.texte) {
+    B.push({ t: "h2", s: "Le texte" });
+    B.push({ t: "lignes", blocs: D.texte, signature: D.signature, prose: D.forme === "prose" });
+  }
+  if (opts.analyse) {
+    const I = D.introduction;
+    B.push({ t: "h2", s: "L’analyse linéaire" });
+    B.push({ t: "h3", s: "Introduction" });
+    [I.accroche, I.auteur, I.oeuvre, I.contexte, I.situation].filter(Boolean).forEach((s) => B.push({ t: "p", s }));
+    B.push({ t: "p", s: "*[Lecture du texte]*" });
+    B.push({ t: "p", s: `**Problématique :** ${I.problematique}` });
+    if (I.variante) B.push({ t: "p", s: `*${I.variante}*` });
+    B.push({ t: "p", s: `**Annonce des mouvements :** ${I.annonce}` });
+    B.push({ t: "h3", s: "Conseils pour la lecture à voix haute" });
+    B.push({ t: "liste", items: D.lecture });
+    D.mouvements.forEach((m, i) => {
+      B.push({ t: "h3", s: `Mouvement ${i + 1} : ${m.titre} (${vlab(range(m.vers[0], m.vers[1]))})` });
+      B.push({ t: "p", s: `${m.sousTitre ? "*" + m.sousTitre + ".* " : ""}${m.idee}` });
+      m.points.forEach((pt) => {
+        B.push({ t: "p", s: `**« ${pt.citation} »** (${vlab(pt.vers)}) · *${pt.procedes.join(", ")}*`, c: "cit" });
+        B.push({ t: "p", s: pt.texte });
+      });
+      if (m.transition) B.push({ t: "p", s: `**Transition.** ${m.transition}`, c: "trans" });
+    });
+    B.push({ t: "h3", s: "Conclusion" });
+    B.push({ t: "p", s: D.conclusion.bilan });
+    B.push({ t: "p", s: `**Ouverture.** ${D.conclusion.ouverture}` });
+  }
+  if (opts.entretien) {
+    B.push({ t: "h2", s: "Préparer l’entretien" });
+    D.entretien.forEach((e) => { B.push({ t: "p", s: `**${e.question}**` }); B.push({ t: "p", s: e.reponse }); });
+    if (D.arts && D.arts.length) {
+      B.push({ t: "h3", s: "Liens avec les arts" });
+      D.arts.forEach((a) => B.push({ t: "p", s: `**${a.titre}.** ${a.texte}` }));
+    }
+  }
+  if (opts.procedes) {
+    B.push({ t: "h2", s: "Tableau récapitulatif des procédés" });
+    B.push({ t: "table", entetes: ["Procédé", "Citation", "Explication", "Analyse (effet)"],
+      lignes: D.procedes.map((r) => [`**${r.nom}**`, `« ${r.citation} » (${U} ${r.vers})`, r.explication, r.effet]) });
+  }
+  if (opts.glossaire) {
+    B.push({ t: "h2", s: "Glossaire" });
+    [...new Set(D.glossaire.map((g) => g.cat))].forEach((c) => {
+      B.push({ t: "h3", s: c });
+      D.glossaire.filter((g) => g.cat === c).forEach((g) => {
+        B.push({ t: "p", s: `**${g.terme}** : ${g.definition}` });
+        if (g.exemples && g.exemples.length) B.push({ t: "p", s: `*Exemples :* ${g.exemples.join(" · ")}`, c: "ex" });
+      });
+    });
+  }
+  const ordres = D.quiz.map((q, i) => ordreDeterministe(q.options.length, i + 7));
+  if (opts.quiz) {
+    B.push({ t: "h2", s: "Quiz : 20 QCM" });
+    B.push({ t: "p", s: "*Une seule bonne réponse par question.*" });
+    D.quiz.forEach((q, i) => {
+      B.push({ t: "p", s: `**${i + 1}. ${q.q}**`, c: "q" });
+      B.push({ t: "options", items: ordres[i].map((k, j) => `${"abcdefgh"[j]}) ${q.options[k]}`) });
+    });
+  }
+  if (opts.correction) {
+    B.push({ t: "h2", s: "Correction du quiz" });
+    D.quiz.forEach((q, i) => {
+      const pos = ordres[i].indexOf(q.bonne);
+      B.push({ t: "p", s: `**${i + 1}. ${q.q}**`, c: "q" });
+      B.push({ t: "p", s: `Réponse **${"abcdefgh"[pos]}) ${q.options[q.bonne]}**. ${q.justification}` });
+    });
+  }
+  return B;
+}
+
+const echapper = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const termeAffiche = (gloss, id, txt) => {
+  if (txt) return txt;
+  const t = ((gloss[id] && gloss[id].terme) || id).replace(/\s*\(.*\)\s*$/, "");
+  return t.charAt(0).toLowerCase() + t.slice(1);
+};
+const richVersHtml = (s, gloss) => echapper(s)
+  .replace(/\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g, (_, id, t) => termeAffiche(gloss, id, t))
+  .replace(/\*\*\*([^*]+)\*\*\*/g, "<b><i>$1</i></b>")
+  .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+  .replace(/\*([^*\n]+)\*/g, "<i>$1</i>");
+const richVersTexte = (s, gloss) => String(s)
+  .replace(/\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g, (_, id, t) => termeAffiche(gloss, id, t))
+  .replace(/\*{1,3}([^*\n]+)\*{1,3}/g, "$1");
+
+function blocsVersHtml(B, gloss, pourWord) {
+  const r = (s) => richVersHtml(s, gloss);
+  return B.map((b) => {
+    if (b.t === "h1") return `<h1>${r(b.s)}</h1>`;
+    if (b.t === "h2") return `<h2>${r(b.s)}</h2>`;
+    if (b.t === "h3") return `<h3>${r(b.s)}</h3>`;
+    if (b.t === "p") return `<p${b.c ? ` class="${b.c}"` : ""}>${r(b.s)}</p>`;
+    if (b.t === "liste") return `<ul>${b.items.map((x) => `<li>${r(x)}</li>`).join("")}</ul>`;
+    if (b.t === "options") return `<p class="opts">${b.items.map(r).join("<br>")}</p>`;
+    if (b.t === "table") return `<table class="tab"><thead><tr>${b.entetes.map((e) => `<th>${e}</th>`).join("")}</tr></thead><tbody>${b.lignes.map((l) => `<tr>${l.map((c) => `<td>${r(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    if (b.t === "lignes") {
+      // Une ligne = un paragraphe à retrait négatif : le numéro, une tabulation, puis le texte
+      const sep = pourWord ? "<span style='mso-tab-count:1'>&#9;</span>" : "";
+      let n = 0;
+      const out = b.blocs.map((bl, bi) => (bl.intertitre ? `<p class="l inter"><span class="n"></span>${sep}<b>${echapper(bl.intertitre)}</b></p>` : "") +
+        bl.vers.map((v) => { n++; return `<p class="${b.prose ? "l pr" : "l"}"><span class="n">${n}</span>${sep}${echapper(insecables(v))}</p>`; }).join("") +
+        (bi < b.blocs.length - 1 ? `<p class="l">&nbsp;</p>` : "")).join("");
+      return `<div class="texte">${out}</div>${b.signature ? `<p class="sign">${echapper(b.signature)}</p>` : ""}`;
+    }
+    return "";
+  }).join("\n");
+}
+
+function blocsVersTexte(B, gloss) {
+  const r = (s) => richVersTexte(s, gloss);
+  const out = [];
+  B.forEach((b) => {
+    if (b.t === "h1") { const t = r(b.s); out.push(t.toUpperCase(), "=".repeat(Math.min(t.length, 70)), ""); }
+    else if (b.t === "h2") { const t = r(b.s); out.push("", t.toUpperCase(), "-".repeat(Math.min(t.length, 70)), ""); }
+    else if (b.t === "h3") out.push("", r(b.s), "");
+    else if (b.t === "p") out.push(r(b.s), "");
+    else if (b.t === "liste") { b.items.forEach((x) => out.push("- " + r(x))); out.push(""); }
+    else if (b.t === "options") { b.items.forEach((x) => out.push("   " + r(x))); out.push(""); }
+    else if (b.t === "table") { b.lignes.forEach((l) => { l.forEach((c, k) => out.push(`${b.entetes[k]} : ${r(c)}`)); out.push(""); }); }
+    else if (b.t === "lignes") {
+      let n = 0;
+      b.blocs.forEach((bl) => { if (bl.intertitre) out.push("      " + bl.intertitre); bl.vers.forEach((v) => { n++; out.push(String(n).padStart(3, " ") + "   " + v); }); out.push(""); });
+      if (b.signature) out.push(b.signature, "");
+    }
+  });
+  return out.join("\r\n");
+}
+
+const STYLE_DOC = `
+@page { size: 21cm 29.7cm; margin: 2cm 2cm 2cm 2cm; }
+body { font-family: Calibri, "Noto Sans", Arial, sans-serif; font-size: 11.5pt; line-height: 1.45; color: #111; }
+h1 { font-size: 18pt; margin: 0 0 4pt; }
+h2 { font-size: 14pt; margin: 18pt 0 6pt; border-bottom: 1px solid #999; padding-bottom: 2pt; }
+h3 { font-size: 12pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 6pt; }
+p.sous { color: #444; margin-bottom: 12pt; }
+p.cit { margin-top: 8pt; }
+p.trans { border-left: 3px solid #999; padding-left: 8pt; font-style: italic; }
+p.ex { color: #333; font-size: 11pt; }
+p.q { margin-top: 8pt; margin-bottom: 2pt; }
+p.opts { margin-left: 14pt; }
+p.l { margin: 0 0 0 1.25cm; text-indent: -1.25cm; font-family: Georgia, "Times New Roman", serif; font-size: 12pt; line-height: 1.4; }
+p.l span.n { display: inline-block; width: 1.25cm; text-indent: 0; font-family: Calibri, Arial, sans-serif; font-size: 9pt; color: #666; }
+p.pr { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.35; }
+p.inter { margin-top: 4pt; page-break-after: avoid; mso-pagination: widow-orphan lines-together; }
+h2, h3, p.cit, p.q { page-break-after: avoid; }
+p.sign { font-style: italic; text-align: right; color: #444; }
+table.tab { border-collapse: collapse; width: 100%; font-size: 10.5pt; }
+table.tab th, table.tab td { border: 1px solid #888; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+table.tab th { background: #eee; }
+.saut { page-break-before: always; }
+`;
+
+function documentHtml(textes, opts, pourWord) {
+  const corps = textes.map((D, i) => {
+    const gloss = Object.fromEntries(D.glossaire.map((g) => [g.id, g]));
+    return (i > 0 ? `<br class="saut" style="page-break-before:always" clear="all">` : "") + blocsVersHtml(construireBlocs(D, opts), gloss, pourWord);
+  }).join("\n");
+  const titre = textes.length === 1 ? `Analyse linéaire · ${textes[0].titre}` : "Analyses linéaires";
+  const tete = pourWord
+    ? `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${echapper(titre)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->`
+    : `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${echapper(titre)}</title>`;
+  return `${tete}<style>${STYLE_DOC}</style></head><body>${corps}</body></html>`;
+}
+
+function telecharger(nom, contenu, type) {
+  const blob = new Blob(["﻿" + contenu], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = nom; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function imprimer(contenuHtml) {
+  const f = document.createElement("iframe");
+  f.setAttribute("aria-hidden", "true");
+  Object.assign(f.style, { position: "fixed", right: "0", bottom: "0", width: "0", height: "0", border: "0" });
+  document.body.appendChild(f);
+  const d = f.contentWindow.document;
+  d.open(); d.write(contenuHtml); d.close();
+  setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 300);
+}
+
+function Export() {
+  const { data } = useAL();
+  const [opts, setOpts] = usePersist("exportOptions", { texte: true, analyse: true, entretien: true, procedes: true, glossaire: true, quiz: true, correction: true });
+  const [portee, setPortee] = useState("un");
+  const [occupe, setOccupe] = useState(false);
+  const [msg, setMsg] = useState(null);
+  const aucun = !SECTIONS_EXPORT.some((s) => opts[s.id]);
+  const dispo = tousLesTextes().filter((t) => t.fichier);
+  const slug = (s) => normalise(s).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+
+  async function textes() {
+    if (portee === "un") return [data];
+    const out = [];
+    for (const t of dispo) out.push(await chargerTexte(t)); // un par un
+    return out;
+  }
+  async function lancer(format) {
+    setOccupe(true); setMsg(null);
+    try {
+      const T = await textes();
+      const nom = portee === "un" ? "analyse_lineaire_" + slug(data.titre) : "analyses_lineaires_bac_francais";
+      if (format === "word") { telecharger(nom + ".doc", documentHtml(T, opts, true), "application/msword"); setMsg("Le fichier Word est téléchargé. Ouvre-le avec Word, LibreOffice ou Google Docs pour le modifier."); }
+      if (format === "pdf") { imprimer(documentHtml(T, opts, false)); setMsg("Dans la fenêtre d’impression, choisis l’imprimante ou « Enregistrer au format PDF »."); }
+      if (format === "texte") {
+        const txt = T.map((D) => blocsVersTexte(construireBlocs(D, opts), Object.fromEntries(D.glossaire.map((g) => [g.id, g])))).join("\r\n\r\n\r\n");
+        telecharger(nom + ".txt", txt, "text/plain;charset=utf-8"); setMsg("Le fichier texte est téléchargé.");
+      }
+    } catch (e) { setMsg("Erreur : " + e.message); }
+    setOccupe(false);
+  }
+
+  return html`<div className="pane-body"><div className="doc">
+    <h2>Exporter, modifier, imprimer</h2>
+    <p className="lead">Récupère le texte et son analyse dans un fichier que tu peux modifier (Word), imprimer ou enregistrer en PDF.</p>
+    <div className="box stack">
+      <b className="small">Quels textes ?</b>
+      <label className="check"><input type="radio" name="portee" checked=${portee === "un"} onChange=${() => setPortee("un")} /><span>Ce texte : « ${data.titre} »</span></label>
+      <label className="check"><input type="radio" name="portee" checked=${portee === "tous"} onChange=${() => setPortee("tous")} /><span>Tous les textes disponibles (${dispo.length}), un par chapitre</span></label>
+    </div>
+    <div className="box stack">
+      <div className="row"><b className="small grow">Que mettre dans le document ?</b>
+        <button className="btn flat" onClick=${() => setOpts(Object.fromEntries(SECTIONS_EXPORT.map((s) => [s.id, true])))}>Tout</button>
+        <button className="btn flat" onClick=${() => setOpts(Object.fromEntries(SECTIONS_EXPORT.map((s) => [s.id, false])))}>Rien</button></div>
+      ${SECTIONS_EXPORT.map((s) => html`<label key=${s.id} className="check"><input type="checkbox" checked=${!!opts[s.id]} onChange=${(e) => setOpts({ ...opts, [s.id]: e.target.checked })} /><span>${s.label}</span></label>`)}
+    </div>
+    <div className="row">
+      <button className="btn primary" disabled=${occupe || aucun} onClick=${() => lancer("word")}><${Ico} n="dl"/> Word (.doc)</button>
+      <button className="btn" disabled=${occupe || aucun} onClick=${() => lancer("pdf")}>Imprimer ou PDF</button>
+      <button className="btn" disabled=${occupe || aucun} onClick=${() => lancer("texte")}><${Ico} n="dl"/> Texte brut (.txt)</button>
+    </div>
+    ${occupe ? html`<p className="muted small" role="status">Préparation du document…</p>` : null}
+    ${msg ? html`<div className="fb info" role="status"><div>${msg}</div></div>` : null}
+    <div className="box small muted stack">
+      <div><b>Word (.doc)</b> : le document s’ouvre dans Word, LibreOffice ou Google Docs, où tu peux tout modifier, puis l’enregistrer en .docx ou en PDF. Word peut afficher un message sur le format : il suffit de cliquer sur « Oui » ou « Activer la modification ».</div>
+      <div><b>Imprimer ou PDF</b> : ouvre la fenêtre d’impression du navigateur, en A4, sans les menus de l’application.</div>
+      <div><b>Texte brut</b> : tout le contenu sans mise en forme, à coller où tu veux.</div>
+    </div>
   </div></div>`;
 }
 

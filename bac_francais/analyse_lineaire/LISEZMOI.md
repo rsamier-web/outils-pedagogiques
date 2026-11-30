@@ -12,6 +12,7 @@ Pour redimensionner, on glisse la barre centrale, on utilise les flèches du cla
 - **Quiz** : 20 QCM, une question à la fois, avec la correction justifiée.
 - **Exercices** : des familles rangées par critère de l’oral. Chaque famille commence par un exemple résolu, présenté étape par étape, puis propose trois niveaux : repérer, appliquer, produire. Chaque exercice a une correction détaillée.
 - **L’épreuve** : le barème, les attentes et une liste à cocher avant de passer.
+- **Exporter** : un texte ou tous les textes, avec les parties choisies (texte numéroté, analyse, entretien, procédés, glossaire, quiz, corrigé), au format Word (.doc, modifiable dans Word, LibreOffice ou Google Docs), en PDF (fenêtre d’impression du navigateur) ou en texte brut (.txt).
 
 Conception : théorie de la charge cognitive et principes de l’apprentissage multimédia.
 - Une étape à la fois (segmentation).
