@@ -1,0 +1,19 @@
+{
+  "id": "faits-numeriques",
+  "name": "Faits numériques – s’entraîner chaque jour",
+  "short_name": "Faits +",
+  "description": "Mémoriser les décompositions jusqu’à 10, les compléments à 5 et à 10, les doubles, et calculer en passant par 10, avec la boîte à 10 cases.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eff0f1",
+  "theme_color": "#fcfcfc",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
