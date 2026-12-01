@@ -1,6 +1,6 @@
 // Service worker des Faits numériques : fonctionne hors ligne après la première visite.
 // Changez VERSION à chaque mise à jour de index.html pour forcer le rafraîchissement.
-const VERSION = 'faits-numeriques-v1';
+const VERSION = 'faits-numeriques-v2';
 const CORE = ['./', './index.html', './manifest-faits-numeriques.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

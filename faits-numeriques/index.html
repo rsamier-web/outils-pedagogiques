@@ -720,6 +720,10 @@ try {
     setTimeout(loadVoices, 600); setTimeout(loadVoices, 2500);
   }
 } catch (e) {}
+/* Les nombres sont dits en toutes lettres : certaines voix lisent « 1 + 1 » « un plus une ». */
+const NUM_WORDS = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix",
+  "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf", "vingt"];
+const spellNumbers = text => text.replace(/\d+/g, d => NUM_WORDS[Number(d)] || d);
 let currentUtt = null;
 function speak(text, on, onDone) {
   const skip = () => { if (onDone) onDone(false); };
@@ -727,7 +731,7 @@ function speak(text, on, onDone) {
   try {
     if (!window.speechSynthesis) return skip();
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(spellNumbers(text));
     const v = currentVoice();
     u.lang = v ? v.lang : "fr-FR"; if (v) u.voice = v;
     u.rate = voiceRate; u.pitch = voicePitch; u.volume = voiceVolume;
