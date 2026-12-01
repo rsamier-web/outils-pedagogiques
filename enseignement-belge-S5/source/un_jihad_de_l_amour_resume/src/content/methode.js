@@ -90,7 +90,7 @@ export const METHODE = [
     check: { q: "« En 2013, l’effondrement du Rana Plaza au Bangladesh a fait plus de mille morts. » Dans un texte contre la mode jetable, c’est…", o: ["la thèse", "un argument", "un exemple", "une conclusion"], a: 2, e: "C’est un cas précis (une date, un lieu, un chiffre). Il illustre l’argument général : la mode jetable repose sur l’exploitation de travailleurs." },
   },
   {
-    id: "m3", titre: "La méthode du schéma (fiche p. 78)", resume: "Les six étapes pour passer du texte à sa schématisation.",
+    id: "m3", titre: "La méthode du schéma (fiche p. 78)", resume: "Les six étapes, la structure de l’examen (car, parce que, par exemple) et le test de la phrase.",
     pages: [
       {
         titre: "Les six étapes de la procédure",
@@ -104,25 +104,47 @@ export const METHODE = [
         retenir: ["Comprendre → thème et thèse → autres fonctions → arguments et exemples → schéma (hiérarchiser, reformuler) → résumé."],
       },
       {
-        titre: "La structure du schéma : de A à E",
+        titre: "Le schéma de l’examen : car, parce que, par exemple",
         blocs: [
-          "Ton schéma se lit **de gauche à droite**, comme dans ton cours : A. le thème, B. la thèse, C. les arguments, D. les explications (le développement), E. les exemples.",
-          "Chaque argument a **sa propre ligne** : on voit immédiatement combien il y en a et ce qui dépend de quoi. C’est cela, [[hiérarchiser]].",
-          "Les connecteurs peuvent figurer sur les flèches : « car » entre la thèse et un argument, « en effet » vers l’explication, « par exemple » vers l’exemple.",
-          "Le contre-argument et sa réfutation se placent dans une case à part, sous la thèse.",
+          "Voici la structure rappelée pour l’examen. Le schéma se lit **de gauche à droite** : le **thème** (le sujet du texte), la **thèse** (l’avis de l’auteur), puis les **arguments**, les **explications** et les **exemples**.",
+          "Trois connecteurs relient les colonnes : **car** entre la thèse et chaque argument, **parce que** entre un argument et son explication, **par exemple** entre une explication et son exemple.",
+          "Le nombre d’arguments, d’explications et d’exemples dépend du texte. Un argument peut avoir **plusieurs explications** ; chaque **exemple** est placé à droite de **l’explication qu’il illustre**. Certaines explications n’ont pas d’exemple.",
+          "Écris ces connecteurs sur les flèches de ton schéma : la grille de l’examen vérifie qu’ils sont présents.",
+        ],
+        visuel: { diagram: "schema-examen" },
+        retenir: ["Thème → thèse → car → argument → parce que → explication → par exemple → exemple.", "Chaque exemple est relié à son explication."],
+      },
+      {
+        titre: "Le test de la phrase complète",
+        blocs: [
+          "Pour vérifier que ton schéma fonctionne, **chaque ligne doit former une phrase à partir de la thèse** : thèse + car + argument + parce que + explication (+ par exemple + exemple) = une phrase complète.",
+          "Si la phrase ne veut rien dire, c’est qu’une case est mal placée (un exemple dans la colonne des arguments) ou mal formulée (un nom isolé comme « perte de concentration », qui ne se lit pas après « car »).",
+          "Dans cette application, le bouton **« Faire le test de la phrase »** sous chaque schéma construit ces phrases pour toi : lis-les, ou écoute-les.",
+        ],
+        visuel: { diagram: "test-phrase" },
+        retenir: ["Chaque ligne du schéma = une phrase complète qui commence par la thèse.", "Une phrase bancale signale une case mal placée ou mal formulée."],
+      },
+      {
+        titre: "Un schéma complet, de gauche à droite",
+        blocs: [
+          "Voici le schéma complet d’un texte d’entraînement, présenté comme à l’examen. Observe : chaque argument occupe **sa propre ligne** (ou plusieurs, s’il a plusieurs explications) ; on voit immédiatement combien il y a d’arguments et ce qui dépend de quoi. C’est cela, [[hiérarchiser]].",
+          "Les connecteurs figurent en tête des colonnes : **car** devant les arguments, **parce que** devant les explications, **par exemple** devant les exemples.",
+          "Le contre-argument et sa réfutation se placent dans une case à part, sous le schéma : ils ne forment pas une ligne d’argument.",
+          "Clique sur « Faire le test de la phrase » sous le schéma pour lire chaque ligne comme une phrase.",
         ],
         visuel: { schema: "t2" },
-        retenir: ["A thème → B thèse → C arguments → D explications → E exemples.", "Une ligne par argument ; contre-argument dans une case à part."],
+        retenir: ["Thème → thèse → arguments → explications → exemples, de gauche à droite.", "Une ligne par argument (ou par explication) ; contre-argument dans une case à part."],
       },
       {
         titre: "Reformuler : écrire court et avec tes mots",
         blocs: [
-          "Dans le schéma, on n’écrit pas de longues phrases recopiées. On [[reformuler|reformule]] : on dit la même idée, plus court, avec d’autres mots.",
-          "Trois techniques : **raccourcir** (garder le noyau de la phrase), **généraliser** (remplacer une liste par un mot qui la résume : « climat, école, logement » → « leur avenir »), **nominaliser** (transformer un verbe en nom : « les élèves se concentrent moins » → « baisse de concentration »).",
+          "Dans le schéma, on n’écrit pas de longues phrases recopiées. On [[reformuler|reformule]] : on dit la même idée, plus court, avec d’autres mots. C’est obligatoire : on n’oublie pas de reformuler les informations dans le schéma.",
+          "Deux techniques : **raccourcir** (garder le noyau de la phrase) et **généraliser** (remplacer une liste par un mot qui la résume : « climat, école, logement » → « leur avenir »).",
+          "Mais chaque case doit rester **une proposition qui se lit après son connecteur**. « Perte de concentration » est court, mais « car perte de concentration » ne forme pas une phrase : écris plutôt « ils se concentrent moins bien ». Les groupes nominaux conviennent pour le thème et pour les exemples.",
           "Attention : reformuler n’est pas transformer. Le sens doit rester exactement celui de l’auteur. C’est le critère de [[fidélité]].",
         ],
-        visuel: { compare: [["« Chaque notification attire l’attention, et il faut ensuite plusieurs minutes pour se remettre au travail. »", "Copié : trop long pour un schéma."], ["Les notifications détournent l’attention.", "Raccourci et reformulé : le noyau de l’idée."], ["Perte de concentration.", "Nominalisé : idéal dans une case de schéma."]] },
-        retenir: ["Raccourcir, généraliser, nominaliser.", "Reformuler sans changer le sens."],
+        visuel: { compare: [["« Chaque notification attire l’attention, et il faut ensuite plusieurs minutes pour se remettre au travail. »", "Copié : trop long, et non reformulé."], ["Perte de concentration.", "Trop réduit : « car perte de concentration » ne forme pas une phrase."], ["Les notifications détournent l’attention.", "Reformulé, court, et lisible après « parce que »."]] },
+        retenir: ["Raccourcir, généraliser, sans transformer.", "Chaque case se lit après son connecteur (car, parce que, par exemple)."],
       },
     ],
     check: { q: "À quelle étape de la procédure repère-t-on une anecdote d’introduction ?", o: ["Étape 2 : thème et thèse", "Étape 3 : les parties qui ont une autre fonction", "Étape 5 : tracer le schéma", "Étape 6 : rédiger le résumé"], a: 1, e: "Une anecdote d’accroche n’argumente pas : on la repère à l’étape 3 pour ne pas la confondre avec un argument." },
@@ -156,10 +178,10 @@ export const METHODE = [
           "**L’introduction** donne la **source** (auteur, titre, date, éventuellement le genre), le **thème** et la **thèse**. En une ou deux phrases.",
           "**Le développement** suit l’ordre du schéma : **un paragraphe par argument** (ou un paragraphe par groupe d’arguments si la consigne est courte). Chaque paragraphe commence par l’argument et peut contenir l’explication essentielle.",
           "Organise le tout avec des **connecteurs logiques** adéquats : d’abord, ensuite, de plus, enfin ; en effet, car ; certes… mais.",
-          "Les **exemples** ne sont généralement pas repris : on garde l’idée. On garde un exemple seulement s’il est indispensable pour comprendre l’argument.",
+          "On **supprime les exemples** : on garde l’idée qu’ils illustrent. C’est l’une des trois consignes de l’examen pour résumer à partir du schéma : respecter la hiérarchie des informations, utiliser des connecteurs logiques, supprimer les exemples.",
         ],
         visuel: { diagram: "schema-vers-resume" },
-        retenir: ["Intro : source + thème + thèse.", "Un paragraphe par argument, dans l’ordre du schéma, avec connecteurs.", "Pas d’exemples, sauf s’ils sont indispensables."],
+        retenir: ["Intro : source + thème + thèse.", "Un paragraphe par argument, dans l’ordre du schéma, avec connecteurs.", "On supprime les exemples."],
       },
       {
         titre: "Neutralité et reformulation",
@@ -172,30 +194,31 @@ export const METHODE = [
         retenir: ["Pas d’avis personnel.", "Reformuler, sans transformer le sens."],
       },
       {
-        titre: "Intelligibilité et recevabilité",
+        titre: "Intelligibilité et nombre de mots",
         blocs: [
           "[[intelligibilité|Intelligibilité]] : ton lecteur **n’a pas lu le texte** ; il doit tout comprendre sans lui. Évite les allusions (« comme dans l’exemple des colombes ») et explique les noms propres si nécessaire.",
-          "Veille à être **précis**, à la correction des [[anaphore|anaphores]] (« il », « celui-ci », « cette idée » doivent renvoyer clairement à quelqu’un ou à quelque chose) et à utiliser les verbes adéquats.",
-          "[[recevabilité|Recevabilité]] : respecte la consigne. Le nombre de mots maximal, le destinataire, la présentation. **Compte tes mots** et indique le total en bas de ta copie si on te le demande.",
+          "Organise tes **paragraphes** de façon cohérente et veille aux **connecteurs** et aux [[anaphore|anaphores]] : « il », « celui-ci », « cette idée » doivent renvoyer clairement à quelqu’un ou à quelque chose.",
+          "Le **nombre de mots** imposé fait partie de la pertinence dans la grille de l’examen : **compte tes mots** et indique le total. La [[recevabilité]], elle, concerne la langue : orthographe, grammaire, syntaxe, ponctuation, lexique.",
         ],
         visuel: { diagram: "criteres" },
-        retenir: ["Le lecteur doit comprendre sans le texte source.", "Respecter le nombre de mots et le destinataire."],
+        retenir: ["Le lecteur doit comprendre sans le texte source.", "Respecter le nombre de mots ; soigner la langue (recevabilité)."],
       },
     ],
     check: { q: "Quelle phrase respecte la fiche page 86 ?", o: ["Mohamed raconte que sa femme est morte et ça m’a beaucoup touché.", "El Bachiri affirme que la haine ne peut être combattue que par l’amour.", "Je pense qu’il faut répondre à la haine par l’amour.", "Il dit des choses sur l’amour et la haine."], a: 1, e: "Nom de famille, verbe précis (affirme), 3e personne, neutralité et idée claire : c’est la seule phrase conforme." },
   },
   {
-    id: "m5", titre: "Évaluer un résumé : les critères", resume: "Pertinence, fidélité, intelligibilité, recevabilité, langue : et les erreurs fréquentes.",
+    id: "m5", titre: "Évaluer un résumé : les critères", resume: "Pertinence, intelligibilité, recevabilité : et les erreurs fréquentes.",
     pages: [
       {
-        titre: "Les critères d’un bon résumé",
+        titre: "Les critères d’un bon résumé (grille de l’examen)",
         blocs: [
-          "**Pertinence** : tu as gardé les informations essentielles (thèse, arguments) et supprimé l’accessoire (exemples, anecdotes, répétitions).",
-          "**Fidélité** : tu respectes la pensée de l’auteur et l’ordre de ses idées, sans contresens et sans avis personnel.",
-          "**Intelligibilité** : un lecteur qui ne connaît pas le texte comprend tout. **Recevabilité** : tu respectes la consigne (nombre de mots, destinataire, énonciation). **Langue** : orthographe, syntaxe, ponctuation.",
+          "La grille de l’examen regroupe les indicateurs en trois critères.",
+          "**Pertinence** : l’introduction, la sélection des informations (rien d’inutile), la complétude (rien ne manque), la fidélité (rien de transformé), la neutralité, la reformulation (pas de copier-coller), l’attribution des informations à l’auteur et l’énonciation, le respect du nombre de mots.",
+          "**Intelligibilité** : l’organisation des paragraphes, les connecteurs logiques et les anaphores, la compréhension aisée pour le lecteur. **Recevabilité** : l’orthographe, la grammaire, la syntaxe, la ponctuation et le lexique.",
+          "La leçon « Les grilles d’évaluation de l’examen » détaille chaque niveau.",
         ],
         visuel: { diagram: "criteres" },
-        retenir: ["Pertinence, fidélité, intelligibilité, recevabilité, langue."],
+        retenir: ["Pertinence (8 indicateurs), intelligibilité (3), recevabilité (la langue)."],
       },
       {
         titre: "Les erreurs les plus fréquentes",
@@ -209,7 +232,7 @@ export const METHODE = [
         retenir: ["Ni copie, ni exemples, ni avis.", "Proportionner selon l’importance, pas selon la longueur des paragraphes."],
       },
     ],
-    check: { q: "Un résumé raconte en détail l’anecdote d’ouverture et oublie le troisième argument. Quel critère est surtout touché ?", o: ["La langue", "La pertinence", "La recevabilité", "Aucun"], a: 1, e: "Il garde l’accessoire (l’anecdote) et perd l’essentiel (un argument) : c’est un problème de pertinence." },
+    check: { q: "Un résumé raconte en détail l’anecdote d’ouverture et oublie le troisième argument. Quel critère est surtout touché ?", o: ["La recevabilité (la langue)", "La pertinence (sélection et complétude)", "L’intelligibilité", "Aucun"], a: 1, e: "Il garde une information non pertinente (l’anecdote) et il en manque une (un argument) : ce sont deux indicateurs de la pertinence." },
   },
   {
     id: "m6", titre: "Résumer un livre entier", resume: "Un essai fait de fragments : regrouper par idées, pas par chapitres.",
@@ -272,5 +295,41 @@ export const METHODE = [
       },
     ],
     check: { q: "En dépliant un schéma, quel connecteur introduit le mieux l’explication d’un argument ?", o: ["Par exemple", "En effet", "En conclusion", "Certes"], a: 1, e: "« En effet » annonce une explication (une justification) de ce qui précède." },
+  },
+  {
+    id: "m8", titre: "Les grilles d’évaluation de l’examen", resume: "Comment tes deux productions seront évaluées, critère par critère.",
+    pages: [
+      {
+        titre: "Partie 1 : la grille du schéma",
+        blocs: [
+          "À l’examen, tu dois schématiser et résumer deux textes : Un jihad de l’amour et un texte non exploité en classe. La compétence évaluée est l’**UAA 2 : résumer l’avis d’autrui** (séquence 4 du manuel, p. 65 à 90).",
+          "Le schéma est évalué sur cinq points : une **mise en page cohérente** (lecture de gauche à droite), **toutes les composantes présentes**, une **formulation** reformulée dont les lignes forment des **phrases cohérentes**, les **connecteurs logiques adéquats** (car, parce que, par exemple), et la **langue**.",
+          "Utilise cette grille comme une liste de vérification : dans les ateliers, tu peux t’évaluer toi-même avec elle.",
+        ],
+        visuel: { grille: "schema" },
+        retenir: ["Gauche à droite, rien ne manque, lignes = phrases, connecteurs présents, langue soignée."],
+      },
+      {
+        titre: "Partie 2 : la grille du résumé",
+        blocs: [
+          "Le résumé est évalué sur trois critères : la **pertinence** (huit indicateurs), l’**intelligibilité** (trois indicateurs) et la **recevabilité** (la langue).",
+          "Beaucoup d’indicateurs **comptent les erreurs** : une information non pertinente, une information manquante, une information transformée, un « copier-coller » injustifié… Chaque erreur fait descendre d’un niveau.",
+          "Lis les niveaux à droite et clique sur « Comment vérifier ? » pour savoir comment te relire.",
+        ],
+        visuel: { grille: "resume" },
+        retenir: ["Pertinence, intelligibilité, recevabilité.", "Chaque information inutile, manquante, transformée ou copiée coûte un niveau."],
+      },
+      {
+        titre: "Où perd-on le plus de points ?",
+        blocs: [
+          "**Sélection** : un exemple ou une anecdote gardés. **Complétude** : un argument oublié. **Fidélité** : une idée exagérée ou inversée (par exemple sur le sens du mot « jihad »).",
+          "**Reformulation** : une phrase recopiée. **Attribution** : le prénom seul, le verbe « dire », un « je ». **Nombre de mots** : un résumé trop long.",
+          "Dans le schéma : une case mal placée ou une ligne qui ne forme pas une phrase, et des connecteurs absents.",
+        ],
+        visuel: { compare: [["Mohamed dit que le jihad, c’est la guerre contre la haine. Par exemple, il parle de Mère Teresa.", "Attribution (prénom, « dit »), fidélité (« la guerre »), sélection (un exemple)."], ["El Bachiri rappelle que le jihad désigne d’abord un effort sur soi-même, et non une guerre.", "Nom de famille, verbe précis, idée fidèle et reformulée, sans exemple."]] },
+        retenir: ["Relis ton résumé indicateur par indicateur avant de le rendre."],
+      },
+    ],
+    check: { q: "Dans la grille du résumé, à quel critère appartient le respect du nombre de mots ?", o: ["La recevabilité", "La pertinence", "L’intelligibilité", "Il n’est pas évalué"], a: 1, e: "Dans la grille de l’examen, le respect du nombre de mots imposé est un indicateur de la pertinence. La recevabilité concerne la langue." },
   },
 ];

@@ -4,22 +4,11 @@ import { usePersist } from "../store.js";
 import { TEXTES, textOf } from "../content/textes.js";
 import { SCHEMA_LIVRE, FRAGMENTS, FONCTIONS, MOUVEMENTS, RESUMES_LIVRE, PIEGES_LIVRE } from "../content/livre.js";
 import { THEMES } from "../content/themes.js";
-import { SchemaView, SchemaEditor, emptySchema, schemaToText, schemaRef, PlainText, MarkText, CopyAI, WordCount, Trame, assemble } from "../components.jsx";
+import { SchemaView, SchemaEditor, emptySchema, normSchema, schemaToText, schemaRef, PlainText, MarkText, CopyAI, WordCount, Trame, assemble, Grille } from "../components.jsx";
+import { GRILLE_SCHEMA, RESUME_CRITERES } from "../content/grilles.js";
 
 const CONNECT = ["D’abord, ", "Ensuite, ", "De plus, ", "Par ailleurs, ", "Enfin, ", "En outre, "];
 const VERBES = "affirme, soutient, estime, rappelle, souligne, dénonce, regrette, admet, réfute, plaide pour, appelle à";
-const CHECKS = [
-  "J’écris à la 3e personne (j’ai changé d’énonciateur).",
-  "J’attribue les idées à l’auteur par son nom de famille, ou son prénom et son nom.",
-  "Mon introduction donne la source (auteur, titre, date), le thème et la thèse.",
-  "Je consacre un paragraphe (ou une phrase) à chaque argument, dans l’ordre de mon schéma.",
-  "J’utilise des connecteurs logiques variés et justes.",
-  "Je n’ai pas gardé d’exemple inutile ni d’anecdote.",
-  "Je n’ai donné aucun avis personnel (neutralité).",
-  "J’ai reformulé avec mes mots, sans transformer les propos de l’auteur.",
-  "Un lecteur qui n’a pas lu le texte comprend tout (anaphores claires, verbes précis).",
-  "Je respecte le nombre de mots maximal.",
-];
 
 const SOURCES = [{ id: "livre", titre: "Un jihad de l’amour (le livre)", sub: "Production 1 · résumé de 200 mots", max: 200 }, ...TEXTES.map(t => ({ id: t.id, titre: t.titre, sub: "Texte inconnu · niveau " + t.niveau + " · résumé de " + t.resume.max + " mots", max: t.resume.max }))];
 const srcInfo = id => SOURCES.find(s => s.id === id);
@@ -67,14 +56,14 @@ function resumeFields(id, sch) {
 
 function Resumer({ id, st, set }) {
   const info = srcInfo(id);
-  const sch = st.schema || emptySchema(id === "livre" ? 5 : schemaOf(id).args.length);
+  const sch = normSchema(st.schema || emptySchema(id === "livre" ? 5 : schemaOf(id).args.length));
   const fields = resumeFields(id, sch);
   const side = { intro: <><b>Thème :</b> {sch.theme || "…"}<br /><b>Thèse :</b> {sch.these || "…"}</> };
-  sch.args.forEach((a, i) => { side["a" + i] = <><b>Argument {i + 1} :</b> {a.arg || "…"}<br /><span className="muted">Explication : {a.expl || "…"}</span></>; });
+  sch.args.forEach((a, i) => { side["a" + i] = <><b>Argument {i + 1} :</b> {a.arg || "…"}<br /><span className="muted">Explication : {a.lignes.map(l => l.expl).filter(Boolean).join(" / ") || "…"}</span><br /><span className="muted small">(exemples : on les supprime)</span></>; });
   if (sch.contre) side.contre = <>{sch.contre}</>;
   const text = assemble(fields, st.res);
   return <div className="stack">
-    <Box kind="methode" label="Fiche p. 86"><T>Chaque case du résumé est placée à côté de la ligne correspondante de ton schéma. Complète les débuts de phrases, change-les si tu veux. Ton texte s’assemble en dessous.</T></Box>
+    <Box kind="methode" label="Résumer à partir du schéma (fiche p. 86)"><T>Respecte la hiérarchie des informations (introduction, puis un paragraphe par argument, dans l’ordre du schéma), utilise des connecteurs logiques et **supprime les exemples**. Chaque case du résumé est placée à côté de la ligne correspondante de ton schéma ; complète les débuts de phrases ou change-les.</T></Box>
     <Trame fields={fields} value={st.res} onChange={res => set({ res })} side={side} />
     <div className="row"><WordCount text={text} max={info.max} /><button className="btn small ghost" onClick={() => set({ res: {} })}><Icon n="reset" />Effacer le résumé</button></div>
   </div>;
@@ -82,18 +71,16 @@ function Resumer({ id, st, set }) {
 
 function Relire({ id, st, set }) {
   const info = srcInfo(id);
-  const sch = st.schema || emptySchema();
+  const sch = normSchema(st.schema);
   const text = assemble(resumeFields(id, sch), st.res);
   const [show, setShow] = useState(false);
-  const ck = st.checks || {};
   const isL = id === "livre";
   const t = !isL && TEXTES.find(x => x.id === id);
   return <div className="stack">
     <div className="doc"><span className="dlab">Mon résumé</span>{text ? text.split("\n\n").map((p, i) => <T key={i}>{p}</T>) : <span className="muted small">Ton résumé est encore vide : complète l’étape 3.</span>}<div className="row"><WordCount text={text} max={info.max} /></div></div>
-    <div className="card flat"><h3>Je vérifie avec la fiche p. 86</h3>
-      {CHECKS.map((c, i) => <label key={i} className="chk"><input type="checkbox" checked={!!ck[i]} onChange={e => set({ checks: { ...ck, [i]: e.target.checked } })} /><span>{c}</span></label>)}
-      <span className="small muted">{Object.values(ck).filter(Boolean).length} / {CHECKS.length}</span></div>
-    <CopyAI text={text} label="mon résumé" prompt={{ tache: "rédiger le résumé " + (isL ? "du livre « Un jihad de l’amour » de Mohamed El Bachiri" : "du texte « " + t.titre + " » de " + t.auteur) + " pour un lecteur de son âge qui ne l’a pas lu, à partir de son schéma argumentatif.", consigne: "Résumé de " + info.max + " mots maximum. Schéma réalisé par l’élève : " + schemaToText(sch).replace(/\n/g, " / "), max: info.max, source: isL ? null : textOf(t), reference: [...schemaRef(schemaOf(id)), ...(isL ? ["Résumé modèle : " + RESUMES_LIVRE[0].paras.join(" "), ...PIEGES_LIVRE.map(p => "Piège : " + p)] : ["Résumé modèle : " + t.resume.texte.join(" ")])], criteres: CHECKS }} />
+    <div className="card flat"><h3>Je m’évalue avec la grille de l’examen (partie 2 · résumé)</h3>
+      <Grille kind="resume" id={id} /></div>
+    <CopyAI text={text} label="mon résumé" prompt={{ tache: "rédiger le résumé " + (isL ? "du livre « Un jihad de l’amour » de Mohamed El Bachiri" : "du texte « " + t.titre + " » de " + t.auteur) + " pour un lecteur de son âge qui ne l’a pas lu, à partir de son schéma argumentatif.", consigne: "Résumé de " + info.max + " mots maximum. Schéma réalisé par l’élève : " + schemaToText(sch).replace(/\n/g, " / "), max: info.max, source: isL ? null : textOf(t), reference: [...schemaRef(schemaOf(id)), ...(isL ? ["Résumé modèle : " + RESUMES_LIVRE[0].paras.join(" "), ...PIEGES_LIVRE.map(p => "Piège : " + p)] : ["Résumé modèle : " + t.resume.texte.join(" ")])], criteres: RESUME_CRITERES.map(c => c.g + " · " + c.t + " (" + c.niveaux.join(" / ") + ")") }} />
     <div className="row"><button className="btn" onClick={() => setShow(s => !s)}><Icon n="eye" />{show ? "Masquer" : "Comparer avec"} le corrigé</button></div>
     {show && <div className="correction"><h4>Schéma corrigé</h4><SchemaView s={schemaOf(id)} />
       <h4>Résumé{isL ? "s" : ""} modèle{isL ? "s" : ""}</h4>
@@ -118,9 +105,10 @@ function AtelierResume({ id }) {
     <div className="atelier-grid">
       <div className="stack">
         {step === 0 && (isL ? <RepereLivre st={st} set={set} /> : <RepereTexte id={id} />)}
-        {step === 1 && <><Box kind="methode" label="Étape 5 : tracer le schéma"><T>Hiérarchise (une ligne par argument) et reformule (court, avec tes mots). {isL ? "Pour le livre, regroupe les fragments qui défendent la même idée : cinq arguments suffisent." : ""}</T></Box>
+        {step === 1 && <><Box kind="methode" label="Étape 5 : tracer le schéma"><T>Hiérarchise et reformule (court, avec tes mots, sans transformer les propos). Chaque case doit se lire après son connecteur : « car » pour l’argument, « parce que » pour l’explication, « par exemple » pour l’exemple. Termine par le test de la phrase. {isL ? "Pour le livre, regroupe les fragments qui défendent la même idée : cinq arguments suffisent." : ""}</T></Box>
           <SchemaEditor value={st.schema || emptySchema(isL ? 5 : schemaOf(id).args.length)} onChange={schema => set({ schema })} />
-          <CopyAI text={schemaToText(st.schema || emptySchema())} label="mon schéma" prompt={{ tache: "réaliser le schéma argumentatif " + (isL ? "du livre « Un jihad de l’amour »" : "du texte « " + info.titre + " »") + ".", source: isL ? null : textOf(TEXTES.find(x => x.id === id)), reference: schemaRef(schemaOf(id)) }} /></>}
+          <details className="card flat"><summary><b>Je m’évalue avec la grille de l’examen (partie 1 · schéma)</b></summary><Grille kind="schema" id={id} /></details>
+          <CopyAI text={schemaToText(st.schema || emptySchema())} label="mon schéma" prompt={{ tache: "réaliser le schéma argumentatif " + (isL ? "du livre « Un jihad de l’amour »" : "du texte « " + info.titre + " »") + ".", source: isL ? null : textOf(TEXTES.find(x => x.id === id)), reference: schemaRef(schemaOf(id)), criteres: GRILLE_SCHEMA.criteres.map(c => c.t + " (" + c.niveaux.join(" / ") + ")") }} /></>}
         {step === 2 && <Resumer id={id} st={st} set={set} />}
         {step === 3 && <Relire id={id} st={st} set={set} />}
         <div className="row between">{step > 0 ? <button className="btn" onClick={() => set({ step: step - 1 })}><Icon n="left" />Étape précédente</button> : <span />}{step < 3 && <button className="btn primary" onClick={() => set({ step: step + 1 })}>Étape suivante<Icon n="right" /></button>}</div>
@@ -156,8 +144,8 @@ function AtelierEcrire({ id }) {
 export default function Atelier() {
   const { route, go } = useApp();
   const [mode, id] = route.sub;
-  if (mode === "resume" && srcInfo(id)) return <AtelierResume id={id} />;
-  if (mode === "ecrire" && THEMES.find(t => t.id === id)) return <AtelierEcrire id={id} />;
+  if (mode === "resume" && srcInfo(id)) return <AtelierResume key={id} id={id} />;
+  if (mode === "ecrire" && THEMES.find(t => t.id === id)) return <AtelierEcrire key={id} id={id} />;
   return <>
     <div className="card"><h1>Ateliers : les trames à remplir</h1>
       <T>Chaque atelier te guide pas à pas avec une trame vide : repérer, schématiser, résumer, relire. Les débuts de phrases sont déjà écrits, et chaque case du résumé est placée à côté de la ligne de ton schéma qui lui correspond. À la fin, tu peux copier ton texte avec une consigne pour obtenir un retour d’une IA.</T></div>

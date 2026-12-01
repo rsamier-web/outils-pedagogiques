@@ -1,6 +1,6 @@
 // Exercices par famille, de complexité croissante (estompage du guidage : on passe d'exemples résolus
 // à des tâches partiellement guidées, puis à des tâches complètes).
-// Types : tri, marquer, qcm, schema-trous, schema-vide, redaction, defauts, ordre.
+// Types : tri, marquer, qcm, schema-trous, schema-vide, redaction, defauts, ordre, ligne, schema-defauts, grille.
 
 export const NIVEAUX = { 1: ["lv1", "Niveau 1 · reconnaître"], 2: ["lv2", "Niveau 2 · appliquer avec aide"], 3: ["lv3", "Niveau 3 · réaliser seul"] };
 
@@ -86,7 +86,8 @@ export const FAMILLES = [
         { t: "Étapes 1 et 2 : comprendre, thème et thèse", d: "Thème : le vote des jeunes de seize ans. Thèse : il faut leur accorder le droit de vote à toutes les élections." },
         { t: "Étape 3 : autres fonctions", d: "La première phrase (le vote européen de 2024) donne le contexte." },
         { t: "Étape 4 : arguments et exemples", d: "Deux arguments annoncés par « la première raison » et « la seconde raison », chacun avec un exemple ; un contre-argument (« On objecte… ») et sa réfutation (« Mais… »)." },
-        { t: "Étape 5 : je trace et je reformule", d: "Je remplis le schéma de A à E en phrases courtes, avec mes mots." },
+        { t: "Étape 5 : je trace et je reformule", d: "Je remplis le schéma de gauche à droite (thème, thèse, car arguments, parce que explications, par exemple exemples), en phrases courtes et avec mes mots." },
+        { t: "Je vérifie", d: "Test de la phrase : chaque ligne doit se lire d’un trait à partir de la thèse." },
       ],
       reponse: "Le schéma complet est visible dans la leçon « La méthode du schéma ».",
     },
@@ -97,9 +98,51 @@ export const FAMILLES = [
     ],
   },
   {
+    id: "fs", groupe: "methode", titre: "Le schéma de l’examen : connecteurs et test de la phrase", comp: "Texte → schéma",
+    but: "Construire un schéma qui fonctionne comme celui de la feuille de matière : « car » vers les arguments, « parce que » vers les explications, « par exemple » vers les exemples, et chaque ligne forme une phrase à partir de la thèse.",
+    methode: ["Thèse → car → argument → parce que → explication → par exemple → exemple.", "Chaque exemple est relié à l’explication qu’il illustre ; un argument peut avoir plusieurs explications.", "Test : lis la ligne d’un trait, de la thèse à l’exemple. Si la phrase ne veut rien dire, une case est mal placée ou mal formulée.", "Reformule sans transformer : la case doit se lire après son connecteur."],
+    resolu: {
+      consigne: "Vérifie la ligne suivante du schéma du texte sur le téléphone : Thèse « Le téléphone portable devrait être interdit pendant les cours » → Argument « Il empêche de se concentrer » → Explication « Chaque notification détourne l’attention » → Exemple « L’élève qui reçoit trois messages pendant un exercice ».",
+      etapes: [
+        { t: "1. J’ajoute les connecteurs", d: "Thèse, car argument, parce que explication, par exemple exemple." },
+        { t: "2. Je lis la phrase d’un trait", d: "« Le téléphone portable devrait être interdit pendant les cours, car il empêche de se concentrer, parce que chaque notification détourne l’attention, par exemple l’élève qui reçoit trois messages pendant un exercice. »" },
+        { t: "3. Je juge", d: "La phrase est cohérente : chaque case est à sa place et se lit après son connecteur. Si j’avais écrit « Perte de concentration » dans la case argument, la phrase (« car perte de concentration ») ne fonctionnerait pas." },
+      ],
+      reponse: "La ligne fonctionne. Dans l’application, le bouton « Faire le test de la phrase » sous chaque schéma construit ces phrases pour toi, et tu peux les écouter.",
+    },
+    items: [
+      { id: "fsa", niveau: 1, type: "tri", consigne: "Quel connecteur relie ces deux cases du schéma ?", cats: ["car (thèse → argument)", "parce que (argument → explication)", "par exemple (explication → exemple)"],
+        etiquettes: [["« Le téléphone devrait être interdit en classe » … « il empêche de se concentrer »", 0], ["« Il empêche de se concentrer » … « chaque notification détourne l’attention »", 1], ["« Chaque notification détourne l’attention » … « un élève interrompu par trois messages »", 2], ["« Les zoos modernes restent utiles » … « ils sauvent des espèces menacées »", 0], ["« Les zoos sensibilisent le public » … « voir un animal en vrai crée une émotion »", 1], ["« Chaque représailles en appelle une autre » … « les vendettas entre familles »", 2], ["« Il faut répondre à la haine par l’amour » … « tous les êtres humains sont frères »", 0], ["« Le jihad désigne d’abord un effort sur soi » … « le véritable jihadiste ne s’emporte pas »", 1], ["« La haine d’un camp nourrit l’extrémisme de l’autre » … « le conflit israélo-palestinien »", 2]],
+        conclusion: "« car » introduit une raison de la thèse (argument) ; « parce que » justifie l’argument (explication) ; « par exemple » introduit un cas concret qui illustre l’explication." },
+      { id: "fsb", niveau: 1, type: "qcm", q: "Quelle ligne de schéma forme une phrase cohérente ?", o: ["Les zoos restent utiles, car l’oryx d’Arabie, parce que les zoos sensibilisent le public, par exemple ils financent la protection.", "Les zoos modernes restent utiles, car ils sensibilisent le public, parce que voir un animal en vrai crée une émotion qui donne envie de protéger la nature, par exemple les ateliers pour enfants sur la forêt tropicale.", "Les zoos modernes restent utiles, car sensibilisation, parce que émotion, par exemple ateliers.", "Les zoos modernes restent utiles, car ils sauvent des espèces menacées, parce qu’ils financent la protection sur le terrain."], a: 1, e: "B se lit d’un trait et chaque case est à sa place. A met un exemple dans la case argument ; C utilise des noms isolés qui ne se lisent pas après les connecteurs ; D met un autre argument à la place de l’explication." },
+      { id: "fsc", niveau: 1, type: "qcm", q: "Pour la case « Explication », quelle formulation se lit correctement après « parce que » ?", o: ["Baisse de la concentration", "Chaque notification détourne l’attention", "Par exemple, trois messages pendant un exercice", "Le téléphone portable"], a: 1, e: "« parce que chaque notification détourne l’attention » est une phrase correcte. Un nom isolé (A, D) ne se lit pas après « parce que », et C est un exemple, pas une explication." },
+      { id: "fsd", niveau: 2, type: "ligne", these: "On peut rire de tout, à condition que le rire ne serve pas à écraser les plus faibles.",
+        arg: ["L’humour permet de critiquer les puissants.", "Les caricaturistes sont emprisonnés dans les dictatures.", "Pierre Desproges disait qu’on peut rire de tout."],
+        expl: ["La caricature montre les défauts d’un dirigeant et le rend moins intimidant.", "Le rire aide à supporter le malheur.", "Certains pensent que tout doit être permis."],
+        ex: ["Les caricaturistes emprisonnés dans les dictatures.", "Les malades et les soignants que l’humour aide.", "La moquerie sur l’accent d’un élève."],
+        consigne: "Construis une ligne du schéma du texte « Rire de tout, mais pas n’importe comment » : choisis l’argument, puis l’explication et l’exemple qui lui correspondent. Écoute la phrase obtenue.",
+        e: "Ligne correcte : car l’humour permet de critiquer les puissants, parce que la caricature montre les défauts d’un dirigeant, par exemple les caricaturistes emprisonnés dans les dictatures. Une citation (Desproges) ou un exemple ne peuvent pas occuper la case argument." },
+      { id: "fse", niveau: 2, type: "ligne", these: "La justice doit sanctionner les crimes, mais ne doit jamais devenir une vengeance.",
+        arg: ["La justice protège aussi les victimes.", "Le procès des attentats de Bruxelles.", "La peine de mort dissuaderait les criminels."],
+        expl: ["Le procès établit la vérité, désigne les responsables et écoute les victimes.", "Chaque représailles en appelle une autre.", "Une erreur judiciaire devient irréparable."],
+        ex: ["Les témoignages des victimes au procès des attentats de Bruxelles (2022-2023).", "Les vendettas entre familles.", "Les médiations entre victimes et auteurs."],
+        consigne: "Construis une ligne du schéma du texte « Punir sans se venger ».",
+        e: "Ligne correcte : car la justice protège aussi les victimes, parce que le procès établit la vérité et écoute les victimes, par exemple les témoignages au procès des attentats de Bruxelles. « La peine de mort dissuaderait » est le contre-argument : il ne va pas dans une ligne d’argument." },
+      { id: "fsf", niveau: 3, type: "schema-defauts", texte: "t2", consigne: "Voici le schéma d’un élève pour le texte « Des zoos pour protéger ». Fais le test de la phrase, puis coche les défauts présents, comme dans la grille de l’examen.",
+        schema: { theme: "", these: "Les zoos modernes restent utiles s’ils protègent les espèces.", args: [
+          { arg: "Ils sauvent des espèces menacées.", expl: ["Grâce à des programmes d’élevage coordonnés entre établissements, ils maintiennent des populations en bonne santé et peuvent parfois réintroduire des animaux dans leur milieu naturel."], ex: ["L’oryx d’Arabie."] },
+          { arg: "L’oryx d’Arabie a retrouvé le désert.", expl: ["Ateliers pour enfants."], ex: [""] },
+          { arg: "Ils financent la protection sur le terrain.", expl: ["Une partie du prix des billets soutient des projets locaux."], ex: [""] },
+        ] },
+        options: [["Mise en page incohérente : un exemple occupe la case d’un argument", true], ["Composante manquante (le thème, et l’argument « sensibiliser le public »)", true], ["Informations recopiées au lieu d’être reformulées", true], ["Une ligne ne forme pas une phrase cohérente", true], ["La thèse est absente", false]],
+        correction: ["Le thème est vide et l’argument « les zoos sensibilisent le public » a disparu : toutes les composantes ne sont pas présentes.", "« L’oryx d’Arabie a retrouvé le désert » est un exemple de l’argument 1 : placé dans la colonne des arguments, il rend la mise en page incohérente.", "L’explication de l’argument 1 recopie presque mot pour mot le texte : il fallait reformuler (« ils maintiennent des populations et réintroduisent des animaux »).", "La ligne 2 donne « …car l’oryx d’Arabie a retrouvé le désert, parce qu’ateliers pour enfants » : la phrase ne veut rien dire."],
+        corrige: "t2" },
+    ],
+  },
+  {
     id: "f5", groupe: "methode", titre: "Hiérarchiser et reformuler", comp: "Texte → schéma",
     but: "Garder l’essentiel, supprimer l’accessoire, et dire la même chose en plus court avec ses mots.",
-    methode: ["Essentiel : thèse, arguments, explication principale. Accessoire : anecdotes, exemples, répétitions.", "Raccourcir, généraliser, nominaliser.", "Vérifier que le sens n’a pas changé."],
+    methode: ["Essentiel : thèse, arguments, explication principale. Accessoire : anecdotes, exemples, répétitions.", "Raccourcir et généraliser ; dans le schéma, chaque case doit se lire après son connecteur.", "Vérifier que le sens n’a pas changé (ne pas transformer les propos)."],
     resolu: {
       consigne: "Reformule : « Climat, enseignement, logement, emploi : ce sont eux qui vivront le plus longtemps avec les conséquences des choix faits aujourd’hui. »",
       etapes: [
@@ -114,7 +157,7 @@ export const FAMILLES = [
         etiquettes: [["La mode jetable est un piège qu’il faut refuser.", 0], ["Inès a acheté cinq t-shirts pour le prix d’une pizza.", 1], ["Elle abîme la planète.", 0], ["Un jean peut demander plusieurs milliers de litres d’eau.", 1], ["Elle repose sur l’exploitation de travailleurs.", 0], ["Le Rana Plaza s’est effondré en 2013.", 1], ["L’économie promise est une illusion.", 0], ["Le porterai-je au moins trente fois ?", 1]],
         conclusion: "On garde la thèse et les arguments. Les anecdotes, les chiffres et les questions au lecteur sont accessoires dans un résumé court." },
       { id: "f5b", niveau: 2, type: "qcm", q: "Meilleure reformulation de : « Rire d’une épreuve, c’est reprendre un peu de pouvoir sur elle et se sentir moins seul. »", o: ["Rire d’une épreuve, c’est reprendre un peu de pouvoir sur elle.", "Le rire aide à surmonter les difficultés.", "Il faut toujours rire de tout.", "Les épreuves rendent seul."], a: 1, e: "C’est plus court, avec d’autres mots, et le sens est respecté. La réponse A recopie ; C transforme l’idée ; D fait un contresens." },
-      { id: "f5c", niveau: 2, type: "qcm", q: "Quelle nominalisation convient pour une case de schéma : « les élèves se concentrent moins bien » ?", o: ["Les élèves et la concentration", "Baisse de la concentration", "Concentration des élèves meilleure", "Élèves moins"], a: 1, e: "« Baisse de la concentration » transforme la phrase en groupe nominal, sans perdre le sens." },
+      { id: "f5c", niveau: 2, type: "qcm", q: "Dans le schéma, quelle formulation convient pour la case « argument » (elle doit se lire après « car ») ?", o: ["Concentration des élèves", "Ils se concentrent moins bien en classe", "Baisse", "Par exemple, trois notifications"], a: 1, e: "« car ils se concentrent moins bien en classe » forme une phrase. Un nom isolé ne se lit pas après « car » : la ligne du schéma ne formerait pas une phrase cohérente." },
       { id: "f5d", niveau: 3, type: "qcm", q: "Généralise : « l’école catholique, les musulmans de Damas priant dans une église, Raphaël peignant Averroès ».", o: ["Des lieux de prière", "La fraternité possible entre croyants de religions différentes", "L’histoire de la peinture", "Les écoles religieuses"], a: 1, e: "Ces trois exemples prouvent la même idée générale : des croyants différents peuvent se reconnaître comme frères." },
     ],
   },
@@ -147,7 +190,7 @@ export const FAMILLES = [
   {
     id: "f7", groupe: "methode", titre: "Du schéma au résumé", comp: "Schéma → résumé",
     but: "Rédiger un résumé à partir d’un schéma, en appliquant la fiche page 86.",
-    methode: ["Introduction : source (auteur, genre, date) + thème + thèse.", "Un paragraphe ou une phrase par argument, dans l’ordre du schéma, avec un connecteur.", "3e personne, nom de famille de l’auteur, verbes introducteurs précis.", "Pas d’exemples (sauf s’ils sont indispensables), pas d’avis, pas de copie. Compte tes mots."],
+    methode: ["Introduction : source (auteur, genre, date) + thème + thèse.", "Un paragraphe ou une phrase par argument, dans l’ordre du schéma, avec un connecteur.", "3e personne, nom de famille de l’auteur, verbes introducteurs précis.", "On supprime les exemples. Pas d’avis, pas de copie. Compte tes mots."],
     resolu: {
       consigne: "Rédige le résumé du texte « Des zoos pour protéger » en 70 mots maximum, à partir de son schéma.",
       etapes: [
@@ -162,10 +205,10 @@ export const FAMILLES = [
         items: ["Dans un éditorial, Samira Haddad plaide pour que les jeunes de seize ans puissent voter à toutes les élections.", "D’abord, elle souligne que les décisions politiques les concernent directement, puisqu’ils vivront longtemps avec leurs conséquences.", "Ensuite, elle affirme que voter tôt crée une habitude, encouragée par l’école.", "Enfin, elle réfute l’idée que les jeunes seraient trop influençables : les adultes le sont aussi."],
         conclusion: "L’introduction (source + thèse) vient d’abord ; les connecteurs d’abord, ensuite, enfin donnent l’ordre des arguments." },
       { id: "f7b", niveau: 2, type: "qcm", q: "Quelle introduction convient au résumé du texte « Rire de tout, mais pas n’importe comment » ?", o: ["« On peut rire de tout, mais pas avec n’importe qui », disait Desproges.", "Dans un billet d’humeur, Clara Renard soutient qu’on peut rire de tout, pourvu que le rire n’écrase pas les plus faibles.", "Je pense moi aussi qu’on peut rire de tout.", "Clara dit que l’humour c’est bien mais pas toujours."], a: 1, e: "Source (genre + nom complet), verbe précis, thèse reformulée, neutralité. A recopie l’accroche ; C donne un avis ; D utilise le prénom seul et « dit »." },
-      { id: "f7c", niveau: 2, type: "redaction", max: 100, texte: "t4", schemaDonne: true, consigne: "À partir du schéma donné, rédige le résumé du texte « La mode jetable nous coûte cher » en 100 mots maximum, pour un lecteur de ton âge qui n’a pas lu le texte.",
+      { id: "f7c", grille: true, niveau: 2, type: "redaction", max: 100, texte: "t4", schemaDonne: true, consigne: "À partir du schéma donné, rédige le résumé du texte « La mode jetable nous coûte cher » en 100 mots maximum, pour un lecteur de ton âge qui n’a pas lu le texte.",
         trame: [["intro", "Introduction (source + thème + thèse)", "Dans sa chronique, Thomas Delvaux "], ["a1", "Argument 1", "Premièrement, "], ["a2", "Argument 2", "Deuxièmement, "], ["a3", "Argument 3", "Troisièmement, "], ["contre", "Contre-argument et réfutation", "Le journaliste admet que "]],
         correction: { modele: "t4", criteres: ["L’introduction donne la source, le thème et la thèse.", "Les trois arguments sont présents, dans l’ordre.", "La concession et la réfutation sont mentionnées.", "Aucun exemple (Inès, le jean, le Rana Plaza) n’est repris.", "Le résumé fait 100 mots au maximum."] } },
-      { id: "f7d", niveau: 3, type: "redaction", max: 120, texte: "t6", consigne: "Lis le texte « L’intelligence artificielle à l’école », fais son schéma au brouillon, puis rédige son résumé en 120 mots maximum.",
+      { id: "f7d", grille: true, niveau: 3, type: "redaction", max: 120, texte: "t6", consigne: "Lis le texte « L’intelligence artificielle à l’école », fais son schéma au brouillon, puis rédige son résumé en 120 mots maximum.",
         trame: [["intro", "Introduction", "Dans un texte d’opinion, "], ["a1", "Argument 1", ""], ["a2", "Argument 2", ""], ["a3", "Argument 3", ""], ["refut", "Réfutation du risque de tricherie", ""]],
         correction: { modele: "t6", criteres: ["Source, thème et thèse dans l’introduction.", "La concession (la crainte de la tricherie) est intégrée.", "Les trois arguments sont reformulés.", "La réponse au risque de tricherie est mentionnée.", "120 mots maximum, 3e personne, aucun avis."] } },
     ],
@@ -196,6 +239,31 @@ export const FAMILLES = [
         resume: "Après un crime terrible, la colère est légitime et certains réclament œil pour œil, dent pour dent. Les vendettas entre familles ont duré des décennies. Lors du procès des attentats de Bruxelles en 2022 et 2023, beaucoup de victimes ont témoigné. En Belgique, des médiations existent entre victimes et auteurs. Certains pensent que la peine de mort dissuade, mais rien ne le prouve.",
         options: [["Pas de source ni d’auteur", true], ["Thèse absente", true], ["Exemples à la place des arguments", true], ["Phrases recopiées du texte", true], ["Avis personnel", false], ["Résumé trop long", false]],
         correction: ["Sarah résume paragraphe par paragraphe en recopiant surtout l’accroche et les exemples : c’est une réduction mécanique.", "Ni l’auteure (Élise Moreau) ni la thèse (la justice doit punir sans devenir vengeance) n’apparaissent.", "Les arguments (la vengeance n’a pas de fin, la justice protège les victimes, la peine doit préparer l’avenir) sont remplacés par leurs exemples.", "Plusieurs phrases reprennent presque mot pour mot le texte."] },
+    ],
+  },
+  {
+    id: "fg", groupe: "methode", titre: "Évaluer avec la grille de l’examen", comp: "Résumé → grille",
+    but: "Utiliser la grille officielle du résumé (pertinence, intelligibilité, recevabilité) comme le fera ton professeur, pour savoir exactement où tu perds des points.",
+    methode: ["Pertinence : introduction, sélection, complétude, fidélité, neutralité, reformulation, attribution et énonciation, nombre de mots.", "Intelligibilité : organisation des paragraphes, connecteurs et anaphores, compréhension aisée.", "Recevabilité : orthographe, grammaire, syntaxe, ponctuation, lexique.", "Pour chaque indicateur, compte : combien d’infos non pertinentes, manquantes, transformées, copiées ?"],
+    resolu: {
+      consigne: "Phrase d’un résumé du texte « Voter à seize ans » : « Selon moi, Samira a raison : les jeunes de 16 ans devraient voter, car par exemple ils ont marché pour le climat. »",
+      etapes: [
+        { t: "1. Neutralité", d: "« Selon moi, Samira a raison » : un avis personnel. Neutralité : Non." },
+        { t: "2. Attribution et énonciation", d: "« je » (selon moi) et le prénom seul : attribution partiellement correcte au mieux." },
+        { t: "3. Sélection", d: "« ils ont marché pour le climat » est un exemple : une information non pertinente." },
+      ],
+      reponse: "Trois indicateurs de la pertinence sont touchés par une seule phrase. Version corrigée : « Dans un éditorial, Samira Haddad plaide pour que les jeunes de seize ans puissent voter à toutes les élections. »",
+    },
+    items: [
+      { id: "fga", niveau: 2, type: "grille", texte: "t3", max: 80, consigne: "Évalue ce résumé du texte « Voter à seize ans » (80 mots maximum) avec la grille.",
+        resume: "Samira pense que les jeunes de 16 ans devraient voter. Par exemple, il y a eu les marches pour le climat. Elle dit aussi qu’on vote tôt c’est une habitude. Je suis d’accord avec elle.",
+        attendu: { r1: [1, "La thèse est là, mais ni le genre (éditorial) ni le nom complet de l’auteure : l’introduction est insuffisante."], r2: [1, "Les marches pour le climat sont un exemple."], r3: [2, "Il manque l’argument « les décisions politiques concernent les jeunes » et la réfutation (« les adultes aussi sont influencés »)."], r4: [0, "Ce qui est dit n’est pas transformé (même si c’est incomplet)."], r5: [1, "« Je suis d’accord avec elle » : avis personnel."], r6: [0, "Pas de phrase recopiée."], r7: [1, "Prénom seul, verbe « dit », et un « je » à la fin."], r8: [0, "Environ 40 mots : la limite est respectée."], r9: [1, "Un seul bloc, sans introduction nette ni paragraphe par argument."], r10: [2, "« Par exemple » ne relie rien, « qu’on vote tôt c’est une habitude » est mal construit, « aussi » n’exprime pas l’ordre des arguments."], r11: [0, "On comprend le propos général."] } },
+      { id: "fgb", niveau: 3, type: "grille", texte: "t5", max: 110, consigne: "Évalue ce résumé du texte « Rire de tout, mais pas n’importe comment » (110 mots maximum). Attention : il a l’air bon.",
+        resume: "Dans un billet d’humeur, Clara Renard soutient qu’on peut rire de tout, à condition que le rire ne serve pas à écraser les plus faibles.\n\nD’abord, elle affirme que l’humour permet de critiquer les puissants. Ensuite, le rire aide à supporter le malheur.\n\nToutefois, elle estime que les blagues sur les religions doivent être interdites par la loi. Elle conclut que la limite n’est pas le sujet, mais la cible.",
+        attendu: { r1: [0, "Genre, auteure, thèse : l’introduction est pertinente et suffisante."], r2: [0, "Aucun exemple ni anecdote."], r3: [0, "Les trois arguments et la réfutation sont présents."], r4: [1, "« les blagues sur les religions doivent être interdites par la loi » : l’auteure ne dit pas cela. Elle refuse les blagues qui humilient quelqu’un pour ce qu’il est."], r5: [0, "Pas d’avis personnel."], r6: [2, "Deux passages recopiés : « à condition que le rire ne serve pas à écraser les plus faibles » et « la limite n’est pas le sujet, mais la cible »."], r7: [1, "« Ensuite, le rire aide… » n’est pas attribué à l’auteure (il manque « elle souligne que »)."], r8: [0, "Environ 70 mots."], r9: [0, "Introduction puis paragraphes cohérents."], r10: [0, "Connecteurs justes (d’abord, ensuite, toutefois), anaphore « elle » claire."], r11: [0, "Facile à comprendre."] } },
+      { id: "fgc", niveau: 3, type: "grille", texte: "t7", max: 120, consigne: "Évalue ce résumé du texte « Punir sans se venger » (120 mots maximum). C’est un exemple de résumé réussi : à quoi ressemble une grille « parfaite » ?",
+        resume: "Dans une tribune, la juriste Élise Moreau soutient que la justice doit punir les crimes sans jamais se transformer en vengeance.\n\nD’abord, la vengeance n’a pas de fin, car chaque représailles en provoque une autre.\n\nEnsuite, la justice protège aussi les victimes : le procès établit la vérité et leur permet d’être entendues.\n\nEnfin, une peine juste doit préparer l’avenir en protégeant la société et en amenant le coupable à prendre conscience de ses actes.\n\nL’auteure réfute enfin l’idée que la peine de mort dissuaderait les criminels, en rappelant qu’une erreur judiciaire serait alors irréparable.",
+        attendu: { r1: [0, "Genre, nom et fonction de l’auteure, thèse reformulée."], r2: [0, "Aucun exemple (ni vendettas, ni procès de Bruxelles, ni médiations)."], r3: [0, "Trois arguments + la réfutation."], r4: [0, "Rien n’est transformé."], r5: [0, "Neutre."], r6: [0, "Tout est reformulé."], r7: [1, "Les paragraphes 2 à 4 ne rappellent pas que c’est l’auteure qui parle : on pourrait écrire « D’abord, elle rappelle que… »."], r8: [0, "Environ 100 mots."], r9: [0, "Une introduction, un paragraphe par argument, dans l’ordre."], r10: [1, "« Enfin » est employé deux fois : le dernier devrait être « Par ailleurs » ou « En outre »."], r11: [0, "Compréhension aisée."] } },
     ],
   },
   // ------------------------------------------------------------------ LIVRE
@@ -252,8 +320,8 @@ export const FAMILLES = [
     },
     items: [
       { id: "l3a", niveau: 1, type: "qcm", q: "Quelle formulation est la plus juste pour le thème ?", o: ["Mohamed El Bachiri", "La réponse à apporter à la haine et à la violence terroriste", "Il faut aimer tout le monde", "Le 22 mars 2016"], a: 1, e: "C’est un sujet, sans prise de position, qui englobe tous les arguments du livre." },
-      { id: "l3b", niveau: 2, type: "qcm", q: "Quelle formulation est la plus juste pour la thèse ?", o: ["L’auteur a perdu sa femme dans un attentat.", "Le jihad est un mot arabe.", "Face à la haine, il faut répondre par l’amour : un effort sur soi pour refuser la vengeance et reconnaître l’humanité de chacun.", "Molenbeek est une commune de Bruxelles."], a: 2, e: "C’est une opinion complète, qui reprend le titre (jihad de l’amour) et englobe les arguments." },
-      { id: "l3c", niveau: 3, type: "redaction", max: 50, consigne: "Rédige l’introduction du résumé du livre (50 mots maximum) : source, contexte en une phrase, thème et thèse.",
+      { id: "l3b", niveau: 2, type: "qcm", q: "Quelle formulation est la plus juste pour la thèse ?", o: ["L’auteur a perdu sa femme dans un attentat.", "Le jihad est un mot arabe.", "Il faut répondre à la haine par un « jihad de l’amour », c’est-à-dire par un effort sur soi pour refuser la vengeance et reconnaître l’humanité de chacun.", "Molenbeek est une commune de Bruxelles."], a: 2, e: "C’est une opinion complète, qui reprend le titre (jihad de l’amour) et englobe les arguments." },
+      { id: "l3c", grille: true, niveau: 3, type: "redaction", max: 50, consigne: "Rédige l’introduction du résumé du livre (50 mots maximum) : source, contexte en une phrase, thème et thèse.",
         trame: [["intro", "Introduction", "Dans son essai-témoignage Un jihad de l’amour (2017), "]],
         correction: { texte: ["Modèle : « Dans son essai-témoignage Un jihad de l’amour (2017), Mohamed El Bachiri, dont l’épouse a été tuée lors de l’attentat du métro de Bruxelles en 2016, s’interroge sur la réponse à apporter à la haine terroriste. Il soutient qu’il faut lui opposer l’amour. »"], criteres: ["Titre, auteur (nom complet), date et genre.", "Contexte en une seule phrase (ou proposition).", "Thème et thèse reformulés.", "50 mots maximum, aucun avis."] } },
     ],
@@ -279,7 +347,7 @@ export const FAMILLES = [
   {
     id: "l5", groupe: "livre", titre: "Évaluer des résumés du livre", comp: "Résumé → critères",
     but: "Repérer les erreurs typiques dans des résumés du livre.",
-    methode: ["Situation de communication, contenu, forme : passe chaque résumé au crible de la fiche p. 86."],
+    methode: ["Passe chaque résumé au crible de la grille de l’examen : pertinence, intelligibilité, recevabilité."],
     resolu: {
       consigne: "« Mohamed raconte que sa femme Loubna, prof de sport, est morte dans le métro à 9 h 10. Il était en congé. Il était très triste. »",
       etapes: [
@@ -297,6 +365,42 @@ export const FAMILLES = [
         resume: "Dans Un jihad de l’amour (2017), Mohamed El Bachiri, veuf d’une victime de l’attentat de Maelbeek, appelle les musulmans à mener le jihad contre les terroristes. Selon lui, la vengeance est donc nécessaire pour honorer les victimes. Il affirme ensuite que le Coran doit être appliqué à la lettre. Enfin, il estime que Molenbeek est dangereuse.",
         options: [["Contresens sur la thèse", true], ["Contresens sur les arguments", true], ["Source absente", false], ["Avis personnel", false], ["Énonciation à la 1re personne", false]],
         correction: ["Le résumé est bien présenté (source, 3e personne, verbes variés), mais il dit presque l’inverse du livre.", "L’auteur appelle à un jihad de l’amour, c’est-à-dire un effort sur soi contre la haine, pas à combattre les terroristes ; il rejette la vengeance.", "Il défend une lecture du Coran qui tient compte du contexte, et il défend Molenbeek contre sa caricature.", "Leçon : la fidélité passe avant la belle présentation."] },
+    ],
+  },
+  {
+    id: "l6", groupe: "livre", titre: "Le schéma du livre à l’épreuve de la phrase", comp: "Schématiser",
+    but: "Vérifier que chaque ligne du schéma du livre forme une phrase cohérente, et repérer les erreurs typiques dans un schéma du livre.",
+    methode: ["Thèse du livre, car argument, parce que explication, par exemple exemple.", "Un récit ou un souvenir n’est pas un argument : il peut seulement servir d’exemple.", "Reformuler sans transformer : attention aux contresens sur le mot « jihad »."],
+    resolu: {
+      consigne: "Ligne de l’argument A1 : « Il faut répondre à la haine par un jihad de l’amour, car répondre à la violence par la violence ne fait que reproduire le mal, parce que se venger, c’est commettre la même faute que les assassins, par exemple ses fils réclament vengeance et il leur répond qu’ils valent mieux que cela. »",
+      etapes: [
+        { t: "1. La phrase se lit-elle d’un trait ?", d: "Oui : chaque case se lit après son connecteur." },
+        { t: "2. Chaque case est-elle à sa place ?", d: "L’argument est général, l’explication justifie l’argument, l’exemple est un cas précis tiré du livre." },
+      ],
+      reponse: "La ligne est cohérente. Ouvre le schéma complet (Comprendre le livre, leçon 5) et fais le test de la phrase sur toutes les lignes.",
+    },
+    items: [
+      { id: "l6a", niveau: 2, type: "ligne", these: "Il faut répondre à la haine par un « jihad de l’amour », c’est-à-dire par un effort sur soi pour refuser la vengeance et reconnaître l’humanité de chacun.",
+        arg: ["Le mot « jihad » désigne d’abord un effort sur soi-même, et non une guerre.", "La définition du dictionnaire placée en tête du livre.", "Le jihad est une guerre sainte contre les ennemis de l’islam."],
+        expl: ["Le véritable « jihadiste » ne s’emporte pas : il cherche le savoir et va vers l’autre.", "Loubna est morte dans le métro le 22 mars 2016.", "Il faut combattre les terroristes par les armes."],
+        ex: ["La parole du Prophète « Ne te mets pas en colère ».", "Le poème « Vengeance ».", "Bagdad au Xe siècle."],
+        consigne: "Construis la ligne de l’argument A2 (le sens du mot jihad).",
+        e: "Ligne correcte : car le mot jihad désigne d’abord un effort sur soi, parce que le véritable jihadiste ne s’emporte pas, par exemple la parole « Ne te mets pas en colère ». Les autres choix sont soit un exemple (la définition), soit un récit (la mort de Loubna), soit un contresens (guerre sainte, combat armé)." },
+      { id: "l6b", niveau: 2, type: "ligne", these: "Il faut répondre à la haine par un « jihad de l’amour », c’est-à-dire par un effort sur soi pour refuser la vengeance et reconnaître l’humanité de chacun.",
+        arg: ["Tous les êtres humains sont frères : l’humanité commune passe avant ce qui nous sépare.", "Les musulmans de Damas priaient dans une église.", "L’auteur aime le Maroc et la Belgique."],
+        expl: ["En allant au bout de sa propre religion, on rencontre celle des autres.", "Les médias ont donné une image caricaturale de Molenbeek.", "Il ne faut pas se venger."],
+        ex: ["Les musulmans de Damas autorisés à prier dans une église.", "Le Molenbeek des médias, présenté comme Kaboul.", "Ses fils réclament vengeance."],
+        consigne: "Construis une ligne de l’argument A4 (la fraternité humaine).",
+        e: "Ligne correcte : car tous les êtres humains sont frères, parce qu’en allant au bout de sa religion on rencontre celle des autres, par exemple les musulmans de Damas priant dans une église." },
+      { id: "l6c", niveau: 3, type: "schema-defauts", consigne: "Voici le début du schéma d’un élève pour le livre. Fais le test de la phrase, puis coche les défauts présents.",
+        schema: { theme: "Mohamed El Bachiri.", these: "La haine et l’amour.", args: [
+          { arg: "Loubna est morte dans le métro le 22 mars 2016.", expl: ["Il ne l’a su qu’en voyant qu’elle n’était plus connectée."], ex: [""] },
+          { arg: "Le jihad est une guerre juste contre les terroristes.", expl: ["Il faut combattre ceux qui ont tué Loubna."], ex: ["La définition du dictionnaire."] },
+          { arg: "Tous les êtres humains sont frères.", expl: ["En allant au bout de sa religion, on rencontre celle des autres."], ex: ["Les musulmans de Damas autorisés à prier dans une église."] },
+        ] },
+        options: [["Le thème n’est pas le sujet du texte (c’est l’auteur)", true], ["La thèse n’est pas un avis (aucune prise de position)", true], ["Un récit est placé dans la case d’un argument", true], ["Une information est transformée (contresens sur le jihad)", true], ["La ligne de l’argument 3 est incohérente", false]],
+        correction: ["Thème attendu : la réponse à apporter à la haine et à la violence terroriste. « Mohamed El Bachiri » n’est pas un sujet.", "Thèse attendue : il faut répondre à la haine par un « jihad de l’amour ». « La haine et l’amour » ne prend pas position : avec « car… », la phrase ne fonctionne pas.", "La mort de Loubna est un récit : il a une autre fonction (émouvoir, montrer d’où parle l’auteur). Ce n’est pas un argument.", "« Le jihad est une guerre juste contre les terroristes » dit l’inverse du livre : c’est une information transformée, gravement sanctionnée (fidélité).", "La ligne 3, elle, est correcte : c’est l’argument A4."],
+        corrige: "livre" },
     ],
   },
 ];

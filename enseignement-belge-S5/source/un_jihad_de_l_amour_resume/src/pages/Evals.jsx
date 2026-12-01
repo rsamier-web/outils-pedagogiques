@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useApp, T, Icon, Box } from "../ui.jsx";
+import { Grille } from "../components.jsx";
 import { EVALUATIONS } from "../content/evaluations.js";
 import { usePersist } from "../store.js";
 
@@ -58,6 +59,10 @@ function Sheet({ ev }) {
         {!all ? <button className="btn primary" onClick={() => setAll(true)}><Icon n="check" />{mode === "examen" ? "J’ai terminé : afficher tout le corrigé" : "Afficher tout le corrigé"}</button> : <span />}
         <b>Total : {fmt(total)} / {ev.total}</b>
       </div>
+      {all && <div className="card flat noprint"><h2>Je m’évalue avec les grilles de l’examen</h2>
+        <details><summary><b>Partie 1 · le schéma</b></summary><Grille kind="schema" id={"ev-" + ev.id} /></details>
+        <details><summary><b>Partie 2 · le résumé</b></summary><Grille kind="resume" id={"ev-" + ev.id} /></details>
+        <p className="small muted">Pour un retour détaillé, copie ton schéma et ton résumé depuis l’atelier correspondant : le bouton « Copier pour un retour de l’IA » y transmet ces grilles.</p></div>}
     </div>
   </>;
 }
@@ -65,7 +70,7 @@ function Sheet({ ev }) {
 export default function Evals() {
   const { route, go } = useApp();
   const ev = EVALUATIONS.find(e => e.id === route.sub[0]);
-  if (ev) return <Sheet ev={ev} />;
+  if (ev) return <Sheet key={ev.id} ev={ev} />;
   return <>
     <div className="card"><h1>Examens blancs corrigés</h1>
       <T>Trois examens blancs construits comme les deux productions annoncées par ton professeur : le schéma et le résumé du livre, puis le même travail sur un texte jamais vu en classe. Chaque question a son corrigé et son barème.</T>

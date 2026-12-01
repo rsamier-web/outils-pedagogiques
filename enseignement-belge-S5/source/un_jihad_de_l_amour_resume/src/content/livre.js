@@ -14,9 +14,12 @@ export const REF_LIVRE = {
 };
 
 // ---------- Le schéma argumentatif de référence ----------
+// Structure de la feuille de matière : Thème → Thèse → (car) Argument → (parce que) Explication → (par exemple) Exemple.
+// expl[i] et ex[i] forment une ligne : l'exemple ex[i] illustre l'explication expl[i] ("" = pas d'exemple).
+// Chaque ligne se lit comme une phrase : « Thèse, car argument, parce que explication, par exemple exemple. »
 export const SCHEMA_LIVRE = {
   theme: "La réponse à apporter à la haine et à la violence terroriste.",
-  these: "Face à la haine, il faut répondre par l’amour : mener un « jihad de l’amour », c’est-à-dire un effort sur soi pour refuser la vengeance et reconnaître l’humanité de chacun.",
+  these: "Il faut répondre à la haine par un « jihad de l’amour », c’est-à-dire par un effort sur soi pour refuser la vengeance et reconnaître l’humanité de chacun.",
   args: [
     {
       id: "A1", court: "La vengeance reproduit le mal",
@@ -24,12 +27,13 @@ export const SCHEMA_LIVRE = {
       expl: [
         "Se venger, c’est commettre la même faute que les assassins et « se mettre à leur niveau ».",
         "On ne répare pas une injustice par une autre injustice : la colère, même légitime, ne justifie jamais une atrocité.",
-        "La haine d’un camp nourrit l’extrémisme de l’autre : rien n’est résolu et ce sont les populations qui paient.",
+        "La haine d’un camp nourrit l’extrémisme de l’autre, si bien que rien n’est résolu.",
+        "Même une société qui tue un coupable reproduit le crime qu’elle condamne.",
       ],
       ex: [
-        "Ses fils, furieux, réclament vengeance : il leur répond qu’ils valent mieux que cela.",
-        "Le poème « Vengeance » : un frère veut lever une armée, l’autre lâche quatre colombes vers les quatre coins du monde.",
-        "Le conflit israélo-palestinien, où chaque violence alimente la violence d’en face.",
+        "Ses fils, furieux, réclament vengeance et il leur répond qu’ils valent mieux que cela.",
+        "Le poème « Vengeance », où un frère veut lever une armée et l’autre lâche quatre colombes vers les quatre coins du monde.",
+        "Le conflit israélo-palestinien, où chaque violence alimente celle d’en face.",
         "La peine de mort, qu’il décrit comme un crime commis avec l’accord de la société.",
       ],
       fragments: ["Fraternité", "Vengeance", "La peine de mort", "Les auteurs", "Politique"],
@@ -40,30 +44,31 @@ export const SCHEMA_LIVRE = {
       expl: [
         "Dans son sens premier, le jihad est l’effort que chacun mène contre ses propres passions et sa colère.",
         "Le véritable « jihadiste » ne s’emporte pas : il cherche le savoir, va vers l’autre et reconnaît son humanité.",
-        "Mener un jihad de l’amour, c’est donc résister à la haine, ce qui demande plus de courage que la violence.",
+        "Résister à la haine demande davantage de courage que la violence.",
       ],
       ex: [
-        "La définition du dictionnaire placée en tête du livre : le « grand jihad » contre ses passions, le « petit jihad » de défense.",
-        "Les paroles du Prophète « Ne te mets pas en colère » et son conseil de s’asseoir, puis de s’allonger pour calmer sa colère.",
-        "Sa propre formule : il se dit « jihadiste de l’amour » et préférerait mourir plutôt que haïr.",
+        "La définition du dictionnaire placée en tête du livre, qui distingue le « grand jihad » contre ses passions et le « petit jihad » de défense.",
+        "La parole du Prophète « Ne te mets pas en colère » et son conseil de s’asseoir, puis de s’allonger pour se calmer.",
+        "L’auteur lui-même, qui se dit « jihadiste de l’amour » et préférerait mourir plutôt que haïr.",
       ],
       fragments: ["Épigraphe", "Jihad", "Le cœur"],
     },
     {
       id: "A3", court: "Une foi éclairée par la raison",
-      arg: "Une foi lue avec la raison et replacée dans son contexte historique mène à l’amour, pas à la violence.",
+      arg: "Une foi lue avec la raison et replacée dans son contexte historique mène à l’amour, et non à la violence.",
       expl: [
-        "Le Coran a un axe vertical (le lien avec Dieu, valable pour toujours) et un axe horizontal (des règles liées au VIIe siècle).",
-        "Les passages guerriers sont des paroles historiques : ils ne peuvent jamais servir à faire du mal à quelqu’un.",
-        "La raison et l’esprit critique sont un don de Dieu ; il n’y a rien de spirituel dans un meurtre ou une guerre.",
-        "L’islam a de nombreux visages : il rejette tous les fondamentalismes, y compris une laïcité qui exclut les croyants.",
+        "Le Coran a un axe vertical, le lien avec Dieu valable pour toujours, et un axe horizontal, des règles liées au VIIe siècle, si bien que ses passages guerriers ne peuvent jamais justifier un meurtre.",
+        "La raison et l’esprit critique sont un don de Dieu : le croyant a le droit de poser des questions.",
+        "L’islam a de nombreux visages et a connu de grandes périodes d’ouverture au savoir.",
+        "L’auteur rejette tous les fondamentalismes, y compris une laïcité qui exclut les croyants, et refuse que la religion serve d’étendard.",
+        "Il faut être honnête avec les textes et laisser les femmes décider pour elles-mêmes.",
       ],
       ex: [
         "Le Prophète, mystique à La Mecque, devenu chef politique malgré lui à Médine.",
         "Sa question d’enfant : pourquoi Mère Teresa n’irait-elle pas au paradis ?",
         "Bagdad au Xe siècle, où les savants étudiaient les pensées grecque, indienne et perse.",
-        "La polygamie et le voile : selon lui, il faut d’abord être honnête et laisser les femmes décider.",
-        "Les fidèles qui prient au bord de l’autoroute pour être vus : la religion ne doit pas être un étendard.",
+        "Les fidèles qui prient au bord de l’autoroute pour être vus.",
+        "Les questions de la polygamie et du voile.",
       ],
       fragments: ["Le Coran", "Réflexion", "L’histoire", "Honnêteté", "Séparation de la religion et de l’État", "La prière"],
     },
@@ -71,35 +76,35 @@ export const SCHEMA_LIVRE = {
       id: "A4", court: "Tous frères en humanité",
       arg: "Tous les êtres humains sont frères : l’humanité commune passe avant ce qui nous sépare.",
       expl: [
-        "Il se définit comme un être humain d’abord, un musulman ensuite.",
+        "L’auteur se définit comme un être humain d’abord, un musulman ensuite.",
         "Être humain implique trois valeurs : le caractère sacré de toute vie, le libre arbitre et la fraternité.",
-        "En allant au bout de sa propre religion, on rencontre celle des autres ; même l’auteur d’un attentat reste un frère « qui a pris le mauvais chemin ».",
-        "On peut perdre sa culture, sa foi ou son pays, mais pas son humanité.",
+        "En allant au bout de sa propre religion, on rencontre celle des autres.",
+        "Cette fraternité relie même des inconnus de croyances différentes.",
+        "Même l’auteur d’un attentat reste un frère « qui a pris le mauvais chemin ».",
       ],
       ex: [
-        "L’affection reçue des enseignants de son école catholique.",
+        "L’affection qu’il a reçue des enseignants de son école catholique.",
         "Le verset du Coran selon lequel Dieu a fait des peuples et des tribus « pour qu’ils se connaissent ».",
-        "Les musulmans de Damas autorisés à prier dans une église ; Raphaël peignant le philosophe musulman Averroès au Vatican.",
+        "Les musulmans de Damas autorisés à prier dans une église, ou Raphaël peignant le philosophe musulman Averroès au Vatican.",
         "Les prières venues du monde entier, « au nom de tous les dieux », après la mort de Loubna.",
-        "Partager un repas avec quelqu’un qui ne pense pas comme soi.",
+        "",
       ],
       fragments: ["Mon école", "Compassion", "Fraternité", "Appartenance", "Humanité", "Le Maroc"],
     },
     {
       id: "A5", court: "La diversité et l’éducation",
-      arg: "La diversité est une richesse : c’est l’éducation, et non le repli ou les préjugés, qui permet de vivre ensemble.",
+      arg: "La diversité est une richesse, et c’est l’éducation, et non le repli ou les préjugés, qui permet de vivre ensemble.",
       expl: [
         "Une communauté doit être « une porte et non une forteresse » : ni assimilation totale, ni repli sur soi.",
-        "La diversité doit devenir la norme dès l’enfance ; la sagesse commence par la curiosité et la connaissance de l’histoire.",
-        "Il faut apprendre aux jeunes à exprimer leurs émotions, notamment par l’art et la poésie.",
         "Les préjugés et les images caricaturales des médias enferment les personnes dans une étiquette.",
+        "La sagesse commence par la curiosité et par la connaissance de l’histoire de tous.",
+        "Il faut apprendre aux jeunes à exprimer leurs émotions, notamment par l’art et la poésie.",
       ],
       ex: [
-        "À six ans, un voisin le traite de « sale Marocain ».",
+        "La Belgique, « pays bâtard » et carrefour qu’il aime pour sa « belgitude », et Loubna citée par le roi comme exemple d’intégration réussie.",
         "Le Molenbeek des médias, présenté comme Kaboul, face au Molenbeek solidaire qu’il connaît.",
-        "La Belgique, « pays bâtard » et carrefour, et l’humour de la « belgitude ».",
-        "Le Maroc, sa tradition de tolérance, et Loubna citée par le roi comme exemple d’intégration réussie.",
-        "Ceux qui interdisent la musique, l’art et la poésie privent les êtres humains du plus beau d’eux-mêmes.",
+        "À six ans, traité de « sale Marocain », il n’a pas su répondre, car l’école ne lui avait pas appris que la Belgique avait fait venir les travailleurs immigrés.",
+        "",
       ],
       fragments: ["Confiance en soi", "Curiosité", "Molenbeek", "Le Maroc", "Deux pays", "L’éducation"],
     },
@@ -237,7 +242,7 @@ export const RESUMES_LIVRE = [
     id: "long", titre: "Résumé modèle en 250 mots environ",
     paras: [
       "Dans Un jihad de l’amour (2017), essai-témoignage mis en forme par David Van Reybrouck, Mohamed El Bachiri, Bruxellois musulman dont l’épouse Loubna a été tuée lors de l’attentat du métro Maelbeek en 2016, s’interroge sur la manière de répondre à la haine terroriste. Il défend l’idée qu’il faut mener un « jihad de l’amour », c’est-à-dire un effort sur soi pour refuser la haine.",
-      "Tout d’abord, l’auteur affirme que la vengeance ne fait que prolonger le mal. Répondre à la violence par la violence reviendrait à commettre la même faute que les assassins, et la haine d’un camp nourrit toujours celle de l’autre. C’est pourquoi il rejette aussi la peine de mort.",
+      "Tout d’abord, l’auteur affirme que la vengeance ne fait que prolonger le mal. Répondre à la violence par la violence reviendrait à commettre la même faute que les assassins, et la haine d’un camp nourrit toujours celle de l’autre. Pour la même raison, une société qui exécute un coupable reproduirait le crime qu’elle condamne.",
       "Ensuite, il rappelle que le mot « jihad » désigne d’abord un combat intérieur contre ses passions et sa colère. Les terroristes ont détourné ce sens : le véritable courage consiste à garder son calme et à aller vers l’autre.",
       "Par ailleurs, il plaide pour une foi éclairée par la raison. Selon lui, les règles et les passages guerriers des textes religieux doivent être replacés dans leur contexte historique et ne peuvent jamais justifier un meurtre. Il refuse tous les fondamentalismes.",
       "De plus, il soutient que l’humanité commune passe avant les différences : chaque vie est sacrée et tous les êtres humains sont frères.",
@@ -253,5 +258,5 @@ export const PIEGES_LIVRE = [
   "Recopier les poèmes ou les phrases du livre : il faut reformuler.",
   "Donner ton avis (« Je trouve que Mohamed a raison ») : un résumé est neutre.",
   "Écrire « Mohamed dit que… » à chaque phrase : utilise son nom de famille (El Bachiri) et des verbes précis (affirme, soutient, dénonce…).",
-  "Mettre tous les exemples (Mère Teresa, Luther, Averroès, Damas…) : garde les idées ; un exemple seulement s’il est indispensable pour comprendre.",
+  "Mettre des exemples (Mère Teresa, Luther, Averroès, Damas, ses fils…) : on les supprime tous et on garde l’idée qu’ils illustrent.",
 ];

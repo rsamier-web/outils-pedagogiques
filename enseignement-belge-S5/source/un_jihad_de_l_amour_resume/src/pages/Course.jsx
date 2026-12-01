@@ -6,6 +6,7 @@ import { FICHE, MOUVEMENTS, FRAGMENTS, FONCTIONS, TRADUCTIONS, RESUMES_LIVRE, PI
 import { usePersist } from "../store.js";
 import { Diagram } from "../diagrams.jsx";
 import { SchemaView, TextRoles, ArgCard, getSchema, WordCount } from "../components.jsx";
+import { GRILLE_SCHEMA, GRILLE_RESUME } from "../content/grilles.js";
 
 export const COURSES = {
   methode: { t: "La méthode", lessons: METHODE, intro: "Les fiches des pages 78 (schéma) et 86 (résumé), découpées en pages courtes. Le texte et le visuel sont côte à côte : lis le texte en regardant le visuel. Clique sur un mot souligné pour voir sa définition." },
@@ -36,8 +37,15 @@ function ResumeModele({ id }) {
   return <div className="doc"><span className="dlab">{r.titre}</span>{r.paras.map((p, i) => <T key={i}>{p}</T>)}<div className="row"><WordCount text={all} /></div></div>;
 }
 
+function GrilleStatique({ kind }) {
+  const G = kind === "schema" ? [{ g: GRILLE_SCHEMA.titre, criteres: GRILLE_SCHEMA.criteres }] : GRILLE_RESUME.groupes;
+  return <div className="tbl-wrap"><table className="tbl small"><thead><tr><th>Critère / indicateur</th><th>Niveaux</th><th>Comment vérifier ?</th></tr></thead>
+    <tbody>{G.map(g => <React.Fragment key={g.g}><tr><th colSpan={3} className="gr-gh">{g.g}</th></tr>{g.criteres.map(c => <tr key={c.id}><td>{c.t}</td><td>{c.niveaux.join(" · ")}</td><td className="muted">{c.aide}</td></tr>)}</React.Fragment>)}</tbody></table></div>;
+}
+
 export function Visual({ v }) {
   if (!v) return null;
+  if (v.grille) return <GrilleStatique kind={v.grille} />;
   if (v.diagram) return <Diagram id={v.diagram} />;
   if (v.textroles) return <TextRoles id={v.textroles} />;
   if (v.schema) return <SchemaView s={getSchema(v.schema)} />;

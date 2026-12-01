@@ -12,7 +12,7 @@ const D = {
     <p className="dg-cap">Le thème est neutre. La thèse prend position : deux auteurs peuvent défendre des thèses opposées sur le même thème.</p>
   </div>,
   "connecteurs": () => <div className="dg dg-table">
-    {[["c-arg", "Nouvel argument", "d’abord, ensuite, de plus, en outre, par ailleurs, enfin"], ["c-expl", "Explication", "en effet, car, puisque, c’est-à-dire"], ["c-ex", "Exemple", "par exemple, ainsi, notamment, comme le montre"], ["c-contre", "Contre-argument / concession", "certes, il est vrai que, on objecte que, certains pensent"], ["c-refut", "Réfutation / opposition", "mais, pourtant, cependant, toutefois, en revanche"], ["c-concl", "Conclusion / conséquence", "en somme, en définitive, bref, donc, c’est pourquoi"]].map(([c, t, l]) =>
+    {[["c-these", "Dans le schéma", "car (→ argument), parce que (→ explication), par exemple (→ exemple)"], ["c-arg", "Nouvel argument", "d’abord, ensuite, de plus, en outre, par ailleurs, enfin"], ["c-expl", "Explication", "en effet, car, puisque, c’est-à-dire"], ["c-ex", "Exemple", "par exemple, ainsi, notamment, comme le montre"], ["c-contre", "Contre-argument / concession", "certes, il est vrai que, on objecte que, certains pensent"], ["c-refut", "Réfutation / opposition", "mais, pourtant, cependant, toutefois, en revanche"], ["c-concl", "Conclusion / conséquence", "en somme, en définitive, bref, donc, c’est pourquoi"]].map(([c, t, l]) =>
       <div key={t} className={"dg-line " + c}><b>{t}</b><span>{l}</span></div>)}
   </div>,
   "arg-ou-ex": () => <div className="dg">
@@ -39,11 +39,37 @@ const D = {
     <p className="dg-cap">Le verbe dit ce que fait l’auteur : c’est déjà une information pour ton lecteur.</p>
   </div>,
   "schema-vers-resume": () => <div className="dg dg-map">
-    <div className="dg-col"><b className="dg-coltitle">Le schéma</b><Box c="c-theme" t="A. Thème" /><Box c="c-these" t="B. Thèse" /><Box c="c-arg" t="C. Argument 1 + D. explication" /><Box c="c-arg" t="C. Argument 2 + D. explication" /><Box c="c-arg" t="C. Argument 3 + D. explication" /><Box c="c-ex" t="E. Exemples" /></div>
-    <div className="dg-col"><b className="dg-coltitle">Le résumé</b><Box c="c-these" t="Introduction" sub="source + thème + thèse" /><Box c="c-arg" t="§ 1 : D’abord, …" /><Box c="c-arg" t="§ 2 : Ensuite, …" /><Box c="c-arg" t="§ 3 : Enfin, …" /><Box c="c-autre" t="(exemples supprimés)" sub="sauf s’ils sont indispensables" /></div>
+    <div className="dg-col"><b className="dg-coltitle">Le schéma</b><Box c="c-theme" t="Thème" /><Box c="c-these" t="Thèse" /><Box c="c-arg" t="Argument 1 + explication" /><Box c="c-arg" t="Argument 2 + explication" /><Box c="c-arg" t="Argument 3 + explication" /><Box c="c-ex" t="Exemples" /></div>
+    <div className="dg-col"><b className="dg-coltitle">Le résumé</b><Box c="c-these" t="Introduction" sub="source + thème + thèse" /><Box c="c-arg" t="§ 1 : D’abord, …" /><Box c="c-arg" t="§ 2 : Ensuite, …" /><Box c="c-arg" t="§ 3 : Enfin, …" /><Box c="c-autre" t="(exemples supprimés)" sub="on garde l’idée qu’ils illustrent" /></div>
   </div>,
   "criteres": () => <div className="dg dg-cards">
-    {[["Pertinence", "L’essentiel est gardé, l’accessoire supprimé.", "c-arg"], ["Fidélité", "Pas de contresens, pas d’ajout, pas d’avis.", "c-these"], ["Intelligibilité", "Compréhensible sans le texte source. Anaphores claires.", "c-expl"], ["Recevabilité", "Consigne respectée : nombre de mots, destinataire, 3e personne.", "c-ex"], ["Langue", "Orthographe, syntaxe, ponctuation, connecteurs justes.", "c-concl"]].map(([t, d, c]) => <Box key={t} c={c} t={t}><span className="small">{d}</span></Box>)}
+    {[["Pertinence", "Introduction · sélection · complétude · fidélité · neutralité · reformulation · attribution et énonciation · nombre de mots", "c-these"], ["Intelligibilité", "Organisation des paragraphes · connecteurs logiques et anaphores · compréhension aisée pour le lecteur", "c-expl"], ["Recevabilité", "Orthographe et grammaire · syntaxe et ponctuation · lexique (en fonction du nombre de mots)", "c-ex"]].map(([t, d, c]) => <Box key={t} c={c} t={t}><span className="small">{d}</span></Box>)}
+    <p className="dg-cap">Les trois critères de la grille du résumé de l’examen.</p>
+  </div>,
+  "schema-examen": () => {
+    const R = (x, y, w, h, c, t, sub) => <g key={t + x + y}><rect x={x} y={y} width={w} height={h} rx="5" style={{ fill: `var(--b-${c})`, stroke: `var(--c-${c})`, strokeWidth: 1.6 }} /><text x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle" className="svg-t">{t}</text>{sub && <text x={x + w / 2} y={y + h + 13} textAnchor="middle" className="svg-s">{sub}</text>}</g>;
+    const L = (x1, y1, x2, y2) => <line key={"l" + x1 + y1 + x2 + y2} x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: "var(--muted)", strokeWidth: 1.2 }} />;
+    const args = [40, 125, 190], ex1 = [[18, true], [58, false]];
+    return <div className="dg"><svg viewBox="0 0 640 240" role="img" aria-label="Structure du schéma de l’examen : thème, thèse, car arguments, parce que explications, par exemple exemples" style={{ width: "100%", height: "auto" }}>
+      {args.map(y => L(165, 125, 205, y + 17))}
+      {ex1.map(([y]) => L(295, 57, 345, y + 15))}{L(295, 142, 345, 140)}{L(295, 207, 345, 205)}
+      {L(445, 33, 530, 33)}{L(445, 140, 530, 140)}{L(445, 205, 530, 205)}
+      {L(75, 125, 95, 125)}
+      {R(5, 105, 70, 40, "theme", "Thème", "sujet du texte")}
+      {R(95, 105, 70, 40, "these", "Thèse", "avis de l’auteur")}
+      <text x="185" y="70" textAnchor="middle" className="svg-k">CAR</text>
+      <text x="320" y="12" textAnchor="middle" className="svg-k">PARCE QUE</text>
+      <text x="488" y="12" textAnchor="middle" className="svg-k">PAR EXEMPLE</text>
+      {args.map((y, i) => R(205, y, 90, 34, "arg", "Argument"))}
+      {R(345, 18, 100, 30, "expl", "Explication")}{R(345, 58, 100, 30, "expl", "Explication")}{R(345, 125, 100, 30, "expl", "Explication")}{R(345, 190, 100, 30, "expl", "Explication")}
+      {R(530, 18, 100, 30, "ex", "Exemple")}{R(530, 125, 100, 30, "ex", "Exemple")}{R(530, 190, 100, 30, "ex", "Exemple")}
+    </svg>
+    <p className="dg-cap">Structure rappelée pour l’examen (un exemple : le nombre d’arguments, d’explications et d’exemples dépend du texte). Chaque exemple est relié à l’explication qu’il illustre.</p></div>;
+  },
+  "test-phrase": () => <div className="dg">
+    <div className="dg-row dgx-eq"><Box c="c-these" t="Thèse" /><b>+</b><Box c="c-arg" t="Argument" /><b>+</b><Box c="c-expl" t="Explication" /><b>=</b><Box c="c-concl" t="Phrase complète" /></div>
+    <Box c="c-ex" t="Ça fonctionne"><span>« Le téléphone portable devrait être interdit pendant les cours, <b>car</b> il empêche de se concentrer, <b>parce que</b> chaque notification détourne l’attention, <b>par exemple</b> l’élève interrompu par trois messages. »</span></Box>
+    <Box c="c-contre" t="Ça ne fonctionne pas"><span>« Les zoos restent utiles, <b>car</b> l’oryx d’Arabie, <b>parce que</b> ateliers pour enfants. » → un exemple est dans la case argument, et l’explication n’est pas une proposition.</span></Box>
   </div>,
   "mouvements": () => <div className="dg dg-steps">
     {MOUVEMENTS.map((m, i) => <React.Fragment key={m.id}><div className={"dg-step " + (m.id === 5 || m.id === 7 ? "c-arg" : m.id === 2 || m.id === 4 || m.id === 8 ? "c-autre" : "c-theme")}><span className="dg-n">{m.id}</span><span>{m.t}</span></div>{i < MOUVEMENTS.length - 1 && <div className="dg-arrow down" aria-hidden="true"><span /></div>}</React.Fragment>)}

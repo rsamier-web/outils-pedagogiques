@@ -1,10 +1,13 @@
+import { grilleTexte } from "./grilles.js";
 // Consigne (prompt) à coller dans une IA pour obtenir un retour constructif sur une production d'élève.
 export const APP_URL = "https://rsamier-web.github.io/outils-pedagogiques/enseignement-belge-S5/un_jihad_de_l_amour_resume.html";
 export const CTX_URL = "https://rsamier-web.github.io/outils-pedagogiques/enseignement-belge-S5/un_jihad_de_l_amour_resume_contexte_ia.txt";
 
 const METHODE_COURTE = [
-  "Fiche « méthodologie du schéma » (p. 78) : 1. lire et comprendre ; 2. repérer le thème (sujet) et la thèse (idée défendue) ; 3. repérer les parties qui ont une autre fonction que la fonction argumentative ; 4. repérer les arguments et les exemples ; 5. tracer le schéma (hiérarchiser, reformuler) selon la structure A. thème, B. thèse, C. arguments, D. explications/développement, E. exemples ; 6. rédiger le résumé.",
-  "Fiche « méthodologie du résumé » (p. 86) : changer d’énonciateur (3e personne) ; attribuer les propos à l’auteur par son nom de famille ou prénom + nom (jamais le prénom seul) ; hiérarchiser selon l’ordre du schéma : introduction (source : auteur, titre, date ; thème ; thèse), puis un paragraphe par argument, organisé par des connecteurs logiques adéquats ; pas d’exemple sauf s’il est indispensable ; neutralité (transmettre l’avis de l’auteur, pas le sien) ; reformulation obligatoire sans transformer les propos ; intelligibilité et recevabilité (précision, anaphores correctes, verbes introducteurs adéquats ; respect du nombre de mots et du destinataire : un lecteur qui n’a pas lu le texte).",
+  "Fiche « méthodologie du schéma » (p. 78) : 1. lire et comprendre ; 2. repérer le thème (sujet) et la thèse (idée défendue) ; 3. repérer les parties qui ont une autre fonction que la fonction argumentative ; 4. repérer les arguments et les exemples ; 5. tracer le schéma (hiérarchiser, reformuler) ; 6. rédiger le résumé.",
+  "Structure du schéma imposée à l’examen (lecture de gauche à droite) : thème (sujet du texte) → thèse (avis de l’auteur) → CAR → arguments → PARCE QUE → explications → PAR EXEMPLE → exemples. Un argument peut avoir plusieurs explications ; chaque exemple est relié à l’explication qu’il illustre. Vérification : chaque ligne doit former une phrase complète à partir de la thèse (« thèse, car argument, parce que explication, par exemple exemple »). Les informations sont reformulées, sans transformer les propos du texte.",
+  "Résumer à partir du schéma : en respectant la hiérarchie des informations, en utilisant des connecteurs logiques, en supprimant les exemples.",
+  "Fiche « méthodologie du résumé » (p. 86) : changer d’énonciateur (3e personne) ; attribuer les propos à l’auteur par son nom de famille ou prénom + nom (jamais le prénom seul) ; hiérarchiser selon l’ordre du schéma : introduction (source : auteur, titre, date ; thème ; thèse), puis un paragraphe par argument, organisé par des connecteurs logiques adéquats ; suppression des exemples ; neutralité (transmettre l’avis de l’auteur, pas le sien) ; reformulation obligatoire sans transformer les propos ; intelligibilité et recevabilité (précision, anaphores correctes, verbes introducteurs adéquats ; respect du nombre de mots et du destinataire : un lecteur qui n’a pas lu le texte).",
 ].join("\n");
 
 export function countW(s) {
@@ -30,7 +33,8 @@ export function buildPrompt({ tache, consigne, max, source, reference, productio
   parts.push("", "PRODUCTION DE L’ÉLÈVE :", "\"\"\"", String(production || "").trim() || "(vide)", "\"\"\"", "",
     "CE QUE J’ATTENDS DE TOI :",
     "1. Commence par deux points forts précis, en citant l’élève.",
-    "2. Évalue la production selon ces critères : pertinence (essentiel gardé, accessoire supprimé), fidélité (pas de contresens ni d’avis personnel), énonciation et attribution (3e personne, nom de l’auteur, verbes introducteurs), organisation (introduction, un paragraphe par argument, connecteurs), intelligibilité, respect du nombre de mots, correction de la langue.",
+    "2. Évalue la production avec la grille officielle de l’examen ci-dessous, indicateur par indicateur, en donnant pour chacun le niveau exact de la grille et une justification courte. Pour un schéma, fais aussi le test de la phrase sur chaque ligne et signale les lignes qui ne fonctionnent pas.",
+    grilleTexte(),
     "3. Donne au maximum trois priorités d’amélioration, classées de la plus importante à la moins importante, en citant chaque fois le passage concerné.",
     "4. Ne réécris pas la production à la place de l’élève : pose-lui des questions qui le font réfléchir, et propose au plus une phrase reformulée comme modèle.",
     "5. Termine par une note indicative sur 20 et une question qui l’aide à commencer sa correction.",

@@ -34,6 +34,24 @@ export default function Home() {
       </div>
     </div>
 
+    <div className="card exam-card">
+      <h2>L’examen de décembre : ce qui est évalué</h2>
+      <div className="grid2">
+        <div className="stack">
+          <T>**Compétence** : UAA 2, résumer l’avis d’autrui (séquence 4 du manuel, p. 65 à 90). **Deux textes à schématiser et à résumer** : Un jihad de l’amour de M. El Bachiri, et un texte non exploité en classe. **Fiches outils** : p. 78 et p. 86.</T>
+          <T>**Le schéma** se lit de gauche à droite : thème → thèse → **car** → arguments → **parce que** → explications → **par exemple** → exemples. **Test** : chaque ligne doit former une phrase complète à partir de la thèse. On reformule, sans transformer les propos du texte.</T>
+          <T>**Le résumé** se rédige à partir du schéma, en respectant la hiérarchie des informations, en utilisant des connecteurs logiques et **en supprimant les exemples**.</T>
+        </div>
+        <Diagram id="schema-examen" />
+      </div>
+      <div className="row">
+        <button className="btn primary" onClick={() => go("methode", "m3", "1")}><Icon n="book" />Le schéma de l’examen</button>
+        <button className="btn" onClick={() => go("methode", "m8")}><Icon n="check" />Les grilles d’évaluation</button>
+        <button className="btn" onClick={() => go("exercices", "fs")}><Icon n="pen" />S’entraîner : connecteurs et test de la phrase</button>
+        <button className="btn" onClick={() => go("exercices", "fg")}><Icon n="pen" />S’entraîner : évaluer avec la grille</button>
+      </div>
+    </div>
+
     <div className="grid2">
       <div className="card">
         <h2>Ce que tu dois savoir faire</h2>

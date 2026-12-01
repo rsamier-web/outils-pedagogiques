@@ -3,7 +3,8 @@ import { useApp, T, Icon, Box, shuffle } from "../ui.jsx";
 import { FAMILLES, GROUPES, NIVEAUX } from "../content/exercices.js";
 import { THEMES } from "../content/themes.js";
 import { usePersist } from "../store.js";
-import { SchemaView, SchemaEditor, emptySchema, schemaToText, schemaRef, getSchema, getText, PlainText, MarkText, OrderEx, CopyAI, WordCount, Trame, assemble } from "../components.jsx";
+import { SchemaView, SchemaEditor, emptySchema, schemaToText, schemaRef, getSchema, getText, PlainText, MarkText, OrderEx, CopyAI, WordCount, Trame, assemble, Grille, LigneEx, PhraseTest } from "../components.jsx";
+import { GRILLE_SCHEMA, RESUME_CRITERES } from "../content/grilles.js";
 import { textOf } from "../content/textes.js";
 import { SCHEMA_LIVRE } from "../content/livre.js";
 
@@ -44,7 +45,7 @@ function TriEx({ it, setStatus }) {
 function QcmEx({ it, setStatus }) {
   const [ans, setAns] = useState(null);
   return <>
-    <T as="p"><b>{it.q}</b></T>
+    <p><b><T as="span">{it.q}</T></b></p>
     <div className="opts">{it.o.map((o, i) => <button key={i} className={"opt" + (ans != null ? (i === it.a ? " good" : i === ans ? " bad" : "") : "")} disabled={ans != null} onClick={() => { setAns(i); setStatus(i === it.a ? "ok" : "revoir"); }}><span className="k">{"ABCD"[i]}</span><span>{o}</span></button>)}</div>
     {ans != null && <div className={"feedback " + (ans === it.a ? "ok" : "ko")}><b>{ans === it.a ? "Exact ! " : "Non. "}</b><T as="span">{it.e}</T> <button className="btn small" onClick={() => setAns(null)}>Recommencer</button></div>}
   </>;
@@ -70,9 +71,11 @@ function SchemaVide({ it, status, setStatus }) {
   return <>
     {!isLivre && <PlainText id={it.texte} open />}
     <SchemaEditor value={val} onChange={setVal} />
-    <CopyAI text={schemaToText(val)} label="mon schéma" prompt={{ tache: "réaliser le schéma argumentatif " + (isLivre ? "du livre « Un jihad de l’amour »" : "du texte « " + getText(it.texte).titre + " »") + " (thème, thèse, arguments, explications, exemples, contre-argument éventuel).", consigne: it.consigne, source: isLivre ? null : textOf(getText(it.texte)), reference: schemaRef(s) }} />
+    <CopyAI text={schemaToText(val)} label="mon schéma" prompt={{ tache: "réaliser le schéma argumentatif " + (isLivre ? "du livre « Un jihad de l’amour »" : "du texte « " + getText(it.texte).titre + " »") + " (thème, thèse, arguments, explications, exemples, contre-argument éventuel).", consigne: it.consigne, source: isLivre ? null : textOf(getText(it.texte)), reference: schemaRef(s), criteres: GRILLE_SCHEMA.criteres.map(c => c.t) }} />
     <div className="row"><button className="btn" onClick={() => setShow(x => !x)}><Icon n="eye" />{show ? "Masquer le corrigé" : "Comparer avec le corrigé"}</button></div>
-    {show && <div className="correction"><h4>Schéma corrigé</h4><SchemaView s={s} /><T>Ton schéma est juste si tu as la même thèse et les mêmes arguments, même formulés autrement. Un argument peut être découpé ou regroupé différemment, à condition que le sens soit fidèle.</T><Status status={status} setStatus={setStatus} /></div>}
+    {show && <div className="correction"><h4>Schéma corrigé</h4><SchemaView s={s} /><T>Ton schéma est juste si tu as la même thèse et les mêmes arguments, même formulés autrement. Un argument peut être découpé ou regroupé différemment, à condition que le sens soit fidèle et que chaque ligne forme une phrase.</T>
+      <details><summary><b>Évalue ton schéma avec la grille de l’examen</b></summary><Grille kind="schema" id={it.id} /></details>
+      <Status status={status} setStatus={setStatus} /></div>}
   </>;
 }
 
@@ -91,11 +94,13 @@ function Redaction({ it, status, setStatus }) {
     <Trame fields={it.trame} value={v} onChange={setV} />
     <div className="row"><WordCount text={text} max={it.max} /><button className="btn small ghost" onClick={() => setV({})}><Icon n="reset" />Effacer</button></div>
     <div className="doc"><span className="dlab">Mon texte assemblé</span>{text ? text.split("\n\n").map((p, i) => <p key={i}>{p}</p>) : <span className="muted small">Ton texte apparaîtra ici.</span>}</div>
-    <CopyAI text={text} prompt={{ tache: it.consigne, max: it.max, source: t ? textOf(t) : null, reference: ref, criteres: corr.criteres }} />
+    <CopyAI text={text} prompt={{ tache: it.consigne, max: it.max, source: t ? textOf(t) : null, reference: ref, criteres: it.grille ? RESUME_CRITERES.map(c => c.g + " · " + c.t) : corr.criteres }} />
     <div className="row"><button className="btn" onClick={() => setShow(s => !s)}><Icon n="eye" />{show ? "Masquer la correction" : "Voir la correction"}</button></div>
     {show && <div className="correction"><h4>Correction</h4>
       {corr.modele ? <><b className="small">Résumé modèle</b>{getText(corr.modele).resume.texte.map((x, i) => <T key={i}>{x}</T>)}<WordCount text={getText(corr.modele).resume.texte.join(" ")} max={getText(corr.modele).resume.max} /></> : corr.texte.map((x, i) => <T key={i}>{x}</T>)}
-      <Criteria list={corr.criteres} id={it.id} /><Status status={status} setStatus={setStatus} /></div>}
+      <Criteria list={corr.criteres} id={it.id} />
+      {it.grille && <details><summary><b>Évalue ta production avec la grille de l’examen</b></summary><Grille kind="resume" id={it.id} /></details>}
+      <Status status={status} setStatus={setStatus} /></div>}
   </>;
 }
 
@@ -108,6 +113,30 @@ function Defauts({ it, setStatus }) {
     <div className="stack" style={{ gap: ".3rem" }}>{it.options.map(([o, yes], i) => <label key={i} className={"chk" + (checked ? (!!ck[i] === yes ? " good-t" : " bad-t") : "")}><input type="checkbox" disabled={checked} checked={!!ck[i]} onChange={e => setCk(x => ({ ...x, [i]: e.target.checked }))} /><span>{o}{checked && <b> {yes ? " (présent)" : " (absent)"}</b>}</span></label>)}</div>
     <div className="row">{!checked ? <button className="btn primary" onClick={() => { setChecked(true); setStatus(nOk === it.options.length ? "ok" : "revoir"); }}>Vérifier</button> : <button className="btn" onClick={() => { setCk({}); setChecked(false); }}><Icon n="reset" />Recommencer</button>}</div>
     {checked && <div className="correction"><h4>Correction : {nOk} / {it.options.length} réponses justes</h4>{it.correction.map((c, i) => <T key={i}>{c}</T>)}</div>}
+  </>;
+}
+
+function SchemaDefauts({ it, setStatus }) {
+  const [ck, setCk] = useState({});
+  const [checked, setChecked] = useState(false);
+  const nOk = it.options.filter((o, i) => !!ck[i] === o[1]).length;
+  return <>
+    {it.texte && <PlainText id={it.texte} />}
+    <div className="doc"><span className="dlab">Schéma de l’élève</span><SchemaView s={it.schema} phrases={false} /></div>
+    <PhraseTest s={it.schema} title="Le test de la phrase sur ce schéma" />
+    <div className="stack" style={{ gap: ".3rem" }}>{it.options.map(([o, yes], i) => <label key={i} className={"chk" + (checked ? (!!ck[i] === yes ? " good-t" : " bad-t") : "")}><input type="checkbox" disabled={checked} checked={!!ck[i]} onChange={e => setCk(x => ({ ...x, [i]: e.target.checked }))} /><span>{o}{checked && <b>{yes ? " (défaut présent)" : " (correct)"}</b>}</span></label>)}</div>
+    <div className="row">{!checked ? <button className="btn primary" onClick={() => { setChecked(true); setStatus(nOk === it.options.length ? "ok" : "revoir"); }}>Vérifier</button> : <button className="btn" onClick={() => { setCk({}); setChecked(false); }}><Icon n="reset" />Recommencer</button>}</div>
+    {checked && <div className="correction"><h4>Correction : {nOk} / {it.options.length}</h4>{it.correction.map((c, i) => <T key={i}>{c}</T>)}{it.corrige && <><b className="small">Schéma corrigé</b><SchemaView s={getSchema(it.corrige)} /></>}</div>}
+  </>;
+}
+
+function GrilleEx({ it, setStatus }) {
+  return <>
+    {it.texte && <PlainText id={it.texte} />}
+    {it.schema ? <div className="doc"><span className="dlab">Schéma de l’élève</span><SchemaView s={it.schema} phrases={false} /></div>
+      : <div className="doc"><span className="dlab">Résumé à évaluer{it.max ? " (" + it.max + " mots max)" : ""}</span>{it.resume.split("\n\n").map((p, i) => <T key={i}>{p}</T>)}<WordCount text={it.resume} max={it.max} /></div>}
+    <p className="small muted">Choisis un niveau pour chaque critère, comme le ferait ton professeur, puis compare.</p>
+    <Grille kind={it.schema ? "schema" : "resume"} id={"ex-" + it.id} expected={it.attendu} onDone={ok => setStatus(ok ? "ok" : "revoir")} />
   </>;
 }
 
@@ -127,6 +156,9 @@ function Item({ it, n }) {
     {it.type === "schema-vide" && <SchemaVide {...p} />}
     {it.type === "redaction" && <Redaction {...p} />}
     {it.type === "defauts" && <Defauts {...p} />}
+    {it.type === "ligne" && <LigneEx it={it} onResult={ok => setStatus(ok ? "ok" : "revoir")} />}
+    {it.type === "schema-defauts" && <SchemaDefauts {...p} />}
+    {it.type === "grille" && <GrilleEx {...p} />}
     {it.type === "ordre" && <OrderEx items={it.items} conclusion={it.conclusion} onResult={ok => setStatus(ok ? "ok" : "revoir")} />}
   </div>;
 }
@@ -148,7 +180,7 @@ export default function Exercises() {
   const fam = FAMILLES.find(f => f.id === route.sub[0]);
   if (!fam) return <>
     <div className="card"><h1>Exercices de complexité croissante</h1>
-      <T>Les exercices sont rangés en familles. Dans chaque famille, l’aide diminue peu à peu : d’abord un **exemple résolu** étape par étape, puis des exercices guidés, puis des tâches complètes comme à l’examen. Les familles 1 à 5 vont **du texte au schéma**, la famille 6 **du schéma au texte**, la famille 7 **du schéma au résumé**, et la famille 8 t’apprend à **évaluer** un résumé.</T>
+      <T>Les exercices sont rangés en familles. Dans chaque famille, l’aide diminue peu à peu : d’abord un **exemple résolu** étape par étape, puis des exercices guidés, puis des tâches complètes comme à l’examen. Les familles F1 à F5 vont **du texte au schéma** (la famille FS entraîne au schéma de l’examen : connecteurs « car, parce que, par exemple » et test de la phrase), F6 **du schéma au texte**, F7 **du schéma au résumé**, F8 et FG t’apprennent à **évaluer** un résumé, la dernière avec la grille de l’examen.</T>
       <T>Pour les productions écrites, un bouton copie ton texte avec une consigne destinée à une IA : tu obtiens un retour détaillé, sans qu’elle fasse le travail à ta place.</T></div>
     {GROUPES.map(g => <section key={g.id} className="stack"><h2>{g.t}</h2>
       <div className="toc">{FAMILLES.filter(f => f.groupe === g.id).map((f, i) => { const done = f.items.filter(it => st[it.id] === "ok").length; return <button key={f.id} className={done === f.items.length ? "seen" : ""} onClick={() => go("exercices", f.id)}>
