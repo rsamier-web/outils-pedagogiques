@@ -525,3 +525,24 @@ figure.diagram { overflow-x: auto; }
 .svg-t { font-size: 13px; font-weight: 600; fill: var(--text); }
 .svg-s { font-size: 10.5px; fill: var(--muted); }
 .svg-k { font-size: 10.5px; font-weight: 700; fill: var(--accent); letter-spacing: .03em; }
+
+/* ===== Couleurs plus différenciées (contre-argument ≠ réfutation ; motifs en plus de la couleur) ===== */
+:root {
+  --c-arg: #546e7a;    --b-arg: rgba(84,110,122,.16);      /* argument : gris-bleu (gris de la feuille de matière, plus foncé) */
+  --c-contre: #d81b60; --b-contre: rgba(216,27,96,.13);    /* contre-argument : fuchsia, soulignement en tirets */
+  --c-refut: #5e35b1;  --b-refut: rgba(94,53,177,.14);     /* réfutation : violet foncé, double soulignement */
+  --c-autre: #9e9e9e;  --b-autre: rgba(158,158,158,.10);   /* autre fonction : gris clair, pointillés, italique */
+  --c-concl: #8d6e63;  --b-concl: rgba(141,110,99,.16);    /* conclusion : brun */
+}
+:root[data-theme="dark"] { --c-concl: #bcaaa4; --b-concl: rgba(188,170,164,.16); --c-refut: #9575cd; --c-arg: #90a4ae; --c-contre: #f06292; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-concl: #bcaaa4; --b-concl: rgba(188,170,164,.16); --c-refut: #9575cd; --c-arg: #90a4ae; --c-contre: #f06292; } }
+.seg.r-contre, .mk.r-contre { border-bottom-style: dashed; border-bottom-width: 3px; }
+.seg.r-refut, .mk.r-refut { border-bottom-style: double; border-bottom-width: 4px; }
+.seg.r-amorce, .mk.r-amorce { border-bottom-style: dotted; border-bottom-width: 3px; font-style: italic; }
+.seg.r-arg, .mk.r-arg { font-weight: 600; }
+.seg.r-these, .mk.r-these { border-bottom-width: 3px; }
+.legend-roles .r-contre i, .palette .r-contre i { border-style: dashed; }
+.legend-roles .r-refut i, .palette .r-refut i { border-style: double; border-width: 3px; }
+.legend-roles .r-amorce i, .palette .r-amorce i { border-style: dotted; }
+.sc-cell.c-contre { border-style: dashed; border-left-style: solid; }
+.dg-box.c-contre, .dg-line.c-contre, .dg-step.c-contre { border-style: dashed; border-left-style: solid; }
