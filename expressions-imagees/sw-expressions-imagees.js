@@ -1,6 +1,6 @@
 // Service worker des Expressions imagées : fonctionne hors ligne après la première visite.
 // Changez VERSION à chaque mise à jour de index.html pour forcer le rafraîchissement.
-const VERSION = 'expressions-imagees-v1';
+const VERSION = 'expressions-imagees-v2';
 const CORE = ['./', './index.html', './manifest-expressions-imagees.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
