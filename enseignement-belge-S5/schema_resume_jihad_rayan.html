@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un jihad de l’amour · Schéma et résumés en langage simple</title>
+<meta name="theme-color" content="#3daee9">
+<style>
+:root {
+  --bg: #eff0f1; --view: #fcfcfc; --alt: #f7f7f7; --text: #232627; --muted: #6e7175; --border: #cfd2d4; --soft: #e3e5e7;
+  --accent: #3daee9; --accent-strong: #1d99f3; --accent-bg: rgba(61,174,233,.12); --pos: #27ae60; --neg: #da4453;
+  --c-theme: #da4453; --b-theme: rgba(218,68,83,.12); --c-these: #1d99f3; --b-these: rgba(29,153,243,.13);
+  --c-arg: #546e7a; --b-arg: rgba(84,110,122,.15); --c-expl: #e8a100; --b-expl: rgba(253,188,75,.22); --c-ex: #27ae60; --b-ex: rgba(39,174,96,.14);
+  --radius: 4px; --scale: 1;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1b1e20; --view: #232629; --alt: #2a2e32; --text: #fcfcfc; --muted: #a1a9b1; --border: #3d4349; --soft: #31363b; --accent-bg: rgba(61,174,233,.18); --c-arg: #90a4ae; } }
+:root[data-theme="dark"] { --bg: #1b1e20; --view: #232629; --alt: #2a2e32; --text: #fcfcfc; --muted: #a1a9b1; --border: #3d4349; --soft: #31363b; --accent-bg: rgba(61,174,233,.18); --c-arg: #90a4ae; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: calc(16px * var(--scale)); }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Noto Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; line-height: 1.65; }
+.resume p, .tts { max-width: 70ch; }
+header.top { position: sticky; top: 0; z-index: 20; background: var(--view); border-bottom: 1px solid var(--border); padding: .45rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+header.top .ttl { font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+button, select, input { font: inherit; color: inherit; }
+.btn { border: 1px solid var(--border); background: var(--alt); border-radius: var(--radius); padding: .3rem .7rem; cursor: pointer; min-height: 2rem; display: inline-flex; align-items: center; gap: .35rem; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible, .w:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btn.primary { background: var(--accent); border-color: var(--accent-strong); color: #fff; }
+.btn.on { background: var(--accent-bg); border-color: var(--accent); font-weight: 600; }
+.btn.small { min-height: 1.8rem; padding: .15rem .55rem; font-size: .88rem; }
+main { max-width: 1180px; margin: 0 auto; padding: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+.card { background: var(--view); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .7rem; }
+h1 { font-size: 1.45rem; margin: 0; } h2 { font-size: 1.15rem; margin: 0; } p { margin: 0; }
+.muted { color: var(--muted); } .small { font-size: .88rem; }
+.modebar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; background: var(--accent-bg); border: 1px solid var(--accent); border-radius: var(--radius); padding: .55rem .75rem; }
+.modebar label { display: inline-flex; gap: .35rem; align-items: center; }
+/* schéma */
+.sc { display: grid; grid-template-columns: .8fr 1.05fr 1.15fr 1.45fr 1.3fr; gap: .4rem; }
+.sc-h { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); display: flex; flex-direction: column; justify-content: flex-end; }
+.sc-h em { font-style: normal; color: var(--accent-strong); }
+.sc-h small { text-transform: none; font-weight: 400; letter-spacing: 0; }
+.cell { border: 1px solid var(--rc); border-left-width: 4px; background: var(--rb); border-radius: var(--radius); padding: .45rem .55rem; font-size: .93rem; position: relative; }
+.cell .lab { display: none; font-size: .68rem; font-weight: 700; text-transform: uppercase; color: var(--rc); }
+.c-theme { --rc: var(--c-theme); --rb: var(--b-theme); } .c-these { --rc: var(--c-these); --rb: var(--b-these); }
+.c-arg { --rc: var(--c-arg); --rb: var(--b-arg); font-weight: 600; } .c-expl { --rc: var(--c-expl); --rb: var(--b-expl); } .c-ex { --rc: var(--c-ex); --rb: var(--b-ex); }
+.cell.none { opacity: .5; font-style: italic; }
+.cell.veiled > .content { visibility: hidden; }
+.cell.veiled { cursor: pointer; background: repeating-linear-gradient(45deg, var(--rb), var(--rb) 8px, var(--alt) 8px, var(--alt) 16px); }
+.cell.veiled::after { content: "Récite, puis clique pour vérifier"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: .78rem; color: var(--muted); text-align: center; padding: .3rem; }
+@media (max-width: 820px) { .sc { display: flex; flex-direction: column; } .sc-h { display: none; } .cell .lab { display: block; } .cell.ind { margin-left: 1rem; } .cell.ind2 { margin-left: 2rem; } }
+ol.phrases { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: .35rem; }
+ol.phrases li { background: var(--alt); border-radius: var(--radius); padding: .3rem .5rem; }
+/* résumés */
+.resume p { margin: 0 0 .6rem; }
+.count { font-size: .8rem; border: 1px solid var(--pos); color: var(--pos); border-radius: 1rem; padding: .05rem .55rem; align-self: flex-start; }
+/* mots */
+.w { border-radius: 2px; }
+.clickread .w { cursor: pointer; }
+.w.masked { color: transparent; background: var(--soft); border-bottom: 2px solid var(--accent); cursor: pointer; user-select: none; }
+.w.masked.revealed { color: var(--accent-strong); background: var(--accent-bg); }
+.s.reading { background: rgba(253,188,75,.35); box-shadow: 0 0 0 2px rgba(253,188,75,.35); border-radius: 2px; }
+.w.wreading { background: rgba(253,188,75,.85); color: #232627; }
+/* conseils */
+ul.clean, ol.clean { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .25rem; }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .6rem; }
+.tip { border-left: 4px solid var(--accent); background: var(--alt); padding: .5rem .7rem; border-radius: 0 var(--radius) var(--radius) 0; }
+/* réglages */
+dialog { border: 1px solid var(--border); border-radius: var(--radius); background: var(--view); color: var(--text); max-width: 32rem; width: calc(100% - 2rem); padding: 1rem 1.1rem; }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+.field { display: flex; flex-direction: column; gap: .2rem; margin: .5rem 0; }
+.field select, .field input[type=range] { width: 100%; }
+.warn { border: 1px solid var(--neg); background: rgba(218,68,83,.1); border-radius: var(--radius); padding: .5rem .7rem; font-size: .9rem; }
+.chk { display: flex; gap: .45rem; align-items: flex-start; margin: .3rem 0; }
+.gl { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: .35rem .8rem; margin: 0; }
+.gl dt { font-weight: 700; }
+.gl dd { margin: 0; }
+@media (max-width: 600px) { .gl { grid-template-columns: 1fr; } .gl dd { margin-bottom: .4rem; } }
+footer { text-align: center; font-size: .8rem; color: var(--muted); padding: 1rem; }
+@media print {
+  header.top, .modebar, .noprint, dialog { display: none !important; }
+  body { background: #fff; } .card { border: none; padding: 0; break-inside: avoid; }
+  .w.masked { color: inherit; background: none; border: none; } .cell.veiled > .content { visibility: visible; } .cell.veiled::after { content: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="ttl">Un jihad de l’amour · en langage simple</span>
+  <div class="row" role="group" aria-label="Lecture à voix haute">
+    <button class="btn small primary" id="bRead">▶ Lire la page</button>
+    <button class="btn small" id="bPause" hidden>⏸ Pause</button>
+    <button class="btn small" id="bResume" hidden>▶ Reprendre</button>
+    <button class="btn small" id="bStop" hidden>■ Arrêter</button>
+    <button class="btn small" id="bSettings" aria-label="Réglages">⚙ Réglages</button>
+    <button class="btn small" onclick="window.print()">🖨 Imprimer</button>
+  </div>
+</header>
+<div id="noVoice" class="warn" hidden style="margin:.5rem 1rem 0"></div>
+
+<main id="content">
+  <section class="card">
+    <h1>Un jihad de l’amour, de Mohamed El Bachiri : le schéma et le résumé</h1>
+    <p class="tts">Cette page contient trois choses. D’abord, le schéma argumentatif du livre. Ensuite, un résumé court. Enfin, un résumé plus long. Tu dois apprendre le schéma en premier. Ensuite, tu apprends le résumé court. Puis tu apprends le résumé long.</p>
+    <div class="modebar noprint" role="group" aria-label="Mode de mémorisation">
+      <b class="small">Je m’entraîne :</b>
+      <label><input type="radio" name="mode" value="lire" checked> Lire</label>
+      <label><input type="radio" name="mode" value="initiales"> Premières lettres</label>
+      <label><input type="radio" name="mode" value="trous"> Mots cachés</label>
+      <label id="rateBox" hidden>Proportion : <input type="range" id="maskRate" min="10" max="100" step="10" value="30" aria-label="Proportion de mots cachés"> <span id="maskVal">30 %</span></label>
+      <button class="btn small" id="bShuffle" hidden>Autres mots</button>
+      <button class="btn small" id="bRevealAll" hidden>Tout montrer</button>
+    </div>
+    <p class="small muted noprint">« Premières lettres » : tu vois seulement la première lettre de chaque mot. « Mots cachés » : certains mots sont cachés. Tu dis le texte à voix haute. Ensuite, tu cliques sur un mot caché pour vérifier. Quand tu connais bien le texte, tu peux cacher plus de mots, jusqu’à 100 %.</p>
+  </section>
+
+  <section class="card noprint" id="secMots">
+    <h2>Les mots à connaître avant de commencer</h2>
+    <dl class="gl" id="gloss"></dl>
+  </section>
+
+  <section class="card" id="secSchema">
+    <h2>1. Le schéma argumentatif</h2>
+    <p class="small muted tts">Le schéma se lit de gauche à droite. À gauche, il y a le thème. Puis il y a la thèse. Ensuite, il y a les arguments : on les relie à la thèse avec le mot « car ». Puis il y a les explications : on les relie aux arguments avec les mots « parce que ». Enfin, il y a les exemples : on les relie aux explications avec les mots « par exemple ».</p>
+    <div class="row noprint" role="group" aria-label="Cacher des colonnes">
+      <span class="small"><b>Cacher pour réciter :</b></span>
+      <button class="btn small" data-hide="theme">Thème et thèse</button>
+      <button class="btn small" data-hide="arg">Arguments</button>
+      <button class="btn small" data-hide="expl">Explications</button>
+      <button class="btn small" data-hide="ex">Exemples</button>
+      <button class="btn small" id="bShowCells">Tout afficher</button>
+    </div>
+    <div class="sc" id="schema"></div>
+    <details class="noprint"><summary><b>Le test de la phrase</b> <span class="small muted">(chaque ligne du schéma forme une phrase complète ; la phrase commence par la thèse)</span></summary><ol class="phrases" id="phrases"></ol></details>
+  </section>
+
+  <section class="card resume" id="secCourt">
+    <h2>2. Le résumé court (environ 140 mots)</h2>
+    <div id="court"></div><span class="count" id="nCourt"></span>
+  </section>
+
+  <section class="card resume" id="secLong">
+    <h2>3. Le résumé développé (environ 250 mots)</h2>
+    <div id="long"></div><span class="count" id="nLong"></span>
+  </section>
+
+  <section class="card noprint">
+    <h2>4. Comment mémoriser efficacement</h2>
+    <div class="tips">
+      <div class="tip tts"><b>Dis le texte à voix haute.</b> Relire ne suffit pas. Cache une colonne du schéma. Dis à voix haute ce qui est caché. Ensuite, clique pour vérifier.</div>
+      <div class="tip tts"><b>Apprends dans l’ordre.</b> D’abord la thèse. Ensuite les cinq arguments. Puis les explications. Les exemples viennent en dernier.</div>
+      <div class="tip tts"><b>Révise plusieurs jours.</b> Révise aujourd’hui, demain, dans trois jours, puis dans une semaine. Dix minutes chaque fois suffisent.</div>
+      <div class="tip tts"><b>Fais le test de la phrase.</b> Lis une ligne du schéma comme une phrase : thèse, car argument, parce que explication. Une phrase qui a du sens est plus facile à retenir.</div>
+    </div>
+  </section>
+</main>
+<footer>Version en langage simple, avec des formulations différentes de celles de l’application « Un jihad de l’amour · Schéma et résumé ». Aucun extrait du livre n’est reproduit.</footer>
+
+<dialog id="dlg" aria-label="Réglages de la lecture à voix haute">
+  <h2>Réglages</h2>
+  <div id="setBody"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:.6rem"><button class="btn primary" id="bClose">Fermer</button></div>
+</dialog>
+
+<script>
+"use strict";
+// ---------------- Contenu ----------------
+const SCHEMA = {
+  theme: "La bonne façon de réagir quand des terroristes font du mal.",
+  these: "Pour répondre à la haine des terroristes, il faut choisir l’amour et faire un effort sur soi-même pour ne pas se venger : c’est le « jihad de l’amour ».",
+  args: [
+    { a: "La vengeance ne répare rien : elle ajoute du mal au mal.", l: [
+      ["Une personne qui se venge fait la même chose que les assassins.", "L’auteur dit à ses trois fils en colère qu’ils valent mieux que les assassins."],
+      ["Quand un groupe utilise la violence, l’autre groupe répond aussi par la violence.", "La guerre entre les Israéliens et les Palestiniens."],
+      ["Même un État ne doit pas tuer un coupable.", "L’auteur est contre la peine de mort."] ] },
+    { a: "Le mot « jihad » veut d’abord dire « effort sur soi-même », et pas « guerre ».", l: [
+      ["Le vrai jihad, c’est lutter contre sa propre colère.", "La définition du dictionnaire, au début du livre."],
+      ["Rester calme et parler avec les autres demande plus de courage que la violence.", "Le Prophète Mohammed a dit : « Ne te mets pas en colère »."] ] },
+    { a: "Une religion comprise avec intelligence apporte la paix, et pas la violence.", l: [
+      ["Certaines règles des textes religieux datent d’il y a environ 1 400 ans et elles ne donnent pas le droit de tuer aujourd’hui.", "Le Prophète a d’abord été un homme de prière à La Mecque, puis il est devenu un chef à Médine."],
+      ["Un croyant a le droit de réfléchir et de poser des questions sur sa religion.", "Quand il était enfant, l’auteur se demandait pourquoi Mère Teresa n’irait pas au paradis."],
+      ["L’auteur refuse le fanatisme, c’est-à-dire une religion sans réflexion et sans ouverture.", "L’auteur critique les personnes qui prient au bord de l’autoroute seulement pour être vues."] ] },
+    { a: "Tous les êtres humains sont frères.", l: [
+      ["L’auteur se sent d’abord humain, et ensuite musulman.", "À l’école catholique, ses enseignants l’ont aimé et protégé."],
+      ["Les personnes de religions différentes peuvent s’aider et s’aimer.", "Après la mort de Loubna, des personnes de toutes les religions ont prié pour elle."],
+      ["Les différences entre les peuples doivent servir à mieux se connaître.", "Un verset du Coran dit que Dieu a créé les peuples pour qu’ils se connaissent."] ] },
+    { a: "Les différences entre les personnes sont une richesse, et l’école doit apprendre à vivre ensemble.", l: [
+      ["Une communauté doit rester ouverte aux autres.", "L’auteur aime la Belgique, un pays où beaucoup de cultures se mélangent."],
+      ["Les préjugés donnent une fausse image des personnes.", "Les médias ont montré Molenbeek comme une commune dangereuse, mais l’auteur y a trouvé beaucoup de solidarité."],
+      ["Connaître l’histoire aide à se défendre contre le racisme.", "À six ans, un voisin a traité l’auteur de « sale Marocain », et l’auteur ne savait pas que la Belgique avait fait venir les travailleurs marocains."] ] },
+  ],
+};
+const COURT = [
+  "Le livre Un jihad de l’amour a été publié en 2017. Son auteur s’appelle Mohamed El Bachiri. En 2016, sa femme, Loubna, est morte dans un attentat dans le métro de Bruxelles. Dans ce livre, Mohamed El Bachiri explique comment il faut réagir face à la haine des terroristes. Pour lui, il faut répondre par l’amour.",
+  "D’abord, l’auteur explique que la vengeance ajoute du mal au mal.",
+  "Ensuite, l’auteur rappelle que le mot « jihad » veut d’abord dire « effort sur soi-même », et pas « guerre ».",
+  "De plus, l’auteur affirme qu’une religion comprise avec intelligence apporte la paix.",
+  "Par ailleurs, l’auteur pense que tous les êtres humains sont frères, même quand ils ont des religions différentes.",
+  "Enfin, l’auteur explique que l’école et la curiosité aident les personnes différentes à vivre ensemble.",
+];
+const LONG = [
+  "Le livre Un jihad de l’amour a été publié en 2017. Son auteur, Mohamed El Bachiri, est un Bruxellois musulman. En 2016, sa femme, Loubna, est morte dans un attentat dans le métro de Bruxelles. Dans ce livre, l’auteur explique comment réagir face à la haine des terroristes. Selon lui, il faut répondre par l’amour : c’est le « jihad de l’amour », c’est-à-dire un effort sur soi-même pour ne pas se venger.",
+  "D’abord, l’auteur explique que la vengeance ne répare rien. Une personne qui se venge fait la même chose que les assassins. La violence d’un groupe entraîne toujours la violence de l’autre groupe.",
+  "Ensuite, l’auteur rappelle que le mot « jihad » veut d’abord dire « effort sur soi-même ». Le vrai jihad, c’est lutter contre sa propre colère. Rester calme demande plus de courage que la violence.",
+  "De plus, l’auteur affirme qu’une religion comprise avec intelligence apporte la paix. Certaines règles des textes religieux sont très anciennes : elles ne donnent pas le droit de tuer aujourd’hui. Un croyant a aussi le droit de réfléchir et de poser des questions.",
+  "Par ailleurs, l’auteur pense que tous les êtres humains sont frères. Chaque vie est importante, quelle que soit la religion de la personne.",
+  "Enfin, l’auteur explique que les différences entre les personnes sont une richesse. Pour lui, l’école, la curiosité et la connaissance de l’histoire aident à combattre les préjugés et à vivre ensemble.",
+];
+const MOTS = [
+  ["Le thème", "C’est le sujet du livre. Le thème ne donne pas d’avis."],
+  ["La thèse", "C’est l’avis de l’auteur sur le thème. C’est ce que l’auteur veut nous faire penser."],
+  ["Un argument", "C’est une raison qui prouve que la thèse est juste. Il répond à la question « pourquoi ? »."],
+  ["Une explication", "Elle dit pourquoi l’argument est vrai. Elle commence par « parce que »."],
+  ["Un exemple", "C’est un cas précis, tiré du livre, qui montre l’explication. Il commence par « par exemple »."],
+  ["Un attentat", "Une attaque violente, préparée à l’avance, pour tuer des personnes et faire peur."],
+  ["Le jihad", "Un mot arabe. Son premier sens est « effort ». Les terroristes l’utilisent pour dire « guerre », mais l’auteur refuse ce sens."],
+  ["La vengeance", "Faire du mal à une personne parce qu’elle nous a fait du mal."],
+  ["Le Coran", "Le livre sacré des musulmans."],
+  ["Le Prophète", "Pour les musulmans, Mohammed est le messager de Dieu. Il a vécu il y a environ 1 400 ans."],
+  ["Le fanatisme", "Croire quelque chose de façon extrême, sans réfléchir et sans écouter les autres."],
+  ["Un préjugé", "Une idée sur une personne avant de la connaître. Cette idée est souvent fausse et négative."],
+  ["Molenbeek", "Une commune de Bruxelles. L’auteur a grandi à Molenbeek."],
+  ["La peine de mort", "Tuer une personne condamnée par la justice. La peine de mort est interdite en Belgique."],
+];
+
+// ---------------- Outils texte ----------------
+const nb = s => s.replace(/« /g, "« ").replace(/ ([»:;?!])/g, " $1");
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const countWords = s => (s.replace(/[’']/g, " ").match(/[A-Za-zÀ-ÖØ-öø-ÿœŒ0-9]+(?:-[A-Za-zÀ-ÖØ-öø-ÿœŒ]+)*/g) || []).length;
+function splitSentences(t) { return t.replace(/([.!?…])\s+(?=[«A-ZÀ-ÖØ-Ý])/g, "$1\u0001").split("\u0001"); }
+function wordsHTML(t) { return nb(t).split(/(\s+)/).map(x => /^\s+$/.test(x) || !x ? x : `<span class="w" data-t="${esc(x)}">${esc(x)}</span>`).join(""); }
+function sentHTML(t) { return splitSentences(t).map(s => `<span class="s">${wordsHTML(s)}</span>`).join(" "); }
+
+// ---------------- Rendu ----------------
+const strip = x => x.trim().replace(/\s*[.;]+$/, "");
+const PROPRES = /^(Mère|Molenbeek|Loubna)/;
+const low = x => PROPRES.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1);
+const que = x => (/^[aeiouyhàâéèêëîïôûœ]/i.test(x) ? "parce qu’" : "parce que ") + x;
+
+function renderSchema() {
+  const el = document.getElementById("schema");
+  const rows = SCHEMA.args.reduce((n, a) => n + a.l.length, 0);
+  let h = `<div class="sc-h">Thème<small>sujet du texte</small></div><div class="sc-h">Thèse<small>avis de l’auteur</small></div><div class="sc-h"><em>car</em>Arguments</div><div class="sc-h"><em>parce que</em>Explications</div><div class="sc-h"><em>par exemple</em>Exemples</div>`;
+  h += `<div class="cell c-theme" data-col="theme" style="grid-column:1;grid-row:2 / span ${rows}"><span class="lab">Thème</span><div class="content">${sentHTML(SCHEMA.theme)}</div></div>`;
+  h += `<div class="cell c-these" data-col="theme" style="grid-column:2;grid-row:2 / span ${rows}"><span class="lab">Thèse</span><div class="content">${sentHTML(SCHEMA.these)}</div></div>`;
+  let r = 2;
+  SCHEMA.args.forEach((a, i) => {
+    h += `<div class="cell c-arg" data-col="arg" style="grid-column:3;grid-row:${r} / span ${a.l.length}"><span class="lab">car · Argument ${i + 1}</span><div class="content">${sentHTML(a.a)}</div></div>`;
+    a.l.forEach(([e, x], j) => {
+      h += `<div class="cell c-expl ind" data-col="expl" style="grid-column:4;grid-row:${r + j}"><span class="lab">parce que · Explication</span><div class="content">${sentHTML(e)}</div></div>`;
+      h += `<div class="cell c-ex ind2" data-col="ex" style="grid-column:5;grid-row:${r + j}"><span class="lab">par exemple · Exemple</span><div class="content">${sentHTML(x)}</div></div>`;
+    });
+    r += a.l.length;
+  });
+  el.innerHTML = h;
+  const ph = document.getElementById("phrases");
+  ph.innerHTML = SCHEMA.args.flatMap((a, i) => a.l.map(([e, x]) =>
+    `<li class="tts">${esc(nb(strip(SCHEMA.these) + ", car " + low(strip(a.a)) + ", " + que(low(strip(e))) + ", par exemple " + low(strip(x)) + "."))}</li>`)).join("");
+}
+function renderResume(id, paras, countId) {
+  document.getElementById(id).innerHTML = paras.map(p => `<p>${sentHTML(p)}</p>`).join("");
+  document.getElementById(countId).textContent = countWords(paras.join(" ")) + " mots";
+}
+renderSchema(); renderResume("court", COURT, "nCourt"); renderResume("long", LONG, "nLong");
+document.getElementById("gloss").innerHTML = MOTS.map(([m, d]) => `<dt>${esc(m)}</dt><dd class="tts">${esc(nb(d))}</dd>`).join("");
+document.querySelectorAll(".tts").forEach(el => { if (!el.querySelector(".s")) el.innerHTML = sentHTML(el.textContent); });
+
+// ---------------- Modes de mémorisation ----------------
+const content = document.getElementById("content");
+let mode = "lire", rate = 30, seed = 1;
+function rnd(i) { const x = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x); }
+function initials(t) { let first = true; return t.replace(/[A-Za-zÀ-ÖØ-öø-ÿœŒ0-9]/g, c => { if (first) { first = false; return c; } return "_"; }); }
+function applyMode() {
+  const ws = [...document.querySelectorAll("#secSchema .cell .w, #court .w, #long .w")];
+  ws.forEach((w, i) => {
+    const t = w.dataset.t; w.classList.remove("masked", "revealed"); w.removeAttribute("tabindex"); w.removeAttribute("role");
+    if (mode === "initiales") w.textContent = initials(t);
+    else w.textContent = t;
+    if (mode === "trous") {
+      const letters = (t.match(/[A-Za-zÀ-ÿœ]/g) || []).length;
+      if (letters >= 3 && (rate >= 100 || rnd(i) < rate / 100)) { w.classList.add("masked"); w.setAttribute("tabindex", "0"); w.setAttribute("role", "button"); w.setAttribute("aria-label", "mot caché, appuie pour le voir"); }
+    }
+  });
+  document.getElementById("rateBox").hidden = mode !== "trous";
+  document.getElementById("bShuffle").hidden = mode !== "trous";
+  document.getElementById("bRevealAll").hidden = mode === "lire";
+}
+document.querySelectorAll("input[name=mode]").forEach(r => r.addEventListener("change", e => { mode = e.target.value; applyMode(); }));
+document.getElementById("maskRate").addEventListener("input", e => { rate = +e.target.value; document.getElementById("maskVal").textContent = rate + " %"; applyMode(); });
+document.getElementById("bShuffle").onclick = () => { seed++; applyMode(); };
+document.getElementById("bRevealAll").onclick = () => { document.querySelector("input[value=lire]").checked = true; mode = "lire"; applyMode(); };
+// colonnes cachées
+const hidden = new Set();
+document.querySelectorAll("[data-hide]").forEach(b => b.onclick = () => {
+  const k = b.dataset.hide; hidden.has(k) ? hidden.delete(k) : hidden.add(k); b.classList.toggle("on", hidden.has(k));
+  document.querySelectorAll(`.cell[data-col="${k}"]`).forEach(c => c.classList.toggle("veiled", hidden.has(k)));
+});
+document.getElementById("bShowCells").onclick = () => { hidden.clear(); document.querySelectorAll("[data-hide]").forEach(b => b.classList.remove("on")); document.querySelectorAll(".cell.veiled").forEach(c => c.classList.remove("veiled")); };
+
+// ---------------- Réglages ----------------
+const DEF = { voiceURI: "", rate: 0.9, pitch: 1, volume: 1, hlSentence: true, hlWord: true, clickMode: "word", theme: "auto", scale: 1 };
+let S = { ...DEF };
+try { S = { ...DEF, ...JSON.parse(localStorage.getItem("jihadRayan.settings") || "{}") }; } catch (e) { }
+const saveS = () => { try { localStorage.setItem("jihadRayan.settings", JSON.stringify(S)); } catch (e) { } applyLook(); };
+function applyLook() {
+  document.documentElement.style.setProperty("--scale", S.scale);
+  if (S.theme === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", S.theme);
+  content.classList.toggle("clickread", S.clickMode !== "off");
+}
+applyLook();
+
+// ---------------- Synthèse vocale (Web Speech API) ----------------
+const synth = window.speechSynthesis;
+const ttsOK = !!synth && typeof SpeechSynthesisUtterance !== "undefined";
+function score(v) { const n = v.name.toLowerCase(); let s = 0; if (/natural|neural|online/.test(n)) s += 50; if (/google/.test(n)) s += 30; if (/premium|enhanced|amélie|thomas|audrey|aurélie|denise|henri|eloise|vivienne/.test(n)) s += 20; if (v.lang === "fr-FR") s += 5; if (v.lang === "fr-BE") s += 6; if (v.localService) s += 2; return s; }
+function frVoices() { return ttsOK ? synth.getVoices().filter(v => /^fr/i.test(v.lang)).sort((a, b) => score(b) - score(a)) : []; }
+function curVoice() { const vs = frVoices(); return vs.find(v => v.voiceURI === S.voiceURI) || vs[0] || null; }
+let queue = [], qi = 0, state = "idle", curEl = null;
+function setState(s) { state = s; document.getElementById("bRead").hidden = s !== "idle"; document.getElementById("bPause").hidden = s !== "playing"; document.getElementById("bResume").hidden = s !== "paused"; document.getElementById("bStop").hidden = s === "idle"; }
+function clearHL() { document.querySelectorAll(".s.reading").forEach(e => e.classList.remove("reading")); document.querySelectorAll(".w.wreading").forEach(e => e.classList.remove("wreading")); }
+function utter(text) { const u = new SpeechSynthesisUtterance(text); const v = curVoice(); if (v) u.voice = v; u.lang = v ? v.lang : "fr-FR"; u.rate = S.rate; u.pitch = S.pitch; u.volume = S.volume; return u; }
+function speakNext() {
+  clearHL();
+  if (qi >= queue.length) { setState("idle"); return; }
+  const el = queue[qi]; curEl = el;
+  const words = [...el.querySelectorAll(".w")];
+  const text = words.length ? words.map(w => w.dataset.t).join(" ") : el.textContent;
+  const u = utter(text);
+  if (S.hlSentence) el.classList.add("reading");
+  if (S.hlWord && words.length) { const starts = []; let p = 0; words.forEach(w => { starts.push(p); p += w.dataset.t.length + 1; }); u.onboundary = e => { if (e.name && e.name !== "word") return; let k = 0; while (k + 1 < starts.length && starts[k + 1] <= e.charIndex) k++; words.forEach(w => w.classList.remove("wreading")); words[k] && words[k].classList.add("wreading"); }; }
+  u.onend = () => { if (state === "playing") { qi++; speakNext(); } };
+  u.onerror = () => { if (state === "playing") { qi++; speakNext(); } };
+  synth.speak(u);
+}
+function checkVoice() { const box = document.getElementById("noVoice"); if (ttsOK && frVoices().length === 0) { box.hidden = false; box.textContent = "Aucune voix française n’est installée sur cet appareil : la lecture utilisera la voix par défaut. Ouvre les réglages pour savoir comment ajouter une voix française gratuite."; } else box.hidden = true; }
+function readAll() {
+  if (!ttsOK) { alertBox("La synthèse vocale n’est pas disponible dans ce navigateur. Essaie Chrome, Edge ou Safari."); return; }
+  checkVoice(); synth.cancel();
+  queue = [...content.querySelectorAll(".s")].filter(s => s.offsetParent !== null && !s.closest(".noprint, .veiled"));
+  qi = 0; setState("playing"); speakNext();
+}
+function alertBox(t) { const box = document.getElementById("noVoice"); box.hidden = false; box.textContent = t; }
+document.getElementById("bRead").onclick = readAll;
+document.getElementById("bPause").onclick = () => { synth.pause(); setState("paused"); };
+document.getElementById("bResume").onclick = () => { synth.resume(); setState("playing"); };
+document.getElementById("bStop").onclick = () => { setState("idle"); synth.cancel(); clearHL(); };
+function say(text, el) { if (!ttsOK) return; checkVoice(); setState("idle"); synth.cancel(); clearHL(); const u = utter(text); if (el && S.hlSentence) { el.classList.add("reading"); u.onend = clearHL; } synth.speak(u); }
+content.addEventListener("click", e => {
+  const veiled = e.target.closest(".cell.veiled"); if (veiled) { veiled.classList.remove("veiled"); return; }
+  const w = e.target.closest(".w"); if (!w) return;
+  if (w.classList.contains("masked")) { w.classList.toggle("revealed"); w.textContent = w.dataset.t; if (!w.classList.contains("revealed")) w.textContent = w.dataset.t; return; }
+  if (S.clickMode === "off" || e.target.closest("button, label, input, summary")) return;
+  if (S.clickMode === "word") say(w.dataset.t.replace(/[«»“”"(),.;:!?…]/g, ""), w);
+  else { const s = w.closest(".s"); if (s) say([...s.querySelectorAll(".w")].map(x => x.dataset.t).join(" "), s); }
+});
+content.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("masked")) { e.preventDefault(); e.target.click(); } });
+
+// ---------------- Boîte de réglages ----------------
+const dlg = document.getElementById("dlg");
+function buildSettings() {
+  const vs = frVoices(), cur = curVoice();
+  let h = "";
+  if (!ttsOK) h += `<p class="warn">Ce navigateur ne propose pas la synthèse vocale. Essaie Chrome, Edge ou Safari.</p>`;
+  else {
+    if (!vs.length) h += `<p class="warn">Aucune voix française n’est installée sur cet appareil. Pour en ajouter une gratuitement : sous Windows, Paramètres → Heure et langue → Voix → Ajouter une voix (Français) ; sous Android, Paramètres → Synthèse vocale → données en français ; sur iPhone ou Mac, Réglages → Accessibilité → Contenu énoncé → Voix. Dans Edge, les voix « Online (Natural) » sont gratuites et de très bonne qualité.</p>`;
+    else h += `<label class="field"><span>Voix française</span><select id="sVoice">${vs.map((v, i) => `<option value="${esc(v.voiceURI)}" ${cur && v.voiceURI === cur.voiceURI ? "selected" : ""}>${i === 0 ? "★ " : ""}${esc(v.name)} (${v.lang})</option>`).join("")}</select><small class="muted">Les meilleures voix gratuites sont proposées en premier (★ = recommandée).</small></label>`;
+    h += `<label class="field"><span>Vitesse : <b id="vRate">${S.rate.toFixed(2).replace(".", ",")}</b></span><input type="range" id="sRate" min="0.5" max="1.5" step="0.05" value="${S.rate}"></label>
+      <label class="field"><span>Hauteur : <b id="vPitch">${S.pitch.toFixed(1).replace(".", ",")}</b></span><input type="range" id="sPitch" min="0.5" max="1.5" step="0.1" value="${S.pitch}"></label>
+      <label class="field"><span>Volume : <b id="vVol">${Math.round(S.volume * 100)} %</b></span><input type="range" id="sVol" min="0" max="1" step="0.05" value="${S.volume}"></label>
+      <button class="btn" id="sTest">🔊 Tester la voix</button>
+      <label class="chk"><input type="checkbox" id="sHlS" ${S.hlSentence ? "checked" : ""}><span>Surligner la phrase lue</span></label>
+      <label class="chk"><input type="checkbox" id="sHlW" ${S.hlWord ? "checked" : ""}><span>Surligner aussi le mot lu (selon la voix)</span></label>
+      <label class="field"><span>Un clic (ou un toucher) sur un mot lit…</span><select id="sClick"><option value="word" ${S.clickMode === "word" ? "selected" : ""}>le mot</option><option value="sentence" ${S.clickMode === "sentence" ? "selected" : ""}>la phrase</option><option value="off" ${S.clickMode === "off" ? "selected" : ""}>rien</option></select></label>`;
+  }
+  h += `<label class="field"><span>Taille du texte : <b id="vScale">${Math.round(S.scale * 100)} %</b></span><input type="range" id="sScale" min="0.85" max="1.5" step="0.05" value="${S.scale}"></label>
+    <label class="field"><span>Thème</span><select id="sTheme"><option value="auto" ${S.theme === "auto" ? "selected" : ""}>Automatique</option><option value="light" ${S.theme === "light" ? "selected" : ""}>Clair</option><option value="dark" ${S.theme === "dark" ? "selected" : ""}>Sombre</option></select></label>`;
+  document.getElementById("setBody").innerHTML = h;
+  const on = (id, ev, f) => { const x = document.getElementById(id); if (x) x.addEventListener(ev, f); };
+  on("sVoice", "change", e => { S.voiceURI = e.target.value; saveS(); });
+  on("sRate", "input", e => { S.rate = +e.target.value; document.getElementById("vRate").textContent = S.rate.toFixed(2).replace(".", ","); saveS(); });
+  on("sPitch", "input", e => { S.pitch = +e.target.value; document.getElementById("vPitch").textContent = S.pitch.toFixed(1).replace(".", ","); saveS(); });
+  on("sVol", "input", e => { S.volume = +e.target.value; document.getElementById("vVol").textContent = Math.round(S.volume * 100) + " %"; saveS(); });
+  on("sTest", "click", () => say("Bonjour ! Mohamed El Bachiri répond à la haine par l’amour. Voici la voix choisie."));
+  on("sHlS", "change", e => { S.hlSentence = e.target.checked; saveS(); });
+  on("sHlW", "change", e => { S.hlWord = e.target.checked; saveS(); });
+  on("sClick", "change", e => { S.clickMode = e.target.value; saveS(); });
+  on("sScale", "input", e => { S.scale = +e.target.value; document.getElementById("vScale").textContent = Math.round(S.scale * 100) + " %"; saveS(); });
+  on("sTheme", "change", e => { S.theme = e.target.value; saveS(); });
+}
+document.getElementById("bSettings").onclick = () => { buildSettings(); dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", ""); };
+document.getElementById("bClose").onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
+if (ttsOK) synth.addEventListener ? synth.addEventListener("voiceschanged", () => { if (dlg.open) buildSettings(); }) : null;
+setState("idle");
+</script>
+</body>
+</html>
