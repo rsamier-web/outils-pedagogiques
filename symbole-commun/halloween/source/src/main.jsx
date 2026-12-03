@@ -1,9 +1,33 @@
 import React, { useState, useEffect, useRef, useCallback, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
-import DATA from "./data.json";
+import HALLOWEEN from "./data-halloween.json";
+import NOEL from "./data-noel.json";
 import { genererCartes, symboleCommun, disposer } from "./deck.js";
 
 const CARTES = genererCartes(7);
+
+/* ---------- Thèmes : même jeu, deux jeux de 57 images ---------- */
+const THEMES = {
+  halloween: { nom: "Halloween", data: HALLOWEEN, logo: "logo-halloween.png" },
+  noel: { nom: "Noël", data: NOEL, logo: "logo-noel.png" },
+};
+const ORDRE_THEMES = ["halloween", "noel"];
+function themeValide(t) { return Object.prototype.hasOwnProperty.call(THEMES, t) ? t : null; }
+// Lien direct vers un thème : ?theme=noel (ou #noel)
+function themeDansAdresse() {
+  try {
+    const q = new URLSearchParams(location.search).get("theme");
+    return themeValide(q) || themeValide(location.hash.replace("#", "")) || null;
+  } catch { return null; }
+}
+function majAdresse(theme) {
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set("theme", theme);
+    u.hash = "";
+    history.replaceState(null, "", u.pathname + u.search);
+  } catch {}
+}
 const SONS = {
   ch: { titre: "Le son [ʃ] « ch »", court: "ch", classe: "son-ch" },
   j: { titre: "Le son [ʒ] « j / g »", court: "j", classe: "son-j" },
@@ -11,10 +35,13 @@ const SONS = {
 };
 
 /* ---------- Préférences (mémorisées sur l'appareil) ---------- */
-const PREFS_DEFAUT = { voix: true, couleurs: true, rotation: false };
+const PREFS_DEFAUT = { voix: true, couleurs: true, rotation: false, theme: "halloween" };
 function lirePrefs() {
-  try { return { ...PREFS_DEFAUT, ...JSON.parse(localStorage.getItem("sc-halloween-prefs") || "{}") }; }
-  catch { return { ...PREFS_DEFAUT }; }
+  let p;
+  try { p = { ...PREFS_DEFAUT, ...JSON.parse(localStorage.getItem("sc-halloween-prefs") || "{}") }; }
+  catch { p = { ...PREFS_DEFAUT }; }
+  p.theme = themeDansAdresse() || themeValide(p.theme) || "halloween";
+  return p;
 }
 function ecrirePrefs(p) {
   try { localStorage.setItem("sc-halloween-prefs", JSON.stringify(p)); } catch {}
@@ -105,18 +132,39 @@ function useInstallation() {
 }
 
 /* ---------- Écran d'accueil ---------- */
+/* ---------- Choix du thème (boutons radio façon Breeze) ---------- */
+function ChoixTheme({ theme, onChange }) {
+  return (
+    <div className="themes" role="radiogroup" aria-label="Thème du jeu">
+      {ORDRE_THEMES.map((t) => (
+        <button key={t} type="button" role="radio" aria-checked={theme === t}
+          className={"theme" + (theme === t ? " actif" : "")} onClick={() => onChange(t)}>
+          <img src={THEMES[t].logo} alt="" aria-hidden="true" draggable="false" />
+          <span>{THEMES[t].nom}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function Accueil({ prefs, setPrefs, onJouer, onImagier }) {
   const inst = useInstallation();
+  const th = THEMES[prefs.theme];
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   return (
     <main className="page accueil">
       <section className="panneau">
         <div className="titre-app">
-          <img className="logo" src="icon-192.png" alt="" aria-hidden="true" />
+          <img className="logo" src={th.logo} alt="" aria-hidden="true" />
           <div>
             <h1>Symbole commun</h1>
-            <p className="sous-titre">Halloween · les sons <span className="graph son-ch">ch</span> et <span className="graph son-j">j</span></p>
+            <p className="sous-titre">{th.nom} · les sons <span className="graph son-ch">ch</span> et <span className="graph son-j">j</span></p>
           </div>
+        </div>
+
+        <div className="groupe">
+          <h2>Thème</h2>
+          <ChoixTheme theme={prefs.theme} onChange={(t) => setPrefs({ ...prefs, theme: t })} />
         </div>
 
         <div className="groupe">
@@ -164,11 +212,12 @@ function Credits() {
 
 /* ---------- Imagier ---------- */
 function Imagier({ prefs, onRetour }) {
+  const DATA = THEMES[prefs.theme].data;
   return (
     <main className="page">
       <div className="barre-titre">
         <button className="btn" onClick={onRetour}>{Ico.retour}<span>Retour</span></button>
-        <h1>Imagier · 57 images</h1>
+        <h1>Imagier · {THEMES[prefs.theme].nom} · {DATA.length} images</h1>
       </div>
       {["ch", "j", ""].map((son) => (
         <section className="panneau imagier-groupe" key={son || "autres"}>
@@ -189,7 +238,7 @@ function Imagier({ prefs, onRetour }) {
 }
 
 /* ---------- Carte ronde ---------- */
-function Carte({ disposition, taille, selection, etat, commun, onChoisir, verrou }) {
+function Carte({ data: DATA, disposition, taille, selection, etat, commun, onChoisir, verrou }) {
   const R = taille / 2;
   return (
     <div className="carte" style={{ width: taille, height: taille }}>
@@ -253,6 +302,7 @@ function tirerPaire(precedente) {
 
 /* ---------- Partie ---------- */
 function Partie({ prefs, onFin }) {
+  const DATA = THEMES[prefs.theme].data;
   const zone = useRef(null);
   const { taille, sens } = useTailleCartes(zone);
   const nouvelleManche = (prec) => {
@@ -316,8 +366,8 @@ function Partie({ prefs, onFin }) {
 
       <div className="zone" ref={zone}>
         <div className={"cartes " + sens}>
-          <Carte disposition={manche.dispoA} taille={taille} selection={selA} etat={etat} commun={commun} onChoisir={setSelA} verrou={verrou} />
-          <Carte disposition={manche.dispoB} taille={taille} selection={selB} etat={etat} commun={commun} onChoisir={setSelB} verrou={verrou} />
+          <Carte data={DATA} disposition={manche.dispoA} taille={taille} selection={selA} etat={etat} commun={commun} onChoisir={setSelA} verrou={verrou} />
+          <Carte data={DATA} disposition={manche.dispoB} taille={taille} selection={selB} etat={etat} commun={commun} onChoisir={setSelB} verrou={verrou} />
         </div>
       </div>
 
@@ -354,6 +404,7 @@ function Partie({ prefs, onFin }) {
 
 /* ---------- Bilan ---------- */
 function Bilan({ res, prefs, onRejouer, onAccueil }) {
+  const DATA = THEMES[prefs.theme].data;
   const min = Math.floor(res.duree / 60000), sec = Math.round((res.duree % 60000) / 1000);
   const taux = res.essais ? Math.round((100 * res.points) / res.essais) : 0;
   const parSon = (son) => res.trouves.filter((id) => DATA[id].son === son);
@@ -401,6 +452,10 @@ function App() {
   const [res, setRes] = useState(null);
   const [cle, setCle] = useState(0);
   const setPrefs = (p) => { setPrefsState(p); ecrirePrefs(p); };
+  useEffect(() => {
+    document.title = "Symbole commun · " + THEMES[prefs.theme].nom;
+    majAdresse(prefs.theme);
+  }, [prefs.theme]);
 
   if (ecran === "imagier") return <Imagier prefs={prefs} onRetour={() => setEcran("accueil")} />;
   if (ecran === "partie")

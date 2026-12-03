@@ -8,7 +8,9 @@ const r = await build({ entryPoints: ["src/main.jsx"], bundle: true, minify: tru
 const js = r.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
 const html = fs.readFileSync("src/template.html", "utf8").replace("<!--SCRIPT-->", () => `<script>${js}</script>`);
 fs.writeFileSync("../index.html", html);
-const imgs = fs.readdirSync("../img").sort().map((f) => `'./img/${f}'`);
+// Toutes les images, sous-dossiers compris (img/ = Halloween, img/noel/ = Noël)
+const imgs = fs.readdirSync("../img", { recursive: true }).map((f) => f.split("\\").join("/"))
+  .filter((f) => f.endsWith(".webp")).sort().map((f) => `'./img/${f}'`);
 const sw = fs.readFileSync("src/sw-template.js", "utf8").replace("/*IMAGES*/", imgs.join(",\n  "))
   .replace("/*VERSION*/", "sc-halloween-" + Date.now().toString(36));
 fs.writeFileSync("../sw.js", sw);

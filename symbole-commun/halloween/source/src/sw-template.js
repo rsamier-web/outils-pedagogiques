@@ -1,9 +1,10 @@
-// Service worker de « Symbole commun · Halloween » : l'application fonctionne hors ligne
+// Service worker de « Symbole commun · Halloween et Noël » : l'application fonctionne hors ligne
 // après la première visite. Fichier généré par source/build.mjs (ne pas modifier à la main).
 const VERSION = '/*VERSION*/';
 const FICHIERS = [
   './', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png',
+  './logo-halloween.png', './logo-noel.png',
   /*IMAGES*/
 ];
 
