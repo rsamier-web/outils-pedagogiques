@@ -771,6 +771,42 @@ function loadData() {
 }
 function saveData(d) { try { localStorage.setItem(LS_KEY, JSON.stringify(d)); } catch (e) {} }
 
+/* Sauvegarde dans un fichier (même principe que l'application Expressions imagées) :
+   pour changer d'appareil, ou garder une copie de la progression. */
+const APP_ID = "faits-numeriques";
+function exportData(d) {
+  const out = { app: APP_ID, version: 1, exported: new Date().toISOString(),
+    items: d.items, session: d.session, lastDay: d.lastDay, days: d.days, best: d.best,
+    level: d.level, mode: d.mode, settings: d.settings };
+  const blob = new Blob([JSON.stringify(out, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `faits-numeriques-progression-${todayKey()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+/* Lit un fichier exporté ; renvoie des données propres ou lève une erreur. */
+function parseImport(text, current) {
+  const d = JSON.parse(text);
+  if (!d || d.app !== APP_ID || !d.items || typeof d.items !== "object") throw new Error("format");
+  const items = {};
+  for (const [k, r] of Object.entries(d.items)) {
+    if (!ITEMS[k] || !r || typeof r.box !== "number") continue;
+    items[k] = { box: Math.max(0, Math.min(5, r.box)), due: Number(r.due) || 0, ok: Number(r.ok) || 0, err: Number(r.err) || 0,
+      ...(r.rt ? { rt: Number(r.rt) } : {}), ...(r.last !== undefined ? { last: Number(r.last) } : {}) };
+  }
+  const days = Array.isArray(d.days) ? [...new Set(d.days.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)))].sort() : [];
+  return {
+    ...newData(),
+    items, days,
+    session: Number(d.session) || 0, lastDay: typeof d.lastDay === "string" ? d.lastDay : null,
+    best: Number(d.best) || 0,
+    level: LEVELS.some(l => l.id === d.level) ? d.level : 1,
+    mode: MODES.some(m => m.id === d.mode) ? d.mode : "both",
+    settings: { ...current.settings, ...(d.settings && typeof d.settings === "object" ? d.settings : {}) },
+  };
+}
+
 const pad = n => String(n).padStart(2, "0");
 const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
@@ -1505,7 +1541,7 @@ function Toolbar({ onNav, onGuide, view, canInstall, onInstall }) {
   return html`<header class="toolbar">
     <h1><span class="logo">+</span>Faits numériques</h1>
     ${canInstall && view !== "session" && html`<button class="btn" onClick=${onInstall} title="Installer l’application">${Icon.install}<span class="lbl-txt">Installer</span></button>`}
-    ${view !== "home" && view !== "session" && html`<button class="btn flat" onClick=${() => onNav("home")}>${Icon.back}<span class="lbl-txt">Accueil</span></button>`}
+    ${view !== "home" && view !== "session" && html`<button class="btn flat" onClick=${() => onNav("home")} title="Accueil" aria-label="Accueil">${Icon.back}<span class="lbl-txt">Accueil</span></button>`}
     ${view !== "session" && html`<button class="btn flat" onClick=${() => onNav("progress")} title="Ma progression">${Icon.chart}<span class="lbl-txt">Progression</span></button>`}
     ${view !== "session" && html`<button class="btn flat" onClick=${() => onNav("settings")} title="Réglages">${Icon.gear}<span class="lbl-txt">Réglages</span></button>`}
     <button class="btn flat" onClick=${onGuide} title="Aide">${Icon.help}<span class="lbl-txt">Aide</span></button>
@@ -1704,9 +1740,30 @@ function VoicePicker({ value, onChange }) {
   </div>`;
 }
 
-function Settings({ data, update, onReset }) {
+function Settings({ data, update, onReset, onImport }) {
   const s = data.settings;
   const [confirm, setConfirm] = useState(false);
+  const [msg, setMsg] = useState("");
+  const fileRef = useRef(null);
+  const doExport = () => { exportData(data); setMsg("Le fichier a été enregistré dans tes téléchargements."); };
+  const doImport = e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const nd = parseImport(rd.result, data);
+        const vals = Object.values(nd.items);
+        const n = vals.filter(r => r.box >= 1).length, mem = vals.filter(r => r.box >= 5).length;
+        if (window.confirm(`Ce fichier contient ${n} fait${n > 1 ? "s" : ""} travaillé${n > 1 ? "s" : ""}, dont ${mem} récupéré${mem > 1 ? "s" : ""} en mémoire, et ${nd.days.length} jour${nd.days.length > 1 ? "s" : ""} d’entraînement. Il va remplacer la progression de cet appareil. Continuer ?`)) {
+          onImport(nd);
+          setMsg(`Fichier importé : ${n} fait${n > 1 ? "s" : ""} travaillé${n > 1 ? "s" : ""}, ${nd.days.length} jour${nd.days.length > 1 ? "s" : ""} d’entraînement.`);
+        }
+      } catch (err) { setMsg("Ce fichier ne peut pas être lu. Choisis un fichier exporté depuis cette application."); }
+      e.target.value = "";
+    };
+    rd.readAsText(f);
+  };
   const setS = (k, val) => update(d => { d.settings[k] = val; });
   return html`<main><div class="card">
     <h2 style=${{ margin: "0 0 4px", fontSize: "1.15rem" }}>Réglages</h2>
@@ -1753,13 +1810,19 @@ function Settings({ data, update, onReset }) {
       <div class="row"><div><div class="lbl">Toucher une égalité la lit</div></div>
         <${Toggle} on=${s.tapRead} onClick=${() => setS("tapRead", !s.tapRead)} label="Toucher pour lire" /></div>`}
 
-    <div class="section-title">Données</div>
-    <div class="row"><div><div class="lbl">Tout remettre à zéro</div><div class="sub">Efface la progression et la série.</div></div>
+    <div class="section-title">Ma progression</div>
+    <p class="muted" style=${{ fontSize: ".88rem", margin: "4px 0 10px" }}>La progression est enregistrée sur cet appareil. Pour la retrouver sur un autre appareil, exporte le fichier de progression, puis importe-le sur l’autre appareil. Le fichier contient les faits travaillés, la série et les réglages.</p>
+    <div class="row"><div><div class="lbl">Exporter ma progression</div><div class="sub">Enregistre un fichier de sauvegarde (.json) dans les téléchargements.</div></div>
+      <button class="btn" onClick=${doExport}>Exporter</button></div>
+    <div class="row"><div><div class="lbl">Importer un fichier</div><div class="sub">Remplace la progression de cet appareil par celle du fichier.</div></div>
+      <button class="btn" onClick=${() => fileRef.current && fileRef.current.click()}>Importer</button>
+      <input ref=${fileRef} type="file" accept="application/json,.json" hidden onChange=${doImport} /></div>
+    <div class="row"><div><div class="lbl">Tout remettre à zéro</div><div class="sub">Efface la progression et la série. Pense à exporter ta progression avant.</div></div>
       ${confirm
         ? html`<div style=${{ display: "flex", gap: "8px" }}><button class="btn" onClick=${() => setConfirm(false)}>Annuler</button>
-            <button class="btn primary" onClick=${() => { onReset(); setConfirm(false); }}>Confirmer</button></div>`
+            <button class="btn primary" onClick=${() => { onReset(); setConfirm(false); setMsg("La progression a été effacée."); }}>Confirmer</button></div>`
         : html`<button class="btn" onClick=${() => setConfirm(true)}>Remettre à zéro</button>`}</div>
-    <p class="muted" style=${{ fontSize: ".82rem", marginTop: "12px" }}>Ta progression reste sur cet appareil : utilise toujours le même pour t’entraîner.</p>
+    ${msg && html`<p class="note" role="status">${msg}</p>`}
   </div></main>`;
 }
 
@@ -1802,6 +1865,11 @@ function Guide({ onClose }) {
           <li><b>Deux indicateurs</b> : « juste avec une stratégie » (réponse juste mais lente ou guidée) et « récupéré en mémoire » (juste et rapide, moins de 3,5 s jusqu’à 10). Le temps est mesuré sans être affiché à l’enfant. Une stratégie rapide et fiable est déjà un bon résultat.</li>
         </ul>
         <p class="refs">Repères : Siegler ; Baroody ; Fuchs et coll. ; Rousselle et Noël ; Dehaene (triple code) ; McNeil, Knuth (signe égal) ; Campbell ; De Visscher et Noël ; Burns (répétition incrémentale) ; Fyfe et McNeil (concreteness fading) ; Sweller, Renkl (exemples travaillés) ; Mayer (apprentissage multimédia).</p>
+        <h3>Sauvegarder sa progression</h3>
+        <ul>
+          <li>La progression reste sur l’appareil. Dans Réglages › Ma progression, « Exporter » enregistre un fichier de sauvegarde.</li>
+          <li>Sur un autre appareil (ou après avoir effacé le navigateur), « Importer » ce fichier redonne les faits travaillés, la série et les réglages.</li>
+        </ul>
         <h3>Installer l’application</h3>
         <ul>
           <li><b>Ordinateur (Chrome, Edge)</b> : bouton « Installer » en haut de l’application, ou icône d’installation à droite de la barre d’adresse.</li>
@@ -1870,7 +1938,7 @@ function App() {
     ${view === "session" && html`<${Session} key=${sessKey} profile=${sess.current} level=${data.level} mode=${data.mode} onEnd=${end} />`}
     ${view === "end" && summary && html`<${End} summary=${summary} data=${data} onHome=${() => setView("home")} onAgain=${start} />`}
     ${view === "progress" && html`<${Progress} data=${data} />`}
-    ${view === "settings" && html`<${Settings} data=${data} update=${update} onReset=${() => { setData(newData()); }} />`}
+    ${view === "settings" && html`<${Settings} data=${data} update=${update} onReset=${() => { setData(newData()); }} onImport=${nd => setData(nd)} />`}
     ${guide && html`<${Guide} onClose=${() => setGuide(false)} />`}
   </div>`;
 }

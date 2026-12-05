@@ -14,7 +14,8 @@ Présentations variées : égalités (dans les deux sens, soustraction), jetons 
 nombre → jetons, oral → nombre. Synthèse vocale réglable (voix, vitesse, hauteur, volume).
 
 Série : objectif 5 jours par semaine, 2 jours de repos possibles par semaine sans perdre la série.
-La progression est enregistrée sur l’appareil.
+La progression est enregistrée sur l’appareil. Réglages › Ma progression : « Exporter » enregistre un
+fichier de sauvegarde (.json) ; « Importer » le recharge sur un autre appareil (faits, série et réglages).
 
 Installation dans Chrome ou Edge :
 - Ordinateur : bouton « Installer » dans la barre d’outils de l’application, ou icône « Installer » à droite de la barre d’adresse.
