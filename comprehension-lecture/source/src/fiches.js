@@ -91,7 +91,7 @@ export const FICHES = [
       no: { 0: ["C", "Au ¶5, elle « changea d’idée »."], 2: ["I", "Elle vient de marquer : pourquoi se moquerait-il d’elle ?"] }, p: [5, 6] },
     { t: "intrus", q: "Une seule de ces phrases dit le contraire du texte. Laquelle ?", o: ["Sacha avait le cœur qui battait fort.", "Sacha tira à gauche, comme prévu.", "Le public retenait son souffle."], ok: 1,
       fb: "Bien vu : au ¶5, elle tire au milieu.", no: { 0: ["I", "Le texte ne le dit pas, mais ça ne le contredit pas."], 2: ["I", "Le texte ne le dit pas, mais ça ne le contredit pas."] }, p: [5] },
-    { t: "ecrire", consigne: "Avec les mots penalty, conseil et but, complète la phrase.", mots: ["penalty", "conseil", "but"], amorce: "À la fin du match, Sacha…", modele: "À la fin du match, Sacha marque le penalty de la victoire sans suivre le conseil de son entraîneur." },
+    { t: "ecrire", consigne: "Avec les mots penalty, conseil et but, complète la phrase.", mots: ["penalty", "conseil", "but"], amorce: "À la fin du match, Sacha…", modele: "À la fin du match, Sacha tire le penalty et marque le but de la victoire, sans suivre le conseil de son entraîneur." },
     { t: "parler", txt: "Raconte le texte à quelqu’un sans le regarder." },
   ] },
 },
