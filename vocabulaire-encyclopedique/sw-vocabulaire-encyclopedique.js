@@ -1,6 +1,6 @@
 // Service worker du Vocabulaire encyclopédique : fonctionne hors ligne après la première visite.
 // Changez VERSION à chaque mise à jour de index.html pour forcer le rafraîchissement.
-const VERSION = 'vocabulaire-encyclopedique-v1';
+const VERSION = 'vocabulaire-encyclopedique-v2';
 const CORE = ['./', './index.html', './manifest-vocabulaire-encyclopedique.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

@@ -45,10 +45,14 @@ function T({ text, say }) {
     <span key={i} data-sent="" data-say={say && i === 0 ? say + " " + s : undefined}>{s}</span>
   ));
 }
-/* Matière et classe où le mot est étudié */
-function Reg({ it, k = true }) {
+/* Matière du mot, avec son niveau sur la fiche de découverte */
+function Reg({ it, lvl = false }) {
   if (!it) return null;
-  return <span className="badge" title={k ? `${it.t}, mot étudié en ${it.k}` : it.t}>{it.t}{k ? " · " + it.k : ""}</span>;
+  return <span className="badge">{it.t}{lvl ? " · Niveau " + it.n : ""}</span>;
+}
+/* Compteur en haut de la carte, avec la matière à droite */
+function Count({ children, it }) {
+  return <div className="count-row"><span className="count">{children}</span>{it && <Reg it={it} />}</div>;
 }
 const I = {
   back: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>,
@@ -163,7 +167,7 @@ function Home({ store, setS, go }) {
 function ExprInfo({ it, head = true }) {
   return (
     <>
-      {head && <h2 className="expr"><T text={it.e} /> <Reg it={it} /></h2>}
+      {head && <h2 className="expr"><T text={it.e} /> <Reg it={it} lvl /></h2>}
       <p className="label"><T text="Définition :" /></p>
       <p className="def"><T text={it.d} /></p>
       <p className="label"><T text={it.x.length > 1 ? "Exemples :" : "Exemple :"} /></p>
@@ -218,16 +222,16 @@ function Quiz({ questions, onAnswer, onEnd, autoRead, mainRef, endButtons }) {
   const next = () => { tts.stop(); setChosen(null); setI(i + 1); if (i + 1 >= questions.length && onEnd) onEnd(); };
   return (
     <section className="card">
-      <div className="count">Question {i + 1} sur {questions.length}</div>
+      <Count it={it}>Question {i + 1} sur {questions.length}</Count>
       <Bar value={i} max={questions.length} />
       {q.dir === "ed" ? (
         <>
           <p className="prompt"><T text="Que veut dire ce mot ?" /></p>
-          <h2 className="expr"><T text={it.e} /> <Reg it={it} k={false} /></h2>
+          <h2 className="expr"><T text={it.e} /></h2>
         </>
       ) : (
         <>
-          <p className="prompt"><T text="Quel mot veut dire :" /> <Reg it={it} k={false} /></p>
+          <p className="prompt"><T text="Quel mot veut dire :" /></p>
           <p className="def big"><T text={it.d} /></p>
           <p className="label"><T text="Exemple :" /></p>
           <p className="ex"><T text={it.c} /></p>
@@ -389,17 +393,17 @@ function Cards({ store, setStore, go, mainRef }) {
   );
   return (
     <section className="card">
-      <div className="count">Carte {pos + 1} sur {queue.length}{ahead ? " · en avance" : ""}</div>
+      <Count it={it}>Carte {pos + 1} sur {queue.length}{ahead ? " · en avance" : ""}</Count>
       <Bar value={pos} max={queue.length} />
       {cur.dir === "ed" ? (
         <>
           <p className="prompt"><T text="Que veut dire ce mot ?" /></p>
-          <h2 className="expr"><T text={it.e} /> <Reg it={it} k={false} /></h2>
+          <h2 className="expr"><T text={it.e} /></h2>
           {flip && <div className="back"><ExprInfo it={it} head={false} /></div>}
         </>
       ) : (
         <>
-          <p className="prompt"><T text="Quel est le mot ?" /> <Reg it={it} k={false} /></p>
+          <p className="prompt"><T text="Quel est le mot ?" /></p>
           <p className="def big"><T text={it.d} /></p>
           <p className="label"><T text="Exemple :" /></p>
           <p className="ex"><T text={flip ? it.x[0] : it.c} /></p>

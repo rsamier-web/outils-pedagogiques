@@ -11,7 +11,7 @@ physique-chimie 25, technologie 10.
 Même fonctionnement que l'application *Expressions imagées*.
 
 ## Trois activités, par niveau
-1. **Découvrir** : quelques mots tirés au hasard (4 par défaut), avec la matière, la classe,
+1. **Découvrir** : quelques mots tirés au hasard (4 par défaut), avec la matière, le niveau,
    la définition et un exemple, puis un petit quiz sur ces mots (d'abord mot → définition, puis définition → mot).
 2. **Quiz** : questions à 4 choix. Mot → définition (un des choix est le « piège » : une définition
    plausible mais fausse, souvent celle d'un mot voisin) ou définition → mot (avec l'exemple à trous).
