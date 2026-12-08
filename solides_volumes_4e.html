@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solides et volumes — 4e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Outil « Solides et volumes » (4e) — style KDE Plasma / Breeze
+   Charge cognitive : une notion par écran, texte et figure côte à côte,
+   code couleur constant : base = bleu, hauteur = orange, rayon = violet. */
+:root{color-scheme:light dark;--fs:16px;
+--win:light-dark(#eff0f1,#202326);--view:light-dark(#ffffff,#141618);--alt:light-dark(#f6f7f7,#1b1e20);
+--ink:light-dark(#232629,#fcfcfc);--mute:light-dark(#596169,#a6aeb6);--line:light-dark(#cfd3d7,#3b4045);
+--btn:light-dark(#fcfcfc,#2a2e32);--hi:#3daee9;--hit:light-dark(#d6ecf9,#1c3a4c);--link:light-dark(#17689c,#72c6f0);
+--ok:light-dark(#1b7a43,#4fd08a);--okb:light-dark(#e2f4e9,#13301f);--ko:light-dark(#b8322a,#ff808b);--kob:light-dark(#fbe7e8,#3a1a1e);
+--wa:light-dark(#9a4d00,#f9a24d);--wab:light-dark(#fff0df,#3a2810);
+--base:#3daee9;--baseF:rgba(61,174,233,.42);--baseB:rgba(61,174,233,.22);
+--lat:light-dark(#eceff2,#2c3136);--hgt:light-dark(#d35400,#f67400);--ray:light-dark(#8e44ad,#c08be0);--gen:light-dark(#1b7a43,#4fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--win);color:var(--ink);font:var(--fs)/1.6 "Noto Sans",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link)}
+h1{font-size:clamp(24px,3.2vw,30px);line-height:1.15;margin:0 0 6px;font-weight:600}
+h2{font-size:1.15em;margin:0 0 10px;font-weight:600}
+h3{font-size:1em;margin:14px 0 6px;font-weight:600}
+p{margin:8px 0}
+.lede{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.bar{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:8px max(14px,2vw);background:var(--win);border-bottom:1px solid var(--line)}
+.bar .ttl b{font-weight:600;font-size:17px}.bar .ttl span{color:var(--mute);font-size:14px;margin-left:6px}
+.bar .tts{display:flex;gap:6px}
+.bar .gp{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.meter{width:110px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--hi);transition:width .3s}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:57px;max-height:calc(100vh - 57px);overflow:auto;padding:10px 10px 30px;border-right:1px solid var(--line);min-height:calc(100vh - 57px)}
+.side .sh{font-size:13px;color:var(--mute);margin:14px 10px 4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.side a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 10px;border-radius:4px;color:var(--ink);text-decoration:none;font-size:15px;min-height:38px}
+.side a:hover{background:color-mix(in srgb,var(--hi) 12%,transparent)}
+.side a.on{background:var(--hit);box-shadow:inset 0 0 0 1px var(--hi)}
+.side .cnt{font-size:12px;color:var(--mute);white-space:nowrap}
+.side .cnt.full{color:var(--ok);font-weight:600}
+main{padding:22px max(16px,3vw) 70px;max-width:1040px;outline:none}
+.frame{background:var(--view);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:0 0 16px}
+.key{border-left:4px solid var(--hi)}
+.warn{border-left:4px solid var(--wa);background:var(--wab)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button,.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:5px;padding:7px 13px;min-height:38px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.3}
+button:hover:not(:disabled),.btn:hover{border-color:var(--hi)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+button.pri{border-color:var(--hi);background:var(--hit)}
+button.on{background:var(--hit);border-color:var(--hi)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--view);border:1px solid var(--line);border-radius:4px;padding:5px 8px;min-height:38px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--hi);min-height:28px;width:160px}
+input[type=checkbox]{min-height:auto;accent-color:var(--hi);width:18px;height:18px}
+.mute{color:var(--mute)}.nw{white-space:nowrap}small,.small{font-size:13px}
+.m{font-size:1.12em;white-space:nowrap}
+.cb{color:var(--link);font-weight:700}.chh{color:var(--hgt);font-weight:700}.cr{color:var(--ray);font-weight:700}.cgg{color:var(--gen);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25}
+.fr>span{padding:0 .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.5px solid currentColor}.fr>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 24px;align-items:center}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--alt);text-align:center}
+.card>b{display:block;margin-top:2px}.card p{font-size:14px;color:var(--mute);margin:2px 0 6px}
+svg.fig{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+svg.mini{width:100%;max-width:190px;height:auto;display:block;margin:0 auto}
+svg .fl{fill:var(--lat);stroke:var(--lat);stroke-width:.5}
+svg .fbs{fill:var(--baseF);stroke:none}svg .fbs.back{fill:var(--baseB)}
+svg .ev{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;fill:none}
+svg .eh{stroke:var(--mute);stroke-width:1.2;stroke-dasharray:5 4;fill:none}
+svg .sg{stroke-width:2.4;stroke-linecap:round;fill:none;stroke:var(--ink)}
+svg .sg.ch{stroke:var(--hgt)}svg .sg.cr{stroke:var(--ray)}svg .sg.cg{stroke:var(--gen)}svg .sg.dash{stroke-dasharray:6 4}
+svg text{font-family:"Noto Sans",system-ui,sans-serif}
+svg .lb{font-size:13px;fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--view);stroke-width:3px}
+svg .lb.ch{fill:var(--hgt)}svg .lb.cr{fill:var(--ray)}svg .lb.cg{fill:var(--gen)}svg .lb.cb{fill:var(--link)}
+svg .pt{fill:var(--ink)}svg .ra{fill:none;stroke:var(--ink);stroke-width:1}
+svg .n-b{fill:var(--baseF);stroke:var(--ink);stroke-width:1.3}svg .n-l{fill:var(--lat);stroke:var(--ink);stroke-width:1.3}
+svg .cu-b{fill:light-dark(#aedbf3,#1f5370);stroke:var(--ink)}svg .cu-l{fill:light-dark(#eceff2,#2c3136);stroke:var(--ink)}
+svg .s2{fill:var(--baseF);stroke:var(--ink);stroke-width:1.5}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tabs button .dt{font-size:12px;color:var(--mute)}.tabs button .dt.full{color:var(--ok)}
+.exg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px 22px;align-items:start}
+.stmt{font-size:1.06em;margin:0 0 10px}
+.fld{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0}
+.fld>.lab{min-width:0}.fld input{width:130px}
+.mk{font-weight:700;min-width:1.2em}.mk.ok{color:var(--ok)}.mk.ko{color:var(--ko)}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.opt.sel{background:var(--hit);border-color:var(--hi)}
+.opt.good{background:var(--okb);border-color:var(--ok)}.opt.bad{background:var(--kob);border-color:var(--ko)}
+.fb{margin-top:12px;padding:10px 14px;border-radius:5px;display:none}
+.fb.ok{display:block;background:var(--okb);border:1px solid var(--ok)}.fb.ko{display:block;background:var(--kob);border:1px solid var(--ko)}
+.cor{margin-top:12px;padding:12px 16px;border-radius:5px;background:var(--alt);border:1px solid var(--line)}
+.cor ol{margin:6px 0;padding-left:22px}.cor li{margin:6px 0}
+.steps{counter-reset:st;list-style:none;padding:0;margin:0}
+.steps>li{position:relative;padding:10px 12px 10px 46px;border:1px solid var(--line);border-radius:6px;margin:8px 0;background:var(--alt);animation:in .3s ease-out}
+.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--hi);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.steps>li b.t{display:block}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+table.t th{background:var(--alt);font-weight:600}
+table.cv{border-collapse:collapse;margin:8px 0;font-size:15px}
+table.cv th,table.cv td{border:1px solid var(--line);min-width:30px;height:32px;text-align:center;padding:0 2px}
+table.cv th{background:var(--alt);font-weight:600}table.cv td.g{border-right:2px solid var(--ink)}
+table.cv td.cm{background:var(--hit)}table.cv td.dg{font-weight:700;font-size:17px}table.cv td.z{color:var(--wa);font-weight:700;font-size:17px}
+table.cv td .vg{color:var(--ko);font-weight:900}
+.cvwrap{overflow-x:auto}
+.ctl{display:grid;grid-template-columns:auto minmax(110px,190px) 1fr;gap:6px 10px;align-items:center;margin:8px 0}
+.ctl output{font-weight:600;min-width:4em}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.flash{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:1.2em;padding:24px}
+.flash .back{color:var(--link);font-weight:600;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--view);padding:10px 16px;border-radius:6px;z-index:20;max-width:90vw;font-size:15px;display:none}
+.tts-w{border-radius:3px}
+body.clk .tts-w{cursor:pointer}
+.tts-s{background:color-mix(in srgb,var(--hi) 16%,transparent)}
+.tts-c{background:color-mix(in srgb,#fdbc4b 70%,transparent);color:#232629}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--view);color:var(--ink);padding:0;max-width:min(560px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.dlg{padding:18px 20px}.dlg fieldset{border:1px solid var(--line);border-radius:6px;margin:10px 0;padding:8px 14px 12px}
+.dlg legend{font-weight:600;padding:0 6px}.dlg label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.dlg .ctl label{margin:0}
+#at3d{touch-action:none;cursor:grab;border:1px solid var(--line);border-radius:6px;background:var(--view);max-width:100%}
+#at3d:active{cursor:grabbing}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:6px 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;background:var(--alt);border:1px solid var(--line);font-size:13px}
+.navp{display:flex;justify-content:space-between;gap:8px;margin-top:20px}
+details.sum{margin:8px 0}details.sum summary{cursor:pointer;color:var(--link);font-weight:600}
+@media (max-width:860px){.app{grid-template-columns:1fr}.side{position:static;max-height:none;min-height:0;border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:4px;padding:6px}.side .sh{display:none}.side a{white-space:nowrap;flex:none}.two,.exg{grid-template-columns:1fr}.bar .gp .meter{display:none}}
+@media print{.bar,.side,.row button{display:none}.app{display:block}}
+</style>
+</head>
+<body class="clk">
+<header class="bar">
+  <div class="ttl"><b>Solides et volumes</b><span>Mathématiques · 4e</span></div>
+  <div class="tts noread">
+    <button data-a="ttsRead" title="Lire la page à voix haute">🔊 Lire la page</button>
+    <button data-a="ttsPause" id="bPause" disabled>⏸ Pause</button>
+    <button data-a="ttsStop" id="bStop" disabled>⏹ Arrêter</button>
+  </div>
+  <div class="gp"><span id="score" title="Exercices réussis du premier coup">0 / 54</span><div class="meter"><i id="meterI" style="width:0"></i></div><button data-a="settings">⚙ Réglages</button></div>
+</header>
+<div class="app"><nav class="side noread" id="side" aria-label="Sommaire"></nav><main id="main" tabindex="-1"></main></div>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dlg"><form method="dialog" class="dlg">
+  <h2>Réglages</h2>
+  <fieldset><legend>Synthèse vocale</legend>
+    <div id="noVoice" class="frame warn" hidden style="margin:6px 0">Aucune voix française n'est disponible dans ce navigateur. Essaie Microsoft Edge (voix « Natural », gratuites) ou Google Chrome (voix « Google français »), ou installe une voix française dans les réglages de ton appareil.</div>
+    <label>Voix <select id="sVoice"></select></label>
+    <div class="row" style="margin-top:0"><button type="button" data-a="testVoice">▶ Tester la voix</button></div>
+    <div class="ctl"><span>Vitesse</span><input type="range" id="sRate" min="0.5" max="1.5" step="0.05"><output id="oRate"></output>
+    <span>Hauteur</span><input type="range" id="sPitch" min="0.5" max="1.5" step="0.05"><output id="oPitch"></output>
+    <span>Volume</span><input type="range" id="sVol" min="0" max="1" step="0.05"><output id="oVol"></output></div>
+    <label><input type="checkbox" id="sHlS"> Surligner la phrase lue</label>
+    <label><input type="checkbox" id="sHlW"> Surligner le mot lu</label>
+    <label>Clic ou toucher sur un mot : <select id="sClick"><option value="mot">lit le mot</option><option value="phrase">lit la phrase</option><option value="off">ne lit rien</option></select></label>
+    <label><input type="checkbox" id="sAuto"> Passer seul à la page suivante</label>
+    <p class="small mute">Les voix sont classées de la plus naturelle à la plus simple. Les meilleures voix gratuites sont souvent nommées « Natural » ou « Online » (Edge) et « Google » (Chrome).</p>
+  </fieldset>
+  <fieldset><legend>Affichage</legend>
+    <div class="ctl"><span>Taille du texte</span><input type="range" id="sSize" min="14" max="22" step="1"><output id="oSize"></output></div>
+    <label>Thème <select id="sTheme"><option value="auto">comme le système</option><option value="light">clair (Breeze)</option><option value="dark">sombre (Breeze Dark)</option></select></label>
+  </fieldset>
+  <fieldset><legend>Progression</legend><button type="button" data-a="resetScore">Remettre les scores à zéro</button></fieldset>
+  <div class="row"><button value="ok" class="pri">Fermer</button></div>
+</form></dialog>
+
+<script>
+"use strict";
+/* ============ Outils généraux ============ */
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function fr(x,d=2){const v=+(+x).toFixed(d);return v.toLocaleString('fr-FR',{maximumFractionDigits:d}).replace(/[  ]/g,' ')}
+const U=(x,u='cm',d=2)=>`<span class="nw">${fr(x,d)} ${u}</span>`;
+const store={get(k,d){try{const v=localStorage.getItem('sv4e_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sv4e_'+k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',4200)}
+const FRAC=(a,b)=>`<span class="fr"><span>${a}</span><span class="sr">divisé par</span><span>${b}</span></span>`;
+
+/* ============ Géométrie 3D ============ */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function newell(P){const n=[0,0,0];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];n[0]+=(a[1]-b[1])*(a[2]+b[2]);n[1]+=(a[2]-b[2])*(a[0]+b[0]);n[2]+=(a[0]-b[0])*(a[1]+b[1])}return n}
+function rot(p,yaw,pitch){const c=Math.cos(yaw),s=Math.sin(yaw),x1=c*p[0]+s*p[2],z1=-s*p[0]+c*p[2],cp=Math.cos(pitch),sp=Math.sin(pitch);return [x1,cp*p[1]-sp*z1,sp*p[1]+cp*z1]}
+function regPoly(n,r,a0){a0=(a0===undefined)?(-Math.PI/2-Math.PI/n):a0;return Array.from({length:n},(_,i)=>{const a=a0+2*Math.PI*i/n;return [r*Math.cos(a),r*Math.sin(a)]})}
+const rect=(L,l)=>[[0,0],[L,0],[L,l],[0,l]];
+function mkPrism(poly,h,axis,curved){const n=poly.length,V=[],F=[];
+  for(const [u,v] of poly)V.push(axis==='z'?[u,v,0]:[u,0,v]);
+  for(const [u,v] of poly)V.push(axis==='z'?[u,v,h]:[u,h,v]);
+  const idx=[...Array(n).keys()];F.push({i:idx,t:'base'},{i:idx.map(k=>k+n),t:'base'});
+  for(let k=0;k<n;k++){const k2=(k+1)%n;F.push({i:[k,k2,k2+n,k+n],t:'lat',c:!!curved})}
+  return {V,F}}
+function mkPyr(poly,h,apex,curved){apex=apex||[0,0];const n=poly.length,V=poly.map(([u,v])=>[u,0,v]);V.push([apex[0],h,apex[1]]);
+  const F=[{i:[...Array(n).keys()],t:'base'}];for(let k=0;k<n;k++)F.push({i:[k,(k+1)%n,n],t:'lat',c:!!curved});return {V,F}}
+
+function render3D(S,o){
+  o=Object.assign({yaw:-.55,pitch:-.42,k:0,al:Math.PI/6,W:300,H:230,pad:26,hidden:true,base:true,fit:'box',segs:[],pts:[],ra:[],cls:'fig',alt:'Figure'},o||{});
+  const V=S.V;const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+  V.forEach(p=>{for(let j=0;j<3;j++){mn[j]=Math.min(mn[j],p[j]);mx[j]=Math.max(mx[j],p[j])}});
+  const C=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],ca=Math.cos(o.al),sa=Math.sin(o.al);
+  const pr=p=>{const q=rot(sub(p,C),o.yaw,o.pitch);return [q[0]+o.k*q[2]*ca,q[1]+o.k*q[2]*sa]};
+  const view=[o.k*ca,o.k*sa,-1];
+  const G=V.reduce((a,p)=>[a[0]+p[0]/V.length,a[1]+p[1]/V.length,a[2]+p[2]/V.length],[0,0,0]);
+  const front=S.F.map(f=>{const P=f.i.map(i=>V[i]);let n=newell(P);const fc=P.reduce((a,p)=>[a[0]+p[0]/P.length,a[1]+p[1]/P.length,a[2]+p[2]/P.length],[0,0,0]);if(dot(n,sub(fc,G))<0)n=n.map(x=>-x);return dot(rot(n,o.yaw,o.pitch),view)>1e-7});
+  const Q=V.map(pr);let s,ox=0,oy=0;
+  if(o.fit==='sphere'){const Rm=Math.max(...V.map(p=>Math.hypot(...sub(p,C))));s=(Math.min(o.W,o.H)/2-o.pad)/(Rm*(1+o.k))}
+  else{const all=[...Q];o.segs.forEach(g=>{all.push(pr(g.a),pr(g.b))});o.pts.forEach(g=>all.push(pr(g.p)));
+    const xs=all.map(q=>q[0]),ys=all.map(q=>q[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    s=Math.min((o.W-2*o.pad-44)/Math.max(x1-x0,1e-6),(o.H-2*o.pad)/Math.max(y1-y0,1e-6));ox=(x0+x1)/2;oy=(y0+y1)/2}
+  const X=q=>[o.W/2+s*(q[0]-ox),o.H/2-s*(q[1]-oy)],sc=p=>X(pr(p)),Z=Q.map(X),f1=v=>v.toFixed(1);
+  const poly=f=>f.i.map(i=>Z[i].map(f1).join(',')).join(' ');
+  let out='';
+  S.F.forEach((f,j)=>{if(!front[j]&&f.t==='base'&&o.base)out+=`<polygon points="${poly(f)}" class="fbs back"/>`});
+  S.F.forEach((f,j)=>{if(front[j])out+=`<polygon points="${poly(f)}" class="${f.t==='base'&&o.base?'fbs':'fl'}"/>`});
+  const E=new Map();S.F.forEach((f,j)=>f.i.forEach((a,m)=>{const b=f.i[(m+1)%f.i.length],key=a<b?a+'_'+b:b+'_'+a;if(!E.has(key))E.set(key,{a,b,f:[]});E.get(key).f.push(j)}));
+  let hid='',vis='';const ln=(e,c)=>`<line x1="${f1(Z[e.a][0])}" y1="${f1(Z[e.a][1])}" x2="${f1(Z[e.b][0])}" y2="${f1(Z[e.b][1])}" class="${c}"/>`;
+  E.forEach(e=>{const fs=e.f,soft=fs.length===2&&S.F[fs[0]].c&&S.F[fs[1]].c,v=fs.some(j=>front[j]);
+    if(soft){if(front[fs[0]]!==front[fs[1]])vis+=ln(e,'ev')}else if(v)vis+=ln(e,'ev');else if(o.hidden)hid+=ln(e,'eh')});
+  out+=hid+vis;
+  o.ra.forEach(r=>{const z=r.s,p=r.p,a=[p[0]+r.u[0]*z,p[1]+r.u[1]*z,p[2]+r.u[2]*z],c=[p[0]+r.v[0]*z,p[1]+r.v[1]*z,p[2]+r.v[2]*z],b=[a[0]+r.v[0]*z,a[1]+r.v[1]*z,a[2]+r.v[2]*z];out+=`<polyline points="${[a,b,c].map(q=>sc(q).map(f1).join(',')).join(' ')}" class="ra"/>`});
+  const Gc=sc(G);
+  o.segs.forEach(g=>{const A=sc(g.a),B=sc(g.b);
+    if(g.draw)out+=`<line x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}" class="sg ${g.c||''} ${g.dash?'dash':''}"/>`;
+    if(g.t){const M=[(A[0]+B[0])/2,(A[1]+B[1])/2];let nx=-(B[1]-A[1]),ny=B[0]-A[0];const L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;
+      if((M[0]-Gc[0])*nx+(M[1]-Gc[1])*ny<0){nx=-nx;ny=-ny}if(g.flip){nx=-nx;ny=-ny}if(g.dir){nx=g.dir[0];ny=g.dir[1]}
+      const d=g.off||12,tx=M[0]+nx*d,ty=M[1]+ny*d+(ny>.35?9:ny<-.35?-2:4);const an=nx>.35?'start':nx<-.35?'end':'middle';
+      out+=`<text x="${f1(tx)}" y="${f1(ty)}" text-anchor="${an}" class="lb ${g.c||''}">${g.t}</text>`}});
+  o.pts.forEach(g=>{const P=sc(g.p);out+=`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="2.6" class="pt"/>`;if(g.t)out+=`<text x="${f1(P[0]+(g.dx??8))}" y="${f1(P[1]+(g.dy??-6))}" text-anchor="${g.an||'start'}" class="lb ${g.c||''}">${g.t}</text>`});
+  return `<svg viewBox="0 0 ${o.W} ${o.H}" class="${o.cls}" role="img" aria-label="${o.alt}">${out}</svg>`}
+
+/* Figures prêtes à l'emploi */
+const CAV={k:.5,yaw:0,pitch:0},ROUND={yaw:0,pitch:-.33,k:0},FREE={yaw:-.55,pitch:-.42,k:0};
+function figPave(L,l,h,t,o){t=t||{};const segs=[];if(t.L)segs.push({a:[0,0,0],b:[L,0,0],t:t.L});if(t.l)segs.push({a:[L,0,0],b:[L,0,l],t:t.l});if(t.h)segs.push({a:[0,0,0],b:[0,h,0],t:t.h,c:'ch',draw:true});
+  return render3D(mkPrism(rect(L,l),h,'y'),Object.assign({},CAV,{segs,alt:'Pavé droit'},o))}
+function figPrismLying(a,b,L,t,o){t=t||{};const segs=[];if(t.a)segs.push({a:[0,0,0],b:[a,0,0],t:t.a});if(t.b)segs.push({a:[0,0,0],b:[0,b,0],t:t.b});if(t.L)segs.push({a:[a,0,0],b:[a,0,L],t:t.L,c:'ch',draw:true});
+  return render3D(mkPrism([[0,0],[a,0],[0,b]],L,'z'),Object.assign({},CAV,{segs,ra:[{p:[0,0,0],u:[1,0,0],v:[0,1,0],s:Math.min(a,b)*.14}],alt:'Prisme droit à base triangulaire'},o))}
+function figCyl(r,h,t,o){t=t||{};const segs=[];if(t.r)segs.push({a:[0,h,0],b:[r,h,0],t:t.r,c:'cr',draw:true,flip:true});if(t.D)segs.push({a:[-r,h,0],b:[r,h,0],t:t.D,c:'cr',draw:true,flip:true});if(t.h)segs.push({a:[r,0,0],b:[r,h,0],t:t.h,c:'ch',draw:true});
+  return render3D(mkPrism(regPoly(48,r,0),h,'y',true),Object.assign({},ROUND,{segs,pts:t.r?[{p:[0,h,0]}]:[],alt:'Cylindre'},o))}
+function figCone(r,h,t,o){t=t||{};const segs=[];if(t.h)segs.push({a:[0,h,0],b:[0,0,0],t:t.h,c:'ch',draw:true,dash:true,dir:[-1,0],off:8});if(t.r)segs.push({a:[0,0,0],b:[r,0,0],t:t.r,c:'cr',draw:true});if(t.D)segs.push({a:[-r,0,0],b:[r,0,0],t:t.D,c:'cr',draw:true});if(t.g)segs.push({a:[0,h,0],b:[r,0,0],t:t.g,c:'cg',draw:true});
+  return render3D(mkPyr(regPoly(48,r,0),h,[0,0],true),Object.assign({},ROUND,{segs,pts:t.D?[]:[{p:[0,0,0]}],ra:t.h?[{p:[0,0,0],u:[1,0,0],v:[0,1,0],s:Math.min(r,h)*.13}]:[],alt:'Cône de révolution'},o))}
+function figPyr(L,l,h,t,o){t=t||{};const segs=[];if(t.L)segs.push({a:[0,0,0],b:[L,0,0],t:t.L});if(t.l)segs.push({a:[L,0,0],b:[L,0,l],t:t.l});if(t.h)segs.push({a:[L/2,h,l/2],b:[L/2,0,l/2],t:t.h,c:'ch',draw:true,dash:true,dir:[-1,0],off:8});
+  return render3D(mkPyr(rect(L,l),h,[L/2,l/2]),Object.assign({},CAV,{segs,pts:t.h?[{p:[L/2,0,l/2]}]:[],ra:t.h?[{p:[L/2,0,l/2],u:[1,0,0],v:[0,1,0],s:Math.min(L,h)*.1}]:[],alt:'Pyramide'},o))}
+function figPrismN(n,r,h,o){return render3D(mkPrism(regPoly(n,r),h,'y'),Object.assign({},FREE,{alt:'Prisme droit'},o))}
+function figPyrN(n,r,h,o){return render3D(mkPyr(regPoly(n,r),h),Object.assign({},FREE,{alt:'Pyramide'},o))}
+/* Figure plane (bases) */
+function fig2D(pts,labs,o){o=Object.assign({W:260,H:180,pad:30,extra:''},o||{});const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const s=Math.min((o.W-2*o.pad)/Math.max(x1-x0,1e-6),(o.H-2*o.pad)/Math.max(y1-y0,1e-6));const X=p=>[o.W/2+s*(p[0]-(x0+x1)/2),o.H/2-s*(p[1]-(y0+y1)/2)];
+  let out=`<polygon points="${pts.map(p=>X(p).map(v=>v.toFixed(1)).join(',')).join(' ')}" class="s2"/>`;
+  (o.lines||[]).forEach(l=>{const A=X(l.a),B=X(l.b);out+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="sg ${l.c||''} ${l.dash?'dash':''}"/>`});
+  (labs||[]).forEach(l=>{const P=X(l.p);out+=`<text x="${(P[0]+(l.dx||0)).toFixed(1)}" y="${(P[1]+(l.dy||0)).toFixed(1)}" text-anchor="${l.an||'middle'}" class="lb ${l.c||''}">${l.t}</text>`});
+  return `<svg viewBox="0 0 ${o.W} ${o.H}" class="fig" role="img" aria-label="Base">${out}${o.extra}</svg>`}
+function figDisk(r,lab,isD){const W=230,H=180,c=[115,90],R=70;return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Disque"><circle cx="${c[0]}" cy="${c[1]}" r="${R}" class="s2"/><circle cx="${c[0]}" cy="${c[1]}" r="2.6" class="pt"/><line x1="${isD?c[0]-R:c[0]}" y1="${c[1]}" x2="${c[0]+R}" y2="${c[1]}" class="sg cr"/><text x="${isD?c[0]:c[0]+R/2}" y="${c[1]-8}" text-anchor="middle" class="lb cr">${lab}</text></svg>`}
+
+/* ============ Patrons ============ */
+function netShapes(type,d){const sh=[];const P=(p,t)=>sh.push({p,t}),lab=(x,y,t,dx,dy,an,c)=>sh.push({lab:[x,y,t,dx||0,dy||0,an||'middle',c||'']});
+  if(type==='pave'||type==='cube'){const L=type==='cube'?d.a:d.L,l=type==='cube'?d.a:d.l,h=type==='cube'?d.a:d.h;let x=0;
+    [l,L,l,L].forEach(w=>{P([[x,0],[x+w,0],[x+w,h],[x,h]],'lat');x+=w});P([[l,-l],[l+L,-l],[l+L,0],[l,0]],'base');P([[l,h],[l+L,h],[l+L,h+l],[l,h+l]],'base');
+    lab(l+L/2,h+l,fr(L)+' cm',0,16);lab(l+L,h+l/2,fr(l)+' cm',6,4,'start');lab(0,h/2,fr(h)+' cm',-6,4,'end','ch')}
+  else if(type==='prisme'){const a=d.a,b=d.b,h=d.h,c=Math.hypot(a,b);const tri=[[0,0],[a,0],[0,b]];const w=[a,c,b];let x=0;
+    w.forEach(v=>{P([[x,0],[x+v,0],[x+v,h],[x,h]],'lat');x+=v});
+    const place=(y0,up)=>{const p0=tri[0],p1=tri[1];const th=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);let q=tri.map(p=>{const dx=p[0]-p0[0],dy=p[1]-p0[1];return [dx*Math.cos(-th)-dy*Math.sin(-th),dx*Math.sin(-th)+dy*Math.cos(-th)]});const m=q.reduce((s,p)=>s+p[1],0);if((up&&m>0)||(!up&&m<0))q=q.map(p=>[p[0],-p[1]]);return q.map(p=>[p[0],p[1]+y0])};
+    P(place(0,true),'base');P(place(h,false),'base');lab(0,h/2,fr(h)+' cm',-6,4,'end','ch');lab(a+c/2,h,fr(c,1)+' cm',0,16);lab(a+c+b/2,h,fr(b)+' cm',0,16);lab(a/2,0,fr(a)+' cm',0,-4)}
+  else if(type==='cyl'){const r=d.r,h=d.h,L=2*Math.PI*r;P([[0,0],[L,0],[L,h],[0,h]],'lat');sh.push({circ:[L/2,-r,r],t:'base'},{circ:[L/2,h+r,r],t:'base'});
+    lab(L/2,h/2,'2 × π × r ≈ '+fr(L,1)+' cm',0,5);lab(0,h/2,fr(h)+' cm',-6,4,'end','ch');lab(L/2,-r,'r = '+fr(r)+' cm',0,4,'middle','cr')}
+  else if(type==='pyr'){const L=d.L,l=d.l,h=d.h,base=rect(L,l),A=[L/2,l/2];P(base,'base');
+    for(let k=0;k<4;k++){const p=base[k],q=base[(k+1)%4],ex=q[0]-p[0],ey=q[1]-p[1],len=Math.hypot(ex,ey),t=((A[0]-p[0])*ex+(A[1]-p[1])*ey)/(len*len),F=[p[0]+t*ex,p[1]+t*ey];let nx=F[0]-A[0],ny=F[1]-A[1];const dd=Math.hypot(nx,ny);nx/=dd;ny/=dd;const sl=Math.hypot(dd,h);P([p,q,[F[0]+nx*sl,F[1]+ny*sl]],'lat')}
+    lab(L/2,0,fr(L)+' cm',0,14);lab(0,l/2,fr(l)+' cm',8,4,'start')}
+  else if(type==='cone'){const r=d.r,h=d.h,g=Math.hypot(r,h),th=2*Math.PI*r/g;sh.push({sect:[0,0,g,Math.PI/2-th/2,Math.PI/2+th/2],t:'lat'},{circ:[0,g+r,r],t:'base'});
+    lab(0,g*.45,'angle ≈ '+fr(th*180/Math.PI,0)+'°',0,4);lab(0,g+r,'r = '+fr(r)+' cm',0,4,'middle','cr');const a1=Math.PI/2-th/2;lab(g*.55*Math.cos(a1),g*.55*Math.sin(a1),'g ≈ '+fr(g,1)+' cm',8,0,'start','cg')}
+  return sh}
+function renderNet(type,d,W=420,H=300){const sh=netShapes(type,d);const pts=[];
+  sh.forEach(s=>{if(s.p)pts.push(...s.p);if(s.circ){const [x,y,r]=s.circ;pts.push([x-r,y-r],[x+r,y+r])}if(s.sect){const [x,y,g,a0,a1]=s.sect;pts.push([x,y]);for(let i=0;i<=24;i++){const a=a0+(a1-a0)*i/24;pts.push([x+g*Math.cos(a),y+g*Math.sin(a)])}}});
+  const pad=50,xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const s=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0)),X=p=>[W/2+s*(p[0]-(x0+x1)/2),H/2+s*(p[1]-(y0+y1)/2)],f=v=>v.toFixed(1);let out='',labs='';
+  sh.forEach(z=>{const cl=z.t==='base'?'n-b':'n-l';
+    if(z.p)out+=`<polygon points="${z.p.map(p=>X(p).map(f).join(',')).join(' ')}" class="${cl}"/>`;
+    if(z.circ){const c=X(z.circ);out+=`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(z.circ[2]*s)}" class="${cl}"/>`}
+    if(z.sect){const [x,y,g,a0,a1]=z.sect,c=X([x,y]),p0=X([x+g*Math.cos(a0),y+g*Math.sin(a0)]),p1=X([x+g*Math.cos(a1),y+g*Math.sin(a1)]);out+=`<path d="M${f(c[0])},${f(c[1])} L${f(p0[0])},${f(p0[1])} A${f(g*s)},${f(g*s)} 0 ${a1-a0>Math.PI?1:0} 1 ${f(p1[0])},${f(p1[1])} Z" class="${cl}"/>`}
+    if(z.lab){const [x,y,t,dx,dy,an,c]=z.lab,P=X([x,y]);labs+=`<text x="${f(P[0]+dx)}" y="${f(P[1]+dy)}" text-anchor="${an}" class="lb ${c}">${t}</text>`}});
+  return `<svg viewBox="0 0 ${W} ${H}" class="fig" style="max-width:${W}px" role="img" aria-label="Patron">${out}${labs}</svg>`}
+
+/* ============ Conversions (calcul exact sur chaînes) ============ */
+const UNITS={'m³':9,'dm³':6,'cm³':3,'mm³':0,'hL':8,'daL':7,'L':6,'dL':5,'cL':4,'mL':3};
+const VOLU=['m³','dm³','cm³','mm³'],CONT=['hL','daL','L','dL','cL','mL'];
+function shiftDec(str,n){str=String(str).replace(',','.');let [i,f='']=str.split('.');let dg=i+f,pos=i.length+n;if(pos<=0){dg='0'.repeat(1-pos)+dg;pos=1}if(pos>dg.length)dg+='0'.repeat(pos-dg.length);let a=dg.slice(0,pos).replace(/^0+(?=\d)/,''),b=dg.slice(pos).replace(/0+$/,'');return b?a+'.'+b:a}
+function frDec(s){let [i,f]=String(s).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return f?i+','+f:i}
+function convTable(val,from,to){const e0=UNITS[from],e1=UNITS[to];let [ip,fp='']=String(val).replace(',','.').split('.');ip=ip.replace(/^0+(?=\d)/,'');
+  const D={};for(let j=0;j<ip.length;j++)D[e0+ip.length-1-j]=ip[j];for(let j=0;j<fp.length;j++)D[e0-1-j]=fp[j];
+  const ex=Object.keys(D).map(Number);let hi=Math.max(...ex,e1),lo=Math.min(...ex,e1);
+  // on retire les zéros inutiles à gauche
+  while(hi>e1&&D[hi]==='0'){delete D[hi];hi--}
+  if(hi>11||lo<0)return '';
+  const lab={8:'hL',7:'daL',6:'L',5:'dL',4:'cL',3:'mL'};
+  let h1='<tr>'+VOLU.map(u=>`<th colspan="3">${u}</th>`).join('')+'</tr>',h2='<tr>',r='<tr>';
+  for(let e=11;e>=0;e--){h2+=`<th class="small">${lab[e]||''}</th>`;const has=D[e]!==undefined,z=!has&&e<=hi&&e>=lo;const v=has?D[e]:(z?'0':'');
+    r+=`<td class="${e%3===0?'g ':''}${e===e1?'cm ':''}${has?'dg':(z?'z':'')}">${v}${e===e1?'<span class="vg">,</span>':''}</td>`}
+  return `<div class="cvwrap noread"><table class="cv">${h1}${h2}</tr>${r}</tr></table></div><p class="small mute">Le chiffre des unités se place dans la colonne de l'unité de départ ; la virgule se place après la colonne de l'unité d'arrivée (case bleue). Les zéros ajoutés sont en orange.</p>`}
+
+/* ============ Données : familles d'exercices ============ */
+const POLY={3:['triangle','triangulaire'],4:['quadrilatère','carrée'],5:['pentagone','pentagonale'],6:['hexagone','hexagonale'],7:['heptagone','heptagonale'],8:['octogone','octogonale'],9:['ennéagone','ennéagonale'],10:['décagone','décagonale'],11:['hendécagone','hendécagonale'],12:['dodécagone','dodécagonale']};
+const SOLN=['Pavé droit','Cube','Prisme droit','Cylindre de révolution','Pyramide','Cône de révolution'];
+const piF=(c)=>`${fr(c,3)}π`;
+
+const FAM=[
+{id:'f1',t:'Reconnaître et décrire',goal:'Nommer un solide et compter ses faces, ses arêtes et ses sommets.',
+ solved:{q:'Voici un prisme droit à base pentagonale. Donne sa nature, puis son nombre de faces, d’arêtes et de sommets.',fig:()=>figPrismN(5,2,3),
+  steps:[{t:'Observer les bases',h:'Il y a deux faces <b class="cb">parallèles et superposables</b> (en bleu) : ce sont les bases. Ce sont des pentagones, donc <b>n = 5</b>.'},
+   {t:'Nommer le solide',h:'Deux bases polygonales et des faces latérales rectangulaires : c’est un <b>prisme droit à base pentagonale</b>.'},
+   {t:'Compter les faces',h:'2 bases + 5 faces latérales = <b>7 faces</b>.'},
+   {t:'Compter les arêtes',h:'5 arêtes en bas + 5 arêtes en haut + 5 arêtes latérales = <b>15 arêtes</b>.'},
+   {t:'Compter les sommets',h:'5 sommets en bas + 5 sommets en haut = <b>10 sommets</b>.'}],
+  keep:'Base à n côtés. <b>Prisme</b> : n + 2 faces, 3 × n arêtes, 2 × n sommets. <b>Pyramide</b> : n + 1 faces, 2 × n arêtes, n + 1 sommets.'},
+ gen:[
+  ()=>{const t=R(0,5);let fig,why;
+   if(t===0){const L=R(5,8),l=R(2,4),h=R(2,4);fig=figPave(L,l,h,{},{});why='Il a 6 faces qui sont des rectangles (pas toutes carrées) : c’est un pavé droit.'}
+   else if(t===1){fig=figPave(3,3,3);why='Il a 6 faces qui sont des carrés identiques : c’est un cube.'}
+   else if(t===2){const n=pick([3,5,6]);fig=figPrismN(n,2,3);why=`Il a deux bases parallèles et superposables qui sont des polygones (des ${POLY[n][0]}s) et des faces latérales rectangulaires : c’est un prisme droit.`}
+   else if(t===3){fig=figCyl(2,R(3,5));why='Il a deux bases qui sont des disques superposables et une surface latérale courbe : c’est un cylindre de révolution.'}
+   else if(t===4){const n=pick([3,4,5,6]);fig=figPyrN(n,2,3);why=`Il a une seule base (un ${POLY[n][0]}) et des faces latérales triangulaires qui se rejoignent en un sommet : c’est une pyramide.`}
+   else {fig=figCone(2,R(3,5));why='Il a une base en forme de disque, une surface latérale courbe et un sommet : c’est un cône de révolution.'}
+   return {q:'Quelle est la nature de ce solide ?',fig,fields:[{type:'choice',lab:'Ce solide est un…',opts:SOLN,ans:t}],simple:`C’est ${['un','un','un','un','une','un'][t]} <b>${SOLN[t].toLowerCase()}</b>.`,steps:['Je compte les bases : 2 bases → solide droit ; 1 base + 1 sommet → solide « pointu ».','Je regarde la forme des bases (polygone ou disque) et des faces latérales.',why]}},
+  ()=>{const k=pick(['pr','py']),n=k==='pr'?pick([3,5,6,7,8]):pick([3,4,5,6,7,8]);const nm=k==='pr'?'un prisme droit':'une pyramide';
+   const F=k==='pr'?n+2:n+1,A=k==='pr'?3*n:2*n,S=k==='pr'?2*n:n+1;
+   const steps=k==='pr'?[`La base est un ${POLY[n][0]} : elle a <b>n = ${n}</b> côtés.`,`Faces : 2 bases + ${n} faces latérales = <b>${F}</b>.`,`Arêtes : ${n} (base du bas) + ${n} (base du haut) + ${n} (arêtes latérales) = <b>${A}</b>.`,`Sommets : ${n} en bas + ${n} en haut = <b>${S}</b>.`]
+    :[`La base est un ${POLY[n][0]} : elle a <b>n = ${n}</b> côtés.`,`Faces : 1 base + ${n} faces latérales = <b>${F}</b>.`,`Arêtes : ${n} (autour de la base) + ${n} (arêtes latérales qui montent au sommet) = <b>${A}</b>.`,`Sommets : ${n} (base) + 1 (le sommet de la pyramide) = <b>${S}</b>.`];
+   return {q:`Voici ${nm} à base ${POLY[n][1]}. Combien a-t-${k==='pr'?'il':'elle'} de faces, d’arêtes et de sommets ?`,fig:k==='pr'?figPrismN(n,2,3):figPyrN(n,2,3),
+    fields:[{lab:'Faces',ans:F},{lab:'Arêtes',ans:A},{lab:'Sommets',ans:S}],simple:`${F} faces, ${A} arêtes, ${S} sommets.`,steps}},
+  ()=>{const k=pick(['pr','py']),n=R(5,12),A=k==='pr'?3*n:2*n,F=k==='pr'?n+2:n+1,S=k==='pr'?2*n:n+1,d=k==='pr'?3:2;
+   return {q:`${k==='pr'?'Un prisme droit':'Une pyramide'} a <b>${A} arêtes</b>. Combien sa base a-t-elle de côtés ? Combien ce solide a-t-il de faces et de sommets ?`,fig:'',
+    fields:[{lab:'Côtés de la base',ans:n},{lab:'Faces',ans:F},{lab:'Sommets',ans:S}],simple:`Base à ${n} côtés (${POLY[n][0]}) ; ${F} faces ; ${S} sommets.`,
+    steps:[k==='pr'?`Dans un prisme dont la base a n côtés, il y a <b>3 × n</b> arêtes (n en bas, n en haut, n latérales).`:`Dans une pyramide dont la base a n côtés, il y a <b>2 × n</b> arêtes (n autour de la base, n latérales).`,
+     `${d} × n = ${A}, donc n = ${A} ÷ ${d} = <b>${n}</b> : la base est un ${POLY[n][0]}.`,
+     k==='pr'?`Faces : 2 bases + ${n} faces latérales = <b>${F}</b>.`:`Faces : 1 base + ${n} faces latérales = <b>${F}</b>.`,
+     k==='pr'?`Sommets : ${n} + ${n} = <b>${S}</b>.`:`Sommets : ${n} + 1 = <b>${S}</b>.`]}}]},
+
+{id:'f2',t:'Aire de la base',goal:'Calculer l’aire B de la base : rectangle, triangle ou disque.',
+ solved:{q:'Calcule l’aire de chaque base : (1) un triangle rectangle de côtés 6 cm et 4 cm autour de l’angle droit ; (2) un disque de diamètre 6 cm.',fig:()=>fig2D([[0,0],[6,0],[0,4]],[{p:[3,0],t:'6 cm',dy:16},{p:[0,2],t:'4 cm',dx:-8,an:'end'}]),
+  steps:[{t:'Reconnaître la forme',h:'(1) est un triangle. Dans un triangle rectangle, les deux côtés de l’angle droit servent de « base » et de « hauteur ».'},
+   {t:'Appliquer la formule du triangle',h:'B = base × hauteur ÷ 2 = 6 × 4 ÷ 2 = <b>12 cm²</b>.'},
+   {t:'Disque : trouver le rayon',h:'Le diamètre mesure 6 cm. Le rayon est la moitié : r = 6 ÷ 2 = <b>3 cm</b>.'},
+   {t:'Appliquer la formule du disque',h:'B = π × r × r = π × 3 × 3 = <b>9π cm²</b> (valeur exacte) ≈ <b>28,3 cm²</b> (arrondi au dixième, touche π de la calculatrice).'}],
+  keep:'Rectangle : L × l. Triangle : base × hauteur ÷ 2. Disque : π × r × r (avec le <b>rayon</b>, pas le diamètre). L’aire s’exprime en unités <b>carrées</b> (cm²).'},
+ gen:[
+  ()=>{const sq=Math.random()<.3,L=R(3,12),l=sq?L:R(2,Math.max(2,L-1)),B=L*l;
+   return {q:`La base d’un${sq?'e pyramide':' pavé droit'} est un ${sq?'carré de côté '+L+' cm':'rectangle de '+L+' cm sur '+l+' cm'}. Calcule l’aire B de cette base.`,
+    fig:fig2D(rect(L,l),[{p:[L/2,0],t:L+' cm',dy:16},{p:[L,l/2],t:l+' cm',dx:8,an:'start'}]),
+    fields:[{lab:'B =',ans:B,u:'cm²'}],simple:`B = ${L} × ${l} = ${B} cm².`,steps:[`La base est un ${sq?'carré':'rectangle'} : B = longueur × largeur.`,`B = ${L} × ${l} = <b>${B} cm²</b>.`]}},
+  ()=>{const b=R(4,12),ht=R(3,9),p=b*(.3+Math.random()*.4),side=Math.hypot(p,ht),B=b*ht/2;
+   return {q:`La base d’un prisme droit est le triangle ci-dessous. Calcule son aire B. (Attention : une des longueurs ne sert pas.)`,
+    fig:fig2D([[0,0],[b,0],[p,ht]],[{p:[b/2,0],t:b+' cm',dy:16},{p:[p,ht/2],t:ht+' cm',dx:6,an:'start',c:'ch'},{p:[p/2,ht/2],t:fr(side,1)+' cm',dx:-8,an:'end'}],{lines:[{a:[p,ht],b:[p,0],c:'ch',dash:true}]}),
+    fields:[{lab:'B =',ans:B,u:'cm²'}],simple:`B = ${b} × ${ht} ÷ 2 = ${fr(B)} cm².`,
+    steps:[`Pour un triangle : B = côté × hauteur relative à ce côté ÷ 2.`,`Le côté de ${b} cm et la hauteur <span class="chh">${ht} cm</span> (en pointillés orange) sont <b>perpendiculaires</b> : ce sont eux qu’on utilise. La longueur ${fr(side,1)} cm ne sert pas.`,`B = ${b} × ${ht} ÷ 2 = <b>${fr(B)} cm²</b>.`]}},
+  ()=>{const useD=Math.random()<.5,r=R(2,9),c=r*r,B=Math.PI*c;
+   return {q:`La base d’un cylindre est un disque de ${useD?'diamètre '+(2*r):'rayon '+r} cm. Calcule l’aire B de la base : valeur exacte, puis valeur arrondie au dixième.`,
+    fig:figDisk(r,useD?(2*r)+' cm':r+' cm',useD),fields:[{lab:'Valeur exacte : B =',ans:c,u:'π cm²'},{lab:'Arrondi au dixième : B ≈',ans:+B.toFixed(1),tol:.051,u:'cm²'}],
+    simple:`B = π × ${r} × ${r} = ${c}π cm² ≈ ${fr(B,1)} cm².`,
+    steps:[useD?`On donne le diamètre : le rayon est la moitié, r = ${2*r} ÷ 2 = <b>${r} cm</b>.`:`Le rayon est r = <b>${r} cm</b>.`,`B = π × r × r = π × ${r} × ${r} = <b>${c}π cm²</b> (valeur exacte).`,`À la calculatrice : ${c} × π ≈ ${fr(B,4)} donc B ≈ <b>${fr(B,1)} cm²</b>.`]}}]},
+
+{id:'f3',t:'Volume : prisme et cylindre',goal:'Solides droits (deux bases) : V = B × h.',
+ solved:{q:'Calcule le volume (1) du prisme droit ci-contre, dont la base est un triangle rectangle de côtés 4 cm et 3 cm, et la longueur 5 cm ; (2) d’un cylindre de rayon 3 cm et de hauteur 5 cm.',fig:()=>figPrismLying(4,3,5,{a:'4 cm',b:'3 cm',L:'5 cm'}),
+  steps:[{t:'Repérer les bases et la hauteur',h:'Les bases sont les deux triangles (en <span class="cb">bleu</span>, devant et derrière). La <span class="chh">hauteur du prisme</span> est la distance entre les deux bases : ici 5 cm (elle est « couchée »).'},
+   {t:'Calculer l’aire de la base',h:'B = 4 × 3 ÷ 2 = <b>6 cm²</b>.'},
+   {t:'Appliquer V = B × h',h:'V = 6 × 5 = <b>30 cm³</b>.'},
+   {t:'Cylindre : aire de la base',h:'B = π × 3 × 3 = 9π cm².'},
+   {t:'Cylindre : volume',h:'V = B × h = 9π × 5 = <b>45π cm³</b> ≈ <b>141 cm³</b> (arrondi à l’unité).'}],
+  keep:'Prisme droit, pavé, cube, cylindre : <b>V = B × h</b>. Les longueurs doivent être dans la <b>même unité</b>. Le volume s’exprime en unités <b>cubes</b> (cm³).'},
+ gen:[
+  ()=>{const L=R(3,12),l=R(2,8),h=R(2,10),V=L*l*h;
+   return {q:`Calcule le volume de ce pavé droit.`,fig:figPave(L,l,h,{L:L+' cm',l:l+' cm',h:h+' cm'}),fields:[{lab:'V =',ans:V,u:'cm³'}],simple:`V = ${L} × ${l} × ${h} = ${V} cm³.`,
+    steps:[`Le pavé droit est un solide droit : V = B × h.`,`Base (rectangle du dessous) : B = ${L} × ${l} = ${L*l} cm².`,`V = ${L*l} × ${h} = <b>${V} cm³</b>.`]}},
+  ()=>{const a=R(3,9),b=R(2,8),L=R(5,15),B=a*b/2,V=B*L;
+   return {q:`Ce prisme droit est posé sur une face latérale. Sa base est un triangle rectangle. Calcule l’aire B de la base, puis le volume V.`,fig:figPrismLying(a,b,L,{a:a+' cm',b:b+' cm',L:L+' cm'}),
+    fields:[{lab:'B =',ans:B,u:'cm²'},{lab:'V =',ans:V,u:'cm³'}],simple:`B = ${a} × ${b} ÷ 2 = ${fr(B)} cm² ; V = ${fr(B)} × ${L} = ${fr(V)} cm³.`,
+    steps:[`Les bases sont les deux triangles (devant et derrière). La hauteur du prisme est la distance entre ces bases : <span class="chh">${L} cm</span>.`,`B = ${a} × ${b} ÷ 2 = <b>${fr(B)} cm²</b>.`,`V = B × h = ${fr(B)} × ${L} = <b>${fr(V)} cm³</b>.`]}},
+  ()=>{const D=2*R(2,8),r=D/2,hm=5*R(5,24),h=hm/10,c=r*r*h,V=Math.PI*c;
+   return {q:`Un cylindre a un diamètre de ${D} cm et une hauteur de ${hm} mm. Calcule son volume en cm³ : valeur exacte, puis valeur arrondie à l’unité.`,fig:figCyl(r,h,{D:D+' cm',h:hm+' mm'}),
+    fields:[{lab:'Valeur exacte : V =',ans:c,u:'π cm³'},{lab:'Arrondi à l’unité : V ≈',ans:Math.round(V),tol:.51,u:'cm³'}],
+    simple:`r = ${fr(r)} cm, h = ${fr(h)} cm ; V = π × ${fr(r)}² × ${fr(h)} = ${fr(c,3)}π ≈ ${Math.round(V)} cm³.`,
+    steps:[`Les unités sont différentes : on convertit. h = ${hm} mm = <b>${fr(h)} cm</b>.`,`Le rayon est la moitié du diamètre : r = ${D} ÷ 2 = <b>${fr(r)} cm</b>.`,`B = π × ${fr(r)} × ${fr(r)} = ${fr(r*r)}π cm².`,`V = B × h = ${fr(r*r)}π × ${fr(h)} = <b>${fr(c,3)}π cm³</b> ≈ <b>${Math.round(V)} cm³</b>.`]}}]},
+
+{id:'f4',t:'Volume : pyramide et cône',goal:'Solides « pointus » (une base, un sommet) : V = B × h ÷ 3.',
+ solved:{q:'Calcule le volume (1) d’une pyramide de hauteur 4 cm dont la base est un rectangle de 3 cm sur 2,5 cm ; (2) d’un cône de rayon 2 cm et de hauteur 4,5 cm.',fig:()=>figPyr(3,2.5,4,{L:'3 cm',l:'2,5 cm',h:'4 cm'}),
+  steps:[{t:'Repérer la base et la hauteur',h:'La base est le rectangle (en <span class="cb">bleu</span>). La <span class="chh">hauteur</span> est le segment qui part du sommet et tombe <b>perpendiculairement</b> sur la base : 4 cm.'},
+   {t:'Aire de la base',h:'B = 3 × 2,5 = <b>7,5 cm²</b>.'},
+   {t:'Appliquer V = B × h ÷ 3',h:'V = 7,5 × 4 ÷ 3 = 30 ÷ 3 = <b>10 cm³</b>.'},
+   {t:'Cône : aire de la base',h:'B = π × 2 × 2 = 4π cm².'},
+   {t:'Cône : volume',h:'V = 4π × 4,5 ÷ 3 = <b>6π cm³</b> ≈ <b>18,8 cm³</b> (arrondi au dixième).'}],
+  keep:'Pyramide et cône : <b>V = B × h ÷ 3</b>. Un cône (ou une pyramide) a un volume <b>3 fois plus petit</b> que le cylindre (ou le prisme) de même base et de même hauteur.'},
+ gen:[
+  ()=>{let a,h;do{a=R(3,10);h=R(3,12)}while((a*a*h)%3);const B=a*a,V=B*h/3;
+   return {q:`Une pyramide a pour base un carré de côté ${a} cm et pour hauteur ${h} cm. Calcule l’aire B de la base, puis le volume V.`,fig:figPyr(a,a,h,{L:a+' cm',h:h+' cm'}),
+    fields:[{lab:'B =',ans:B,u:'cm²'},{lab:'V =',ans:V,u:'cm³'}],simple:`B = ${a} × ${a} = ${B} cm² ; V = ${B} × ${h} ÷ 3 = ${V} cm³.`,
+    steps:[`La base est un carré : B = ${a} × ${a} = <b>${B} cm²</b>.`,`C’est une pyramide : V = B × h ÷ 3.`,`V = ${B} × ${h} ÷ 3 = ${B*h} ÷ 3 = <b>${V} cm³</b>.`]}},
+  ()=>{const useD=Math.random()<.5,r=R(2,9),h=3*R(1,5),c=r*r*h/3,V=Math.PI*c;
+   return {q:`Un cône de révolution a pour ${useD?'diamètre de base '+(2*r):'rayon '+r} cm et pour hauteur ${h} cm. Calcule son volume : valeur exacte, puis arrondi au dixième.`,fig:figCone(r,h,useD?{D:(2*r)+' cm',h:h+' cm'}:{r:r+' cm',h:h+' cm'}),
+    fields:[{lab:'Valeur exacte : V =',ans:c,u:'π cm³'},{lab:'Arrondi au dixième : V ≈',ans:+V.toFixed(1),tol:.051,u:'cm³'}],
+    simple:`V = π × ${r}² × ${h} ÷ 3 = ${c}π ≈ ${fr(V,1)} cm³.`,
+    steps:[useD?`Rayon : r = ${2*r} ÷ 2 = <b>${r} cm</b>.`:`Rayon : r = <b>${r} cm</b>.`,`B = π × ${r} × ${r} = ${r*r}π cm².`,`V = B × h ÷ 3 = ${r*r}π × ${h} ÷ 3 = <b>${c}π cm³</b>.`,`V ≈ <b>${fr(V,1)} cm³</b>.`]}},
+  ()=>{const [r,h,g]=pick([[3,4,5],[4,3,5],[6,8,10],[5,12,13],[8,6,10],[9,12,15],[8,15,17],[12,9,15]]),c=r*r*h/3,V=Math.PI*c;
+   return {q:`Un cône de révolution a un rayon de ${r} cm et une génératrice de ${g} cm. Calcule sa hauteur h, puis son volume arrondi au dixième.`,fig:figCone(r,h,{r:r+' cm',g:g+' cm',h:'h'}),
+    fields:[{lab:'h =',ans:h,u:'cm'},{lab:'V ≈',ans:+V.toFixed(1),tol:.051,u:'cm³'}],simple:`h = √(${g}² − ${r}²) = ${h} cm ; V = π × ${r}² × ${h} ÷ 3 = ${c}π ≈ ${fr(V,1)} cm³.`,
+    steps:[`La hauteur, le rayon et la génératrice forment un <b>triangle rectangle</b> (angle droit au centre de la base). La génératrice est l’hypoténuse.`,`Théorème de Pythagore : g² = r² + h², donc h² = ${g}² − ${r}² = ${g*g} − ${r*r} = ${h*h}.`,`h = √${h*h} = <b>${h} cm</b>.`,`V = π × ${r} × ${r} × ${h} ÷ 3 = ${c}π ≈ <b>${fr(V,1)} cm³</b>.`]}}]},
+
+{id:'f5',t:'Unités de volume et de contenance',goal:'Convertir : 1 m³ = 1 000 dm³ ; 1 dm³ = 1 000 cm³ ; 1 L = 1 dm³.',
+ solved:{q:'Convertis : (1) 33 m³ en dm³ ; (2) 1,2 cm³ en dm³ ; (3) 3 300 cm³ en L.',fig:()=>convTable('3300','cm³','L'),
+  steps:[{t:'Retenir le décalage',h:'Entre deux unités de volume qui se suivent (m³ → dm³ → cm³ → mm³), on multiplie ou on divise par <b>1 000</b> : 3 rangs, donc 3 colonnes dans le tableau.'},
+   {t:'(1) Vers une unité plus petite',h:'On passe de m³ à dm³ : on multiplie par 1 000. 33 m³ = <b>33 000 dm³</b>.'},
+   {t:'(2) Vers une unité plus grande',h:'On passe de cm³ à dm³ : on divise par 1 000. 1,2 cm³ = <b>0,0012 dm³</b>.'},
+   {t:'(3) Volume → contenance',h:'1 L = 1 dm³. 3 300 cm³ = 3,3 dm³ = <b>3,3 L</b> (voir le tableau : la virgule après la colonne L).'}],
+  keep:'1 m³ = 1 000 dm³ ; 1 dm³ = 1 000 cm³ ; 1 cm³ = 1 000 mm³. <b>1 L = 1 dm³</b> ; <b>1 mL = 1 cm³</b> ; 1 m³ = 1 000 L.'},
+ gen:[0,1,2].map(lv=>()=>{let from,to,val,out,tries=0;
+   do{tries++;const f=pick([()=>String(R(2,950)),()=>String(R(11,999)/10),()=>String(R(101,9999)/100)]);val=f();
+    if(lv===0){const i=R(0,2),up=Math.random()<.5;from=VOLU[up?i+1:i];to=VOLU[up?i:i+1]}
+    else if(lv===1){let i,j;do{i=R(0,3);j=R(0,3)}while(Math.abs(i-j)!==2);from=VOLU[i];to=VOLU[j]}
+    else{const vs=['m³','dm³','cm³'],cs=['hL','L','dL','cL','mL'];if(Math.random()<.6){from=pick(vs);to=pick(cs)}else{from=pick(cs);to=pick(vs)}}
+    out=shiftDec(val,UNITS[from]-UNITS[to])}while((UNITS[from]===UNITS[to]||!out||!convTable(val,from,to)||out.replace('.','').replace(/^0+/,'').length>9)&&tries<60);
+   const d=UNITS[from]-UNITS[to],fac=frDec(shiftDec('1',Math.abs(d)));
+   const rel=lv===2?`<br>Rappel : 1 L = 1 dm³ et 1 mL = 1 cm³.`:'';
+   return {q:`Convertis : <b>${frDec(val)} ${from}</b> = … ${to}`,fig:'',fields:[{lab:frDec(val)+' '+from+' =',ans:+out,rel:true,u:to,ansTxt:frDec(out)}],
+    simple:`${frDec(val)} ${from} = ${frDec(out)} ${to}.`,
+    steps:[`De ${from} vers ${to} : l’unité d’arrivée est plus ${d>0?'petite':'grande'}, donc on ${d>0?'multiplie':'divise'} par ${fac} (la virgule se décale de ${Math.abs(d)} rang${Math.abs(d)>1?'s':''} vers la ${d>0?'droite':'gauche'}).${rel}`,convTable(val,from,to),`Résultat : ${frDec(val)} ${from} = <b>${frDec(out)} ${to}</b>.`]}})},
+
+{id:'f6',t:'Problèmes',goal:'Utiliser les volumes dans des situations : remplir, comparer, trouver une hauteur.',
+ solved:{q:'Lina a un bloc de pâte à modeler en forme de cube d’arête 6 cm. (a) Calcule son volume. (b) Elle veut remplir un moule conique de diamètre 8 cm et de hauteur 9 cm. Utilisera-t-elle toute la pâte ? (c) Tom veut un moule en forme de pyramide à base carrée de côté 6 cm, rempli avec toute la pâte. Quelle hauteur doit-il avoir ?',fig:()=>figCone(4,9,{D:'8 cm',h:'9 cm'}),
+  steps:[{t:'(a) Volume du cube',h:'V = 6 × 6 × 6 = <b>216 cm³</b>.'},
+   {t:'(b) Volume du cône',h:'r = 8 ÷ 2 = 4 cm. V = π × 4 × 4 × 9 ÷ 3 = 48π ≈ <b>150,8 cm³</b>.'},
+   {t:'(b) Comparer et conclure',h:'150,8 cm³ &lt; 216 cm³ : le moule sera plein avant d’avoir utilisé toute la pâte. <b>Non</b>, il restera environ 216 − 150,8 = 65,2 cm³ de pâte.'},
+   {t:'(c) Écrire l’égalité',h:'On veut V(pyramide) = 216 cm³, avec B = 6 × 6 = 36 cm². Donc 36 × h ÷ 3 = 216, c’est-à-dire 12 × h = 216.'},
+   {t:'(c) Trouver h',h:'h = 216 ÷ 12 = <b>18 cm</b>. Vérification : 36 × 18 ÷ 3 = 216 ✔'}],
+  keep:'Dans un problème : 1) je fais un schéma ; 2) je calcule chaque volume dans la même unité ; 3) je compare ou je pose une égalité ; 4) je réponds par une phrase.'},
+ fixed:{lab:'Défi : les bougies (exercice du manuel)',make:()=>candle(5,8,12,5,true)},
+ gen:[
+  ()=>{const L=10*R(4,10),l=10*R(2,5),h=10*R(3,6),V=L*l*h;
+   return {q:`Un aquarium a la forme d’un pavé droit de ${L} cm de long, ${l} cm de large et ${h} cm de haut. Calcule son volume en cm³, puis sa contenance en litres.`,fig:figPave(L,l,h,{L:L+' cm',l:l+' cm',h:h+' cm'}),
+    fields:[{lab:'V =',ans:V,u:'cm³'},{lab:'Contenance =',ans:V/1000,u:'L'}],simple:`V = ${L} × ${l} × ${h} = ${fr(V)} cm³ = ${fr(V/1000,3)} L.`,
+    steps:[`V = L × l × h = ${L} × ${l} × ${h} = <b>${fr(V)} cm³</b>.`,`1 L = 1 dm³ = 1 000 cm³, donc on divise par 1 000.`,`${fr(V)} cm³ = <b>${fr(V/1000,3)} L</b>.`]}},
+  ()=>{let D,h,V,x,y;do{D=2*R(4,8);h=R(10,25);V=Math.PI*(D/2)**2*h;x=R(3,Math.floor(V/100)-1)/10;y=R(1,6)/10}while(Math.abs(V-1000*(x+y))<30||x<.2);const ok=V>=1000*(x+y);
+   return {q:`Un vase cylindrique a un diamètre de ${D} cm et une hauteur de ${h} cm. Il contient déjà ${fr(x)} L d’eau. Peut-on ajouter ${fr(y)} L d’eau sans que le vase déborde ?`,fig:figCyl(D/2,h,{D:D+' cm',h:h+' cm'}),
+    fields:[{lab:'Volume du vase V ≈',ans:Math.round(V),tol:1.01,u:'cm³ (arrondi à l’unité)'},{type:'choice',lab:'Réponse :',opts:['Oui, ça ne déborde pas','Non, ça déborde'],ans:ok?0:1}],
+    simple:`V ≈ ${Math.round(V)} cm³ ≈ ${fr(V/1000,2)} L ; ${fr(x)} + ${fr(y)} = ${fr(x+y)} L → ${ok?'oui':'non'}.`,
+    steps:[`r = ${D} ÷ 2 = ${D/2} cm. V = π × ${D/2} × ${D/2} × ${h} ≈ <b>${Math.round(V)} cm³</b>.`,`En litres : ${Math.round(V)} cm³ ≈ ${fr(V/1000,2)} L (1 L = 1 000 cm³).`,`Quantité d’eau après ajout : ${fr(x)} + ${fr(y)} = ${fr(x+y)} L.`,ok?`${fr(x+y)} L ≤ ${fr(V/1000,2)} L : <b>oui</b>, le vase ne déborde pas.`:`${fr(x+y)} L &gt; ${fr(V/1000,2)} L : <b>non</b>, le vase déborde.`]}},
+  ()=>{let a,D,h,c,hp,ok=false,t=0;do{t++;a=R(4,7);D=2*R(3,6);h=R(6,15);const cs=[];for(let k=2;k<=10;k++){const v=3*a**3/(k*k);if((30*a**3)%(k*k)===0&&v>=4&&v<=40)cs.push(k)}if(!cs.length)continue;c=pick(cs);hp=3*a**3/(c*c);ok=Math.abs(Math.PI*(D/2)**2*h/3-a**3)>5}while(!ok&&t<200);
+   return candle(a,D,h,c,false)}]}
+];
+function candle(a,D,h,c,manual){const Vc=a**3,r=D/2,Vk=Math.PI*r*r*h/3,coef=r*r*h/3,hp=3*Vc/(c*c),all=Vk>=Vc;
+  const A=manual?'Amandine':'Inès',B=manual?'Basile':'Noah';
+  return {q:`${manual?'<span class="pill">Exercice du manuel</span><br>':''}${A} et ${B} ont chacun un bloc de cire en forme de cube d’arête ${a} cm.<br>a. Calcule le volume du bloc de cire.<br>b. ${A} a un moule pour fabriquer une bougie en forme de cône : diamètre de la base ${D} cm, hauteur ${h} cm. Va-t-elle utiliser toute la cire ?<br>c. ${B} veut une bougie en forme de pyramide à base carrée de côté ${c} cm. Quelle est la hauteur de son moule, s’il utilise toute la cire ?<br><span class="small mute">Pour chaque question, fais un schéma en perspective cavalière sur ton cahier.</span>`,
+   fig:figCone(r,h,{D:D+' cm',h:h+' cm'}),
+   fields:[{lab:'a. V(cube) =',ans:Vc,u:'cm³'},{lab:'b. V(cône) ≈',ans:+Vk.toFixed(1),tol:.051,u:'cm³ (au dixième)'},{type:'choice',lab:'b. Toute la cire est-elle utilisée ?',opts:['Oui : toute la cire est utilisée','Non : il restera de la cire'],ans:all?0:1},{lab:'c. h =',ans:+hp.toFixed(2),tol:.051,u:'cm'}],
+   simple:`a. ${Vc} cm³. b. V(cône) = ${fr(coef,3)}π ≈ ${fr(Vk,1)} cm³ → ${all?'oui, toute la cire sera utilisée (le moule ne sera pas plein)':'non, il restera environ '+fr(Vc-Vk,1)+' cm³ de cire'}. c. h = ${fr(hp)} cm.`,
+   steps:[`a. V = ${a} × ${a} × ${a} = <b>${Vc} cm³</b>.`,`b. Rayon : r = ${D} ÷ 2 = ${fr(r)} cm. V(cône) = π × ${fr(r)} × ${fr(r)} × ${h} ÷ 3 = ${fr(coef,3)}π ≈ <b>${fr(Vk,1)} cm³</b>.`,
+    all?`b. ${fr(Vk,1)} cm³ &gt; ${Vc} cm³ : le moule est plus grand que le bloc. <b>Oui</b>, ${A} utilisera toute la cire, mais son moule ne sera pas rempli (il manque environ ${fr(Vk-Vc,1)} cm³).`:`b. ${fr(Vk,1)} cm³ &lt; ${Vc} cm³ : le moule sera plein avant la fin. <b>Non</b>, il restera environ ${fr(Vc-Vk,1)} cm³ de cire.`,
+    `c. Base carrée : B = ${c} × ${c} = ${c*c} cm². On veut B × h ÷ 3 = ${Vc}, donc ${c*c} × h = ${Vc} × 3 = ${3*Vc}.`,`c. h = ${3*Vc} ÷ ${c*c} = <b>${fr(hp)} cm</b>.`]}}
+
+/* ============ Quiz & cartes-flash ============ */
+const QUIZ=[
+ ['Combien de faces a un pavé droit ?',['4','6','8','12'],1,'Un pavé droit a 6 faces rectangulaires (12 arêtes, 8 sommets).'],
+ ['Combien de bases a un cylindre ?',['1','2','3','aucune'],1,'Le cylindre est un solide droit : 2 bases (deux disques superposables).'],
+ ['La base d’un cône de révolution est…',['un triangle','un disque','un rectangle','un carré'],1,'Le cône a une seule base : un disque.'],
+ ['Volume d’un prisme droit :',['B × h','B × h ÷ 3','B + h','L × l'],0,'Prisme, pavé, cube, cylindre (deux bases) : V = B × h.'],
+ ['Volume d’une pyramide :',['B × h','B × h ÷ 2','B × h ÷ 3','3 × B × h'],2,'Pyramide et cône (une base, un sommet) : V = B × h ÷ 3.'],
+ ['1 dm³ = …',['10 cm³','100 cm³','1 000 cm³','10 000 cm³'],2,'Un cube de 1 dm = 10 cm d’arête contient 10 × 10 × 10 = 1 000 cubes de 1 cm³.'],
+ ['1 L = …',['1 cm³','1 dm³','1 m³','100 cm³'],1,'Un litre est la contenance d’un cube de 1 dm d’arête : 1 L = 1 dm³.'],
+ ['1 m³ = …',['10 L','100 L','1 000 L','1 000 000 L'],2,'1 m³ = 1 000 dm³ = 1 000 L.'],
+ ['Volume d’un cône de rayon 3 cm et de hauteur 5 cm :',['15π cm³','45π cm³','5π cm³','30π cm³'],0,'V = π × 3 × 3 × 5 ÷ 3 = 45π ÷ 3 = 15π cm³.'],
+ ['Pyramide à base carrée de côté 6 cm et de hauteur 5 cm :',['180 cm³','60 cm³','90 cm³','30 cm³'],1,'B = 36 cm² ; V = 36 × 5 ÷ 3 = 60 cm³.'],
+ ['Pavé droit de 2 cm × 3 cm × 4 cm :',['9 cm³','24 cm³','26 cm³','12 cm³'],1,'V = 2 × 3 × 4 = 24 cm³.'],
+ ['Cylindre de rayon 2 cm et de hauteur 10 cm :',['20π cm³','40π cm³','400π cm³','4π cm³'],1,'V = π × 2 × 2 × 10 = 40π cm³.'],
+ ['Combien d’arêtes a une pyramide à base hexagonale ?',['6','7','12','18'],2,'6 arêtes autour de la base + 6 arêtes latérales = 12.'],
+ ['Combien de sommets a un prisme à base triangulaire ?',['3','5','6','9'],2,'3 sommets en bas + 3 en haut = 6.'],
+ ['Les faces latérales d’une pyramide sont…',['des rectangles','des triangles','des disques','des carrés'],1,'Elles se rejoignent toutes au sommet : ce sont des triangles.'],
+ ['Le patron d’un cylindre est formé de…',['2 disques et 1 rectangle','1 disque et 1 secteur','2 rectangles','3 disques'],0,'La surface latérale se déroule en un rectangle de longueur 2πr.'],
+ ['Si on double la hauteur d’un cylindre sans changer sa base, son volume…',['ne change pas','double','triple','est multiplié par 4'],1,'V = B × h : si h est multiplié par 2, V aussi.'],
+ ['Un cône et un cylindre ont la même base et la même hauteur. Le volume du cône est…',['égal','la moitié','le tiers','le double'],2,'Il faut 3 cônes pour remplir le cylindre : V(cône) = V(cylindre) ÷ 3.'],
+ ['2,5 L = …',['25 cm³','250 cm³','2 500 cm³','25 000 cm³'],2,'2,5 L = 2,5 dm³ = 2 500 cm³.'],
+ ['350 mL = …',['3,5 cL','35 cL','350 cL','0,35 cL'],1,'1 cL = 10 mL, donc 350 mL = 35 cL.'],
+ ['Un disque a un diamètre de 10 cm. Son aire est…',['100π cm²','25π cm²','10π cm²','20π cm²'],1,'r = 5 cm ; aire = π × 5 × 5 = 25π cm².'],
+ ['En perspective cavalière, les arêtes cachées sont…',['effacées','en pointillés','en couleur','plus épaisses'],1,'On les dessine en pointillés.'],
+ ['0,5 m³ = …',['5 dm³','50 dm³','500 dm³','5 000 dm³'],2,'On multiplie par 1 000 : 0,5 m³ = 500 dm³.'],
+ ['La hauteur d’une pyramide est…',['une arête latérale','le segment issu du sommet, perpendiculaire à la base','le côté de la base','la diagonale de la base'],1,'Elle part du sommet et arrive perpendiculairement sur le plan de la base.']];
+const FLASH=[
+ ['Pavé droit : faces, arêtes, sommets ?','6 faces, 12 arêtes, 8 sommets'],['Prisme dont la base a n côtés : faces, arêtes, sommets ?','n + 2 faces, 3n arêtes, 2n sommets'],
+ ['Pyramide dont la base a n côtés : faces, arêtes, sommets ?','n + 1 faces, 2n arêtes, n + 1 sommets'],['Volume d’un prisme droit, d’un pavé ou d’un cylindre ?','V = B × h (aire de la base × hauteur)'],
+ ['Volume d’une pyramide ou d’un cône ?','V = B × h ÷ 3'],['Aire d’un disque de rayon r ?','π × r × r'],['Aire d’un triangle ?','côté × hauteur relative ÷ 2'],
+ ['1 dm³ = … cm³','1 000 cm³'],['1 m³ = … dm³','1 000 dm³'],['1 L = …','1 dm³'],['1 mL = …','1 cm³'],['1 m³ = … L','1 000 L'],
+ ['Qu’est-ce qu’une génératrice de cône ?','Un segment qui relie le sommet à un point du cercle de base. g² = r² + h²'],
+ ['Patron d’un cylindre ?','Un rectangle (2πr sur h) et deux disques de rayon r'],['Patron d’un cône ?','Un secteur de disque (rayon g) et un disque (rayon r)'],
+ ['Perspective cavalière : arêtes cachées ?','En pointillés'],['Hauteur d’une pyramide ?','Segment issu du sommet, perpendiculaire à la base'],['Unité d’aire ? Unité de volume ?','cm² pour une aire ; cm³ pour un volume']];
+
+/* ============ État, scores, navigation ============ */
+let SCORE=store.get('score',{});
+const TARGET=3;
+function famCount(id){const s=SCORE[id]||{};return [1,2,3].reduce((t,l)=>t+Math.min(TARGET,s[l]||0),0)}
+function updScore(){const tot=FAM.reduce((t,f)=>t+famCount(f.id),0),max=FAM.length*3*TARGET;$('#score').textContent=`${tot} / ${max} réussis`;$('#meterI').style.width=(100*tot/max)+'%'}
+const PAGES=[
+ {id:'c1',g:'Comprendre',t:'1. Les familles de solides'},{id:'c2',g:'Comprendre',t:'2. Vocabulaire et comptage'},{id:'c3',g:'Comprendre',t:'3. Perspective et patrons'},
+ {id:'c4',g:'Comprendre',t:'4. Unités de volume'},{id:'c5',g:'Comprendre',t:'5. Volume d’un solide droit'},{id:'c6',g:'Comprendre',t:'6. Pyramide, cône : le tiers'},{id:'c7',g:'Comprendre',t:'7. Méthode et pièges'},
+ {id:'atelier',g:'Manipuler',t:'Atelier 3D'},{id:'conv',g:'Manipuler',t:'Tableau de conversion'},
+ {id:'memo',g:'Mémoriser',t:'Fiche mémo'},{id:'flash',g:'Mémoriser',t:'Cartes-flash'},
+ ...FAM.map((f,i)=>({id:f.id,g:'S’entraîner',t:(i+1)+'. '+f.t})),{id:'quiz',g:'Quiz',t:'Quiz bilan'}];
+let CUR='c1';
+function side(){let h='',g='';PAGES.forEach(p=>{if(p.g!==g){g=p.g;h+=`<div class="sh">${g}</div>`}const f=FAM.find(x=>x.id===p.id);const c=f?famCount(f.id):null;
+  h+=`<a href="#${p.id}" class="${p.id===CUR?'on':''}" ${p.id===CUR?'aria-current="page"':''}><span>${p.t}</span>${f?`<span class="cnt ${c===9?'full':''}">${c}/9</span>`:''}</a>`});$('#side').innerHTML=h}
+function go(id){location.hash=id}
+function nextPage(){const i=PAGES.findIndex(p=>p.id===CUR);return PAGES[i+1]}
+function navP(){const i=PAGES.findIndex(p=>p.id===CUR),a=PAGES[i-1],b=PAGES[i+1];return `<div class="navp noread">${a?`<a class="btn" href="#${a.id}">‹ ${a.t}</a>`:'<span></span>'}${b?`<a class="btn pri" href="#${b.id}">${b.t} ›</a>`:''}</div>`}
+function render(){const id=(location.hash||'#c1').slice(1);CUR=PAGES.some(p=>p.id===id)?id:'c1';if(!T.auto)ttsStop();side();
+  const f=FAM.find(x=>x.id===CUR);const m=$('#main');m.innerHTML=f?pFam(f):PG[CUR]();(MOUNT[CUR]||(()=>{}))();m.focus({preventScroll:true});window.scrollTo(0,0)}
+window.addEventListener('hashchange',render);
+
+/* ============ Pages « Comprendre » ============ */
+const PG={},MOUNT={};
+const lg=`<div class="legend noread"><span><i style="background:var(--baseF);border:1px solid var(--base)"></i>base</span><span><i style="background:var(--hgt)"></i>hauteur</span><span><i style="background:var(--ray)"></i>rayon</span><span><i style="background:var(--gen)"></i>génératrice</span><span>- - - arête cachée</span></div>`;
+function galCard(fig,name,txt,type){return `<div class="card">${fig}<b>${name}</b><p>${txt}</p><button data-a="toAtelier" data-t="${type}">Manipuler ›</button></div>`}
+PG.c1=()=>`<h1>Les familles de solides</h1><p class="lede">En 4e, on travaille avec six solides. On les range en <b>deux familles</b> : c’est ce qui permet ensuite de retenir les formules de volume.</p>${lg}
+<div class="frame"><h2>Famille 1 : les solides droits → deux bases</h2><p>Ils ont <b class="cb">deux bases</b> parallèles et superposables (en bleu). Les autres faces s’appellent les <b>faces latérales</b>.</p>
+<div class="gal">${galCard(figPave(5,3,3,{},{cls:'mini',W:200,H:150}),'Pavé droit','6 faces rectangulaires','pave')}${galCard(figPave(3,3,3,{},{cls:'mini',W:200,H:150}),'Cube','6 faces carrées','cube')}
+${galCard(render3D(mkPrism([[0,0],[4,0],[0,3]],5,'z'),Object.assign({},CAV,{cls:'mini',W:200,H:150})),'Prisme droit','2 bases polygones, faces latérales rectangles','prisme')}${galCard(figCyl(2,3.5,{},{cls:'mini',W:200,H:150}),'Cylindre de révolution','2 bases disques, surface courbe','cyl')}</div></div>
+<div class="frame"><h2>Famille 2 : les solides « pointus » → une base et un sommet</h2><p>Ils ont <b class="cb">une seule base</b>. Les faces latérales se rejoignent en un point : le <b>sommet</b>.</p>
+<div class="gal">${galCard(figPyr(4,4,4,{},{cls:'mini',W:200,H:150}),'Pyramide','base polygone, faces latérales triangles','pyr')}${galCard(figCone(2,4,{},{cls:'mini',W:200,H:150}),'Cône de révolution','base disque, surface courbe','cone')}</div></div>
+<div class="frame key"><h2>Pour retenir</h2><p><b>2 bases</b> (pavé, cube, prisme, cylindre) → <span class="m">V = B × h</span></p><p><b>1 base + 1 sommet</b> (pyramide, cône) → <span class="m">V = B × h ÷ 3</span></p></div>${navP()}`;
+
+PG.c2=()=>`<h1>Vocabulaire et comptage</h1><p class="lede">Les mots exacts permettent de bien lire les énoncés. Regarde chaque mot sur la figure.</p>${lg}
+<div class="frame"><div class="two"><div>${render3D(mkPyr(rect(4,4),4,[2,2]),Object.assign({},CAV,{pts:[{p:[2,4,2],t:'sommet',dx:8,dy:-4},{p:[2,0,2]}],segs:[{a:[2,4,2],b:[2,0,2],t:'hauteur',c:'ch',draw:true,dash:true,dir:[-1,0],off:8},{a:[0,0,0],b:[4,0,0],t:'côté de la base'},{a:[4,0,0],b:[2,4,2],t:'arête latérale'}],ra:[{p:[2,0,2],u:[1,0,0],v:[0,1,0],s:.4}]}))}</div>
+<div><h2>La pyramide</h2><ul><li><b class="cb">Base</b> : un polygone (ici un carré).</li><li><b>Faces latérales</b> : des triangles.</li><li><b>Sommet</b> de la pyramide : le point où se rejoignent les faces latérales.</li><li><b class="chh">Hauteur</b> : segment issu du sommet, <b>perpendiculaire</b> à la base.</li></ul><p class="small mute">Pyramide régulière : la base est un polygone régulier et la hauteur arrive au centre de la base.</p></div></div></div>
+<div class="frame"><div class="two"><div>${figCone(3,5,{h:'hauteur',r:'rayon',g:'génératrice'})}</div>
+<div><h2>Le cône de révolution</h2><ul><li><b class="cb">Base</b> : un disque.</li><li><b class="cr">Rayon</b> : du centre de la base au cercle.</li><li><b class="chh">Hauteur</b> : du sommet au centre de la base, perpendiculaire à la base.</li><li><b class="cgg">Génératrice</b> : du sommet à un point du cercle.</li></ul><p class="small mute">Hauteur, rayon et génératrice forment un triangle rectangle : on peut utiliser Pythagore.</p></div></div></div>
+<div class="frame"><h2>Compter faces, arêtes et sommets</h2><p>Fais varier le nombre <b>n</b> de côtés de la base et observe.</p>
+<div class="ctl noread"><span>n =</span><input type="range" id="nSl" min="3" max="8" value="5"><output id="nOut">5</output></div><div id="cnt"></div></div>${navP()}`;
+MOUNT.c2=()=>{const up=()=>{const n=+$('#nSl').value;$('#nOut').textContent=n;
+  $('#cnt').innerHTML=`<div class="two"><div class="card">${figPrismN(n,2,3,{cls:'mini',W:200,H:160})}<b>Prisme à base ${POLY[n][1]}</b><p>Faces : 2 + ${n} = <b>${n+2}</b><br>Arêtes : 3 × ${n} = <b>${3*n}</b><br>Sommets : 2 × ${n} = <b>${2*n}</b></p></div>
+  <div class="card">${figPyrN(n,2,3,{cls:'mini',W:200,H:160})}<b>Pyramide à base ${POLY[n][1]}</b><p>Faces : 1 + ${n} = <b>${n+1}</b><br>Arêtes : 2 × ${n} = <b>${2*n}</b><br>Sommets : ${n} + 1 = <b>${n+1}</b></p></div></div>`};
+  $('#nSl').addEventListener('input',up);up()};
+
+let C3={step:1,net:'cyl'};
+function cavSteps(k){const W=320,H=210,x0=50,y0=180,L=150,Hh=95,dx=.5*90*Math.cos(Math.PI/6),dy=-.5*90*Math.sin(Math.PI/6);
+  const A=[x0,y0],B=[x0+L,y0],Cc=[x0+L,y0-Hh],Dd=[x0,y0-Hh],E=[A[0]+dx,A[1]+dy],F=[B[0]+dx,B[1]+dy],G=[Cc[0]+dx,Cc[1]+dy],Hp=[Dd[0]+dx,Dd[1]+dy];
+  const ln=(p,q,c,n)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="${c}" ${n?'style="stroke:var(--hi);stroke-width:2.6"':''}/>`;let o='';
+  if(k>=1)o+=`<polygon points="${[A,B,Cc,Dd].map(p=>p.join(',')).join(' ')}" class="fl"/>`+ln(A,B,'ev',k===1)+ln(B,Cc,'ev',k===1)+ln(Cc,Dd,'ev',k===1)+ln(Dd,A,'ev',k===1);
+  if(k>=2)o+=ln(Dd,Hp,'ev',k===2)+ln(Cc,G,'ev',k===2)+ln(B,F,'ev',k===2)+`<text x="${Cc[0]+20}" y="${Cc[1]+2}" class="lb small">${k===2?'30°':''}</text>`;
+  if(k>=3)o+=ln(Hp,G,'ev',k===3)+ln(G,F,'ev',k===3);
+  if(k>=4)o+=ln(Hp,E,'eh',k===4)+ln(E,F,'eh',k===4);
+  if(k>=5)o+=ln(A,E,'eh',k===5);
+  return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Pavé en perspective cavalière, étape ${k}">${o}</svg>`}
+const CAVTXT=['','Je trace la face avant en <b>vraie grandeur</b> (un rectangle).','Je trace 3 <b>fuyantes</b> parallèles et de même longueur (inclinées d’environ 30°, plus courtes qu’en réalité).','Je relie leurs extrémités : arêtes du haut et de droite de la face arrière.','Je termine la face arrière avec les arêtes <b>cachées</b> en pointillés.','Je trace la dernière arête cachée (fuyante en pointillés).'];
+PG.c3=()=>`<h1>Perspective cavalière et patrons</h1><p class="lede">Deux façons de représenter un solide sur une feuille : le dessiner « en 3D » (perspective) ou le déplier à plat (patron).</p>
+<div class="frame"><h2>Dessiner un pavé en perspective cavalière</h2><div class="two"><div id="cavFig"></div><div><p id="cavTxt"></p><p class="small mute" id="cavN"></p>
+<div class="row noread"><button data-a="cavPrev">‹ Étape précédente</button><button class="pri" data-a="cavNext">Étape suivante ›</button></div></div></div></div>
+<div class="frame key"><h2>Les règles</h2><ul><li>Les arêtes parallèles restent parallèles ; les arêtes de même longueur et parallèles gardent la même longueur.</li><li>La face avant est en vraie grandeur.</li><li>Les arêtes cachées sont en <b>pointillés</b>.</li></ul></div>
+<div class="frame"><h2>Le patron</h2><p>Un <b>patron</b> est une figure plane qu’on peut plier pour fabriquer le solide, sans que les faces se recouvrent.</p>
+<div class="seg noread" id="netSel">${[['pave','Pavé'],['prisme','Prisme'],['cyl','Cylindre'],['pyr','Pyramide'],['cone','Cône']].map(([k,t])=>`<button data-a="c3net" data-k="${k}">${t}</button>`).join('')}</div>
+<div class="two" style="margin-top:10px"><div id="netFig"></div><div id="netTxt"></div></div></div>${navP()}`;
+const NETTXT={pave:['Pavé 5 × 3 × 2',()=>renderNet('pave',{L:5,l:3,h:2}),'6 rectangles : 2 bases (en bleu) et 4 faces latérales qui forment une bande.'],
+ prisme:['Prisme à base triangle rectangle',()=>renderNet('prisme',{a:4,b:3,h:6}),'2 triangles (les bases) + 3 rectangles. La largeur de chaque rectangle est un côté du triangle.'],
+ cyl:['Cylindre r = 2, h = 5',()=>renderNet('cyl',{r:2,h:5}),'2 disques + 1 rectangle. La longueur du rectangle est égale au <b>périmètre du disque</b> : 2 × π × r.'],
+ pyr:['Pyramide 4 × 3, h = 4',()=>renderNet('pyr',{L:4,l:3,h:4}),'La base (rectangle) + 4 triangles posés sur ses côtés.'],
+ cone:['Cône r = 2, h = 4',()=>renderNet('cone',{r:2,h:4}),'Un <b>secteur de disque</b> (rayon = génératrice) + un disque. L’arc du secteur a la même longueur que le cercle de base.']};
+MOUNT.c3=()=>{const k=C3.step;$('#cavFig').innerHTML=cavSteps(k);$('#cavTxt').innerHTML=CAVTXT[k];$('#cavN').textContent=`Étape ${k} sur 5`;
+  const n=NETTXT[C3.net];$('#netFig').innerHTML=n[1]();$('#netTxt').innerHTML=`<h3>${n[0]}</h3><p>${n[2]}</p>`;document.querySelectorAll('#netSel button').forEach(b=>b.classList.toggle('on',b.dataset.k===C3.net))};
+
+function cubeIcon(){return `<svg viewBox="0 0 120 110" class="mini" style="max-width:120px">${cubesSVG(1,1,1,40,0,0,1)}<text x="60" y="106" text-anchor="middle" class="lb">1 cm³</text></svg>`}
+function cubesSVG(nx,nz,ny,u,ox,oy,hl){const dx=.5*u*Math.cos(Math.PI/6),dy=.5*u*Math.sin(Math.PI/6);let o='';
+  const H=ny*u,base=[ox+12,oy+12+nz*dy+H];
+  for(let z=nz-1;z>=0;z--)for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const X=base[0]+x*u+z*dx,Y=base[1]-y*u-z*dy;const cls=(y===0&&hl)?'cu-b':'cu-l';
+   const fF=[[X,Y],[X+u,Y],[X+u,Y-u],[X,Y-u]],tF=[[X,Y-u],[X+u,Y-u],[X+u+dx,Y-u-dy],[X+dx,Y-u-dy]],rF=[[X+u,Y],[X+u+dx,Y-dy],[X+u+dx,Y-u-dy],[X+u,Y-u]];
+   [fF,tF,rF].forEach(f=>o+=`<polygon points="${f.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" class="${cls}" style="stroke-width:1"/>`)}
+  return o}
+PG.c4=()=>`<h1>Unités de volume et de contenance</h1><p class="lede">Le <b>volume</b> mesure la place occupée par un solide. On compte combien de petits cubes unités il contient.</p>
+<div class="frame"><div class="two"><div><p><b>1 cm³</b> est le volume d’un cube de 1 cm d’arête.</p><p><b>1 dm³</b> est le volume d’un cube de 1 dm = 10 cm d’arête. Il contient 10 × 10 × 10 = <b>1 000 cm³</b>.</p><p><b>1 m³</b> = 1 000 dm³. <b>1 cm³</b> = 1 000 mm³.</p></div><div style="display:flex;gap:10px;align-items:end;justify-content:center">${cubeIcon()}<svg viewBox="0 0 300 260" class="mini" style="max-width:240px">${cubesSVG(10,10,10,17,0,0,0)}<text x="110" y="256" text-anchor="middle" class="lb">1 dm³ = 1 000 cm³</text></svg></div></div></div>
+<div class="frame key"><h2>À retenir</h2><p>Entre deux unités de volume qui se suivent : <b>× 1 000</b> ou <b>÷ 1 000</b> (3 rangs dans le tableau).</p><p><b>1 L = 1 dm³</b> &nbsp;·&nbsp; <b>1 mL = 1 cm³</b> &nbsp;·&nbsp; 1 m³ = 1 000 L</p></div>
+<div class="frame"><h2>Essaie le tableau de conversion</h2>${convUI()}</div>${navP()}`;
+function convUI(){const opts=u=>Object.keys(UNITS).map(k=>`<option ${k===u?'selected':''}>${k}</option>`).join('');return `<div class="row noread"><input id="cvV" value="3 300" style="width:120px" inputmode="decimal" aria-label="Nombre"><select id="cvF" aria-label="Unité de départ">${opts('cm³')}</select><span>→</span><select id="cvT" aria-label="Unité d'arrivée">${opts('L')}</select></div><div id="cvOut"></div>`}
+function convMount(){const up=()=>{let v=$('#cvV').value.replace(/[\s  ]/g,'').replace(',','.');if(!/^\d+(\.\d+)?$/.test(v)){$('#cvOut').innerHTML='<p class="mute">Écris un nombre (par exemple 3,5).</p>';return}
+  const f=$('#cvF').value,t=$('#cvT').value,out=shiftDec(v,UNITS[f]-UNITS[t]),d=UNITS[f]-UNITS[t];
+  $('#cvOut').innerHTML=`<p class="m" style="font-size:1.3em;margin:12px 0"><b>${frDec(v)} ${f} = ${frDec(out)} ${t}</b></p>${d?`<p>On ${d>0?'multiplie':'divise'} par ${frDec(shiftDec('1',Math.abs(d)))} : la virgule se décale de ${Math.abs(d)} rang${Math.abs(d)>1?'s':''} vers la ${d>0?'droite':'gauche'}.</p>`:'<p>Mêmes unités : rien ne change.</p>'}${convTable(v,f,t)||'<p class="small mute">(Nombre trop grand ou trop petit pour le tableau.)</p>'}`};
+ ['#cvV','#cvF','#cvT'].forEach(s=>$(s).addEventListener('input',up));up()}
+MOUNT.c4=convMount;
+PG.conv=()=>`<h1>Tableau de conversion</h1><p class="lede">Écris un volume ou une contenance, choisis les unités : le tableau montre où placer les chiffres et la virgule.</p><div class="frame">${convUI()}</div>`;
+MOUNT.conv=convMount;
+
+let C5={L:4,l:3,h:2};
+PG.c5=()=>`<h1>Volume d’un solide droit : V = B × h</h1><p class="lede">Pour un pavé, on empile des <b>couches</b> de cubes. Une couche contient autant de cubes que l’aire de la base.</p>
+<div class="frame"><div class="two"><div id="stk"></div><div>
+<div class="ctl noread"><span>Longueur</span><input type="range" id="k5L" min="1" max="6" value="${C5.L}"><output id="o5L"></output><span>Largeur</span><input type="range" id="k5l" min="1" max="4" value="${C5.l}"><output id="o5l"></output><span class="chh">Couches (h)</span><input type="range" id="k5h" min="1" max="5" value="${C5.h}"><output id="o5h"></output></div><div id="stkTxt"></div></div></div></div>
+<div class="frame"><h2>La même idée pour tous les solides droits</h2><p>On « empile » la <b class="cb">base</b> sur toute la <b class="chh">hauteur</b> :</p>
+<div class="gal">${'<div class="card">'+figPrismLying(4,3,5,{L:'h'},{cls:'mini',W:200,H:150})+'<b>Prisme droit</b><p>V = B × h</p></div><div class="card">'+figCyl(2,3.5,{h:'h',r:'r'},{cls:'mini',W:200,H:160})+'<b>Cylindre</b><p>V = π × r × r × h</p></div><div class="card">'+figPave(5,3,3,{h:'h'},{cls:'mini',W:200,H:150})+'<b>Pavé droit</b><p>V = L × l × h</p></div>'}</div></div>
+<div class="frame"><h2>Aires des bases</h2><table class="t"><tr><th>Base</th><th>Aire B</th></tr><tr><td>Rectangle</td><td class="m">L × l</td></tr><tr><td>Carré</td><td class="m">c × c</td></tr><tr><td>Triangle</td><td class="m">côté × hauteur relative ÷ 2</td></tr><tr><td>Disque</td><td class="m">π × r × r</td></tr></table></div>
+<div class="frame warn"><h2>Attention</h2><p>Dans un prisme à base triangulaire, la <b>hauteur du triangle</b> (dans la base) n’est pas la <b class="chh">hauteur du prisme</b> (distance entre les deux bases).</p></div>${navP()}`;
+MOUNT.c5=()=>{const up=()=>{C5={L:+$('#k5L').value,l:+$('#k5l').value,h:+$('#k5h').value};$('#o5L').textContent=C5.L+' cm';$('#o5l').textContent=C5.l+' cm';$('#o5h').textContent=C5.h;
+  const B=C5.L*C5.l;const dy5=.5*34*Math.sin(Math.PI/6);$('#stk').innerHTML=`<svg viewBox="0 0 300 236" class="fig">${cubesSVG(C5.L,C5.l,C5.h,34,4,216-(12+C5.l*dy5+C5.h*34),1)}</svg>`;
+  $('#stkTxt').innerHTML=`<p>Une couche (en bleu) : ${C5.L} × ${C5.l} = <b class="cb">${B} cubes</b>. C’est l’<b>aire de la base</b> : B = ${B} cm².</p><p>${C5.h} couche${C5.h>1?'s':''} : <span class="m">${B} × <span class="chh">${C5.h}</span> = <b>${B*C5.h} cm³</b></span></p><p class="key frame" style="margin-top:8px"><span class="m">V = <span class="cb">B</span> × <span class="chh">h</span></span></p>`};
+ ['#k5L','#k5l','#k5h'].forEach(s=>$(s).addEventListener('input',up));up()};
+
+let C6={n:0,lvl:0,anim:0};
+function pourSVG(){const lv=C6.lvl;const W=340,H=230,cx1=80,cx2=240,r=52,h=150,top=40,ry=12;
+  const cone=`<path d="M${cx1-r},${top} L${cx1},${top+h} L${cx1+r},${top} Z" class="n-l"/>${C6.n<3?`<path d="M${cx1-r*.93},${top+h*.07+0} L${cx1},${top+h} L${cx1+r*.93},${top+h*.07} Z" style="fill:var(--baseF)"/>`:''}<ellipse cx="${cx1}" cy="${top}" rx="${r}" ry="${ry}" class="n-l" style="fill:none"/>`;
+  const wl=top+h-h*lv;const cyl=`<rect x="${cx2-r}" y="${top}" width="${2*r}" height="${h}" class="n-l"/>${lv>0?`<rect x="${cx2-r}" y="${wl}" width="${2*r}" height="${top+h-wl}" style="fill:var(--baseF)"/><ellipse cx="${cx2}" cy="${wl}" rx="${r}" ry="${ry}" style="fill:var(--baseF);stroke:var(--base)"/>`:''}<ellipse cx="${cx2}" cy="${top}" rx="${r}" ry="${ry}" class="ev"/><path d="M${cx2-r},${top+h} A${r},${ry} 0 0 0 ${cx2+r},${top+h}" class="ev"/>
+  ${[1,2].map(i=>`<line x1="${cx2+r+4}" x2="${cx2+r+12}" y1="${top+h-h*i/3}" y2="${top+h-h*i/3}" class="ev"/>`).join('')}<text x="${cx2+r+14}" y="${top+h-h/3+4}" class="lb small">1/3</text><text x="${cx2+r+14}" y="${top+h-2*h/3+4}" class="lb small">2/3</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="fig" style="max-width:360px">${cone}${cyl}<text x="${cx1}" y="${H-8}" text-anchor="middle" class="lb">cône</text><text x="${cx2}" y="${H-8}" text-anchor="middle" class="lb">cylindre</text></svg>`}
+PG.c6=()=>`<h1>Pyramide et cône : le tiers</h1><p class="lede">Un cône et un cylindre ont la <b>même base</b> et la <b>même hauteur</b>. Combien de cônes faut-il verser pour remplir le cylindre ?</p>
+<div class="frame"><div class="two"><div id="pour"></div><div><p id="pourTxt"></p><div class="row noread"><button class="pri" data-a="pour">Verser un cône plein</button><button data-a="pourReset">Recommencer</button></div></div></div></div>
+<div class="frame key"><h2>À retenir</h2><p>Il faut exactement <b>3 cônes</b> pour remplir le cylindre. C’est pareil pour une pyramide et le prisme de même base et même hauteur.</p>
+<p class="m">V(pyramide) = V(cône) = ${FRAC('B × h','3')} = B × h ÷ 3</p></div>
+<div class="frame"><h2>Exemple</h2><div class="two"><div>${figCone(3,4,{r:'3 cm',h:'4 cm'})}</div><div><p>B = π × 3 × 3 = 9π cm²</p><p>V = 9π × 4 ÷ 3 = 36π ÷ 3 = <b>12π cm³</b></p><p>V ≈ <b>37,7 cm³</b> (au dixième)</p></div></div></div>${navP()}`;
+MOUNT.c6=()=>{$('#pour').innerHTML=pourSVG();$('#pourTxt').innerHTML=C6.n===0?'Le cylindre est vide. Clique sur « Verser un cône plein ».':C6.n<3?`Cônes versés : <b>${C6.n}</b>. Le cylindre est rempli au ${C6.n===1?'tiers':'deux tiers'}.`:'Cônes versés : <b>3</b>. Le cylindre est plein ! Donc <b>V(cône) = V(cylindre) ÷ 3</b>.'};
+PG.c7=()=>`<h1>Méthode et pièges</h1><p class="lede">La même méthode en 5 étapes pour tous les calculs de volume.</p>
+<div class="frame"><div class="two"><ol class="steps"><li><b class="t">Nommer le solide</b>2 bases → B × h ; 1 base + sommet → B × h ÷ 3.</li><li><b class="t">Repérer B et h</b>Je colorie la base, je repasse la hauteur.</li><li><b class="t">Mettre les longueurs dans la même unité</b></li><li><b class="t">Calculer l’aire de la base B</b>(en cm²)</li><li><b class="t">Calculer V et écrire l’unité au cube</b>Valeur exacte (avec π), puis arrondie si on le demande.</li></ol>
+<div>${figCone(3,4,{D:'6 cm',h:'40 mm'})}<p class="small">Exemple : cône, D = 6 cm donc r = 3 cm ; h = 40 mm = 4 cm ; B = 9π cm² ; V = 9π × 4 ÷ 3 = 12π ≈ 37,7 cm³.</p></div></div></div>
+<div class="frame warn"><h2>Les pièges fréquents</h2><ul><li>Utiliser le <b>diamètre</b> au lieu du <b>rayon</b> : r = D ÷ 2.</li><li>Oublier le <b>÷ 3</b> pour une pyramide ou un cône.</li><li>Mélanger les unités (mm et cm) : on convertit d’abord.</li><li>Confondre la hauteur du triangle de base et la hauteur du prisme.</li><li>Écrire cm² au lieu de cm³ pour un volume.</li><li>Croire que 1 dm³ = 10 cm³ (c’est <b>1 000 cm³</b>).</li></ul></div>${navP()}`;
+
+/* ============ Atelier 3D ============ */
+const AT_TYPES={pave:{n:'Pavé droit',p:[['L','Longueur',6],['l','Largeur',3],['h','Hauteur',4]]},cube:{n:'Cube',p:[['a','Arête',4]]},prisme:{n:'Prisme droit (base triangle rectangle)',p:[['a','Côté 1 du triangle',4],['b','Côté 2 du triangle',3],['h','Hauteur du prisme',6]]},
+ cyl:{n:'Cylindre de révolution',p:[['r','Rayon',3],['h','Hauteur',5]]},pyr:{n:'Pyramide (base rectangle)',p:[['L','Longueur de la base',6],['l','Largeur de la base',4],['h','Hauteur',5]]},cone:{n:'Cône de révolution',p:[['r','Rayon',3],['h','Hauteur',6]]}};
+let AT={type:'pave',d:{},yaw:-.6,pitch:-.45,cav:false,hidden:true,base:true,hh:true};
+function atSolid(){const t=AT.type,d=AT.d;let S,segs=[],ra=[];
+  if(t==='pave'||t==='cube'){const L=t==='cube'?d.a:d.L,l=t==='cube'?d.a:d.l,h=t==='cube'?d.a:d.h;S=mkPrism(rect(L,l),h,'y');if(AT.hh)segs.push({a:[0,0,0],b:[0,h,0],t:'h',c:'ch',draw:true})}
+  else if(t==='prisme'){S=mkPrism([[0,0],[d.a,0],[0,d.b]],d.h,'y');if(AT.hh)segs.push({a:[0,0,0],b:[0,d.h,0],t:'h',c:'ch',draw:true})}
+  else if(t==='cyl'){S=mkPrism(regPoly(48,d.r,0),d.h,'y',true);if(AT.hh)segs.push({a:[0,0,0],b:[0,d.h,0],t:'h',c:'ch',draw:true,dash:true});segs.push({a:[0,d.h,0],b:[d.r,d.h,0],t:'r',c:'cr',draw:true})}
+  else if(t==='pyr'){S=mkPyr(rect(d.L,d.l),d.h,[d.L/2,d.l/2]);if(AT.hh){segs.push({a:[d.L/2,d.h,d.l/2],b:[d.L/2,0,d.l/2],t:'h',c:'ch',draw:true,dash:true});ra.push({p:[d.L/2,0,d.l/2],u:[1,0,0],v:[0,1,0],s:.35})}}
+  else {S=mkPyr(regPoly(48,d.r,0),d.h,[0,0],true);if(AT.hh){segs.push({a:[0,d.h,0],b:[0,0,0],t:'h',c:'ch',draw:true,dash:true});ra.push({p:[0,0,0],u:[1,0,0],v:[0,1,0],s:.35})}segs.push({a:[0,0,0],b:[d.r,0,0],t:'r',c:'cr',draw:true})}
+  return {S,segs,ra}}
+function atDraw(){const {S,segs,ra}=atSolid();const o=AT.cav?{k:.5,yaw:0,pitch:0}:{k:0,yaw:AT.yaw,pitch:AT.pitch};
+  $('#at3d').innerHTML=render3D(S,Object.assign(o,{W:440,H:340,fit:'sphere',pad:30,hidden:AT.hidden,base:AT.base,segs,ra})).replace(/^<svg[^>]*>|<\/svg>$/g,'')}
+function atInfo(){const t=AT.type,d=AT.d;let fas='',B='',V='';
+  if(t==='pave'||t==='cube'){const L=t==='cube'?d.a:d.L,l=t==='cube'?d.a:d.l,h=t==='cube'?d.a:d.h;fas='6 faces, 12 arêtes, 8 sommets';B=`B = ${fr(L)} × ${fr(l)} = ${fr(L*l)} cm²`;V=`V = B × h = ${fr(L*l)} × ${fr(h)} = <b>${fr(L*l*h)} cm³</b>`}
+  else if(t==='prisme'){const b=d.a*d.b/2;fas='5 faces, 9 arêtes, 6 sommets';B=`B = ${fr(d.a)} × ${fr(d.b)} ÷ 2 = ${fr(b)} cm²`;V=`V = B × h = ${fr(b)} × ${fr(d.h)} = <b>${fr(b*d.h)} cm³</b>`}
+  else if(t==='cyl'){fas='2 bases (disques) et 1 surface latérale courbe';B=`B = π × ${fr(d.r)} × ${fr(d.r)} = ${fr(d.r*d.r)}π cm²`;V=`V = B × h = ${fr(d.r*d.r*d.h)}π ≈ <b>${fr(Math.PI*d.r*d.r*d.h,1)} cm³</b>`}
+  else if(t==='pyr'){fas='5 faces, 8 arêtes, 5 sommets';B=`B = ${fr(d.L)} × ${fr(d.l)} = ${fr(d.L*d.l)} cm²`;V=`V = B × h ÷ 3 = ${fr(d.L*d.l)} × ${fr(d.h)} ÷ 3 = <b>${fr(d.L*d.l*d.h/3)} cm³</b>`}
+  else {fas='1 base (disque), 1 surface latérale courbe, 1 sommet';const g=Math.hypot(d.r,d.h);B=`B = π × ${fr(d.r)} × ${fr(d.r)} = ${fr(d.r*d.r)}π cm²`;V=`V = B × h ÷ 3 = ${fr(d.r*d.r*d.h/3,3)}π ≈ <b>${fr(Math.PI*d.r*d.r*d.h/3,1)} cm³</b><br><span class="small">Génératrice : g = √(r² + h²) ≈ ${fr(g,2)} cm</span>`}
+  $('#atInfo').innerHTML=`<h3>${AT_TYPES[t].n}</h3><p>${fas}</p><p class="m"><span class="cb">${B}</span></p><p class="m">${V}</p>`;
+  const nt={pave:'pave',cube:'cube',prisme:'prisme',cyl:'cyl',pyr:'pyr',cone:'cone'}[t];$('#atNet').innerHTML=renderNet(nt,t==='prisme'?{a:d.a,b:d.b,h:d.h}:d,440,300)}
+function atSet(t){AT.type=t;AT.d={};AT_TYPES[t].p.forEach(([k,,v])=>AT.d[k]=v)}
+PG.atelier=()=>{if(!Object.keys(AT.d).length)atSet(AT.type);return `<h1>Atelier 3D</h1><p class="lede">Choisis un solide, fais-le tourner avec la souris ou le doigt, change ses dimensions : le volume se recalcule.</p>
+<div class="seg noread">${Object.entries(AT_TYPES).map(([k,v])=>`<button data-a="atType" data-t="${k}" class="${k===AT.type?'on':''}">${v.n.split(' (')[0]}</button>`).join('')}</div>
+<div class="two" style="margin-top:12px;align-items:start"><div><svg id="at3d" viewBox="0 0 440 340" role="img" aria-label="Solide en 3D"></svg>${lg}
+<div class="row noread"><label><input type="checkbox" id="atCav" ${AT.cav?'checked':''}> Perspective cavalière</label><label><input type="checkbox" id="atHid" ${AT.hidden?'checked':''}> Arêtes cachées</label><label><input type="checkbox" id="atBase" ${AT.base?'checked':''}> Bases en bleu</label><label><input type="checkbox" id="atH" ${AT.hh?'checked':''}> Hauteur</label></div></div>
+<div><div class="frame noread" style="padding:10px 14px">${AT_TYPES[AT.type].p.map(([k,lab])=>`<div class="ctl"><span>${lab}</span><input type="range" min="1" max="${k==='r'?5:10}" step="0.5" value="${AT.d[k]}" data-at="${k}"><output>${fr(AT.d[k])} cm</output></div>`).join('')}</div><div class="frame" id="atInfo"></div></div></div>
+<div class="frame"><h2>Le patron de ce solide</h2><div id="atNet"></div></div>`};
+MOUNT.atelier=()=>{atDraw();atInfo();const sv=$('#at3d');let drag=null;
+  sv.addEventListener('pointerdown',e=>{if(AT.cav){AT.cav=false;$('#atCav').checked=false}drag=[e.clientX,e.clientY,AT.yaw,AT.pitch];sv.setPointerCapture(e.pointerId)});
+  sv.addEventListener('pointermove',e=>{if(!drag)return;AT.yaw=drag[2]-(e.clientX-drag[0])*.01;AT.pitch=Math.max(-1.5,Math.min(1.5,drag[3]-(e.clientY-drag[1])*.01));atDraw()});
+  sv.addEventListener('pointerup',()=>drag=null);sv.addEventListener('pointercancel',()=>drag=null);
+  document.querySelectorAll('[data-at]').forEach(i=>i.addEventListener('input',()=>{AT.d[i.dataset.at]=+i.value;i.nextElementSibling.textContent=fr(+i.value)+' cm';atDraw();atInfo()}));
+  [['#atCav','cav'],['#atHid','hidden'],['#atBase','base'],['#atH','hh']].forEach(([s,k])=>$(s).addEventListener('change',e=>{AT[k]=e.target.checked;atDraw()}))};
+
+/* ============ Mémoriser ============ */
+PG.memo=()=>`<h1>Fiche mémo</h1><p class="lede">Tout le chapitre sur une page. Relis-la, puis cache-la et teste-toi avec les cartes-flash.</p>
+<div class="frame"><table class="t"><tr><th>Solide</th><th></th><th>Base</th><th>Volume</th></tr>
+${[[figPave(4,2.5,2.5,{},{cls:'mini',W:150,H:110}),'Pavé droit','rectangle : L × l','V = L × l × h'],[figPave(3,3,3,{},{cls:'mini',W:150,H:110}),'Cube','carré : c × c','V = c × c × c'],
+ [render3D(mkPrism([[0,0],[4,0],[0,3]],5,'z'),Object.assign({},CAV,{cls:'mini',W:150,H:110})),'Prisme droit','polygone (souvent triangle)','V = B × h'],[figCyl(2,3,{},{cls:'mini',W:150,H:120}),'Cylindre','disque : π × r × r','V = π × r × r × h'],
+ [figPyr(4,4,4,{},{cls:'mini',W:150,H:110}),'Pyramide','polygone','V = B × h ÷ 3'],[figCone(2,3.5,{},{cls:'mini',W:150,H:120}),'Cône','disque : π × r × r','V = π × r × r × h ÷ 3']]
+ .map(r=>`<tr><td style="width:150px">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="m"><b>${r[3]}</b></td></tr>`).join('')}</table></div>
+<div class="frame key"><h2>Unités</h2><p>1 m³ = 1 000 dm³ · 1 dm³ = 1 000 cm³ · 1 cm³ = 1 000 mm³</p><p>1 L = 1 dm³ · 1 mL = 1 cm³ · 1 m³ = 1 000 L</p></div>
+<div class="frame"><h2>Compter</h2><p>Base à n côtés. Prisme : n + 2 faces, 3n arêtes, 2n sommets. Pyramide : n + 1 faces, 2n arêtes, n + 1 sommets.</p></div>`;
+let FC=null;
+function fcNew(){FC={deck:[...FLASH.keys()].sort(()=>Math.random()-.5),flip:false,known:0,again:0}}
+PG.flash=()=>{if(!FC)fcNew();const done=!FC.deck.length;const c=done?null:FLASH[FC.deck[0]];
+ return `<h1>Cartes-flash</h1><p class="lede">Lis la question, réponds dans ta tête (ou à voix haute), puis retourne la carte. Les cartes « À revoir » reviennent plus tard.</p>
+ <p class="small mute">Cartes restantes : ${FC.deck.length} · sues : ${FC.known} · à revoir : ${FC.again}</p>
+ ${done?`<div class="frame flash"><p><b>Paquet terminé !</b></p><p>Tu as su ${FC.known} cartes.</p><button class="pri" data-a="fcReset">Recommencer</button></div>`:
+ `<div class="frame flash"><div>${c[0]}</div>${FC.flip?`<div class="back">${c[1]}</div>`:''}</div>
+ <div class="row noread" style="justify-content:center">${FC.flip?`<button class="pri" data-a="fcKnow">✓ Je savais</button><button data-a="fcAgain">↺ À revoir</button>`:`<button class="pri" data-a="fcFlip">Retourner la carte</button>`}</div>`}`};
+
+/* ============ Quiz ============ */
+let QZ=null;
+function qzNew(){QZ={qs:[...QUIZ.keys()].sort(()=>Math.random()-.5).slice(0,10),i:0,ok:0,ans:null,err:[]}}
+PG.quiz=()=>{if(!QZ)qzNew();if(QZ.i>=QZ.qs.length){return `<h1>Quiz bilan</h1><div class="frame"><h2>Score : ${QZ.ok} / ${QZ.qs.length}</h2><p>${QZ.ok>=8?'Très bien, le chapitre est bien en place !':QZ.ok>=5?'C’est en bonne voie. Revois les questions ratées puis la fiche mémo.':'Reprends la partie « Comprendre », puis la fiche mémo, et refais le quiz.'}</p>
+ ${QZ.err.length?'<h3>À revoir</h3><ul>'+QZ.err.map(k=>`<li>${QUIZ[k][0]} → <b>${QUIZ[k][1][QUIZ[k][2]]}</b>. ${QUIZ[k][3]}</li>`).join('')+'</ul>':''}<div class="row"><button class="pri" data-a="qzReset">Nouveau quiz</button></div></div>`}
+ const q=QUIZ[QZ.qs[QZ.i]];const a=QZ.ans;
+ return `<h1>Quiz bilan</h1><p class="lede">10 questions tirées au hasard. Une question à la fois.</p><p class="small mute">Question ${QZ.i+1} / ${QZ.qs.length} · score : ${QZ.ok}</p>
+ <div class="frame"><p class="stmt"><b>${q[0]}</b></p><div class="chs">${q[1].map((o,j)=>`<button class="opt ${a!==null?(j===q[2]?'good':(j===a?'bad':'')):''}" data-a="qzAns" data-j="${j}" ${a!==null?'disabled':''}>${o}</button>`).join('')}</div>
+ ${a!==null?`<div class="fb ${a===q[2]?'ok':'ko'}">${a===q[2]?'✔ Juste !':'✘ Pas tout à fait.'} ${q[3]}</div><div class="row"><button class="pri" data-a="qzNext">Question suivante ›</button></div>`:''}</div>`};
+
+/* ============ Familles d'exercices ============ */
+const EX={};
+function pFam(f){const st=EX[f.id]||(EX[f.id]={lvl:0,shown:1,ex:null});const s=SCORE[f.id]||{};
+ const tabs=`<div class="tabs noread"><button class="${st.lvl===0?'on':''}" data-a="lvl" data-l="0">Exercice résolu</button>${[1,2,3].map(l=>`<button class="${st.lvl===l?'on':''}" data-a="lvl" data-l="${l}">Niveau ${l} <span class="dt ${(s[l]||0)>=TARGET?'full':''}">${Math.min(TARGET,s[l]||0)}/${TARGET}</span></button>`).join('')}${f.fixed?`<button class="${st.lvl===4?'on':''}" data-a="lvl" data-l="4">★ ${f.fixed.lab}</button>`:''}</div>`;
+ let body;
+ if(st.lvl===0){const so=f.solved,n=st.shown;
+  body=`<div class="frame"><h2>Exercice résolu</h2><div class="exg"><div><p class="stmt">${so.q}</p></div><div>${so.fig()}</div></div>
+  <ol class="steps">${so.steps.slice(0,n).map(x=>`<li><b class="t">${x.t}</b>${x.h}</li>`).join('')}</ol>
+  <div class="row noread">${n<so.steps.length?`<button class="pri" data-a="solNext">Étape suivante (${n}/${so.steps.length})</button><button data-a="solAll">Tout afficher</button>`:`<button class="pri" data-a="lvl" data-l="1">À toi : niveau 1 ›</button>`}</div></div>
+  ${n>=so.steps.length?`<div class="frame key"><h2>À retenir</h2><p>${so.keep}</p></div>`:''}`}
+ else{if(!st.ex)st.ex=mkEx(f,st.lvl);const e=st.ex;
+  body=`<div class="frame"><h2>${st.lvl===4?f.fixed.lab:'Niveau '+st.lvl} <span class="small mute">${['','· application directe','· un peu plus','· pour aller plus loin'][st.lvl]||''}</span></h2>
+  <div class="exg"><div><p class="stmt">${e.q}</p>${e.fields.map((x,i)=>x.type==='choice'?`<div><span>${x.lab}</span> <span class="mk" id="mk${i}"></span><div class="chs">${x.opts.map((o,j)=>`<button class="opt ${e.sel[i]===j?'sel':''}" data-a="choose" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div></div>`
+   :`<label class="fld"><span class="lab">${x.lab}</span><input data-i="${i}" inputmode="decimal" autocomplete="off" value="${e.val[i]||''}" aria-label="${x.lab.replace(/<[^>]+>/g,'')}"><span>${x.u||''}</span><span class="mk" id="mk${i}"></span></label>`).join('')}</div><div>${e.fig}</div></div>
+  <div class="row noread"><button class="pri" data-a="check">Vérifier</button><button data-a="corS">Correction simple</button><button data-a="corD">Correction détaillée</button><button data-a="newEx">${st.lvl===4?'Recommencer':'Nouvel exercice'}</button></div>
+  <div class="fb" id="fb"></div><div id="cor"></div></div>`}
+ return `<h1>${f.t}</h1><p class="lede">${f.goal}</p>${tabs}${body}`}
+function mkEx(f,l){const e=l===4?f.fixed.make():f.gen[l-1]();e.sel={};e.val={};e.peek=false;e.done=false;return e}
+function parseNum(s){s=String(s).replace(/[\s  ]/g,'').replace(',','.').replace(/π$/,'');if(!/^-?\d*\.?\d+$/.test(s))return NaN;return +s}
+function checkEx(){const f=FAM.find(x=>x.id===CUR),st=EX[f.id],e=st.ex;let good=0;
+ e.fields.forEach((x,i)=>{let ok;if(x.type==='choice')ok=e.sel[i]===x.ans;else{const inp=document.querySelector(`input[data-i="${i}"]`);e.val[i]=inp.value;const v=parseNum(inp.value);ok=!isNaN(v)&&Math.abs(v-x.ans)<=(x.tol||0)+1e-9*Math.abs(x.ans)+1e-12}
+  const mk=$('#mk'+i);mk.textContent=ok?'✔':'✘';mk.className='mk '+(ok?'ok':'ko');if(ok)good++});
+ const all=good===e.fields.length,fb=$('#fb');
+ if(all){fb.className='fb ok';fb.innerHTML='<b>Bravo, tout est juste !</b> '+(e.peek?'(Correction déjà vue : l’exercice ne compte pas dans le score.)':'')+' Tu peux passer à un nouvel exercice.';
+  if(!e.done&&!e.peek&&st.lvl<=3){e.done=true;SCORE[f.id]=SCORE[f.id]||{};SCORE[f.id][st.lvl]=(SCORE[f.id][st.lvl]||0)+1;store.set('score',SCORE);updScore();side();
+   const t=document.querySelector(`.tabs [data-l="${st.lvl}"] .dt`);if(t){const n=Math.min(TARGET,SCORE[f.id][st.lvl]);t.textContent=n+'/'+TARGET;t.classList.toggle('full',n>=TARGET)}}}
+ else{e.done=e.done||false;fb.className='fb ko';fb.innerHTML=`${e.fields.length-good} réponse${e.fields.length-good>1?'s':''} à revoir (✘). Vérifie ton calcul et tes unités, ou regarde la correction.`}}
+function showCor(kind){const f=FAM.find(x=>x.id===CUR),e=EX[f.id].ex;e.peek=true;
+ const ans=e.fields.map(x=>x.type==='choice'?x.opts[x.ans]:(x.ansTxt||fr(x.ans,3))+' '+(x.u||'')).join(' ; ');
+ $('#cor').innerHTML=kind==='s'?`<div class="cor"><h3>Correction simple</h3><p>${e.simple}</p><p class="small mute">Réponses attendues : ${ans}</p></div>`
+  :`<div class="cor"><h3>Correction détaillée</h3><ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p class="small mute">Réponses attendues : ${ans}</p></div>`}
+
+/* ============ Actions ============ */
+const ACT={
+ toAtelier:b=>{atSet(b.dataset.t);go('atelier')},
+ cavNext:()=>{C3.step=Math.min(5,C3.step+1);MOUNT.c3()},cavPrev:()=>{C3.step=Math.max(1,C3.step-1);MOUNT.c3()},c3net:b=>{C3.net=b.dataset.k;MOUNT.c3()},
+ pour:()=>{if(C6.n>=3||C6.anim)return;const from=C6.n/3,to=(C6.n+1)/3,t0=performance.now();C6.anim=1;const step=t=>{const p=Math.min(1,(t-t0)/800);C6.lvl=from+(to-from)*p;$('#pour').innerHTML=pourSVG();if(p<1)requestAnimationFrame(step);else{C6.anim=0;C6.n++;MOUNT.c6()}};requestAnimationFrame(step)},
+ pourReset:()=>{C6={n:0,lvl:0,anim:0};MOUNT.c6()},
+ atType:b=>{atSet(b.dataset.t);render()},
+ fcFlip:()=>{FC.flip=true;render()},fcKnow:()=>{FC.deck.shift();FC.known++;FC.flip=false;render()},fcAgain:()=>{const c=FC.deck.shift();FC.deck.splice(Math.min(3,FC.deck.length),0,c);FC.again++;FC.flip=false;render()},fcReset:()=>{fcNew();render()},
+ qzAns:b=>{const j=+b.dataset.j,q=QUIZ[QZ.qs[QZ.i]];QZ.ans=j;if(j===q[2])QZ.ok++;else QZ.err.push(QZ.qs[QZ.i]);render()},qzNext:()=>{QZ.i++;QZ.ans=null;render()},qzReset:()=>{qzNew();render()},
+ lvl:b=>{const st=EX[CUR];st.lvl=+b.dataset.l;if(st.lvl===4||st.lvl!==st.lastL)st.ex=null;st.lastL=st.lvl;render()},
+ solNext:()=>{EX[CUR].shown++;render();const l=document.querySelector('.steps>li:last-child');if(l)l.scrollIntoView({block:'nearest',behavior:'smooth'})},solAll:()=>{EX[CUR].shown=99;render()},
+ choose:b=>{const e=EX[CUR].ex,i=+b.dataset.i;e.sel[i]=+b.dataset.j;b.parentElement.querySelectorAll('.opt').forEach((o,j)=>o.classList.toggle('sel',j===e.sel[i]))},
+ check:checkEx,corS:()=>showCor('s'),corD:()=>showCor('d'),
+ newEx:()=>{const st=EX[CUR];st.ex=null;render()},
+ settings:()=>{fillSettings();$('#dlg').showModal()},testVoice:()=>sayRaw('Bonjour ! Voici la voix choisie pour lire les solides et les volumes.'),
+ resetScore:()=>{if(confirm('Remettre tous les scores à zéro ?')){SCORE={};store.set('score',SCORE);updScore();side();if(FAM.some(f=>f.id===CUR))render()}},
+ ttsRead:()=>ttsRead(),ttsPause:()=>ttsPause(),ttsStop:()=>ttsStop()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&ACT[b.dataset.a])ACT[b.dataset.a](b,e)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('main input[data-i]')){e.preventDefault();checkEx()}});
+
+/* ============ Synthèse vocale ============ */
+const ST=Object.assign({voice:'',rate:.9,pitch:1,vol:1,hlS:true,hlW:true,click:'mot',auto:false,size:16,theme:'auto'},store.get('set',{}));
+const T={S:[],i:0,on:false,paused:false,tok:0,u:null,auto:false};
+let VOICES=[];const HAS_TTS='speechSynthesis' in window;
+function scoreV(v){let s=0;const n=v.name;if(/natural|neural|online/i.test(n))s+=40;if(/google/i.test(n))s+=30;if(/premium|enhanced|améliorée|siri/i.test(n))s+=25;if(/^fr[-_]FR/i.test(v.lang))s+=5;if(v.localService===false)s+=3;return s}
+function loadVoices(){if(!HAS_TTS)return;VOICES=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>scoreV(b)-scoreV(a));if($('#dlg').open)fillSettings()}
+if(HAS_TTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function curVoice(){return VOICES.find(v=>v.name===ST.voice)||VOICES[0]||null}
+function setU(u){const v=curVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='fr-FR';u.rate=ST.rate;u.pitch=ST.pitch;u.volume=ST.vol}
+const SAYD={'cm³':'centimètres cubes','dm³':'décimètres cubes','m³':'mètres cubes','mm³':'millimètres cubes','cm²':'centimètres carrés','dm²':'décimètres carrés','m²':'mètres carrés','mm²':'millimètres carrés','cm':'centimètres','mm':'millimètres','dm':'décimètres','m':'mètres','L':'litres','mL':'millilitres','cL':'centilitres','dL':'décilitres','hL':'hectolitres','daL':'décalitres','×':'fois','÷':'divisé par','=':'égale','≈':'environ égal à','→':',','−':'moins','-':'','+':'plus','<':'inférieur à','>':'supérieur à','≤':'inférieur ou égal à','V':'V','B':'B','h':'h','r':'r','g':'g','n':'n','√':'racine de'};
+function spoken(w){const m=w.match(/^([(«"]*)(.*?)([.,;:!?)»"]*)$/);let c=m[2],p=m[3];if(SAYD[c]!==undefined)c=SAYD[c];else c=c.replace(/π/g,' pi ').replace(/²/g,' au carré').replace(/³/g,' au cube').replace(/√/g,'racine de ');return (c+p).trim()}
+const BLK='p,li,h1,h2,h3,h4,td,th,label,summary,legend,.stmt,.opt,.lede,.card b,.flash>div';
+function ttsPrep(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;const p=n.parentElement;if(!p||p.closest('svg,button:not(.opt),input,select,textarea,script,style,.noread,.tts-w,option,output'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
+ const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+ ns.forEach(n=>{const fg=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))fg.appendChild(document.createTextNode(t));else{const s=document.createElement('span');s.className='tts-w';s.textContent=t;fg.appendChild(s)}});n.parentNode.replaceChild(fg,n)})}
+function ttsSentences(root){const ws=[...root.querySelectorAll('.tts-w')].filter(w=>w.getClientRects().length);const S=[];let cur=null,blk=null,endP=false;
+ ws.forEach(w=>{const b=w.closest(BLK)||w.parentElement;if(!cur||b!==blk||endP){cur=[];S.push(cur);blk=b}cur.push(w);endP=/[.!?…]["»)]*$/.test(w.textContent)});return S}
+function buildUtt(ws){let txt='';const offs=[];ws.forEach(w=>{offs.push(txt.length);txt+=spoken(w.textContent)+' '});return {txt,offs}}
+function clearHL(){document.querySelectorAll('.tts-s,.tts-c').forEach(w=>w.classList.remove('tts-s','tts-c'))}
+function ttsUI(){$('#bPause').disabled=!T.on;$('#bStop').disabled=!T.on;$('#bPause').innerHTML=T.paused?'▶ Reprendre':'⏸ Pause'}
+function ttsRead(){if(!HAS_TTS){toast('La synthèse vocale n’est pas disponible dans ce navigateur.');return}if(!VOICES.length)toast('Aucune voix française trouvée : la lecture utilise la voix par défaut. Voir ⚙ Réglages.');
+ ttsStop();ttsPrep($('#main'));T.S=ttsSentences($('#main'));T.i=0;if(!T.S.length)return;T.on=true;T.paused=false;ttsUI();setTimeout(speakI,80)}
+function speakI(){clearHL();if(!T.on||T.paused)return;if(T.i>=T.S.length)return ttsEnd();const ws=T.S[T.i],{txt,offs}=buildUtt(ws);if(!txt.replace(/[\s,.]/g,'')){T.i++;return speakI()}
+ if(ST.hlS)ws.forEach(w=>w.classList.add('tts-s'));try{ws[0].scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+ const u=new SpeechSynthesisUtterance(txt);setU(u);const tok=++T.tok;
+ u.onboundary=e=>{if(tok!==T.tok||!ST.hlW)return;if(e.name&&e.name!=='word')return;let k=0;while(k+1<offs.length&&offs[k+1]<=e.charIndex)k++;ws.forEach(w=>w.classList.remove('tts-c'));ws[k].classList.add('tts-c')};
+ u.onend=()=>{if(tok!==T.tok)return;T.i++;speakI()};u.onerror=e=>{if(tok!==T.tok)return;if(e.error==='interrupted'||e.error==='canceled')return;T.i++;speakI()};
+ T.u=u;speechSynthesis.speak(u)}
+function ttsEnd(){T.on=false;clearHL();ttsUI();if(ST.auto){const nx=nextPage();if(nx){T.auto=true;go(nx.id);setTimeout(()=>{T.auto=false;ttsRead()},500)}}}
+function ttsPause(){if(!T.on)return;if(!T.paused){T.paused=true;T.tok++;speechSynthesis.cancel()}else{T.paused=false;speakI()}ttsUI()}
+function ttsStop(){T.tok++;T.on=false;T.paused=false;if(HAS_TTS)try{speechSynthesis.cancel()}catch(e){}clearHL();ttsUI()}
+function sayWords(ws){if(!HAS_TTS)return;speechSynthesis.cancel();const {txt}=buildUtt(ws);const u=new SpeechSynthesisUtterance(txt);setU(u);ws.forEach(w=>w.classList.add('tts-c'));u.onend=u.onerror=()=>ws.forEach(w=>w.classList.remove('tts-c'));T.u=u;setTimeout(()=>speechSynthesis.speak(u),40)}
+function sayRaw(t){if(!HAS_TTS){toast('La synthèse vocale n’est pas disponible dans ce navigateur.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);setU(u);T.u=u;setTimeout(()=>speechSynthesis.speak(u),40)}
+$('#main').addEventListener('click',e=>{const w=e.target.closest('.tts-w');if(!w||ST.click==='off'||e.target.closest('button,a,input,select'))return;if(window.getSelection&&String(window.getSelection()).length)return;
+ if(T.on)ttsStop();if(ST.click==='mot')sayWords([w]);else{const s=ttsSentences($('#main')).find(a=>a.includes(w));if(s)sayWords(s)}});
+let prepQ=0;new MutationObserver(()=>{if(prepQ)return;prepQ=requestAnimationFrame(()=>{prepQ=0;ttsPrep($('#main'))})}).observe($('#main'),{childList:true,subtree:true});
+
+/* ============ Réglages ============ */
+function applyST(){document.documentElement.style.setProperty('--fs',ST.size+'px');if(ST.theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=ST.theme;document.body.classList.toggle('clk',ST.click!=='off')}
+function fillSettings(){const sel=$('#sVoice');$('#noVoice').hidden=!!VOICES.length||!HAS_TTS;if(!HAS_TTS){$('#noVoice').hidden=false;$('#noVoice').textContent='Ce navigateur ne propose pas la synthèse vocale.'}
+ const cv=curVoice();sel.innerHTML=VOICES.map((v,i)=>`<option value="${v.name.replace(/"/g,'&quot;')}" ${cv&&v.name===cv.name?'selected':''}>${i===0?'★ ':''}${v.name} (${v.lang})${scoreV(v)>=30?' – recommandée':''}</option>`).join('')||'<option>Voix par défaut</option>';
+ const set=(id,k,o,f)=>{$(id).value=ST[k];if(o)$(o).textContent=f(ST[k])};set('#sRate','rate','#oRate',v=>'× '+fr(v));set('#sPitch','pitch','#oPitch',v=>fr(v));set('#sVol','vol','#oVol',v=>Math.round(v*100)+' %');set('#sSize','size','#oSize',v=>v+' px');
+ $('#sHlS').checked=ST.hlS;$('#sHlW').checked=ST.hlW;$('#sClick').value=ST.click;$('#sAuto').checked=ST.auto;$('#sTheme').value=ST.theme}
+$('#dlg').addEventListener('input',e=>{const t=e.target;const map={sVoice:'voice',sRate:'rate',sPitch:'pitch',sVol:'vol',sSize:'size',sClick:'click',sTheme:'theme',sHlS:'hlS',sHlW:'hlW',sAuto:'auto'};const k=map[t.id];if(!k)return;
+ ST[k]=t.type==='checkbox'?t.checked:(t.type==='range'?+t.value:t.value);saveSet()});
+$('#dlg').addEventListener('change',e=>{if(e.target.type==='checkbox'||e.target.tagName==='SELECT'){const map={sVoice:'voice',sClick:'click',sTheme:'theme',sHlS:'hlS',sHlW:'hlW',sAuto:'auto'};const k=map[e.target.id];if(k){ST[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;saveSet()}}});
+function saveSet(){store.set('set',ST);applyST();$('#oRate').textContent='× '+fr(ST.rate);$('#oPitch').textContent=fr(ST.pitch);$('#oVol').textContent=Math.round(ST.vol*100)+' %';$('#oSize').textContent=ST.size+' px'}
+
+/* ============ Démarrage ============ */
+applyST();updScore();render();
+window.SV_EX=()=>EX;window.SV={FAM,QUIZ,mkEx,shiftDec,UNITS,convTable,PAGES,go};
+</script>
+</body>
+</html>
