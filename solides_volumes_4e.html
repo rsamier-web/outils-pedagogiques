@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solides et volumes — 4e</title>
+<meta name="claude:search" content="Outil interactif de mathématiques de 4e sur les solides et les volumes : pavé, cube, prisme droit, cylindre, pyramide et cône. On y lit un cours en courtes étapes, on fait tourner les solides en 3D, on convertit des unités, puis on s'entraîne avec des exercices corrigés de difficulté croissante et un quiz. Interface sobre façon KDE Breeze, avec lecture à voix haute.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -723,7 +724,7 @@ const ACT={
  check:checkEx,corS:()=>showCor('s'),corD:()=>showCor('d'),
  newEx:()=>{const st=EX[CUR];st.ex=null;render()},
  settings:()=>{fillSettings();$('#dlg').showModal()},testVoice:()=>sayRaw('Bonjour ! Voici la voix choisie pour lire les solides et les volumes.'),
- resetScore:()=>{if(confirm('Remettre tous les scores à zéro ?')){SCORE={};store.set('score',SCORE);updScore();side();if(FAM.some(f=>f.id===CUR))render()}},
+ resetScore:b=>{if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Clique encore pour confirmer';return}delete b.dataset.sure;b.textContent='Scores remis à zéro ✔';SCORE={};store.set('score',SCORE);updScore();side();if(FAM.some(f=>f.id===CUR))render()},
  ttsRead:()=>ttsRead(),ttsPause:()=>ttsPause(),ttsStop:()=>ttsStop()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&ACT[b.dataset.a])ACT[b.dataset.a](b,e)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('main input[data-i]')){e.preventDefault();checkEx()}});
