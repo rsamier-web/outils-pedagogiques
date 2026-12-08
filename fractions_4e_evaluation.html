@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractions 4e – réviser l'évaluation</title>
+<meta name="claude:search" content="Application de révision des fractions pour la classe de 4e : simplifier, comparer et ranger, additionner, multiplier et diviser, priorités opératoires, pourcentages, fraction d'une quantité et vrai ou faux à justifier. Chaque notion propose une explication illustrée, un exemple résolu pas à pas, des exercices de difficulté croissante avec correction simple et détaillée, puis un quiz ; on y trouve aussi des cartes mémoire et une évaluation blanche. Interface sobre à barre latérale façon paramètres d'un bureau Linux, avec lecture à voix haute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calme et précis, comme un logiciel éducatif bien rangé : peu de couleurs, beaucoup d'air.
+   IDEA   la fenêtre « Configuration du système » de KDE : barre latérale, onglets, cadres, messages.
+   PICTURE les schémas de fractions (bandes, aires, droite graduée, grille 100) au cœur de chaque notion.
+   COLOUR et TYPE  Breeze : gris fenêtre #eff0f1, vue #fcfcfc, bleu sélection #3daee9 ; Noto Sans.
+   LAYOUT barre d'outils, menu latéral, page centrée ; tiroir sous 760 px. */
+:root{color-scheme:light dark;
+--win:light-dark(#eff0f1,#202326);--view:light-dark(#fcfcfc,#16181a);--alt:light-dark(#f3f4f5,#1d2023);
+--ink:light-dark(#232629,#eef1f3);--mut:light-dark(#596169,#a6aeb6);--line:light-dark(#c8cdd2,#3a3f44);
+--hl:#3daee9;--hlbg:light-dark(#d7ecf9,#1b394b);--hlink:light-dark(#1b6a9c,#74c7f2);
+--ok:light-dark(#1b7a43,#5ad48d);--okbg:light-dark(#e3f4ea,#15342a);
+--no:light-dark(#b3263a,#f27886);--nobg:light-dark(#fbe7e9,#3d1d24);
+--wa:light-dark(#9c4c00,#f6a450);--wabg:light-dark(#fdf1e3,#382916);
+--mk:light-dark(#fff0a0,#5b4c10);--btn:light-dark(#fcfcfc,#2a2e32);
+--f1:light-dark(#8fcdf0,#2c6487);--f2:light-dark(#2a7fb5,#8fd3f5);--f3:light-dark(#f7d57a,#8a6d1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs,100%)}
+body{margin:0;background:var(--win);color:var(--ink);font:1rem/1.6 "Noto Sans",system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* structure */
+.tb{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--win);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;min-height:56px}
+.tb .ttl{font-weight:600;margin:0 10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .sp{flex:1}
+.tb .sepv{width:1px;align-self:stretch;background:var(--line);margin:6px 4px}
+.lay{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 56px)}
+.side{border-right:1px solid var(--line);background:var(--win);padding:8px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto}
+.main{background:var(--view)}
+.page{max-width:880px;margin:0 auto;padding:26px clamp(14px,4vw,44px) 70px}
+.tb .menu{display:none}
+.scrim{display:none}
+@media(max-width:760px){
+ .lay{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;left:0;top:56px;bottom:0;height:auto;width:min(310px,86vw);transform:translateX(-104%);transition:transform .2s;z-index:31;box-shadow:4px 0 18px rgba(0,0,0,.18)}
+ .side.open{transform:none}
+ .scrim.on{display:block;position:fixed;inset:56px 0 0;background:rgba(0,0,0,.25);z-index:30}
+ .tb .menu{display:inline-flex}
+ .tb .lbl{display:none}
+}
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 13px;border:1px solid var(--line);border-radius:3px;background:var(--btn);color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--hl)}
+.btn:focus-visible,.nav button:focus-visible,.tabs button:focus-visible,.tile:focus-visible{outline:2px solid var(--hl);outline-offset:1px}
+.btn.pri{background:var(--hlbg);border-color:var(--hl)}
+.btn.flat{background:transparent;border-color:transparent}
+.btn.flat:hover{border-color:var(--line);background:var(--btn)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn svg,.ico{width:20px;height:20px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* menu latéral */
+.nav button{display:flex;width:100%;align-items:center;gap:10px;padding:8px 10px;border:1px solid transparent;border-radius:3px;background:none;color:inherit;font:inherit;font-size:.95rem;text-align:left;cursor:pointer;min-height:42px}
+.nav button:hover{background:var(--alt)}
+.nav button[aria-current=page]{background:var(--hlbg);border-color:var(--hl)}
+.nav .grp{font-size:.82rem;color:var(--mut);padding:14px 10px 4px;font-weight:600}
+.nav .cnt{margin-left:auto;font-size:.8rem;color:var(--mut);white-space:nowrap}
+.nav .cnt.full{color:var(--ok);font-weight:600}
+/* titres, onglets */
+.eyebrow{color:var(--mut);font-size:.9rem;margin:0 0 4px}
+h2.title{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.12;margin:0;text-wrap:balance;font-weight:700}
+.lead{color:var(--mut);margin:8px 0 0;font-size:1.02rem}
+h3{font-size:1.15rem;line-height:1.3;margin:30px 0 8px}
+p{margin:10px 0;line-height:1.85}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:18px 0 20px;overflow-x:auto}
+.tabs button{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;border-bottom:none;background:none;padding:10px 14px;font:inherit;color:var(--mut);cursor:pointer;border-radius:3px 3px 0 0;white-space:nowrap;margin-bottom:-1px;min-height:44px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--view);border-color:var(--line);box-shadow:inset 0 2px 0 var(--hl)}
+/* messages (KMessageWidget) */
+.msg{display:flex;gap:11px;padding:11px 14px;border:1px solid;border-radius:4px;margin:14px 0}
+.msg>.ico{margin-top:3px}
+.msg.info{border-color:var(--hl);background:var(--hlbg)}.msg.info>.ico{color:var(--hlink)}
+.msg.warn{border-color:var(--wa);background:var(--wabg)}.msg.warn>.ico{color:var(--wa)}
+.msg.ok{border-color:var(--ok);background:var(--okbg)}.msg.ok>.ico{color:var(--ok)}
+.msg.no{border-color:var(--no);background:var(--nobg)}.msg.no>.ico{color:var(--no)}
+.msg .mt{font-weight:600}
+.msg p{margin:4px 0}
+.msg ol,.msg ul{margin:6px 0;padding-left:1.3em}
+/* écriture mathématique */
+.math{display:block;font-size:1.16rem;line-height:1.35;padding:6px 0;overflow-x:auto}
+.fx{display:inline-flex;align-items:center;vertical-align:middle;padding:.18em 0}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;margin:0 .1em;font-size:.93em}
+.fr>.nu{border-bottom:.09em solid currentColor;padding:0 .25em .06em;white-space:nowrap}
+.fr>.de{padding:.06em .25em 0;white-space:nowrap}
+.mi{margin-right:.06em}
+s.x{text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px}
+.b{font-weight:700}
+.hl{background:var(--mk);border-radius:3px}
+.s.reading{background:var(--hlbg);border-radius:3px;box-shadow:0 0 0 2px var(--hlbg)}
+.w.now{background:var(--mk);border-radius:2px;box-shadow:0 0 0 1px var(--wa)}
+.clickread .w{cursor:pointer}
+.clickread .w:hover{text-decoration:underline dotted var(--hl);text-underline-offset:3px}
+button .w,label .w{cursor:inherit!important;text-decoration:none!important}
+/* figures */
+.fig{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--alt)}
+.cap{font-size:.95rem;color:var(--mut);margin-top:10px}
+.brow{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:12px;margin:8px 0}
+.brow>.rich{text-align:right}
+.bar{display:flex;height:32px;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden;max-width:440px}
+.bar i{flex:1;border-right:1px solid var(--ink)}.bar i:last-child{border-right:0}.bar i.on{background:var(--f1)}
+.area{display:grid;width:min(100%,320px);aspect-ratio:4/3;border:1.5px solid var(--ink)}
+.area i{border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}.area i.b{background:var(--f1)}.area i.ab{background:var(--f2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.95rem;margin-top:10px}
+.sw{display:inline-block;width:15px;height:15px;border:1px solid var(--ink);vertical-align:-2px;margin-right:6px}
+.g100{display:grid;grid-template-columns:repeat(10,1fr);width:min(100%,230px);aspect-ratio:1;border:1.5px solid var(--ink)}
+.g100 i{border:.5px solid color-mix(in srgb,var(--ink) 28%,transparent)}.g100 i.on{background:var(--f1)}
+.figrow{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.nl{position:relative;height:120px;margin:0 22px}
+.nl .ln{position:absolute;left:-12px;right:-12px;top:66px;height:2px;background:var(--ink)}
+.nl .tk{position:absolute;top:60px;width:1px;height:14px;background:var(--ink)}
+.nl .tk.big{width:2px;top:56px;height:22px}
+.nl .num{position:absolute;top:82px;transform:translateX(-50%);font-size:.92rem}
+.nl .pt{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:.95rem}
+.nl .st{width:1px;background:var(--hlink)}
+.nl .dot{position:absolute;top:61px;width:12px;height:12px;border-radius:50%;background:var(--hlink);transform:translateX(-50%)}
+.seg{display:flex;height:38px;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden}
+.seg>div{border-right:2px solid var(--ink)}.seg>div:last-child{border-right:0}
+.seglab{display:flex;margin-top:4px}
+.seglab>div{font-size:.88rem;text-align:center;padding:2px;line-height:1.4}
+/* tableaux */
+.tbl{border-collapse:collapse;width:100%;margin:12px 0;font-size:.97rem}
+.tbl td,.tbl th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+.tbl th{background:var(--alt);font-weight:600}
+/* exemple résolu */
+.step{display:grid;grid-template-columns:2.2em minmax(0,1.35fr) minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center;animation:in .25s ease-out}
+.step .n{width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:var(--hlbg);border:1px solid var(--hl);font-weight:600;font-size:.9rem}
+.step .why{color:var(--mut);font-size:.97rem;line-height:1.6}
+@media(max-width:620px){.step{grid-template-columns:2.2em minmax(0,1fr)}.step .why{grid-column:2}}
+@keyframes in{from{opacity:0;transform:translateY(5px)}}
+/* exercices */
+.fam{margin:26px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fam h3{margin:0}
+.lvl{font-size:.82rem;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:1px 9px;white-space:nowrap}
+.ex{border:1px solid var(--line);border-radius:4px;margin:12px 0;background:var(--view)}
+.ex>header{display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid var(--line);background:var(--alt);font-size:.9rem;color:var(--mut);border-radius:4px 4px 0 0}
+.ex .ok{color:var(--ok);font-weight:600;margin-left:auto;display:inline-flex;gap:5px;align-items:center}
+.ex .bd{padding:12px 14px}
+.ans{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+.fin{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.fin input{width:5.4em;text-align:center}
+.fin .bar2{width:100%;height:2px;background:var(--ink)}
+.sign{min-width:44px;font-size:1.2rem;font-weight:700}
+input.t,textarea.t,select.t{font:inherit;font-size:16px;padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:var(--view);color:var(--ink);min-height:44px}
+textarea.t{width:100%;min-height:70px;resize:vertical}
+input.t:focus,textarea.t:focus,select.t:focus{outline:none;border-color:var(--hl);box-shadow:0 0 0 1px var(--hl)}
+.unit{color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-width:58px}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.opt.sel{background:var(--hlbg);border-color:var(--hl)}
+.seq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:52px;padding:6px 10px;border:1px dashed var(--line);border-radius:4px;margin:8px 0}
+.seq .sep{font-weight:700;color:var(--hlink);font-size:1.15rem}
+.mut{color:var(--mut)}
+.corr{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+.corr ol{margin:8px 0 0;padding-left:1.4em}.corr li{margin:6px 0;line-height:1.8}
+.hint{font-size:.97rem}
+/* quiz, cartes */
+.pbar{height:8px;background:var(--alt);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.pbar>i{display:block;height:100%;background:var(--hl)}
+.qopts{display:grid;gap:8px;margin:14px 0}
+.qopts .btn{justify-content:flex-start;width:100%}
+.card{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:14px 0;background:var(--view)}
+.fc{min-height:210px;display:grid;place-items:center;text-align:center;padding:26px;border:1px solid var(--line);border-radius:6px;background:var(--alt);font-size:1.22rem;line-height:1.8}
+.fc .side2{color:var(--hlink)}
+.big{font-size:2.4rem;font-weight:700;line-height:1}
+/* accueil */
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.flow span.c{padding:6px 12px;border:1px solid var(--line);border-radius:3px;background:var(--alt);font-size:.95rem}
+.flow .ar{color:var(--mut)}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--hlink);font:inherit;text-decoration:underline;cursor:pointer;text-align:left;min-height:32px}
+.memo{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.memo .card{margin:0}
+.memo ul{margin:6px 0 0;padding-left:1.2em}.memo li{margin:4px 0;line-height:1.75}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+/* dialogue */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:center;z-index:50;padding:12px}
+.dlg{background:var(--win);border:1px solid var(--line);border-radius:6px;width:min(580px,100%);max-height:92vh;overflow:auto;box-shadow:0 10px 34px rgba(0,0,0,.3)}
+.dlg>header{padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);font-weight:600;display:flex;align-items:center;gap:8px}
+.frm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;padding:16px;align-items:center}
+.frm .k{text-align:right}
+.frm .full{grid-column:1/-1}
+.frm h4{grid-column:1/-1;margin:8px 0 0;font-size:.95rem;color:var(--mut)}
+.chk{display:flex;gap:9px;align-items:center;min-height:36px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--hl)}
+input[type=range]{width:100%;accent-color:var(--hl);min-height:30px}
+.dlg>footer{display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+@media(max-width:540px){.frm{grid-template-columns:minmax(0,1fr)}.frm .k{text-align:left;margin-bottom:-8px}}
+.boot{padding:40px 24px;color:#596169;font:16px/1.6 "Noto Sans",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="root"><div class="boot"><b>Fractions 4e</b> — chargement de l'application de révision…</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+
+<script>
+/* ===================== CONTENU ===================== */
+/* Écriture : {a|b} = fraction a sur b ; {-a|b} = fraction négative ; ~x~ = facteur barré ; **gras** ; ==surligné== */
+window.N = [
+{
+ id:'simp', title:'Simplifier une fraction', ref:'Évaluation : exercice 2 (simplifier {90|126})',
+ memo:["Diviser le numérateur et le dénominateur **par le même nombre**.","Recommencer jusqu'à la fraction **irréductible**.","Critères : 2 (pair) ; 3 et 9 (somme des chiffres) ; 5 (finit par 0 ou 5)."],
+ learn:[
+  {p:"**Simplifier** une fraction, c'est écrire une fraction **égale** avec des nombres plus petits."},
+  {fig:'bars',rows:[[6,4,'{4|6}'],[3,2,'{2|3}']],cap:"La partie colorée a la même longueur dans les deux bandes : {4|6} = {2|3}."},
+  {rule:"On divise le numérateur et le dénominateur **par le même nombre** (différent de 0).",math:"{4|6} = {4÷2|6÷2} = {2|3}"},
+  {p:"Une fraction est ==irréductible== quand on ne peut plus la simplifier : le seul diviseur commun du numérateur et du dénominateur est 1."},
+  {h:"Les critères de divisibilité"},
+  {table:[["Divisible…","si…"],["par 2","le chiffre des unités est pair (0, 2, 4, 6, 8)."],["par 3","la somme des chiffres est divisible par 3."],["par 5","le nombre finit par 0 ou 5."],["par 9","la somme des chiffres est divisible par 9."],["par 10","le nombre finit par 0."]]},
+  {h:"Deux méthodes"},
+  {p:"**Méthode 1.** On simplifie par étapes avec les critères de divisibilité, jusqu'à ce que ce ne soit plus possible."},
+  {p:"**Méthode 2.** On décompose le numérateur et le dénominateur en produits de facteurs premiers, puis on barre les facteurs communs."},
+  {math:"{12|18} = {~2~×2×~3~|~2~×~3~×3} = {2|3}"},
+  {warn:"On ne simplifie **jamais** une somme : dans {2+3|2+5}, on n'a pas le droit de barrer les 2. On calcule d'abord : {5|7}."}
+ ],
+ worked:{q:"Simplifier {90|126} pour obtenir une fraction irréductible. Les calculs doivent apparaître.",steps:[
+  {m:"{90|126} = {90÷2|126÷2} = {45|63}",w:"90 et 126 sont pairs : on divise les deux nombres par 2."},
+  {m:"{45|63} = {45÷9|63÷9} = {5|7}",w:"4 + 5 = 9 et 6 + 3 = 9 : les deux nombres sont divisibles par 9."},
+  {m:"{90|126} = {5|7}",w:"5 et 7 n'ont que 1 comme diviseur commun : {5|7} est irréductible."},
+  {m:"{90|126} = {~2~×~3~×~3~×5|~2~×~3~×~3~×7} = {5|7}",w:"Vérification avec la méthode 2 : 90 = 2×3×3×5 et 126 = 2×3×3×7."}]},
+ fams:[
+  {name:'Simplifier une fois',lvl:1,items:[
+   {id:'s1',q:"Simplifie {6|8}.",t:'frac',a:[3,4],h:"6 et 8 sont pairs.",c:"{6|8} = {6÷2|8÷2} = {3|4}",d:["6 et 8 sont pairs : on divise les deux par 2.","{6|8} = {3|4}.","3 et 4 n'ont que 1 comme diviseur commun : {3|4} est irréductible."]},
+   {id:'s2',q:"Simplifie {10|15}.",t:'frac',a:[2,3],h:"Les deux nombres finissent par 0 ou par 5.",c:"{10|15} = {10÷5|15÷5} = {2|3}",d:["10 et 15 finissent par 0 ou 5 : ils sont divisibles par 5.","{10|15} = {2|3}, qui est irréductible."]},
+   {id:'s3',q:"Simplifie {14|21}.",t:'frac',a:[2,3],h:"Pense à la table de 7.",c:"{14|21} = {14÷7|21÷7} = {2|3}",d:["14 = 2 × 7 et 21 = 3 × 7.","On divise par 7 : {2|3}."]}]},
+  {name:'Rendre irréductible en plusieurs étapes',lvl:2,items:[
+   {id:'s4',q:"Écris {36|48} sous forme irréductible.",t:'frac',a:[3,4],h:"Divise par 2 plusieurs fois, ou directement par 12.",c:"{36|48} = {36÷12|48÷12} = {3|4}",d:["Par étapes : {36|48} = {18|24} (÷2) = {9|12} (÷2) = {3|4} (÷3).","Ou en une fois : 36 = 12 × 3 et 48 = 12 × 4.","{3|4} est irréductible."]},
+   {id:'s5',q:"Écris {84|126} sous forme irréductible.",t:'frac',a:[2,3],h:"Commence par 2, puis 3, puis 7.",c:"{84|126} = {42|63} = {14|21} = {2|3}",d:["84 et 126 sont pairs : {84|126} = {42|63}.","4 + 2 = 6 et 6 + 3 = 9 : divisibles par 3 : {42|63} = {14|21}.","Table de 7 : {14|21} = {2|3}."]},
+   {id:'s6',q:"Écris {150|225} sous forme irréductible.",t:'frac',a:[2,3],h:"Les deux nombres finissent par 0 ou 5 ; pense aussi à 25.",c:"{150|225} = {150÷25|225÷25} = {6|9} = {2|3}",d:["150 = 25 × 6 et 225 = 25 × 9.","{150|225} = {6|9}.","6 et 9 sont divisibles par 3 : {6|9} = {2|3}."]},
+   {id:'s7',q:"Écris {72|120} sous forme irréductible.",t:'frac',a:[3,5],c:"{72|120} = {72÷24|120÷24} = {3|5}",d:["Par étapes : {72|120} = {36|60} = {18|30} = {9|15} = {3|5}.","Ou en une fois : 72 = 24 × 3 et 120 = 24 × 5."]}]},
+  {name:'Avec un signe moins',lvl:3,items:[
+   {id:'s8',q:"Écris {-45|60} sous forme irréductible.",t:'frac',a:[-3,4],h:"Le signe ne change pas ; simplifie 45 et 60 (par 15).",c:"{-45|60} = {-45÷15|60÷15} = {-3|4}",d:["Le signe reste devant : la fraction est négative.","45 = 15 × 3 et 60 = 15 × 4.","{-45|60} = {-3|4}."]},
+   {id:'s9',q:"Écris {88|−132} sous forme irréductible.",t:'frac',a:[-2,3],h:"Un positif divisé par un négatif donne un négatif.",c:"{88|−132} = {-88|132} = {-2|3}",d:["Signe : positif ÷ négatif = négatif.","88 = 44 × 2 et 132 = 44 × 3.","{88|−132} = {-2|3}."]},
+   {id:'s10',q:"Écris {−252|−420} sous forme irréductible.",t:'frac',a:[3,5],c:"{−252|−420} = {252|420} = {3|5}",d:["Signe : négatif ÷ négatif = positif.","{252|420} = {126|210} (÷2) = {63|105} (÷2) = {21|35} (÷3) = {3|5} (÷7)."]}]},
+  {name:'Reconnaître',lvl:3,items:[
+   {id:'s11',q:"Laquelle de ces fractions est irréductible ?",t:'qcm',o:["{12|18}","{15|28}","{21|35}","{9|24}"],a:1,c:"{15|28} : 15 = 3 × 5 et 28 = 2 × 2 × 7.",d:["{12|18} se simplifie par 6.","{21|35} se simplifie par 7.","{9|24} se simplifie par 3.","15 et 28 n'ont aucun facteur premier commun : {15|28} est irréductible."]},
+   {id:'s12',q:"Quelle fraction n'est PAS égale à {2|3} ?",t:'qcm',o:["{4|6}","{10|15}","{12|16}","{14|21}"],a:2,c:"{12|16} = {3|4}, pas {2|3}.",d:["{4|6}, {10|15} et {14|21} se simplifient toutes en {2|3}.","{12|16} = {12÷4|16÷4} = {3|4}."]}]}
+ ],
+ quiz:[
+  {q:"{18|24} simplifiée au maximum vaut :",o:["{9|12}","{6|8}","{3|4}","{2|3}"],a:2,e:"18 = 6 × 3 et 24 = 6 × 4, donc {18|24} = {3|4}."},
+  {q:"Un nombre est divisible par 3 si…",o:["il finit par 3","la somme de ses chiffres est divisible par 3","il est impair","il finit par 0 ou 5"],a:1,e:"Exemple : 126 → 1 + 2 + 6 = 9, divisible par 3."},
+  {q:"{35|49} = ?",o:["{7|9}","{5|7}","{7|5}","{5|9}"],a:1,e:"35 = 7 × 5 et 49 = 7 × 7, donc {35|49} = {5|7}."},
+  {q:"Une fraction irréductible est une fraction…",o:["dont le numérateur est plus petit que le dénominateur","dont le numérateur et le dénominateur n'ont que 1 comme diviseur commun","qui est égale à 1","qui a un dénominateur égal à 10"],a:1,e:"On ne peut plus la simplifier."}
+ ]
+},
+{
+ id:'cmp', title:'Comparer et ranger des fractions', ref:'Évaluation : exercice 2 (ordre croissant)',
+ memo:["Même dénominateur, puis on compare les numérateurs.","Un négatif est plus petit qu'un positif.","Entre deux négatifs, le plus loin de 0 est le plus petit."],
+ learn:[
+  {p:"Pour **comparer** deux fractions, on les écrit avec le **même dénominateur**. Ensuite, on compare les numérateurs."},
+  {math:"{3|7} < {5|7} car 3 < 5"},
+  {rule:"Pour mettre au même dénominateur, on cherche un **multiple commun** des dénominateurs. Puis on multiplie en haut et en bas par le même nombre.",math:"{2|3} = {2×4|3×4} = {8|12}   et   {3|4} = {3×3|4×3} = {9|12}"},
+  {fig:'line',min:-1,max:1,den:4,pts:[[-3,4],[-1,4],[1,2],[3,4]],cap:"Sur la droite graduée, plus un nombre est à gauche, plus il est petit."},
+  {h:"Avec des nombres négatifs"},
+  {p:"Un nombre négatif est **toujours plus petit** qu'un nombre positif."},
+  {p:"Entre deux nombres négatifs, le plus petit est celui qui est ==le plus loin de zéro==."},
+  {math:"{-10|12} < {-8|12}   donc   {-5|6} < {-2|3}"},
+  {warn:"Ne compare pas seulement les dénominateurs : {1|3} est plus grand que {1|4}, alors que 3 < 4. Un tiers, c'est une plus grosse part qu'un quart."},
+  {p:"**Vocabulaire.** Ordre **croissant** : du plus petit au plus grand. Ordre **décroissant** : du plus grand au plus petit."}
+ ],
+ worked:{q:"Ranger dans l'ordre croissant : {3|4} ; {-2|3} ; {5|12} ; {-5|6} ; {1|2}.",steps:[
+  {m:"Négatifs : {-2|3} ; {-5|6}. Positifs : {3|4} ; {5|12} ; {1|2}.",w:"On sépare les négatifs (les plus petits) et les positifs."},
+  {m:"Dénominateur commun : 12",w:"12 est un multiple de 4, de 3, de 12, de 6 et de 2."},
+  {m:"{3|4} = {9|12} ; {-2|3} = {-8|12} ; {-5|6} = {-10|12} ; {1|2} = {6|12}",w:"On transforme chaque fraction (×3, ×4, ×2, ×6)."},
+  {m:"{5|12} < {6|12} < {9|12}",w:"Positifs : on compare les numérateurs 5 < 6 < 9."},
+  {m:"{-10|12} < {-8|12}",w:"Négatifs : −10 est plus loin de zéro que −8, donc il est plus petit."},
+  {m:"{-5|6} < {-2|3} < {5|12} < {1|2} < {3|4}",w:"On écrit la réponse avec les fractions de l'énoncé."}]},
+ fams:[
+  {name:'Comparer deux fractions',lvl:1,items:[
+   {id:'c1',q:"Compare : {3|5} … {4|5}",t:'qcm',o:['<','=','>'],a:0,c:"{3|5} < {4|5}",d:["Même dénominateur : on compare 3 et 4.","3 < 4 donc {3|5} < {4|5}."]},
+   {id:'c2',q:"Compare : {2|3} … {5|6}",t:'qcm',o:['<','=','>'],a:0,c:"{2|3} = {4|6} et {4|6} < {5|6}",d:["6 est un multiple de 3 : {2|3} = {2×2|3×2} = {4|6}.","4 < 5 donc {2|3} < {5|6}."]},
+   {id:'c3',q:"Compare : {7|4} … {5|3}",t:'qcm',o:['<','=','>'],a:2,c:"{21|12} > {20|12}",d:["Dénominateur commun : 12.","{7|4} = {21|12} et {5|3} = {20|12}.","21 > 20 donc {7|4} > {5|3}."]},
+   {id:'c4',q:"Compare : {-3|4} … {-5|8}",t:'qcm',o:['<','=','>'],a:0,c:"{-6|8} < {-5|8}",d:["{-3|4} = {-6|8}.","Entre deux négatifs, le plus loin de 0 est le plus petit : −6 < −5.","Donc {-3|4} < {-5|8}."]},
+   {id:'c5',q:"Compare : {6|9} … {4|6}",t:'qcm',o:['<','=','>'],a:1,c:"{6|9} = {2|3} et {4|6} = {2|3}",d:["On simplifie les deux fractions.","Elles valent toutes les deux {2|3} : elles sont égales."]}]},
+  {name:'Ranger plusieurs fractions',lvl:2,items:[
+   {id:'c6',q:"Range dans l'ordre croissant.",t:'order',dir:'croissant',items:["{1|2}","{3|8}","{3|4}"],a:[1,0,2],c:"{3|8} < {1|2} < {3|4}",d:["Dénominateur commun : 8.","{1|2} = {4|8} ; {3|8} ; {3|4} = {6|8}.","3 < 4 < 6."]},
+   {id:'c7',q:"Range dans l'ordre croissant.",t:'order',dir:'croissant',items:["{5|6}","{2|3}","{7|12}","{3|4}"],a:[2,1,3,0],c:"{7|12} < {2|3} < {3|4} < {5|6}",d:["Dénominateur commun : 12.","{5|6} = {10|12} ; {2|3} = {8|12} ; {7|12} ; {3|4} = {9|12}.","7 < 8 < 9 < 10."]},
+   {id:'c8',q:"Range dans l'ordre croissant.",t:'order',dir:'croissant',items:["{-1|2}","{2|5}","{-3|10}","{1|5}"],a:[0,2,3,1],c:"{-1|2} < {-3|10} < {1|5} < {2|5}",d:["Dénominateur commun : 10.","{-1|2} = {-5|10} ; {2|5} = {4|10} ; {-3|10} ; {1|5} = {2|10}.","Négatifs : −5 < −3. Positifs : 2 < 4."]},
+   {id:'c9',q:"Range dans l'ordre **décroissant**.",t:'order',dir:'décroissant',items:["{7|6}","{-4|3}","{1|2}","{-5|6}","{2|3}"],a:[0,4,2,3,1],c:"{7|6} > {2|3} > {1|2} > {-5|6} > {-4|3}",d:["Dénominateur commun : 6.","{7|6} ; {-4|3} = {-8|6} ; {1|2} = {3|6} ; {-5|6} ; {2|3} = {4|6}.","Du plus grand au plus petit : 7 > 4 > 3 > −5 > −8."]}]},
+  {name:'Situer une fraction',lvl:3,items:[
+   {id:'c10',q:"Quelle fraction est comprise entre {1|3} et {1|2} ?",t:'qcm',o:["{1|4}","{5|12}","{2|3}","{7|12}"],a:1,c:"{4|12} < {5|12} < {6|12}",d:["En douzièmes : {1|3} = {4|12} et {1|2} = {6|12}.","Seule {5|12} est entre les deux."]},
+   {id:'c11',q:"Quel nombre est le plus proche de 0 ?",t:'qcm',o:["{-1|3}","{1|4}","{-1|5}","{2|7}"],a:2,c:"{-1|5} est à une distance {1|5} de 0, la plus petite.",d:["On compare les distances à zéro : {1|3}, {1|4}, {1|5}, {2|7}.","{1|5} = 0,2 ; {1|4} = 0,25 ; {2|7} ≈ 0,29 ; {1|3} ≈ 0,33.","La plus petite distance est {1|5} : c'est {-1|5}."]}]}
+ ],
+ quiz:[
+  {q:"Pour comparer {2|3} et {3|5}, on peut écrire :",o:["{2|5} et {3|5}","{10|15} et {9|15}","{6|9} et {6|10}","{2|15} et {3|15}"],a:1,e:"15 est un multiple commun de 3 et 5 : {2|3} = {10|15} et {3|5} = {9|15}."},
+  {q:"Quel est le plus petit nombre ?",o:["{-1|2}","{-3|4}","{1|4}"],a:1,e:"{-1|2} = {-2|4} ; entre {-3|4} et {-2|4}, −3 est plus loin de 0, donc {-3|4} est le plus petit."},
+  {q:"{7|8} est…",o:["plus petit que 1","égal à 1","plus grand que 1"],a:0,e:"Le numérateur est plus petit que le dénominateur : 7 parts sur 8, c'est moins que le tout."},
+  {q:"Quel est le plus petit dénominateur commun à {3|4} et {5|6} ?",o:["10","12","18","9"],a:1,e:"12 est le plus petit multiple commun de 4 et de 6."}
+ ]
+},
+{
+ id:'add', title:'Additionner et soustraire', ref:'Utile pour l\'exercice 3 (calcul de E) et l\'exercice 4',
+ memo:["{a|c} + {b|c} = {a+b|c} : on garde le dénominateur.","Dénominateurs différents : même dénominateur d'abord.","On n'additionne jamais les dénominateurs."],
+ learn:[
+  {p:"Quand les dénominateurs sont **égaux**, on additionne (ou on soustrait) les numérateurs et on **garde** le dénominateur."},
+  {math:"{2|7} + {3|7} = {2+3|7} = {5|7}"},
+  {warn:"On n'additionne **jamais** les dénominateurs : {1|3} + {1|4} n'est pas égal à {2|7}."},
+  {rule:"Quand les dénominateurs sont **différents**, on met d'abord les fractions au **même dénominateur**.",math:"{1|3} + {1|4} = {4|12} + {3|12} = {7|12}"},
+  {fig:'bars',rows:[[12,4,'{1|3} = {4|12}'],[12,3,'{1|4} = {3|12}'],[12,7,'somme : {7|12}']],cap:"On coupe le tout en 12 parts : 4 parts + 3 parts = 7 parts."},
+  {p:"Un nombre entier s'écrit aussi comme une fraction : 1 = {3|3} = {12|12} et 2 = {6|3}."},
+  {p:"Avec des signes, on applique les règles des nombres relatifs : {-3|5} + {1|5} = {-2|5}."},
+  {p:"À la fin, on **simplifie** toujours le résultat."}
+ ],
+ worked:{q:"Calculer A = {5|6} − {3|4} + {2|3}. Donner le résultat sous forme irréductible.",steps:[
+  {m:"Dénominateur commun : 12",w:"12 est un multiple de 6, de 4 et de 3."},
+  {m:"A = {5×2|6×2} − {3×3|4×3} + {2×4|3×4}",w:"On multiplie en haut et en bas par le même nombre."},
+  {m:"A = {10|12} − {9|12} + {8|12}",w:"Toutes les fractions sont maintenant en douzièmes."},
+  {m:"A = {10−9+8|12} = {9|12}",w:"On calcule les numérateurs de gauche à droite et on garde 12."},
+  {m:"A = {9÷3|12÷3} = {3|4}",w:"On simplifie par 3 : la fraction est irréductible."}]},
+ fams:[
+  {name:'Même dénominateur',lvl:1,items:[
+   {id:'a1',q:"Calcule {2|7} + {3|7}.",t:'frac',a:[5,7],c:"{2|7} + {3|7} = {5|7}",d:["Même dénominateur : on additionne les numérateurs.","2 + 3 = 5, on garde 7."]},
+   {id:'a2',q:"Calcule {11|9} − {5|9}.",t:'frac',a:[2,3],h:"N'oublie pas de simplifier.",c:"{11|9} − {5|9} = {6|9} = {2|3}",d:["11 − 5 = 6 : on obtient {6|9}.","6 et 9 sont divisibles par 3 : {6|9} = {2|3}."]},
+   {id:'a3',q:"Calcule {-3|5} + {1|5}.",t:'frac',a:[-2,5],c:"{-3|5} + {1|5} = {-2|5}",d:["Même dénominateur : −3 + 1 = −2.","Résultat : {-2|5}."]}]},
+  {name:'Un dénominateur est multiple de l\'autre',lvl:2,items:[
+   {id:'a4',q:"Calcule {1|2} + {3|8}.",t:'frac',a:[7,8],h:"8 est un multiple de 2.",c:"{4|8} + {3|8} = {7|8}",d:["{1|2} = {1×4|2×4} = {4|8}.","{4|8} + {3|8} = {7|8}."]},
+   {id:'a5',q:"Calcule {5|6} − {1|3}.",t:'frac',a:[1,2],c:"{5|6} − {2|6} = {3|6} = {1|2}",d:["{1|3} = {2|6}.","{5|6} − {2|6} = {3|6}.","On simplifie par 3 : {1|2}."]},
+   {id:'a6',q:"Calcule 3 − {4|5}.",t:'frac',a:[11,5],h:"Écris 3 avec le dénominateur 5.",c:"{15|5} − {4|5} = {11|5}",d:["3 = {15|5}.","{15|5} − {4|5} = {11|5}."]}]},
+  {name:'Dénominateurs quelconques',lvl:3,items:[
+   {id:'a7',q:"Calcule {2|3} + {1|4}.",t:'frac',a:[11,12],c:"{8|12} + {3|12} = {11|12}",d:["Dénominateur commun : 12.","{2|3} = {8|12} et {1|4} = {3|12}.","8 + 3 = 11 : {11|12}."]},
+   {id:'a8',q:"Calcule {3|4} − {5|6}.",t:'frac',a:[-1,12],c:"{9|12} − {10|12} = {-1|12}",d:["Dénominateur commun : 12.","{3|4} = {9|12} et {5|6} = {10|12}.","9 − 10 = −1 : le résultat est négatif, {-1|12}."]},
+   {id:'a9',q:"Calcule {-7|10} − {4|15}.",t:'frac',a:[-29,30],c:"{-21|30} − {8|30} = {-29|30}",d:["Dénominateur commun : 30.","{-7|10} = {-21|30} et {4|15} = {8|30}.","−21 − 8 = −29 : {-29|30}, irréductible."]}]},
+  {name:'Plusieurs termes',lvl:4,items:[
+   {id:'a10',q:"Calcule {1|2} − {2|3} + {5|6}.",t:'frac',a:[2,3],c:"{3|6} − {4|6} + {5|6} = {4|6} = {2|3}",d:["Dénominateur commun : 6.","{3|6} − {4|6} + {5|6} = {3−4+5|6} = {4|6}.","On simplifie par 2 : {2|3}."]},
+   {id:'a11',q:"Calcule {7|4} + {1|6} − 1.",t:'frac',a:[11,12],c:"{21|12} + {2|12} − {12|12} = {11|12}",d:["Dénominateur commun : 12, et 1 = {12|12}.","{21|12} + {2|12} − {12|12} = {21+2−12|12} = {11|12}."]}]}
+ ],
+ quiz:[
+  {q:"{1|3} + {1|4} = ?",o:["{2|7}","{7|12}","{2|12}","{1|7}"],a:1,e:"{4|12} + {3|12} = {7|12}. On n'additionne pas les dénominateurs."},
+  {q:"{5|8} − {1|8} = ?",o:["{4|0}","{1|2}","{4|16}","{6|8}"],a:1,e:"{4|8} = {1|2}."},
+  {q:"Pour calculer {2|5} + {1|3}, le dénominateur commun le plus simple est :",o:["8","15","5","3"],a:1,e:"15 = 5 × 3 est un multiple de 5 et de 3."},
+  {q:"1 − {3|7} = ?",o:["{2|7}","{4|7}","{-2|7}","{3|6}"],a:1,e:"1 = {7|7}, donc {7|7} − {3|7} = {4|7}."}
+ ]
+},
+{
+ id:'mul', title:'Multiplier et diviser', ref:'Évaluation : exercice 3 (calcul de D)',
+ memo:["{a|b} × {c|d} = {a×c|b×d}","Diviser par {c|d}, c'est multiplier par l'inverse {d|c}.","Décomposer et simplifier avant de multiplier."],
+ learn:[
+  {p:"Pour **multiplier** deux fractions, on multiplie les numérateurs entre eux et les dénominateurs entre eux."},
+  {math:"{2|3} × {3|4} = {2×3|3×4} = {6|12} = {1|2}"},
+  {fig:'area',a:[2,3],b:[3,4],cap:"On prend les {3|4} du rectangle puis les {2|3} de cette partie : 6 cases sur 12, soit {1|2}."},
+  {rule:"**Astuce :** décompose et simplifie **avant** de multiplier. Les nombres restent petits.",math:"{3|4} × {8|9} = {~3~×~4~×2|~4~×~3~×3} = {2|3}"},
+  {h:"Le signe"},
+  {p:"Même règle que pour les nombres relatifs : deux signes **identiques** donnent un résultat **positif** ; deux signes **différents** donnent un résultat **négatif**."},
+  {h:"L'inverse"},
+  {p:"L'**inverse** de {a|b} est {b|a} : on retourne la fraction. Un nombre multiplié par son inverse donne 1 : {3|5} × {5|3} = 1."},
+  {p:"L'inverse de 4 est {1|4}. Le nombre 0 n'a pas d'inverse."},
+  {rule:"**Diviser** par une fraction, c'est **multiplier par son inverse**.",math:"{3|4} ÷ {2|5} = {3|4} × {5|2} = {15|8}"},
+  {warn:"On retourne **seulement la deuxième** fraction : celle par laquelle on divise."}
+ ],
+ worked:{q:"Calculer D = {-9|14} ÷ ({-15|28}). Donner le résultat sous forme irréductible.",steps:[
+  {m:"D = {9|14} ÷ {15|28}",w:"Signe : négatif divisé par négatif donne positif."},
+  {m:"D = {9|14} × {28|15}",w:"Diviser par {15|28}, c'est multiplier par son inverse {28|15}."},
+  {m:"D = {3×3×2×14|14×3×5}",w:"On décompose sans calculer : 9 = 3×3 ; 28 = 2×14 ; 15 = 3×5."},
+  {m:"D = {~3~×3×2×~14~|~14~×~3~×5}",w:"On barre les facteurs communs : 14 et 3."},
+  {m:"D = {3×2|5} = {6|5}",w:"On multiplie ce qui reste. 6 et 5 n'ont que 1 comme diviseur commun : {6|5} est irréductible."}]},
+ fams:[
+  {name:'Multiplier',lvl:1,items:[
+   {id:'m1',q:"Calcule {2|3} × {4|5}.",t:'frac',a:[8,15],c:"{2×4|3×5} = {8|15}",d:["Numérateurs : 2 × 4 = 8.","Dénominateurs : 3 × 5 = 15.","{8|15} est irréductible."]},
+   {id:'m2',q:"Calcule {3|4} × {8|9}.",t:'frac',a:[2,3],h:"Décompose 8 = 4 × 2 et 9 = 3 × 3.",c:"{~3~×~4~×2|~4~×~3~×3} = {2|3}",d:["{3|4} × {8|9} = {3×8|4×9}.","On décompose : {3×4×2|4×3×3}.","On barre 3 et 4 : {2|3}."]},
+   {id:'m3',q:"Calcule {-5|6} × {9|10}.",t:'frac',a:[-3,4],c:"{-5×9|6×10} = {-45|60} = {-3|4}",d:["Signe : négatif × positif = négatif.","{5×9|6×10} = {5×3×3|2×3×2×5}.","On barre 5 et 3 : {3|4}, donc le résultat est {-3|4}."]},
+   {id:'m4',q:"Calcule 7 × {3|14}.",t:'frac',a:[3,2],h:"7 = {7|1}.",c:"{7×3|14} = {21|14} = {3|2}",d:["7 × {3|14} = {7×3|14}.","14 = 7 × 2 : on barre 7.","Résultat : {3|2}."]}]},
+  {name:'Trouver l\'inverse',lvl:1,items:[
+   {id:'m5',q:"Donne l'inverse de {3|8}.",t:'frac',a:[8,3],c:"{8|3}",d:["On retourne la fraction.","Vérification : {3|8} × {8|3} = 1."]},
+   {id:'m6',q:"Donne l'inverse de {-2|5}.",t:'frac',a:[-5,2],c:"{-5|2}",d:["L'inverse garde le même signe.","{-2|5} × {-5|2} = {10|10} = 1."]},
+   {id:'m7',q:"Donne l'inverse de 4.",t:'frac',a:[1,4],c:"{1|4}",d:["4 = {4|1}.","Son inverse est {1|4}."]}]},
+  {name:'Diviser',lvl:2,items:[
+   {id:'m8',q:"Calcule {3|4} ÷ {2|5}.",t:'frac',a:[15,8],c:"{3|4} × {5|2} = {15|8}",d:["On multiplie par l'inverse de {2|5}, qui est {5|2}.","{3×5|4×2} = {15|8}."]},
+   {id:'m9',q:"Calcule {5|6} ÷ {10|9}.",t:'frac',a:[3,4],c:"{5|6} × {9|10} = {3|4}",d:["Inverse de {10|9} : {9|10}.","{5×9|6×10} = {5×3×3|2×3×2×5}.","On barre 5 et 3 : {3|4}."]},
+   {id:'m10',q:"Calcule {-4|9} ÷ {8|15}.",t:'frac',a:[-5,6],c:"{-4|9} × {15|8} = {-5|6}",d:["Signe : négatif ÷ positif = négatif.","{4|9} × {15|8} = {4×3×5|3×3×2×4}.","On barre 4 et 3 : {5|6}. Résultat : {-5|6}."]},
+   {id:'m11',q:"Calcule {-10|21} ÷ ({-25|14}).",t:'frac',a:[4,15],c:"{10|21} × {14|25} = {4|15}",d:["Signe : négatif ÷ négatif = positif.","Inverse de {25|14} : {14|25}.","{10×14|21×25} = {2×5×2×7|3×7×5×5}.","On barre 5 et 7 : {2×2|3×5} = {4|15}."]}]},
+  {name:'Avec un nombre entier',lvl:3,items:[
+   {id:'m12',q:"Calcule 6 ÷ {3|4}.",t:'frac',a:[8,1],c:"6 × {4|3} = {24|3} = 8",d:["Diviser par {3|4}, c'est multiplier par {4|3}.","6 × {4|3} = {24|3} = 8.","Si le résultat est un entier, laisse le dénominateur vide."]},
+   {id:'m13',q:"Calcule {2|3} ÷ 4.",t:'frac',a:[1,6],h:"L'inverse de 4 est {1|4}.",c:"{2|3} × {1|4} = {2|12} = {1|6}",d:["Diviser par 4, c'est multiplier par {1|4}.","{2|3} × {1|4} = {2|12}.","On simplifie par 2 : {1|6}."]}]}
+ ],
+ quiz:[
+  {q:"{2|3} × {3|5} = ?",o:["{5|8}","{2|5}","{6|8}","{10|9}"],a:1,e:"{2×3|3×5} = {6|15} = {2|5}."},
+  {q:"Diviser par {2|7}, c'est multiplier par :",o:["{2|7}","{7|2}","{-2|7}","7"],a:1,e:"On multiplie par l'inverse."},
+  {q:"L'inverse de {-3|4} est :",o:["{3|4}","{-3|4}","{4|3}","{-4|3}"],a:3,e:"On retourne la fraction et on garde le signe : {-3|4} × {-4|3} = 1."},
+  {q:"Le produit de deux nombres négatifs est :",o:["positif","négatif","toujours égal à 1"],a:0,e:"Deux signes identiques donnent un résultat positif."}
+ ]
+},
+{
+ id:'prio', title:'Priorités opératoires', ref:'Évaluation : exercice 3 (calcul de E)',
+ memo:["1. Les parenthèses.","2. × et ÷, de gauche à droite.","3. + et −, de gauche à droite."],
+ learn:[
+  {rule:"Dans un calcul, on effectue dans cet ordre :",list:["les calculs **entre parenthèses** ;","les **multiplications et divisions**, de gauche à droite ;","les **additions et soustractions**, de gauche à droite."]},
+  {p:"Exemple avec des entiers : dans 2 + 3 × 4, on calcule d'abord 3 × 4 = 12, puis 2 + 12 = 14. Le résultat n'est pas 20."},
+  {math:"E = {5|3} − =={3|4} × {2|9}=="},
+  {p:"Dans E, la partie surlignée est **prioritaire** : on la calcule en premier, même si elle est à droite."},
+  {warn:"Erreur fréquente : calculer {5|3} − {3|4} d'abord parce que c'est à gauche. La multiplication passe **avant** la soustraction."},
+  {p:"**Méthode.** À chaque ligne : on repère le calcul prioritaire, on le calcule, et on **recopie le reste** sans le changer."}
+ ],
+ worked:{q:"Calculer E = {5|3} − {3|4} × {2|9}. Donner le résultat sous forme irréductible.",steps:[
+  {m:"E = {5|3} − =={3|4} × {2|9}==",w:"La multiplication est prioritaire sur la soustraction."},
+  {m:"{3|4} × {2|9} = {~3~×~2~|~2~×2×~3~×3} = {1|6}",w:"On décompose 4 = 2×2 et 9 = 3×3, puis on barre 3 et 2."},
+  {m:"E = {5|3} − {1|6}",w:"On recopie le reste du calcul."},
+  {m:"E = {10|6} − {1|6} = {9|6}",w:"Dénominateur commun 6 : {5|3} = {10|6}."},
+  {m:"E = {9÷3|6÷3} = {3|2}",w:"On simplifie par 3 : {3|2} est irréductible."}]},
+ fams:[
+  {name:'Repérer le calcul prioritaire',lvl:1,items:[
+   {id:'p1',q:"Dans {1|2} + {3|4} × {2|3}, quel calcul fait-on en premier ?",t:'qcm',o:["l'addition","la multiplication"],a:1,c:"La multiplication.",d:["× et ÷ passent avant + et −."]},
+   {id:'p2',q:"Dans ({1|2} + {3|4}) × {2|3}, quel calcul fait-on en premier ?",t:'qcm',o:["le calcul entre parenthèses","la multiplication"],a:0,c:"Le calcul entre parenthèses.",d:["Les parenthèses passent avant tout le reste."]},
+   {id:'p3',q:"Dans {5|6} ÷ {1|3} × {2|5}, quel calcul fait-on en premier ?",t:'qcm',o:["la division","la multiplication"],a:0,c:"La division, car elle est à gauche.",d:["Entre × et ÷ sans parenthèses, on calcule de gauche à droite."]}]},
+  {name:'Calculer avec deux opérations',lvl:2,items:[
+   {id:'p4',q:"Calcule {1|2} + {3|4} × {2|3}.",t:'frac',a:[1,1],c:"{1|2} + {1|2} = 1",d:["Priorité : {3|4} × {2|3} = {6|12} = {1|2}.","{1|2} + {1|2} = {2|2} = 1.","Le résultat est un entier : laisse le dénominateur vide ou écris 1."]},
+   {id:'p5',q:"Calcule {2|3} − {1|3} × {4|5}.",t:'frac',a:[2,5],c:"{2|3} − {4|15} = {6|15} = {2|5}",d:["Priorité : {1|3} × {4|5} = {4|15}.","{2|3} = {10|15}, donc {10|15} − {4|15} = {6|15}.","On simplifie par 3 : {2|5}."]},
+   {id:'p6',q:"Calcule {7|6} − {5|6} ÷ {5|2}.",t:'frac',a:[5,6],c:"{7|6} − {1|3} = {5|6}",d:["Priorité : {5|6} ÷ {5|2} = {5|6} × {2|5} = {10|30} = {1|3}.","{7|6} − {1|3} = {7|6} − {2|6} = {5|6}."]}]},
+  {name:'Avec des parenthèses',lvl:3,items:[
+   {id:'p7',q:"Calcule ({1|2} + {1|3}) × {6|5}.",t:'frac',a:[1,1],c:"{5|6} × {6|5} = 1",d:["Parenthèses : {1|2} + {1|3} = {3|6} + {2|6} = {5|6}.","{5|6} × {6|5} = {30|30} = 1."]},
+   {id:'p8',q:"Calcule ({3|4} − {1|2}) ÷ ({-5|8}).",t:'frac',a:[-2,5],c:"{1|4} × {-8|5} = {-2|5}",d:["Parenthèses : {3|4} − {2|4} = {1|4}.","Diviser par {-5|8}, c'est multiplier par {-8|5}.","{1|4} × {-8|5} = {-8|20} = {-2|5}."]},
+   {id:'p9',q:"Calcule {2|5} × (1 − {3|4}) − {1|2}.",t:'frac',a:[-2,5],c:"{1|10} − {1|2} = {-2|5}",d:["Parenthèses : 1 − {3|4} = {1|4}.","Multiplication : {2|5} × {1|4} = {2|20} = {1|10}.","Soustraction : {1|10} − {5|10} = {-4|10} = {-2|5}."]}]},
+  {name:'Défi',lvl:4,items:[
+   {id:'p10',q:"Calcule F = {3|2} − {1|2} × ({5|3} − 1).",t:'frac',a:[7,6],c:"F = {3|2} − {1|3} = {7|6}",d:["Parenthèses : {5|3} − 1 = {5|3} − {3|3} = {2|3}.","Multiplication : {1|2} × {2|3} = {2|6} = {1|3}.","Soustraction : {3|2} − {1|3} = {9|6} − {2|6} = {7|6}."]}]}
+ ],
+ quiz:[
+  {q:"2 + 3 × 4 = ?",o:["20","14","24"],a:1,e:"3 × 4 = 12, puis 2 + 12 = 14."},
+  {q:"{1|2} + {1|2} × 4 = ?",o:["4","{5|2}","3","2"],a:1,e:"{1|2} × 4 = 2, puis {1|2} + 2 = {5|2}."},
+  {q:"Dans {5|3} − {3|4} × {2|9}, l'opération prioritaire est :",o:["la soustraction","la multiplication"],a:1,e:"× passe avant −."},
+  {q:"Sans parenthèses, entre une multiplication et une division, on calcule…",o:["toujours la multiplication d'abord","de gauche à droite","toujours la division d'abord"],a:1,e:"Elles ont la même priorité : on va de gauche à droite."}
+ ]
+},
+{
+ id:'pct', title:'Décimaux et pourcentages', ref:'Évaluation : exercice sur 0,45 et 160 %',
+ memo:["p % = {p|100}.","0,45 = {45|100} = {9|20} = 45 %.","160 % = {160|100} = {8|5} = 1,6."],
+ learn:[
+  {p:"Un nombre décimal est une fraction cachée : on le lit avec des dixièmes, des centièmes…"},
+  {math:"0,45 = 45 centièmes = {45|100}"},
+  {fig:'grid',k:45,cap:"45 cases colorées sur 100 : 0,45 = {45|100} = 45 %."},
+  {rule:"**p %** veut dire **{p|100}**.",math:"45 % = {45|100}   et   160 % = {160|100}"},
+  {table:[["Fraction","Décimal","Pourcentage"],["{1|2}","0,5","50 %"],["{1|4}","0,25","25 %"],["{3|4}","0,75","75 %"],["{1|5}","0,2","20 %"],["{1|10}","0,1","10 %"],["1","1","100 %"]]},
+  {h:"Les conversions"},
+  {p:"**Décimal → fraction :** on écrit sur 10, 100, 1 000… puis on simplifie. 0,6 = {6|10} = {3|5}."},
+  {p:"**Fraction → décimal :** on divise le numérateur par le dénominateur. {3|8} = 3 ÷ 8 = 0,375."},
+  {p:"**Fraction → pourcentage :** on cherche la fraction égale sur 100. {7|20} = {35|100} = 35 %."},
+  {warn:"Un pourcentage peut dépasser 100 % : 160 % = 1,6. C'est plus que le tout."}
+ ],
+ worked:{q:"a) Écrire 0,45 sous forme de fraction irréductible, puis de pourcentage. b) Écrire 160 % sous forme de fraction irréductible, puis décimale.",steps:[
+  {m:"0,45 = {45|100}",w:"a) 0,45, c'est 45 centièmes."},
+  {m:"{45|100} = {45÷5|100÷5} = {9|20}",w:"45 et 100 finissent par 0 ou 5 : on divise par 5. 9 et 20 n'ont que 1 comme diviseur commun."},
+  {m:"0,45 = {45|100} = 45 %",w:"Sur 100, le numérateur donne directement le pourcentage."},
+  {m:"160 % = {160|100} = {160÷20|100÷20} = {8|5}",w:"b) On divise par 20 (ou par 10 puis par 2). {8|5} est irréductible."},
+  {m:"160 % = {160|100} = 1,6",w:"160 centièmes = 1,6."}]},
+ fams:[
+  {name:'Décimal → fraction irréductible',lvl:1,items:[
+   {id:'d1',q:"Écris 0,6 sous forme de fraction irréductible.",t:'frac',a:[3,5],c:"0,6 = {6|10} = {3|5}",d:["0,6 = 6 dixièmes = {6|10}.","On simplifie par 2 : {3|5}."]},
+   {id:'d2',q:"Écris 0,25 sous forme de fraction irréductible.",t:'frac',a:[1,4],c:"0,25 = {25|100} = {1|4}",d:["0,25 = {25|100}.","100 = 25 × 4 : {1|4}."]},
+   {id:'d3',q:"Écris 0,08 sous forme de fraction irréductible.",t:'frac',a:[2,25],c:"0,08 = {8|100} = {2|25}",d:["0,08 = 8 centièmes = {8|100}.","On simplifie par 4 : {2|25}."]},
+   {id:'d4',q:"Écris 1,35 sous forme de fraction irréductible.",t:'frac',a:[27,20],c:"1,35 = {135|100} = {27|20}",d:["1,35 = 135 centièmes = {135|100}.","On simplifie par 5 : {27|20}."]}]},
+  {name:'Pourcentage ↔ décimal',lvl:2,items:[
+   {id:'d5',q:"Écris 35 % sous forme décimale.",t:'num',a:0.35,c:"35 % = {35|100} = 0,35",d:["35 % = 35 centièmes.","= 0,35."]},
+   {id:'d6',q:"Écris 0,07 sous forme de pourcentage.",t:'num',a:7,unit:'%',c:"0,07 = {7|100} = 7 %",d:["0,07 = 7 centièmes = {7|100}.","= 7 %."]},
+   {id:'d7',q:"Écris 250 % sous forme décimale.",t:'num',a:2.5,c:"250 % = {250|100} = 2,5",d:["250 % = {250|100}.","= 2,5 (plus que le tout)."]},
+   {id:'d8',q:"Écris {3|8} sous forme de pourcentage.",t:'num',a:37.5,unit:'%',h:"Calcule d'abord 3 ÷ 8.",c:"{3|8} = 0,375 = 37,5 %",d:["3 ÷ 8 = 0,375.","0,375 = {37,5|100} = 37,5 %."]}]},
+  {name:'Pourcentage → fraction irréductible',lvl:3,items:[
+   {id:'d9',q:"Écris 40 % sous forme de fraction irréductible.",t:'frac',a:[2,5],c:"{40|100} = {2|5}",d:["40 % = {40|100}.","On simplifie par 20 : {2|5}."]},
+   {id:'d10',q:"Écris 75 % sous forme de fraction irréductible.",t:'frac',a:[3,4],c:"{75|100} = {3|4}",d:["75 % = {75|100}.","On simplifie par 25 : {3|4}."]},
+   {id:'d11',q:"Écris 125 % sous forme de fraction irréductible.",t:'frac',a:[5,4],c:"{125|100} = {5|4}",d:["125 % = {125|100}.","On simplifie par 25 : {5|4}."]},
+   {id:'d12',q:"Écris 12,5 % sous forme de fraction irréductible.",t:'frac',a:[1,8],h:"Écris {12,5|100} = {125|1000}.",c:"{12,5|100} = {125|1000} = {1|8}",d:["12,5 % = {12,5|100} = {125|1000} (on multiplie par 10 en haut et en bas).","1000 = 125 × 8 : {1|8}."]}]},
+  {name:'Fraction → pourcentage',lvl:3,items:[
+   {id:'d13',q:"Écris {7|20} en pourcentage.",t:'num',a:35,unit:'%',c:"{7|20} = {35|100} = 35 %",d:["20 × 5 = 100.","{7|20} = {7×5|20×5} = {35|100} = 35 %."]},
+   {id:'d14',q:"Écris {9|25} en pourcentage.",t:'num',a:36,unit:'%',c:"{9|25} = {36|100} = 36 %",d:["25 × 4 = 100.","{9|25} = {36|100} = 36 %."]},
+   {id:'d15',q:"Écris {17|40} en pourcentage.",t:'num',a:42.5,unit:'%',c:"17 ÷ 40 = 0,425 = 42,5 %",d:["40 ne divise pas 100 : on calcule 17 ÷ 40 = 0,425.","0,425 = {42,5|100} = 42,5 %."]}]}
+ ],
+ quiz:[
+  {q:"0,3 = ?",o:["{3|100}","{1|3}","{3|10}","{30|10}"],a:2,e:"0,3 = 3 dixièmes."},
+  {q:"{1|4} = ?",o:["14 %","25 %","40 %","4 %"],a:1,e:"{1|4} = {25|100} = 25 %."},
+  {q:"150 % = ?",o:["0,15","1,5","15","150"],a:1,e:"{150|100} = 1,5."},
+  {q:"{3|5} = ?",o:["35 %","53 %","60 %","30 %"],a:2,e:"{3|5} = {60|100} = 60 %."}
+ ]
+},
+{
+ id:'qty', title:'Fraction d\'une quantité', ref:'Évaluation : exercice 4 (la bibliothèque)',
+ memo:["{a|b} de Q = Q ÷ b × a.","Le tout vaut 1.","Part restante = 1 − les parts connues."],
+ learn:[
+  {p:"Prendre une **fraction d'une quantité**, c'est **multiplier** la quantité par la fraction."},
+  {math:"{3|8} de 160 = {3|8} × 160 = 160 ÷ 8 × 3 = 20 × 3 = 60"},
+  {rule:"Pour calculer {a|b} de Q : on partage Q en **b** parts égales, puis on prend **a** parts. Calcul : Q ÷ b × a."},
+  {fig:'seg',segs:[[15,'Romans','{3|8} = {15|40}'],[8,'BD','{1|5} = {8|40}'],[17,'Documentaires','{17|40}']],cap:"Toute la bande représente tous les livres : c'est le tout, il vaut 1 = {40|40}."},
+  {p:"Le **tout** (tous les livres, tous les élèves…) vaut **1**. Si on connaît plusieurs parts, la part qui reste est : 1 − (les parts connues)."},
+  {p:"Pour donner une part **en pourcentage**, on écrit la fraction sur 100, ou on divise le numérateur par le dénominateur."},
+  {warn:"Ne confonds pas la **fraction** (une part du tout, sans unité) et le **nombre** d'objets (avec une unité : livres, élèves, euros)."}
+ ],
+ worked:{q:"La bibliothèque de la classe contient 160 livres. Les {3|8} des livres sont des romans, {1|5} sont des bandes dessinées et les autres sont des documentaires. a) Quelle fraction des livres représentent les documentaires ? b) Quel pourcentage des livres sont des documentaires ?",steps:[
+  {m:"{3|8} + {1|5} = {15|40} + {8|40} = {23|40}",w:"On additionne les parts connues (romans et BD). Dénominateur commun : 40."},
+  {m:"1 − {23|40} = {40|40} − {23|40} = {17|40}",w:"a) Le tout vaut 1 : les documentaires sont la part qui reste."},
+  {m:"{17|40} = 17 ÷ 40 = 0,425 = 42,5 %",w:"b) On divise, puis on écrit en centièmes."},
+  {m:"160 ÷ 40 × 17 = 4 × 17 = 68 livres",w:"Vérification : 60 romans + 32 BD + 68 documentaires = 160 livres."}]},
+ fams:[
+  {name:'Calculer une fraction d\'une quantité',lvl:1,items:[
+   {id:'q1',q:"Calcule {2|3} de 45.",t:'num',a:30,c:"45 ÷ 3 × 2 = 30",d:["On partage 45 en 3 : 45 ÷ 3 = 15.","On prend 2 parts : 15 × 2 = 30."]},
+   {id:'q2',q:"Calcule {3|5} de 120 €.",t:'num',a:72,unit:'€',c:"120 ÷ 5 × 3 = 72 €",d:["120 ÷ 5 = 24.","24 × 3 = 72 €."]},
+   {id:'q3',q:"Calcule {7|4} de 36.",t:'num',a:63,c:"36 ÷ 4 × 7 = 63",d:["36 ÷ 4 = 9.","9 × 7 = 63 (plus que 36, car {7|4} > 1)."]},
+   {id:'q4',q:"Combien de minutes font {5|8} de 2 heures ?",t:'num',a:75,unit:'min',h:"2 heures = 120 minutes.",c:"120 ÷ 8 × 5 = 75 min",d:["2 h = 120 min.","120 ÷ 8 = 15 ; 15 × 5 = 75 minutes."]}]},
+  {name:'Trouver la part qui reste',lvl:2,items:[
+   {id:'q5',q:"Léa mange {1|4} d'un gâteau et Sami en mange {1|3}. Quelle fraction du gâteau reste-t-il ?",t:'frac',a:[5,12],c:"1 − ({3|12} + {4|12}) = {5|12}",d:["Parts mangées : {1|4} + {1|3} = {3|12} + {4|12} = {7|12}.","Il reste : {12|12} − {7|12} = {5|12}."]},
+   {id:'q6',q:"Dans une classe de 28 élèves, {1|2} viennent en bus, {2|7} à pied et les autres en voiture. Quelle fraction des élèves vient en voiture ?",t:'frac',a:[3,14],c:"1 − {7|14} − {4|14} = {3|14}",d:["Dénominateur commun : 14.","{1|2} = {7|14} et {2|7} = {4|14}.","{14|14} − {7|14} − {4|14} = {3|14}."]},
+   {id:'q7',q:"Même classe de 28 élèves : combien d'élèves viennent en voiture ?",t:'num',a:6,unit:'élèves',c:"28 ÷ 14 × 3 = 6 élèves",d:["Ils représentent {3|14} de 28.","28 ÷ 14 = 2 ; 2 × 3 = 6 élèves."]}]},
+  {name:'Problème complet',lvl:3,items:[
+   {id:'q8',q:"Un budget de 1 200 € est réparti ainsi : {2|5} pour le loyer, {1|4} pour la nourriture, le reste pour l'épargne. Quelle fraction du budget va à l'épargne ?",t:'frac',a:[7,20],c:"1 − {8|20} − {5|20} = {7|20}",d:["Dénominateur commun : 20.","{2|5} = {8|20} et {1|4} = {5|20}.","{20|20} − {8|20} − {5|20} = {7|20}."]},
+   {id:'q9',q:"Même budget : quel pourcentage va à l'épargne ?",t:'num',a:35,unit:'%',c:"{7|20} = {35|100} = 35 %",d:["20 × 5 = 100.","{7|20} = {35|100} = 35 %."]},
+   {id:'q10',q:"Même budget : quel montant va à l'épargne ?",t:'num',a:420,unit:'€',c:"1 200 ÷ 20 × 7 = 420 €",d:["1 200 ÷ 20 = 60.","60 × 7 = 420 €.","Vérification : 35 % de 1 200 € = 420 €."]}]},
+  {name:'Une fraction d\'une fraction',lvl:4,items:[
+   {id:'q11',q:"Dans un collège, {3|5} des élèves sont demi-pensionnaires. Parmi eux, {2|3} sont des filles. Quelle fraction des élèves du collège sont des filles demi-pensionnaires ?",t:'frac',a:[2,5],h:"« les {2|3} des {3|5} » : c'est une multiplication.",c:"{2|3} × {3|5} = {2|5}",d:["On prend les {2|3} des {3|5}.","{2|3} × {3|5} = {2×3|3×5} : on barre 3.","Résultat : {2|5}."]}]}
+ ],
+ quiz:[
+  {q:"{3|4} de 20 = ?",o:["15","12","80","5"],a:0,e:"20 ÷ 4 × 3 = 15."},
+  {q:"Si {2|5} des élèves sont externes, la fraction des autres élèves est :",o:["{2|5}","{3|5}","{5|2}","{1|5}"],a:1,e:"1 − {2|5} = {3|5}."},
+  {q:"Pour calculer {3|8} de 160, on peut faire :",o:["160 ÷ 3 × 8","160 ÷ 8 × 3","160 + {3|8}","160 − 3 − 8"],a:1,e:"On partage en 8, puis on prend 3 parts."},
+  {q:"{17|40} en pourcentage :",o:["17 %","40 %","42,5 %","23 %"],a:2,e:"17 ÷ 40 = 0,425 = 42,5 %."}
+ ]
+},
+{
+ id:'vf', title:'Vrai ou faux ? Justifier', ref:'Évaluation : exercice 5',
+ memo:["Faux : un seul contre-exemple suffit.","Vrai : un calcul valable dans tous les cas.","« Les {a|b} des {c|d} » = {a|b} × {c|d}."],
+ learn:[
+  {p:"Dans un exercice « vrai ou faux », il faut **justifier** : expliquer pourquoi, avec un calcul ou un exemple."},
+  {rule:"Pour montrer qu'une affirmation est **fausse**, **un seul contre-exemple** suffit. Pour montrer qu'elle est **vraie**, il faut un calcul qui marche **dans tous les cas**."},
+  {h:"« Prendre une fraction d'une fraction »"},
+  {p:"« Prendre les {2|5} des {5|6} » se traduit par une **multiplication** : {2|5} × {5|6}."},
+  {fig:'area',a:[2,5],b:[5,6],cap:"Les {5|6} du rectangle puis les {2|5} de cette partie : 10 cases sur 30, soit {1|3}."},
+  {h:"Multiplier par une fraction : plus grand ou plus petit ?"},
+  {fig:'bars',rows:[[4,4,'8'],[4,3,'8 × {3|4} = 6']],cap:"Multiplier par {3|4}, c'est garder 3 parts sur 4 : le résultat est plus petit."},
+  {table:[["Si la fraction est…","le nombre positif…"],["plus petite que 1 (ex. {3|4})","diminue."],["égale à 1 (ex. {4|4})","ne change pas."],["plus grande que 1 (ex. {5|4})","augmente."]]},
+  {warn:"Diviser par une fraction plus petite que 1 **augmente** le nombre : 6 ÷ {1|2} = 6 × 2 = 12."}
+ ],
+ worked:{q:"Dire si chaque affirmation est vraie ou fausse, puis justifier. a) « Prendre les {2|5} des {5|6} d'une quantité, c'est en prendre le tiers. » b) « Quand on multiplie un nombre positif par {3|4}, on obtient toujours un résultat plus grand que ce nombre. »",steps:[
+  {m:"{2|5} × {5|6} = {2×~5~|~5~×6} = {2|6} = {1|3}",w:"a) « les {2|5} des {5|6} » se traduit par une multiplication."},
+  {m:"a) VRAI : {2|5} × {5|6} = {1|3}",w:"Le calcul est valable pour n'importe quelle quantité : c'est bien le tiers."},
+  {m:"8 × {3|4} = 8 ÷ 4 × 3 = 6",w:"b) On teste avec un nombre simple, par exemple 8."},
+  {m:"b) FAUX : 6 < 8",w:"Un contre-exemple suffit. En fait, comme {3|4} < 1, le résultat est toujours plus petit."}]},
+ fams:[
+  {name:'Une fraction d\'une fraction',lvl:1,items:[
+   {id:'v1',q:"« Prendre la moitié des {2|3}, c'est prendre {1|3}. »",t:'vf',a:true,c:"VRAI : {1|2} × {2|3} = {2|6} = {1|3}.",d:["« La moitié des {2|3} » = {1|2} × {2|3}.","= {2|6} = {1|3}. L'affirmation est vraie."]},
+   {id:'v2',q:"« Prendre les {3|4} des {2|3}, c'est prendre les {5|7}. »",t:'vf',a:false,c:"FAUX : {3|4} × {2|3} = {6|12} = {1|2}.",d:["On multiplie : {3|4} × {2|3} = {6|12}.","{6|12} = {1|2}, et {1|2} n'est pas égal à {5|7}.","(Erreur classique : on a additionné les numérateurs et les dénominateurs.)"]},
+   {id:'v3',q:"« Prendre les {3|7} des {7|9}, c'est prendre le tiers. »",t:'vf',a:true,c:"VRAI : {3|7} × {7|9} = {3|9} = {1|3}.",d:["{3|7} × {7|9} = {3×~7~|~7~×9} = {3|9}.","{3|9} = {1|3}."]}]},
+  {name:'Multiplier ou diviser par une fraction',lvl:2,items:[
+   {id:'v4',q:"« Multiplier un nombre positif par {5|4} l'augmente. »",t:'vf',a:true,c:"VRAI : {5|4} > 1.",d:["{5|4} est plus grand que 1.","Multiplier par un nombre plus grand que 1 augmente un nombre positif.","Exemple : 8 × {5|4} = 10 > 8."]},
+   {id:'v5',q:"« Diviser un nombre positif par {1|2}, c'est le diviser par 2. »",t:'vf',a:false,c:"FAUX : 10 ÷ {1|2} = 10 × 2 = 20.",d:["Diviser par {1|2}, c'est multiplier par son inverse, 2.","Contre-exemple : 10 ÷ {1|2} = 20, et pas 5."]},
+   {id:'v6',q:"« Multiplier un nombre positif par 0,9 le diminue. »",t:'vf',a:true,c:"VRAI : 0,9 < 1.",d:["0,9 = {9|10}, plus petit que 1.","On garde 9 parts sur 10 : le nombre diminue. Exemple : 10 × 0,9 = 9."]}]},
+  {name:'Erreurs classiques',lvl:3,items:[
+   {id:'v7',q:"« {1|2} + {1|3} = {2|5} »",t:'vf',a:false,c:"FAUX : {1|2} + {1|3} = {3|6} + {2|6} = {5|6}.",d:["On met au même dénominateur : 6.","{3|6} + {2|6} = {5|6}, pas {2|5}."]},
+   {id:'v8',q:"« Si on ajoute le même nombre au numérateur et au dénominateur, on obtient une fraction égale. »",t:'vf',a:false,c:"FAUX : {1|2} et {1+1|2+1} = {2|3} ne sont pas égales.",d:["On cherche un contre-exemple : on part de {1|2} et on ajoute 1 en haut et en bas.","On obtient {2|3}.","{1|2} = {3|6} et {2|3} = {4|6} : elles ne sont pas égales."]},
+   {id:'v9',q:"« {-3|4} est plus petit que {-2|3}. »",t:'vf',a:true,c:"VRAI : {-9|12} < {-8|12}.",d:["{-3|4} = {-9|12} et {-2|3} = {-8|12}.","−9 est plus loin de 0 que −8 : {-3|4} est plus petit."]}]}
+ ],
+ quiz:[
+  {q:"Pour prouver qu'une affirmation est fausse, il suffit de :",o:["donner un exemple où elle marche","trouver un contre-exemple","dire « je pense que c'est faux »"],a:1,e:"Un seul cas où elle ne marche pas suffit."},
+  {q:"12 × {3|4} = ?",o:["9","16","15","3"],a:0,e:"12 ÷ 4 × 3 = 9 : plus petit que 12."},
+  {q:"« Prendre les {2|3} des {3|4} » se calcule avec :",o:["une addition","une multiplication","une soustraction","une division"],a:1,e:"{2|3} × {3|4} = {1|2}."},
+  {q:"Un exemple qui marche suffit-il à prouver qu'une affirmation est vraie ?",o:["Oui","Non, il faut une preuve valable dans tous les cas"],a:1,e:"Un exemple ne prouve pas une règle générale."}
+ ]
+}
+];
+
+window.CARDS=[
+ ["Simplifier une fraction, c'est…","diviser le numérateur et le dénominateur par le même nombre."],
+ ["Une fraction irréductible, c'est…","une fraction qu'on ne peut plus simplifier : seul 1 divise le numérateur et le dénominateur."],
+ ["Critère de divisibilité par 3","La somme des chiffres est divisible par 3."],
+ ["Critère de divisibilité par 9","La somme des chiffres est divisible par 9."],
+ ["Pour comparer deux fractions…","on les met au même dénominateur, puis on compare les numérateurs."],
+ ["Entre deux nombres négatifs, le plus petit est…","celui qui est le plus loin de zéro."],
+ ["{a|c} + {b|c} = ?","{a+b|c} : on garde le dénominateur."],
+ ["{1|3} + {1|4} = ?","{4|12} + {3|12} = {7|12} (surtout pas {2|7})."],
+ ["{a|b} × {c|d} = ?","{a×c|b×d}"],
+ ["L'inverse de {a|b} est…","{b|a} (avec a et b différents de 0)."],
+ ["Diviser par une fraction, c'est…","multiplier par son inverse."],
+ ["Ordre des priorités","Parenthèses, puis × et ÷, puis + et −."],
+ ["p % = ?","{p|100}"],
+ ["0,45 = ?","{45|100} = {9|20} = 45 %"],
+ ["160 % = ?","{160|100} = {8|5} = 1,6"],
+ ["{a|b} de Q = ?","Q ÷ b × a (c'est {a|b} × Q)."],
+ ["Prendre les {2|5} des {5|6}, c'est calculer…","{2|5} × {5|6} = {1|3}"],
+ ["Multiplier un nombre positif par une fraction plus petite que 1…","le rend plus petit."],
+ ["Prouver qu'une affirmation est fausse","Un seul contre-exemple suffit."]
+];
+
+window.EXAM=[
+ {t:"Exercice 1 — Simplifier et ranger",items:[
+  {id:'e1',q:"Simplifier {84|120} pour obtenir une fraction irréductible.",t:'frac',a:[7,10],c:"{84|120} = {42|60} = {21|30} = {7|10}",d:["84 et 120 sont pairs : {84|120} = {42|60}.","Encore pairs : {42|60} = {21|30}.","2 + 1 = 3 et 3 + 0 = 3 : divisibles par 3 : {21|30} = {7|10}.","7 et 10 n'ont que 1 comme diviseur commun."]},
+  {id:'e2',q:"Ranger dans l'ordre croissant.",t:'order',dir:'croissant',items:["{2|3}","{-3|4}","{7|12}","{-1|2}","{5|6}"],a:[1,3,2,0,4],c:"{-3|4} < {-1|2} < {7|12} < {2|3} < {5|6}",d:["Dénominateur commun : 12.","{2|3} = {8|12} ; {-3|4} = {-9|12} ; {7|12} ; {-1|2} = {-6|12} ; {5|6} = {10|12}.","−9 < −6 < 7 < 8 < 10."]}]},
+ {t:"Exercice 2 — Calculer (résultat irréductible)",items:[
+  {id:'e3',q:"Calculer D = {-8|15} ÷ ({-12|25}).",t:'frac',a:[10,9],c:"D = {8|15} × {25|12} = {10|9}",d:["Signe : négatif ÷ négatif = positif.","D = {8|15} × {25|12} = {2×4×5×5|3×5×3×4}.","On barre 4 et 5 : D = {2×5|3×3} = {10|9}."]},
+  {id:'e4',q:"Calculer E = {7|4} − {5|6} × {3|10}.",t:'frac',a:[3,2],c:"E = {7|4} − {1|4} = {6|4} = {3|2}",d:["Priorité : {5|6} × {3|10} = {5×3|2×3×2×5} = {1|4}.","E = {7|4} − {1|4} = {6|4}.","On simplifie par 2 : {3|2}."]}]},
+ {t:"Exercice 3 — Fractions, décimaux, pourcentages",items:[
+  {id:'e5',q:"Écrire 0,35 sous forme de fraction irréductible.",t:'frac',a:[7,20],c:"0,35 = {35|100} = {7|20}",d:["0,35 = {35|100}.","On simplifie par 5 : {7|20}."]},
+  {id:'e6',q:"Écrire 0,35 sous forme de pourcentage.",t:'num',a:35,unit:'%',c:"0,35 = {35|100} = 35 %",d:["35 centièmes = 35 %."]},
+  {id:'e7',q:"Écrire 140 % sous forme de fraction irréductible.",t:'frac',a:[7,5],c:"{140|100} = {7|5}",d:["140 % = {140|100}.","On simplifie par 20 : {7|5}."]},
+  {id:'e8',q:"Écrire 140 % sous forme décimale.",t:'num',a:1.4,c:"{140|100} = 1,4",d:["140 centièmes = 1,4."]}]},
+ {t:"Exercice 4 — La médiathèque",items:[
+  {id:'e9',q:"Une médiathèque possède 240 DVD. Les {3|8} sont des films, les {2|5} sont des dessins animés et les autres sont des documentaires. Quelle fraction des DVD représentent les documentaires ?",t:'frac',a:[9,40],c:"1 − {15|40} − {16|40} = {9|40}",d:["Dénominateur commun : 40.","{3|8} = {15|40} et {2|5} = {16|40}.","{40|40} − {15|40} − {16|40} = {9|40}."]},
+  {id:'e10',q:"Quel pourcentage des DVD sont des documentaires ?",t:'num',a:22.5,unit:'%',c:"9 ÷ 40 = 0,225 = 22,5 %",d:["9 ÷ 40 = 0,225.","0,225 = 22,5 %."]},
+  {id:'e11',q:"Combien y a-t-il de documentaires ?",t:'num',a:54,unit:'DVD',c:"240 ÷ 40 × 9 = 54 DVD",d:["240 ÷ 40 = 6.","6 × 9 = 54 DVD.","Vérification : 90 films + 96 dessins animés + 54 = 240."]}]},
+ {t:"Exercice 5 — Vrai ou faux ? Justifier",items:[
+  {id:'e12',q:"« Prendre les {3|4} des {4|9} d'une quantité, c'est en prendre le tiers. »",t:'vf',a:true,c:"VRAI : {3|4} × {4|9} = {3|9} = {1|3}.",d:["« Les {3|4} des {4|9} » = {3|4} × {4|9}.","= {3×~4~|~4~×9} = {3|9} = {1|3}."]},
+  {id:'e13',q:"« Quand on divise un nombre positif par {2|3}, on obtient toujours un résultat plus petit que ce nombre. »",t:'vf',a:false,c:"FAUX : 6 ÷ {2|3} = 6 × {3|2} = 9, et 9 > 6.",d:["Diviser par {2|3}, c'est multiplier par {3|2}.","Contre-exemple : 6 ÷ {2|3} = 9, plus grand que 6.","Comme {3|2} > 1, le résultat est même toujours plus grand."]}]}
+];
+</script>
+
+<script>
+{
+const {useState,useEffect,useRef,useMemo,createElement:h,Fragment} = React;
+const html = htm.bind(h);
+const N=window.N, CARDS=window.CARDS, EXAM=window.EXAM;
+const TABS=[['learn','Comprendre','book'],['worked','Exemple résolu','bulb'],['ex','Exercices','pencil'],['quiz','Quiz','check']];
+const SEQ=['home',...N.flatMap(n=>TABS.map(t=>n.id+'-'+t[0])),'memo','exam'];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+
+/* ---------- texte enrichi lisible ---------- */
+const SYM=[[/×/g,' fois '],[/÷/g,' divisé par '],[/=/g,' égale '],[/−/g,' moins '],[/\+/g,' plus '],[/</g,' inférieur à '],[/>/g,' supérieur à '],[/≈/g,' environ '],[/%/g,' pour cent'],[/€/g,' euros'],[/→|↔/g,' vers '],[/[()…~*«»]/g,' ']];
+function say(t){if(/^[.,;:!?«»"']+$/.test(t))return'';let s=t;for(const[r,v]of SYM)s=s.replace(r,v);return s.replace(/\s+/g,' ').trim()}
+const sayF=(neg,n,d)=>(neg?'moins ':'')+say(n)+' sur '+say(d);
+function parse(str){
+ const out=[];let cur=[],b=false,hl=false,end=false,m;
+ const re=/(\*\*|==|\{-?[^{}|]+\|[^{}]+\}|\s+|[^\s{*=]+|[\s\S])/g;
+ while((m=re.exec(str))){const x=m[0];
+  if(x==='**'){b=!b;continue} if(x==='=='){hl=!hl;continue}
+  if(/^\s+$/.test(x)){if(end&&cur.length){out.push(cur);cur=[];end=false}else cur.push({k:'sp'});continue}
+  end=false;const f=x.match(/^\{(-?)([^{}|]+)\|([^{}]+)\}$/);
+  if(f){cur.push({k:'f',neg:!!f[1],n:f[2],d:f[3],b,hl});continue}
+  cur.push({k:'w',t:x,b,hl});if(/[.!?]$/.test(x))end=true}
+ if(cur.length)out.push(cur);return out}
+const Part=({t})=>t.split(/(~[^~]+~)/).map((p,i)=>p.length>2&&p[0]==='~'&&p.endsWith('~')?html`<s className="x" key=${i}>${p.slice(1,-1)}</s>`:p.replace(/-/g,'−'));
+function tok(k,i){if(k.k==='sp')return ' ';const c='w'+(k.b?' b':'')+(k.hl?' hl':'');
+ if(k.k==='f')return html`<span key=${i} className=${c+' fx'} data-say=${sayF(k.neg,k.n,k.d)}>${k.neg?html`<span className="mi">−</span>`:null}<span className="fr"><span className="nu"><${Part} t=${k.n}/></span><span className="de"><${Part} t=${k.d}/></span></span></span>`;
+ return html`<span key=${i} className=${c} data-say=${say(k.t)}>${k.t}</span>`}
+function R({t,cls,tag}){const ss=useMemo(()=>parse(String(t)),[t]);
+ return h(tag||'span',{className:'rich'+(cls?' '+cls:'')},ss.map((tk,i)=>h('span',{className:'s',key:i},tk.map(tok),i<ss.length-1?' ':null)))}
+
+/* ---------- synthèse vocale ---------- */
+const TTS=(()=>{
+ const ok=typeof window!=='undefined'&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+ const def={voice:'',rate:0.9,pitch:1,volume:1,hl:true,click:'word',auto:false,fs:100};
+ let S=Object.assign({},def,store.get('fr4e-set',{}));
+ let voices=[],q=[],idx=0,state='idle',tk=0,onEnd=null;const subs=new Set();const emit=()=>subs.forEach(f=>f());
+ function score(v){const n=v.name;let s=0;if(/natural|neural/i.test(n))s+=10;if(/online/i.test(n))s+=4;if(/google/i.test(n))s+=6;if(/premium|enhanced|amélior/i.test(n))s+=5;if(/fr[-_]FR/i.test(v.lang))s+=2;if(/compact|eloquence|espeak/i.test(n))s-=4;return s}
+ function load(){if(!ok)return;const all=speechSynthesis.getVoices()||[];voices=all.filter(v=>/^fr/i.test(v.lang)).map(v=>({v,s:score(v)})).sort((a,b)=>b.s-a.s||a.v.name.localeCompare(b.v.name)).map(o=>o.v);emit()}
+ if(ok){load();try{speechSynthesis.addEventListener('voiceschanged',load)}catch(e){speechSynthesis.onvoiceschanged=load}}
+ const voice=()=>voices.find(v=>v.voiceURI===S.voice)||voices[0]||null;
+ function clear(){document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));document.querySelectorAll('.w.now').forEach(e=>e.classList.remove('now'))}
+ function build(el){let text='';const offs=[];el.querySelectorAll('.w').forEach(w=>{const s=w.dataset.say;if(!s)return;offs.push([text.length,w]);text+=s+' '});return{text:text.trim(),offs}}
+ function utter(text){const u=new SpeechSynthesisUtterance(text);const v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang='fr-FR';u.rate=S.rate;u.pitch=S.pitch;u.volume=S.volume;return u}
+ function speakEl(el,offs,text,my,after){const u=utter(text);
+  if(S.hl&&el){el.classList.add('reading');try{el.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+  u.onboundary=e=>{if(my!==tk||!S.hl||!offs||(e.name&&e.name!=='word'))return;let w=null;for(const[o,x]of offs){if(o<=e.charIndex)w=x;else break}document.querySelectorAll('.w.now').forEach(x=>x.classList.remove('now'));if(w)w.classList.add('now')};
+  u.onend=u.onerror=()=>{if(my!==tk)return;clear();after&&after()};speechSynthesis.speak(u)}
+ function next(){const my=tk;if(idx>=q.length){state='idle';clear();emit();if(S.auto&&onEnd)onEnd();return}
+  const el=q[idx];const{text,offs}=build(el);if(!text){idx++;return next()}speakEl(el,offs,text,my,()=>{idx++;next()})}
+ function hard(){tk++;if(ok)speechSynthesis.cancel();clear()}
+ const later=f=>{const my=tk;setTimeout(()=>{if(my===tk)f()},90)};
+ return{ok,get S(){return S},get voices(){return voices},get state(){return state},voice,build,
+  sub(f){subs.add(f);return()=>subs.delete(f)},
+  set(p){S=Object.assign({},S,p);store.set('fr4e-set',S);emit()},
+  reset(){S=Object.assign({},def);store.set('fr4e-set',S);emit()},
+  onEnd(f){onEnd=f},
+  play(root){if(!ok)return;hard();q=Array.from((root||document).querySelectorAll('.s')).filter(e=>e.offsetParent!==null&&!e.closest('.noread'));idx=0;state='playing';emit();later(next)},
+  pause(){if(state!=='playing')return;hard();state='paused';emit()},
+  resume(){if(state!=='paused')return;state='playing';emit();later(next)},
+  stop(){hard();q=[];state='idle';emit()},
+  one(el,word){if(!ok)return;hard();state='idle';emit();let text,offs=null;
+   if(word){text=el.dataset.say;if(S.hl)el.classList.add('now')}else{const b=build(el);text=b.text;offs=b.offs}
+   if(text){const my=tk;later(()=>speakEl(word?null:el,offs,text,my,null))}},
+  test(){if(!ok)return;hard();state='idle';emit();later(()=>speechSynthesis.speak(utter("Bonjour ! Voici la voix choisie. Trois quarts, c'est trois sur quatre.")))}}
+})();
+document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('.w');if(!w||w.closest('button,a,input,textarea,select,label'))return;
+ const m=TTS.S.click;if(m==='off'||!TTS.ok)return;if(m==='word')TTS.one(w,true);else{const s=w.closest('.s');if(s)TTS.one(s,false)}});
+function useTTS(){const[,f]=useState(0);useEffect(()=>TTS.sub(()=>f(x=>x+1)),[]);return TTS}
+
+/* ---------- icônes (style Breeze, monochrome) ---------- */
+const P={
+ home:'M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5',
+ book:'M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5zM12 6v13.5',
+ bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
+ pencil:'M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3',
+ check:'M4 6h10M4 12h7M4 18h7M14 15l2.5 2.5L21 12',
+ cards:'M7 4h12v14H7zM4 7v13h12',
+ clip:'M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 13l2.5 2.5 4.5-5',
+ play:'M8 5v14l11-7z',pause:'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',stop:'M6 6h12v12H6z',
+ gear:'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1',
+ menu:'M4 7h16M4 12h16M4 17h16',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
+ info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.5v.5',
+ warn:'M12 3.5 2.5 20h19zM12 10v4.5M12 17v.5',
+ ok:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l2.7 2.7L16.5 9.5',
+ no:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9l6 6M15 9l-6 6',
+ x:'M6 6l12 12M18 6 6 18',eye:'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+ redo:'M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5',frac:'M9 3.5h6v5H9zM5 12h14M9 15.5h6v5H9z'};
+const I=({n})=>html`<svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${P[n]}/></svg>`;
+const Msg=({k,title,children})=>html`<div className=${'msg '+k}><${I} n=${k}/><div style=${{flex:1}}>${title?html`<div className="mt"><${R} t=${title}/></div>`:null}${children}</div></div>`;
+
+/* ---------- figures ---------- */
+function Fig({b}){
+ let body=null;
+ if(b.fig==='bars')body=html`<div>${b.rows.map((r,i)=>html`<div className="brow" key=${i}><${R} t=${r[2]}/><div className="bar">${Array.from({length:r[0]},(_,j)=>html`<i key=${j} className=${j<r[1]?'on':''}></i>`)}</div></div>`)}</div>`;
+ if(b.fig==='area'){const[an,ad]=b.a,[bn,bd]=b.b;
+  body=html`<div className="figrow"><div className="area" style=${{gridTemplateColumns:`repeat(${bd},1fr)`,gridTemplateRows:`repeat(${ad},1fr)`}}>${Array.from({length:ad*bd},(_,k)=>{const r=Math.floor(k/bd),c=k%bd;return html`<i key=${k} className=${c<bn?(r<an?'ab':'b'):''}></i>`})}</div>
+  <div className="legend" style=${{flexDirection:'column'}}><span><span className="sw" style=${{background:'var(--f1)'}}></span><${R} t=${`les {${bn}|${bd}} du rectangle`}/></span><span><span className="sw" style=${{background:'var(--f2)'}}></span><${R} t=${`les {${an}|${ad}} de cette partie : {${an*bn}|${ad*bd}}`}/></span></div></div>`}
+ if(b.fig==='grid')body=html`<div className="figrow"><div className="g100">${Array.from({length:100},(_,k)=>html`<i key=${k} className=${k<b.k?'on':''}></i>`)}</div><div style=${{fontSize:'1.15rem'}}><${R} t=${`${b.k} cases sur 100`} tag="div"/><${R} t=${`0,${b.k} = {${b.k}|100} = ${b.k} %`} cls="math" tag="div"/></div></div>`;
+ if(b.fig==='line'){const span=b.max-b.min,nt=span*b.den,pos=v=>(v-b.min)/span*100;
+  const pts=b.pts.map(([n,d])=>({v:n/d,l:n<0?`{-${-n}|${d}}`:`{${n}|${d}}`})).sort((x,y)=>x.v-y.v);
+  body=html`<div className="nl"><div className="ln"></div>
+   ${Array.from({length:nt+1},(_,k)=>{const v=b.min+k/b.den,big=Math.abs(v-Math.round(v))<1e-9;return html`<${Fragment} key=${k}><div className=${'tk'+(big?' big':'')} style=${{left:pos(v)+'%'}}></div>${big?html`<div className="num" style=${{left:pos(v)+'%'}}>${String(Math.round(v)).replace('-','−')}</div>`:null}<//>`})}
+   ${pts.map((p,i)=>html`<${Fragment} key=${'p'+i}><div className="dot" style=${{left:pos(p.v)+'%'}}></div><div className="pt" style=${{left:pos(p.v)+'%',top:i%2?'0px':'14px'}}><${R} t=${p.l}/><div className="st" style=${{height:(i%2?'22px':'8px')}}></div></div><//>`)}</div>`}
+ if(b.fig==='seg'){const tot=b.segs.reduce((s,x)=>s+x[0],0),bg=['var(--f1)','var(--f3)','var(--f2)'];
+  body=html`<div><div className="seg">${b.segs.map((s,i)=>html`<div key=${i} style=${{flex:s[0],background:bg[i%3],backgroundImage:'linear-gradient(to right,transparent calc(100% - 1px),rgba(0,0,0,.28) 0)',backgroundSize:`${100/s[0]}% 100%`}}></div>`)}</div>
+  <div className="seglab">${b.segs.map((s,i)=>html`<div key=${i} style=${{flex:s[0]}}><b>${s[1]}</b><br/><${R} t=${s[2]}/></div>`)}</div><div className="mut" style=${{fontSize:'.85rem',marginTop:'4px'}}>${tot} parts égales : 160 livres ÷ ${tot} = 4 livres par part.</div></div>`}
+ return html`<figure className="fig" style=${{margin:'16px 0'}}>${body}${b.cap?html`<figcaption className="cap"><${R} t=${b.cap}/></figcaption>`:null}</figure>`}
+
+function Table({rows}){return html`<div style=${{overflowX:'auto'}}><table className="tbl"><thead><tr>${rows[0].map((c,i)=>html`<th key=${i}><${R} t=${c}/></th>`)}</tr></thead><tbody>${rows.slice(1).map((r,i)=>html`<tr key=${i}>${r.map((c,j)=>html`<td key=${j}><${R} t=${c}/></td>`)}</tr>`)}</tbody></table></div>`}
+
+function Blocks({bs}){return bs.map((b,i)=>{
+ if(b.p)return html`<p key=${i}><${R} t=${b.p}/></p>`;
+ if(b.h)return html`<h3 key=${i}><${R} t=${b.h}/></h3>`;
+ if(b.rule)return html`<${Msg} key=${i} k="info" title="À retenir"><p><${R} t=${b.rule}/></p>${b.list?html`<ol>${b.list.map((l,j)=>html`<li key=${j}><${R} t=${l}/></li>`)}</ol>`:null}${b.math?html`<${R} t=${b.math} cls="math" tag="div"/>`:null}<//>`;
+ if(b.warn)return html`<${Msg} key=${i} k="warn" title="Attention au piège"><p><${R} t=${b.warn}/></p><//>`;
+ if(b.math)return html`<${R} key=${i} t=${b.math} cls="math" tag="div"/>`;
+ if(b.table)return html`<${Table} key=${i} rows=${b.table}/>`;
+ if(b.fig)return html`<${Fig} key=${i} b=${b}/>`;return null})}
+
+/* ---------- exemple résolu ---------- */
+function Worked({w,go,id}){const[k,setK]=useState(1);const n=w.steps.length;
+ return html`<div>
+  <${Msg} k="info" title="Énoncé"><p><${R} t=${w.q}/></p><//>
+  <p className="mut" style=${{margin:'6px 0 14px'}}>Découvre la solution une étape à la fois. Avant de cliquer, essaie de deviner l'étape suivante.</p>
+  ${w.steps.slice(0,k).map((s,i)=>html`<div className="step" key=${i}><span className="n">${i+1}</span><${R} t=${s.m} cls="math" tag="div"/><div className="why"><${R} t=${s.w}/></div></div>`)}
+  <div className="row" style=${{marginTop:'14px'}}>
+   ${k<n?html`<button className="btn pri" onClick=${()=>setK(k+1)}><${I} n="right"/>Étape suivante (${k}/${n})</button><button className="btn" onClick=${()=>setK(n)}><${I} n="eye"/>Tout afficher</button>`:html`<button className="btn" onClick=${()=>setK(1)}><${I} n="redo"/>Revoir depuis le début</button>`}</div>
+  ${k===n?html`<${Msg} k="ok" title="À toi !"><p>Cache l'écran et refais ce calcul seul(e) sur ton cahier. Compare ensuite avec la solution, puis passe aux exercices.</p><button className="btn" onClick=${()=>go(id+'-ex')}><${I} n="pencil"/>Aller aux exercices</button><//>`:null}</div>`}
+
+/* ---------- exercice ---------- */
+function Exercise({ex,num,prog,mark}){
+ const init=()=>ex.t==='frac'?{s:1,n:'',d:''}:ex.t==='order'?[]:ex.t==='num'?'':null;
+ const[v,setV]=useState(init);const[fb,setFb]=useState(null);const[tries,setTries]=useState(0);const[show,setShow]=useState(0);const[hint,setHint]=useState(false);const[just,setJust]=useState('');
+ const done=!!prog.done[ex.id];
+ const good=()=>{setFb({k:'ok',m:'Bravo, c\'est juste !'});mark(ex.id)};
+ const bad=()=>{const t=tries+1;setTries(t);setFb({k:'no',m:'Pas encore.'+(t>=2?' Tu peux ouvrir la correction.':ex.h?' Essaie le coup de pouce.':' Relis la méthode et réessaie.')})};
+ function check(){
+  if(ex.t==='frac'){const nn=parseInt(v.n,10),dd=v.d===''?1:parseInt(v.d,10);
+   if(isNaN(nn))return setFb({k:'warn',m:'Écris le numérateur (et le dénominateur).'});if(dd===0)return setFb({k:'warn',m:'Un dénominateur ne peut pas être égal à 0.'});
+   const N_=v.s*nn,[an,ad]=ex.a;if(N_*ad===an*dd){if(gcd(Math.abs(N_),dd)===1)good();else setFb({k:'warn',m:'Ta fraction est égale au résultat, mais elle n\'est pas irréductible : simplifie encore.'})}else bad()}
+  if(ex.t==='num'){const x=parseFloat(String(v).replace(/\s/g,'').replace(',','.').replace('%','').replace('−','-'));
+   if(isNaN(x))return setFb({k:'warn',m:'Écris un nombre (avec une virgule si besoin).'});Math.abs(x-ex.a)<1e-9?good():bad()}
+  if(ex.t==='order'){if(v.length<ex.items.length)return setFb({k:'warn',m:'Place toutes les fractions avant de vérifier.'});v.every((x,i)=>x===ex.a[i])?good():bad()}}
+ const pick=i=>{setV(i);i===ex.a?good():bad()};
+ const pickVF=b=>{setV(b);if(b===ex.a){setFb({k:'ok',m:'Bonne réponse ! Compare ta justification avec la correction.'});mark(ex.id)}else setFb({k:'no',m:'Ce n\'est pas la bonne réponse. Lis la correction pour comprendre.'});setShow(1)};
+ const key=e=>{if(e.key==='Enter')check()};
+ let ans=null;
+ if(ex.t==='frac')ans=html`<div className="ans"><button className="btn sign" aria-label=${'Signe du résultat : '+(v.s<0?'négatif':'positif')+'. Cliquer pour changer.'} title="Changer le signe" onClick=${()=>setV({...v,s:-v.s})}>${v.s<0?'−':'+'}</button>
+  <span className="fin"><input className="t" inputMode="numeric" autoComplete="off" aria-label="Numérateur" value=${v.n} onKeyDown=${key} onChange=${e=>setV({...v,n:e.target.value.replace(/[^0-9]/g,'')})}/><span className="bar2"></span><input className="t" inputMode="numeric" autoComplete="off" aria-label="Dénominateur" value=${v.d} onKeyDown=${key} onChange=${e=>setV({...v,d:e.target.value.replace(/[^0-9]/g,'')})}/></span>
+  <button className="btn pri" onClick=${check}><${I} n="check"/>Vérifier</button></div>`;
+ if(ex.t==='num')ans=html`<div className="ans"><input className="t" style=${{width:'9em'}} inputMode="decimal" autoComplete="off" aria-label="Ta réponse" value=${v} onKeyDown=${key} onChange=${e=>setV(e.target.value)}/>${ex.unit?html`<span className="unit">${ex.unit}</span>`:null}<button className="btn pri" onClick=${check}><${I} n="check"/>Vérifier</button></div>`;
+ if(ex.t==='qcm')ans=html`<div className="ans opts">${ex.o.map((o,i)=>html`<button key=${i} className=${'btn opt'+(v===i?(i===ex.a?' right':' wrong'):'')} onClick=${()=>pick(i)}><${R} t=${o}/></button>`)}</div>`;
+ if(ex.t==='vf')ans=html`<div><div className="ans opts">${[true,false].map(b=>html`<button key=${String(b)} className=${'btn opt'+(v===b?(b===ex.a?' right':' wrong'):'')} onClick=${()=>pickVF(b)}>${b?'Vrai':'Faux'}</button>`)}</div>
+  <label className="mut" style=${{fontSize:'.92rem'}} htmlFor=${'j'+ex.id}>Ma justification (écris un calcul ou un contre-exemple)</label><textarea id=${'j'+ex.id} className="t" value=${just} onChange=${e=>setJust(e.target.value)}></textarea></div>`;
+ if(ex.t==='order')ans=html`<div><div className="ans opts">${ex.items.map((it,i)=>v.includes(i)?null:html`<button key=${i} className="btn opt" onClick=${()=>setV([...v,i])}><${R} t=${it}/></button>`)}</div>
+  <div className="seq" aria-live="polite">${v.length?v.map((i,k)=>html`<${Fragment} key=${k}>${k?html`<span className="sep">${ex.dir==='croissant'?'<':'>'}</span>`:null}<${R} t=${ex.items[i]}/><//>`):html`<span className="mut">Clique sur les fractions dans l'ordre ${ex.dir}.</span>`}</div>
+  <div className="row"><button className="btn" onClick=${()=>{setV([]);setFb(null)}}><${I} n="redo"/>Effacer</button><button className="btn pri" onClick=${check}><${I} n="check"/>Vérifier</button></div></div>`;
+ return html`<article className="ex"><header><${R} t=${'Exercice '+num}/>${done?html`<span className="ok"><${I} n="ok"/>Réussi</span>`:null}</header><div className="bd">
+  <div style=${{fontSize:'1.06rem'}}><${R} t=${ex.q}/></div>${ans}
+  ${fb?html`<${Msg} k=${fb.k}><p>${fb.m}</p><//>`:null}
+  ${hint&&ex.h?html`<${Msg} k="info" title="Coup de pouce"><p className="hint"><${R} t=${ex.h}/></p><//>`:null}
+  <div className="row" style=${{marginTop:'6px'}}>
+   ${ex.h&&!hint?html`<button className="btn flat" onClick=${()=>setHint(true)}><${I} n="bulb"/>Coup de pouce</button>`:null}
+   ${show===0?html`<button className="btn flat" onClick=${()=>setShow(1)}><${I} n="eye"/>Correction</button>`:null}
+   ${show===1&&ex.d?html`<button className="btn flat" onClick=${()=>setShow(2)}><${I} n="book"/>Correction détaillée</button>`:null}
+   ${show>0?html`<button className="btn flat" onClick=${()=>setShow(0)}><${I} n="x"/>Masquer la correction</button>`:null}</div>
+  ${show>0?html`<div className="corr"><div><b>Correction : </b><${R} t=${ex.c} cls="math"/></div>${show>1?html`<ol>${ex.d.map((s,i)=>html`<li key=${i}><${R} t=${s}/></li>`)}</ol>`:null}</div>`:null}
+ </div></article>`}
+
+/* ---------- quiz ---------- */
+function Quiz({qs,id,prog,setQuiz}){
+ const[i,setI]=useState(0);const[sel,setSel]=useState(null);const[sc,setSc]=useState(0);const[end,setEnd]=useState(false);
+ const best=prog.quiz[id];
+ if(end)return html`<div className="card" style=${{textAlign:'center'}}><div className="big">${sc} / ${qs.length}</div><p><${R} t=${sc===qs.length?'Parfait ! Tu maîtrises cette notion.':sc>=qs.length/2?'Bien ! Relis la correction des questions ratées, puis recommence.':'Reprends l\'onglet Comprendre et l\'exemple résolu, puis recommence.'}/></p>${best!=null?html`<p className="mut">Meilleur score : ${best} / ${qs.length}</p>`:null}<button className="btn pri" onClick=${()=>{setI(0);setSel(null);setSc(0);setEnd(false)}}><${I} n="redo"/>Recommencer</button></div>`;
+ const q=qs[i];
+ const choose=k=>{if(sel!==null)return;setSel(k);if(k===q.a)setSc(sc+1)};
+ const nxt=()=>{if(i+1<qs.length){setI(i+1);setSel(null)}else{setEnd(true);setQuiz(id,sc)}};
+ return html`<div><div className="row" style=${{justifyContent:'space-between'}}><span className="mut">Question ${i+1} sur ${qs.length}</span><span className="mut">Score : ${sc}</span></div>
+  <div className="pbar" style=${{margin:'8px 0 16px'}}><i style=${{width:(i/qs.length*100)+'%'}}></i></div>
+  <div style=${{fontSize:'1.12rem'}}><${R} t=${q.q}/></div>
+  <div className="qopts">${q.o.map((o,k)=>html`<button key=${k} className=${'btn'+(sel!==null&&k===q.a?' opt right':sel===k?' opt wrong':'')} onClick=${()=>choose(k)} aria-disabled=${sel!==null}><${R} t=${o}/></button>`)}</div>
+  ${sel!==null?html`<${Msg} k=${sel===q.a?'ok':'no'} title=${sel===q.a?'Bonne réponse.':'Ce n\'est pas ça.'}><p><${R} t=${q.e}/></p><//><button className="btn pri" onClick=${nxt}>${i+1<qs.length?'Question suivante':'Voir mon score'}<${I} n="right"/></button>`:null}</div>`}
+
+/* ---------- pages ---------- */
+const count=(n,prog)=>{const ids=n.fams.flatMap(f=>f.items.map(x=>x.id));return[ids.filter(x=>prog.done[x]).length,ids.length]};
+
+function NotionPage({n,tab,go,prog,mark,setQuiz}){const k=N.indexOf(n);let num=0;
+ return html`<div>
+  <p className="eyebrow">Notion ${k+1} sur ${N.length}</p><h2 className="title"><${R} t=${n.title}/></h2><p className="lead"><${R} t=${n.ref}/></p>
+  <div className="tabs noread" role="tablist">${TABS.map(t=>html`<button key=${t[0]} role="tab" aria-selected=${tab===t[0]} onClick=${()=>go(n.id+'-'+t[0])}><${I} n=${t[2]}/>${t[1]}</button>`)}</div>
+  ${tab==='learn'?html`<${Blocks} bs=${n.learn}/>`:null}
+  ${tab==='worked'?html`<${Worked} w=${n.worked} go=${go} id=${n.id} key=${n.id}/>`:null}
+  ${tab==='ex'?html`<div><${Msg} k="info" title="Comment faire"><p>Les exercices vont du plus simple au plus difficile. Écris tes calculs sur ton cahier, puis tape seulement le résultat.</p><p>Pour un résultat négatif, clique sur le bouton + pour le changer en −. Si le résultat est un nombre entier, laisse le dénominateur vide.</p><//>
+   ${n.fams.map((f,fi)=>html`<section key=${fi}><div className="fam"><h3><${R} t=${'Famille '+String.fromCharCode(65+fi)+' — '+f.name}/></h3><span className="lvl">Niveau ${f.lvl}</span></div>${f.items.map(ex=>{num++;return html`<${Exercise} key=${ex.id} ex=${ex} num=${num} prog=${prog} mark=${mark}/>`})}</section>`)}</div>`:null}
+  ${tab==='quiz'?html`<${Quiz} key=${n.id} qs=${n.quiz} id=${n.id} prog=${prog} setQuiz=${setQuiz}/>`:null}</div>`}
+
+function Home({go,prog}){const tot=N.reduce((s,n)=>s+count(n,prog)[1],0),dn=N.reduce((s,n)=>s+count(n,prog)[0],0);
+ return html`<div><p className="eyebrow">4e · Collège</p><h2 className="title">Les fractions : réviser l'évaluation</h2>
+  <p className="lead">Comprendre chaque notion, la retenir, puis s'entraîner du plus simple au plus difficile.</p>
+  <div className="card"><div className="row" style=${{justifyContent:'space-between'}}><b>Ma progression</b><span className="mut">${dn} exercices réussis sur ${tot}</span></div><div className="pbar" style=${{marginTop:'8px'}}><i style=${{width:(tot?dn/tot*100:0)+'%'}}></i></div></div>
+  <h3>Comment travailler une notion</h3>
+  <div className="flow">${['Comprendre','Exemple résolu','Exercices','Quiz'].map((t,i)=>html`<${Fragment} key=${i}>${i?html`<span className="ar">→</span>`:null}<span className="c">${t}</span><//>`)}</div>
+  <p><${R} t="Lis l'explication en regardant le schéma. Étudie l'exemple résolu **étape par étape**. Fais ensuite les exercices dans l'ordre : chaque famille commence par le plus simple. Termine par le quiz."/></p>
+  <h3>Les notions de l'évaluation</h3>
+  <div style=${{overflowX:'auto'}}><table className="tbl"><thead><tr><th>Notion</th><th>Dans l'évaluation</th><th style=${{textAlign:'right'}}>Réussis</th></tr></thead><tbody>
+  ${N.map(n=>{const[a,b]=count(n,prog);return html`<tr key=${n.id}><td><button className="linkbtn" onClick=${()=>go(n.id+'-learn')}>${n.title}</button></td><td><${R} t=${n.ref.replace(/^Évaluation : /,'')}/></td><td style=${{textAlign:'right',whiteSpace:'nowrap'}}>${a} / ${b}</td></tr>`})}</tbody></table></div>
+  <h3>Pour finir</h3>
+  <div className="row"><button className="btn" onClick=${()=>go('memo')}><${I} n="cards"/>Mémoriser avec les cartes</button><button className="btn" onClick=${()=>go('exam')}><${I} n="clip"/>Faire l'évaluation blanche</button></div>
+  ${TTS.ok?html`<${Msg} k="info" title="Écouter le texte"><p>Le bouton « Lire la page » lit le texte à voix haute. Tu peux aussi cliquer sur un mot pour l'entendre. Tout se règle dans « Réglages ».</p><//>`:null}</div>`}
+
+function Memo(){const[tab,setTab]=useState('cards');const[q,setQ]=useState(()=>CARDS.map((_,i)=>i));const[flip,setFlip]=useState(false);const[ok,setOk]=useState(0);
+ const shuffle=()=>{const a=CARDS.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}setQ(a);setFlip(false);setOk(0)};
+ const ans=known=>{const[c,...rest]=q;setQ(known?rest:[...rest,c]);if(known)setOk(ok+1);setFlip(false)};
+ return html`<div><p className="eyebrow">Réviser</p><h2 className="title">Mémoriser</h2><p className="lead">Pour retenir, il faut se tester : essaie de répondre de tête avant de retourner la carte.</p>
+  <div className="tabs noread" role="tablist"><button role="tab" aria-selected=${tab==='cards'} onClick=${()=>setTab('cards')}><${I} n="cards"/>Cartes mémoire</button><button role="tab" aria-selected=${tab==='sheet'} onClick=${()=>setTab('sheet')}><${I} n="book"/>Fiche résumé</button></div>
+  ${tab==='cards'?(q.length?html`<div><div className="row" style=${{justifyContent:'space-between',marginBottom:'10px'}}><span className="mut">Cartes restantes : ${q.length} · sues : ${ok}</span><button className="btn flat" onClick=${shuffle}><${I} n="redo"/>Mélanger et recommencer</button></div>
+   <div className="fc">${flip?html`<div><div className="mut" style=${{fontSize:'.95rem'}}><${R} t=${CARDS[q[0]][0]}/></div><div className="side2"><${R} t=${CARDS[q[0]][1]}/></div></div>`:html`<${R} t=${CARDS[q[0]][0]}/>`}</div>
+   <div className="row" style=${{marginTop:'12px',justifyContent:'center'}}>${flip?html`<button className="btn" onClick=${()=>ans(false)}><${I} n="redo"/>À revoir</button><button className="btn pri" onClick=${()=>ans(true)}><${I} n="ok"/>Je savais</button>`:html`<button className="btn pri" onClick=${()=>setFlip(true)}><${I} n="eye"/>Retourner la carte</button>`}</div>
+   <p className="mut" style=${{textAlign:'center',fontSize:'.92rem'}}>« À revoir » remet la carte à la fin du paquet.</p></div>`
+   :html`<${Msg} k="ok" title="Paquet terminé !"><p>Tu as revu toutes les cartes. Reviens demain : réviser plusieurs jours de suite aide beaucoup à retenir.</p><button className="btn" onClick=${shuffle}><${I} n="redo"/>Recommencer</button><//>`):null}
+  ${tab==='sheet'?html`<div className="memo">${N.map(n=>html`<div className="card" key=${n.id}><b><${R} t=${n.title}/></b><ul>${n.memo.map((m,i)=>html`<li key=${i}><${R} t=${m}/></li>`)}</ul></div>`)}</div>`:null}</div>`}
+
+function Exam({prog,mark}){const ids=EXAM.flatMap(s=>s.items.map(x=>x.id)),dn=ids.filter(x=>prog.done[x]).length;let num=0;
+ return html`<div><p className="eyebrow">Réviser</p><h2 className="title">Évaluation blanche</h2><p className="lead">Les mêmes types de questions qu'à l'évaluation, avec d'autres nombres.</p>
+  <${Msg} k="info" title="Conseil"><p>Fais-la d'abord sans regarder les cours, en écrivant tous les calculs sur ton cahier. Ensuite seulement, vérifie et ouvre les corrections.</p><//>
+  <div className="card"><div className="row" style=${{justifyContent:'space-between'}}><b>Réussite</b><span className="mut">${dn} / ${ids.length}</span></div><div className="pbar" style=${{marginTop:'8px'}}><i style=${{width:dn/ids.length*100+'%'}}></i></div></div>
+  ${EXAM.map((s,i)=>html`<section key=${i}><h3><${R} t=${s.t}/></h3>${s.items.map(ex=>{num++;return html`<${Exercise} key=${ex.id} ex=${ex} num=${num} prog=${prog} mark=${mark}/>`})}</section>`)}</div>`}
+
+/* ---------- réglages ---------- */
+function Settings({close}){const T=useTTS(),S=T.S,v=T.voice();
+ const rng=(k,label,min,max,step)=>html`<label className="k" htmlFor=${'r'+k}>${label}</label><div className="row" style=${{flexWrap:'nowrap'}}><input id=${'r'+k} type="range" min=${min} max=${max} step=${step} value=${S[k]} onChange=${e=>T.set({[k]:parseFloat(e.target.value)})}/><span style=${{minWidth:'3em',textAlign:'right'}}>${String(S[k]).replace('.',',')}</span></div>`;
+ return html`<div className="ov noread" onClick=${e=>{if(e.target===e.currentTarget)close()}}><div className="dlg" role="dialog" aria-modal="true" aria-label="Réglages">
+  <header><${I} n="gear"/>Réglages<span style=${{flex:1}}></span><button className="btn flat" aria-label="Fermer" onClick=${close}><${I} n="x"/></button></header>
+  <div className="frm">
+   <h4>Lecture à voix haute</h4>
+   ${!T.ok?html`<div className="full"><${Msg} k="warn" title="Lecture indisponible"><p>Ce navigateur ne propose pas la synthèse vocale. Essaie avec Edge, Chrome ou Safari.</p><//></div>`:
+   !T.voices.length?html`<div className="full"><${Msg} k="warn" title="Aucune voix française trouvée"><p>Cet appareil n'a pas de voix française installée. Sous Windows : Paramètres › Heure et langue › Voix, puis ajoute une voix française. Le navigateur Edge propose des voix « naturelles » gratuites ; Chrome propose « Google français ». Sur iPhone ou iPad : Réglages › Accessibilité › Contenu énoncé › Voix.</p><//></div>`:
+   html`<${Fragment}><label className="k" htmlFor="voix">Voix</label><select id="voix" className="t" value=${v?v.voiceURI:''} onChange=${e=>T.set({voice:e.target.value})}>${T.voices.map((x,i)=>html`<option key=${x.voiceURI} value=${x.voiceURI}>${x.name} (${x.lang})${i===0?' — recommandée':''}</option>`)}</select>
+   <span></span><span className="mut" style=${{fontSize:'.88rem'}}>Les meilleures voix gratuites sont en tête de liste (voix « naturelles » d'Edge, « Google français » de Chrome).</span><//>`}
+   ${T.ok?html`<${Fragment}>${rng('rate','Vitesse',0.5,1.5,0.05)}${rng('pitch','Hauteur',0.5,2,0.1)}${rng('volume','Volume',0,1,0.1)}
+   <span></span><div><button className="btn" onClick=${()=>T.test()}><${I} n="play"/>Tester la voix</button></div>
+   <span className="k">Surlignage</span><label className="chk"><input type="checkbox" checked=${S.hl} onChange=${e=>T.set({hl:e.target.checked})}/>Surligner la phrase et le mot lus</label>
+   <label className="k" htmlFor="clic">Clic sur un mot</label><select id="clic" className="t" value=${S.click} onChange=${e=>T.set({click:e.target.value})}><option value="word">lire le mot</option><option value="sentence">lire la phrase</option><option value="off">ne rien lire</option></select>
+   <span className="k">Enchaîner</span><label className="chk"><input type="checkbox" checked=${S.auto} onChange=${e=>T.set({auto:e.target.checked})}/>Passer seul à la page suivante</label>
+   <span></span><span className="mut" style=${{fontSize:'.88rem'}}>Le surlignage du mot dépend de la voix : certaines voix en ligne ne l'indiquent pas.</span><//>`:null}
+   <h4>Affichage</h4>
+   <label className="k" htmlFor="fs">Taille du texte</label><select id="fs" className="t" value=${S.fs} onChange=${e=>T.set({fs:parseInt(e.target.value,10)})}><option value="100">normale</option><option value="112">grande</option><option value="125">très grande</option><option value="140">maximale</option></select>
+  </div>
+  <footer><button className="btn" onClick=${()=>T.reset()}>Valeurs par défaut</button><button className="btn pri" onClick=${close}>Fermer</button></footer></div></div>`}
+
+/* ---------- application ---------- */
+function App(){
+ const T=useTTS();
+ const valid=x=>SEQ.includes(x)?x:null;
+ const[page,setPage]=useState(()=>valid(location.hash.slice(1))||'home');
+ const[prog,setProg]=useState(()=>{const p=store.get('fr4e-prog',{});return{done:p.done||{},quiz:p.quiz||{}}});
+ const[dlg,setDlg]=useState(false);const[nav,setNav]=useState(false);
+ const ref=useRef(page);ref.current=page;
+ useEffect(()=>{if(location.hash.slice(1)!==page){try{location.hash=page}catch(e){}}window.scrollTo(0,0)},[page]);
+ useEffect(()=>{const f=()=>{const x=valid(location.hash.slice(1));if(x&&x!==ref.current){TTS.stop();setPage(x)}};window.addEventListener('hashchange',f);return()=>window.removeEventListener('hashchange',f)},[]);
+ useEffect(()=>{TTS.onEnd(()=>{const nx=SEQ[SEQ.indexOf(ref.current)+1];if(!nx)return;setPage(nx);setTimeout(()=>TTS.play(document.getElementById('main')),700)})},[]);
+ useEffect(()=>{document.documentElement.style.setProperty('--fs',T.S.fs+'%');document.body.classList.toggle('clickread',T.ok&&T.S.click!=='off')});
+ const go=p=>{TTS.stop();setPage(p);setNav(false)};
+ const mark=id=>setProg(p=>{if(p.done[id])return p;const q={...p,done:{...p.done,[id]:true}};store.set('fr4e-prog',q);return q});
+ const setQuiz=(id,s)=>setProg(p=>{const q={...p,quiz:{...p.quiz,[id]:Math.max(s,p.quiz[id]||0)}};store.set('fr4e-prog',q);return q});
+ const[pid,tab]=page.split('-');const n=N.find(x=>x.id===pid);
+ const i=SEQ.indexOf(page),prev=SEQ[i-1],next=SEQ[i+1];
+ const label=p=>{if(!p)return'';if(p==='home')return'Accueil';if(p==='memo')return'Mémoriser';if(p==='exam')return'Évaluation blanche';const[a,b]=p.split('-');const nn=N.find(x=>x.id===a);return nn.title+' · '+TABS.find(t=>t[0]===b)[1]};
+ const navBtn=(p,icon,text,cur,extra)=>html`<button key=${p} aria-current=${cur?'page':undefined} onClick=${()=>go(p)}><${I} n=${icon}/><span>${text}</span>${extra||null}</button>`;
+ return html`<div>
+  <header className="tb noread">
+   <button className="btn flat menu" aria-label="Sommaire" onClick=${()=>setNav(!nav)}><${I} n="menu"/></button>
+   <span className="ttl">Fractions 4e</span><span className="sp"></span>
+   ${T.ok?html`<${Fragment}>
+    ${T.state==='idle'?html`<button className="btn flat" onClick=${()=>T.play(document.getElementById('main'))} title="Lire la page"><${I} n="play"/><span className="lbl">Lire la page</span></button>`:null}
+    ${T.state==='playing'?html`<button className="btn flat" onClick=${()=>T.pause()} title="Pause"><${I} n="pause"/><span className="lbl">Pause</span></button>`:null}
+    ${T.state==='paused'?html`<button className="btn flat" onClick=${()=>T.resume()} title="Reprendre"><${I} n="play"/><span className="lbl">Reprendre</span></button>`:null}
+    <button className="btn flat" disabled=${T.state==='idle'} onClick=${()=>T.stop()} title="Arrêter"><${I} n="stop"/><span className="lbl">Arrêter</span></button>
+    <span className="sepv"></span><//>`:null}
+   <button className="btn flat" onClick=${()=>setDlg(true)} title="Réglages"><${I} n="gear"/><span className="lbl">Réglages</span></button>
+  </header>
+  <div className="lay">
+   <div className=${'scrim'+(nav?' on':'')} onClick=${()=>setNav(false)}></div>
+   <nav className=${'side nav noread'+(nav?' open':'')} aria-label="Sommaire">
+    ${navBtn('home','home','Accueil',page==='home')}
+    <div className="grp">Les notions</div>
+    ${N.map(x=>{const[a,b]=count(x,prog);return navBtn(x.id+'-'+(pid===x.id?tab:'learn'),'frac',x.title,pid===x.id,html`<span className=${'cnt'+(a===b?' full':'')}>${a}/${b}</span>`)})}
+    <div className="grp">Réviser</div>
+    ${navBtn('memo','cards','Mémoriser',page==='memo')}
+    ${navBtn('exam','clip','Évaluation blanche',page==='exam')}
+   </nav>
+   <main className="main" id="main"><div className="page">
+    ${page==='home'?html`<${Home} go=${go} prog=${prog}/>`:null}
+    ${n?html`<${NotionPage} key=${page} n=${n} tab=${tab} go=${go} prog=${prog} mark=${mark} setQuiz=${setQuiz}/>`:null}
+    ${page==='memo'?html`<${Memo}/>`:null}
+    ${page==='exam'?html`<${Exam} prog=${prog} mark=${mark}/>`:null}
+    <div className="foot noread">${prev?html`<button className="btn" onClick=${()=>go(prev)}><${I} n="left"/>${label(prev)}</button>`:html`<span></span>`}${next?html`<button className="btn pri" onClick=${()=>go(next)}>${label(next)}<${I} n="right"/></button>`:null}</div>
+   </div></main>
+  </div>
+  ${dlg?html`<${Settings} close=${()=>setDlg(false)}/>`:null}</div>`}
+
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>
