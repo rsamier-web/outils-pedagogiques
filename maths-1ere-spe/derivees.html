@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les dérivées · Première spécialité mathématiques</title>
+<meta name="description" content="Application pour comprendre, mémoriser et utiliser le chapitre sur la dérivation en première générale (spécialité mathématiques) : rappels de 3e et de seconde, cours en langage simple avec graphiques expliqués, glossaire cliquable, exercices corrigés par famille, problèmes de synthèse, quiz et synthèse vocale.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<style>
+/* VOICE : calme, clair, scolaire ; une idée par carte ; phrases courtes, sans expression imagée
+   IDEA : une fenêtre d'application KDE Breeze : barre d'outils, panneau latéral, vue centrale
+   COLOUR : gris Breeze, bleu de sélection ; courbe en bleu (trait plein), tangente en orange (tirets longs), sécante en violet (tirets courts), mesures en vert (flèches)
+   TYPE : Noto Sans (ou Atkinson Hyperlegible au choix) ; formules KaTeX */
+:root{color-scheme:light dark;--win:light-dark(#eff0f1,#202326);--view:light-dark(#fcfcfc,#17191b);--card:light-dark(#ffffff,#1f2225);--ink:light-dark(#232629,#eff0f1);--muted:light-dark(#555a60,#aab1b8);--line:light-dark(#d1d5d9,#3b4045);--hl:#3daee9;--hld:light-dark(#1d6fa5,#6cc4f0);--hls:light-dark(#dcf0fb,#173446);
+--cf:light-dark(#1561c2,#6bb6ff);--ct:light-dark(#b84f00,#ffa04d);--cs:light-dark(#7a3a96,#d49cf0);--cm:light-dark(#18794a,#55d08f);--ck:light-dark(#232629,#eff0f1);--grid:light-dark(#dde1e5,#30353a);
+--ok:light-dark(#1d7f47,#4cc986);--oks:light-dark(#e6f5ec,#122e1f);--ko:light-dark(#bf3528,#f08080);--kos:light-dark(#fbebea,#381d1d);--warn:light-dark(#9a4a00,#f9a04c);--warns:light-dark(#fdf1e3,#33240f);
+--rap:light-dark(#7a3a96,#c690dc);--cou:light-dark(#1b74c4,#55b4f5);--exo:light-dark(#1d7f47,#4cc986);--qz:light-dark(#a54d00,#f9a04c);
+--fs:17px;--lh:1.6;--font:"Noto Sans",system-ui,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html.big{--fs:19.5px}html.xbig{--fs:22px}html.airy{--lh:1.85}html.atk{--font:"Atkinson Hyperlegible","Noto Sans",system-ui,sans-serif}
+html.hc{--grid:light-dark(#b3bbc2,#4f575e)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--win);color:var(--ink);font:var(--fs)/var(--lh) var(--font);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+::highlight(tts-sent){background-color:light-dark(#fff0b3,#5b4b0e)}::highlight(tts-word){background-color:#3daee9;color:#fff}
+.reading{outline:3px solid #f2c94c;outline-offset:3px;border-radius:4px}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.katex{font-size:1.08em}.m.dm{display:block;text-align:center;margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.m:not(.ok){font-family:"Cambria Math","STIX Two Math",serif}
+
+/* barre d'outils */
+.tb{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 12px;background:var(--win);border-bottom:1px solid var(--line)}
+.tb .ttl{margin:0 auto 0 2px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;line-height:1.25}
+.tb .ttl small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.logo{width:32px;height:32px;border-radius:6px;background:var(--hl);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none;font-family:"Cambria Math",serif}
+.tbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:5px 11px;border:1px solid var(--line);border-radius:5px;background:var(--card);cursor:pointer;font-size:14.5px;white-space:nowrap}
+.tbtn:hover{border-color:var(--hl)}.tbtn[aria-pressed=true]{background:var(--hls);border-color:var(--hl)}
+.tbtn svg{width:17px;height:17px;flex:none}.tbtn:disabled{opacity:.45;cursor:default}
+#bMenu{display:none}
+@media(max-width:900px){.tbtn .lbl{display:none}.tbtn{padding:5px 10px}.tb .ttl small{display:none}#bMenu{display:inline-flex}}
+
+/* panneau latéral + vue */
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 53px)}
+.side{border-right:1px solid var(--line);background:var(--win);padding:10px 8px 30px;position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto}
+.side a{display:flex;align-items:center;gap:8px;padding:6px 10px;margin:1px 0;border-radius:5px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.3;border-left:4px solid transparent;min-height:38px}
+.side a:hover{background:light-dark(#e3e5e7,#2a2e32)}.side a.on{background:var(--hls);font-weight:600}
+.side a .n{flex:1}.side a .bd{font-size:12px;color:var(--muted);flex:none}
+.side a.k-rap{border-left-color:var(--rap)}.side a.k-cou{border-left-color:var(--cou)}.side a.k-exo{border-left-color:var(--exo)}.side a.k-qz{border-left-color:var(--qz)}
+.side h2{font-size:12.5px;color:var(--muted);margin:14px 10px 4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+main{background:var(--view);padding:clamp(18px,3vw,40px) max(4vw,16px) 70px}
+.wrap{max-width:800px;margin:0 auto}
+@media(max-width:900px){.app{display:block}.side{position:fixed;left:0;top:0;bottom:0;z-index:45!important;height:auto;width:min(300px,86vw);z-index:40;transform:translateX(-102%);transition:transform .2s;box-shadow:6px 0 24px rgba(0,0,0,.2)}.side.open{transform:none}}
+
+/* contenu */
+h2.pt{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 22px;font-size:1.02em}
+.pnum{display:inline-block;font-size:14px;font-weight:600;color:#fff;background:var(--muted);border-radius:4px;padding:1px 9px;margin-bottom:8px}
+.pnum.k-rap{background:var(--rap)}.pnum.k-cou{background:var(--cou)}.pnum.k-exo{background:var(--exo)}.pnum.k-qz{background:var(--qz)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:0 0 18px}
+.card>h3{margin:0 0 8px;font-size:1.13em;line-height:1.3}
+.card p{margin:.5em 0}.card ul,.card ol{margin:.4em 0;padding-left:1.4em}.card li{margin:.35em 0}
+h4{margin:14px 0 4px;font-size:1em}
+.obj{border-left:5px solid var(--cou)}
+.def{background:var(--hls);border-radius:6px;padding:10px 14px;margin:10px 0}
+.def p{margin:.2em 0}
+.retenir{border:2px solid var(--hl);border-radius:8px;padding:10px 16px;margin:0 0 18px;background:var(--card)}
+.retenir>h3{margin:0 0 4px;font-size:1.05em;color:var(--hld)}
+.retenir ul{margin:.3em 0;padding-left:1.3em}
+.meth{border:2px solid var(--cm);border-radius:8px;padding:10px 16px;margin:0 0 18px;background:var(--card)}
+.meth>h3{margin:0 0 4px;font-size:1.05em;color:var(--cm)}
+.meth ol{margin:.3em 0;padding-left:1.4em}.meth li{margin:.35em 0}
+.attn{border-left:5px solid var(--warn);background:var(--warns);border-radius:6px;padding:8px 14px;margin:10px 0}
+.attn p{margin:.25em 0}
+.expl{background:light-dark(#f4f5f6,#24282b);border-radius:6px;padding:10px 14px;margin:10px 0 4px}
+.expl p{margin:.35em 0}.expl ul{margin:.3em 0;padding-left:1.3em}
+.box{border:1px dashed var(--line);border-radius:6px;padding:8px 14px;margin:10px 0}
+.cu{color:var(--cf);font-weight:700}.ct{color:var(--ct);font-weight:700}.cs{color:var(--cs);font-weight:700}.cg{color:var(--cm);font-weight:700}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+.tile{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card)}
+.tile p{margin:.25em 0}.tile b{display:block}
+a.tile{color:inherit;text-decoration:none;display:block}a.tile:hover{outline:2px solid var(--hl)}
+.tile.k-rap{border-color:var(--rap)}.tile.k-cou{border-color:var(--cou)}.tile.k-exo{border-color:var(--exo)}.tile.k-qz{border-color:var(--qz)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.97em}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{background:light-dark(#f0f2f3,#262a2d);font-weight:600}
+.scroll{overflow-x:auto}
+table.form td:first-child,table.form th:first-child{width:45%}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:5px;border:1px solid var(--line);background:var(--win);cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--hl)}.btn.pri{background:var(--hl);border-color:var(--hl);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{min-height:36px;padding:4px 10px;font-size:.92em}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.gl{all:unset;cursor:pointer;border-bottom:2px dotted var(--hl);color:inherit}.gl:hover{background:var(--hls)}.gl:focus-visible{outline:2px solid var(--hl)}
+
+/* graphiques */
+figure.fig{margin:14px 0}
+.fwrap{position:relative;border:1px solid var(--line);border-radius:8px;background:light-dark(#fff,#15171a);padding:6px}
+.plot{display:block;width:100%;height:auto;max-width:600px;margin:0 auto;font-family:var(--font)}
+.plot .grid line{stroke:var(--grid);stroke-width:1}
+.plot .axes line{stroke:var(--ck);stroke-width:2}
+.plot .tick text{font-size:15px;fill:var(--muted);font-weight:600}
+.plot .fn{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.plot .ln{stroke-width:3;stroke-linecap:round}
+.plot .sg{stroke-width:2.6}
+.plot .cf{stroke:var(--cf)}.plot .ct{stroke:var(--ct)}.plot .cs{stroke:var(--cs)}.plot .cm{stroke:var(--cm)}.plot .ck{stroke:var(--ck)}
+.plot .ln.ct{stroke-dasharray:12 6}.plot .ln.cs{stroke-dasharray:5 5}.plot .ln.ck{stroke-dasharray:2 5;stroke-width:2}
+.plot .pt{stroke:light-dark(#fff,#15171a);stroke-width:2.5}
+.plot .pt.cp{fill:var(--ck)}.plot .pt.cf{fill:var(--cf)}.plot .pt.ct{fill:var(--ct)}.plot .pt.cm{fill:var(--cm)}.plot .pt.cs{fill:var(--cs)}
+.plot .lb{font-size:17px;font-weight:700;paint-order:stroke;stroke:light-dark(#fff,#15171a);stroke-width:5px;stroke-linejoin:round}
+.plot .lb-cf{fill:var(--cf)}.plot .lb-ct{fill:var(--ct)}.plot .lb-cs{fill:var(--cs)}.plot .lb-cm{fill:var(--cm)}.plot .lb-cp,.plot .lb-ck{fill:var(--ck)}
+.plot .mk-ax,.plot .mk-ck{fill:var(--ck)}.plot .mk-ct{fill:var(--ct)}.plot .mk-cs{fill:var(--cs)}.plot .mk-cm{fill:var(--cm)}.plot .mk-cf{fill:var(--cf)}
+html.hc .plot .fn{stroke-width:4.5}html.hc .plot .ln{stroke-width:4}html.hc .plot .tick text{fill:var(--ink)}
+.zoom{position:absolute;right:8px;top:8px;width:38px;height:38px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;display:grid;place-items:center}
+.zoom:hover{border-color:var(--hl)}
+.stepper{margin-top:8px}.st-t{font-weight:600;min-height:1.6em}
+#zoomdlg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:12px}
+#zoomdlg .in{background:light-dark(#fff,#15171a);border-radius:10px;padding:12px;width:min(96vw,1100px);max-height:96vh;overflow:auto}
+#zoomdlg svg{width:100%;max-width:none;max-height:82vh}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin:6px 0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:28px;height:0;border-top:4px solid}
+.leg .lf{border-color:var(--cf)}.leg .lt{border-color:var(--ct);border-top-style:dashed}.leg .ls{border-color:var(--cs);border-top-style:dotted}.leg .lm{border-color:var(--cm)}
+
+/* outils interactifs */
+.widget{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card);margin:14px 0}
+.widget h4{margin:0 0 6px}
+.slid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0}
+.slid input[type=range]{width:100%;height:32px}
+.slid output{font-weight:700;min-width:4.5em;text-align:right}
+.live{background:var(--hls);border-radius:6px;padding:8px 12px;margin-top:8px}
+.live p{margin:.2em 0}
+.seg-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+
+/* exercices */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 16px}
+.ex.done{border-left:5px solid var(--ok)}
+.ex-h{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);margin-bottom:4px;align-items:center}
+.ex-h .stt{margin-left:auto;font-weight:600}.ex-h .stt.ok{color:var(--ok)}
+.lvl{color:#d99a00;letter-spacing:1px}.lvl .d{color:var(--line)}
+.ex-q{margin:.2em 0 .5em}.ex-q p{margin:.4em 0}
+.part{border-top:1px solid var(--line);padding:10px 0 6px}
+.pq{font-weight:600;margin:0 0 4px}.pq p{margin:.2em 0}
+.ansrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.ansrow .pre{font-weight:600}
+.ans{flex:1 1 14em;max-width:24em;min-height:44px;font-size:17px;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--view);font-family:"Cambria Math","Noto Sans",serif}
+.ans.short{flex:0 1 9em}
+.kb{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.kb button{min-width:40px;min-height:36px;border:1px solid var(--line);border-radius:5px;background:var(--win);cursor:pointer;font-family:"Cambria Math",serif;font-size:16px}
+.kb button:hover{border-color:var(--hl)}
+.preview{font-size:.95em;color:var(--muted);min-height:1.4em}
+.pfb{margin:6px 0 0;padding:8px 12px;border-radius:6px;border-left:4px solid var(--hl);background:var(--hls)}
+.pfb.good{border-left-color:var(--ok);background:var(--oks)}.pfb.bad{border-left-color:var(--ko);background:var(--kos)}.pfb p{margin:.2em 0}
+.opt{display:block;width:100%;text-align:left;padding:9px 14px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--view);cursor:pointer;min-height:44px;line-height:1.45}
+.opt:hover{border-color:var(--hl)}.opt.good{border:2px solid var(--ok);background:var(--oks)}.opt.bad{border:2px solid var(--ko);background:var(--kos)}
+.opt:disabled{cursor:default}
+.cor{margin-top:10px;border:1px solid var(--cm);border-left:5px solid var(--cm);border-radius:8px;padding:10px 16px;background:light-dark(#f5fbf7,#16241c)}
+.cor>h4:first-child{margin-top:0;color:var(--cm)}
+.cor p{margin:.45em 0}.cor ol,.cor ul{padding-left:1.4em}
+.hint{border-left:4px solid var(--warn);background:var(--warns);border-radius:6px;padding:8px 12px;margin-top:8px}
+.worked{background:light-dark(#f2f8fd,#18252f);border:1px solid var(--hl);border-radius:8px;padding:12px 18px;margin:0 0 20px}
+.worked>h3{margin:0 0 6px;font-size:1.12em}
+.wstep{border-top:1px solid var(--line);padding:10px 0 4px}
+.wstep h4{margin:0 0 4px;color:var(--hld)}
+.wstep p{margin:.35em 0}
+.lv-h{margin:26px 0 10px;padding-top:8px;border-top:2px solid var(--line)}
+.lv-h h3{font-size:1.2em;margin:0}.lv-h p{margin:.2em 0;color:var(--muted)}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--ok)}
+.score{font-weight:700;font-size:1.1em}
+
+/* glossaire, fenêtres */
+#pop{position:fixed;z-index:50;width:min(400px,92vw);background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:12px 16px}
+#pop h4{margin:0 0 4px;font-size:1.05em}#pop p{margin:.35em 0;font-size:.96em}
+#set{position:fixed;right:0;top:0;bottom:0;width:min(420px,100vw);background:var(--card);border-left:1px solid var(--line);z-index:60;padding:16px 18px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.18)}
+#set h2{font-size:1.2em;margin:0 0 8px}#set h3{font-size:1em;margin:18px 0 4px;color:var(--hld)}
+.srow{display:grid;gap:4px;margin:12px 0}.srow select{min-height:44px;font-size:16px;padding:6px;border:1px solid var(--line);border-radius:5px;background:var(--view)}
+.srow input[type=range]{width:100%}
+.note{font-size:14px;color:var(--muted);margin:4px 0}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:5px 0;min-height:38px;cursor:pointer}
+.ck input{width:22px;height:22px;margin-top:3px;flex:none}
+.gitem{border-bottom:1px solid var(--line);padding:10px 0}.gitem h4{margin:0}.gitem p{margin:.25em 0}
+.gsearch{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-bottom:10px}
+.alpha{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}.alpha a{min-width:34px;min-height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:5px;text-decoration:none;color:var(--ink);font-size:14px}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:42}
+@media print{.tb,.side,.pnav,.zoom,.kb,.row2,#pop,#set{display:none!important}.app{display:block}main{padding:0}.card,.retenir,.meth{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<header class="tb">
+  <button class="tbtn" id="bMenu" aria-label="Ouvrir le menu des parties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="ttl"><span class="logo" aria-hidden="true">f′</span><span>Les dérivées<small>Première · spécialité mathématiques · pour Noor</small></span></div>
+  <button class="tbtn" id="bRead" title="Lire la page à voix haute"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><span class="lbl">Lire la page</span></button>
+  <button class="tbtn" id="bPause" disabled title="Pause ou reprise"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span class="lbl" id="bPauseL">Pause</span></button>
+  <button class="tbtn" id="bStop" disabled title="Arrêter la lecture"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="1"/></svg><span class="lbl">Arrêter</span></button>
+  <button class="tbtn" id="bClick" aria-pressed="false" title="Cliquer sur un mot ou une formule pour l’écouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 12V5a1.5 1.5 0 0 1 3 0v6l4.5.8a2 2 0 0 1 1.6 2.3L17 20H10l-3.8-4.6a1.5 1.5 0 0 1 2.3-1.9L9 14"/></svg><span class="lbl">Cliquer pour écouter</span></button>
+  <button class="tbtn" id="bGloss" title="Ouvrir le glossaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span class="lbl">Glossaire</span></button>
+  <button class="tbtn" id="bSet" title="Réglages de la voix et de l’affichage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="lbl">Réglages</span></button>
+</header>
+<div class="app">
+<nav class="side" id="nav" aria-label="Parties du chapitre"></nav>
+<main id="main" tabindex="-1"><div id="view"></div></main>
+</div>
+<div class="backdrop" id="bd" hidden></div>
+<div id="pop" role="dialog" aria-label="Définition" hidden></div>
+<aside id="set" hidden aria-label="Réglages">
+  <h2>Réglages</h2>
+  <p class="note" id="ttsmsg" hidden style="color:var(--ko);font-weight:600"></p>
+  <h3>La voix</h3>
+  <p class="note" id="noSynth" hidden>La synthèse vocale n’est pas disponible dans ce navigateur. Essaie avec Edge, Chrome ou Safari.</p>
+  <p class="note" id="noVoice" hidden>Aucune voix française n’est installée sur cet appareil. Ajoute une voix française dans les réglages du système (langue et voix), puis recharge la page.</p>
+  <div class="srow"><label for="sVoice">Voix française (les meilleures voix sont en premier, avec une étoile)</label><select id="sVoice"></select></div>
+  <p class="note">Les voix les plus naturelles sont souvent les voix « Natural » ou « Online » du navigateur Edge, et les voix « Google » de Chrome.</p>
+  <div class="srow"><label for="sRate">Vitesse : <output id="oRate"></output></label><input type="range" id="sRate" min="0.5" max="1.5" step="0.05"></div>
+  <div class="srow"><label for="sPitch">Hauteur : <output id="oPitch"></output></label><input type="range" id="sPitch" min="0.5" max="1.5" step="0.05"></div>
+  <div class="srow"><label for="sVol">Volume : <output id="oVol"></output></label><input type="range" id="sVol" min="0" max="1" step="0.05"></div>
+  <div class="row2"><button class="btn" id="sTest">Tester la voix</button></div>
+  <label class="ck"><input type="checkbox" id="sHs"><span>Surligner la phrase lue</span></label>
+  <label class="ck"><input type="checkbox" id="sHw"><span>Surligner le mot lu (avec les voix qui le permettent)</span></label>
+  <div class="srow"><label for="sClick">Quand je clique sur le texte (bouton « Cliquer pour écouter »), lire :</label><select id="sClick"><option value="mot">le mot</option><option value="phrase">la phrase</option></select></div>
+  <label class="ck"><input type="checkbox" id="sAuto"><span>Passer seul à la page suivante à la fin de la lecture</span></label>
+  <h3>L’affichage</h3>
+  <div class="srow"><label for="dSize">Taille du texte</label><select id="dSize"><option value="n">normale</option><option value="b">grande</option><option value="x">très grande</option></select></div>
+  <label class="ck"><input type="checkbox" id="dAiry"><span>Augmenter l’espace entre les lignes</span></label>
+  <div class="srow"><label for="dFont">Police</label><select id="dFont"><option value="noto">Noto Sans</option><option value="atk">Atkinson Hyperlegible (lettres très distinctes)</option></select></div>
+  <div class="srow"><label for="dTheme">Couleurs</label><select id="dTheme"><option value="auto">comme le système</option><option value="light">claires</option><option value="dark">sombres</option></select></div>
+  <label class="ck"><input type="checkbox" id="dHc"><span>Graphiques renforcés (traits plus épais, quadrillage plus foncé)</span></label>
+  <div class="row2"><button class="btn pri" id="sClose">Fermer</button></div>
+</aside>
+<script>
+/* ================= outils de base ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('der1:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('der1:'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fr=n=>{if(typeof n!=='number')return String(n);const r=Math.round(n*1e6)/1e6;return String(r).replace('-','−').replace('.',',')};
+
+/* ================= lecture des formules (TeX -> français parlé) ================= */
+const FN=new Set(['f','g','k','m','u','v','C','P','R','p','q','w']);
+function texTokens(s){const t=[];let i=0;while(i<s.length){const c=s[i];if(c==='\\'){let j=i+1;if(/[a-zA-Z]/.test(s[j])){while(j<s.length&&/[a-zA-Z]/.test(s[j]))j++}else j++;t.push(s.slice(i,j));i=j}else if(c==='{'){let d=1,j=i+1;while(j<s.length&&d){if(s[j]==='{')d++;else if(s[j]==='}')d--;j++}t.push({g:s.slice(i+1,j-1)});i=j}else if(/\s/.test(c)){i++}else if(/[0-9]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;if(s.slice(j,j+3)==='{,}'){j+=3;while(j<s.length&&/[0-9]/.test(s[j]))j++}t.push(s.slice(i,j));i=j}else{t.push(c);i++}}return t}
+const gtxt=x=>typeof x==='object'?x.g:x;
+function complexTex(s){return /[+\-=]|\\frac|\\times/.test(s.replace(/^-/,''))}
+function tex2say(tex){
+  let s=tex.replace(/\\left|\\right|\\,|\\;|\\!|\\displaystyle|\\quad|\\qquad/g,' ').replace(/\\text\{([^}]*)\}/g,' $1 ').replace(/\\mathbb\{R\}/g,' R ').replace(/\\mathcal\{C\}/g,'C').replace(/\\mathscr\{C\}/g,'C').replace(/\\operatorname\{([^}]*)\}/g,'$1');
+  return sayT(texTokens(s)).replace(/\s+/g,' ').replace(/\s+([,.])/g,'$1').replace(/,(\s*,)+/g,',').replace(/^[ ,]+|[ ,]+$/g,'').trim();
+}
+function sayT(T){
+  let out='';
+  for(let i=0;i<T.length;i++){
+    const t=T[i],nx=T[i+1];
+    if(typeof t==='object'){out+=' '+sayT(texTokens(t.g))+' ';continue}
+    if(t==='\\frac'||t==='\\dfrac'||t==='\\tfrac'){const A=gtxt(T[i+1]),B=gtxt(T[i+2]);i+=2;const a=tex2say(A),b=tex2say(B);out+=(complexTex(A)||complexTex(B))?` la fraction : ${a}, sur ${b}, `:` ${a} sur ${b} `;continue}
+    if(t==='\\sqrt'){const A=gtxt(T[i+1]);i++;out+=complexTex(A)?` racine carrée de : ${tex2say(A)}, `:` racine carrée de ${tex2say(A)} `;continue}
+    if(t==='\\lim'){let sub='';if(T[i+1]==='_'){sub=tex2say(gtxt(T[i+2]));i+=2}out+=` limite quand ${sub}, de `;continue}
+    if(t==='^'){const e=gtxt(T[i+1]);i++;const prevParen=/\)\s*$/.test(out)||/fin\s*$/.test(out);const tout=out.trim().endsWith(',')?' le tout':'';if(e==='2')out+=tout+' au carré ';else if(e==='3')out+=tout+' au cube ';else out+=tout+' puissance '+tex2say(e)+' ';continue}
+    if(t==='_'){out+=' '+tex2say(gtxt(T[i+1]))+' ';i++;continue}
+    if(t==="'"){out+=' prime ';if(nx==='('){out+=' de ';i++}continue}
+    if(t==='('){const prev=T[i-1];if(typeof prev==='string'&&FN.has(prev)&&!(T[i-2]==='\\'))out+=' de ';else out+=', ';continue}
+    if(t===')'){out+=' , ';continue}
+    if(t==='['||t===']'){out+=' ';continue}
+    if(t==='|'){let j=i+1,inner=[];while(j<T.length&&T[j]!=='|'){inner.push(T[j]);j++}out+=` valeur absolue de ${sayT(inner)}, `;i=j;continue}
+    const W={'=':' égale ','+':' plus ','-':' moins ','<':' inférieur à ','>':' supérieur à ',';':' ; ',',':' , ','\\times':' fois ','\\cdot':' fois ','\\div':' divisé par ','\\le':' inférieur ou égal à ','\\leq':' inférieur ou égal à ','\\ge':' supérieur ou égal à ','\\geq':' supérieur ou égal à ','\\neq':' différent de ','\\to':' tend vers ','\\rightarrow':' tend vers ','\\longrightarrow':' donne ','\\infty':" l'infini ",'\\in':' appartient à ','\\Rightarrow':' donc ','\\Leftrightarrow':' équivaut à ','\\approx':' environ égal à ','\\mapsto':' associe ','\\pm':' plus ou moins ','\\Delta':' delta ','\\ldots':' … ','\\dots':' … ','\\cup':' union ','\\varnothing':' ensemble vide ','\\mathbb':'','\\ne':' différent de ','\\checkmark':' ','\\%':' pour cent ','\\{':' ','\\}':' ','.':' ','!':' ','\\circ':' ','\\backslash':' privé de ','\\setminus':' privé de ','\\colon':' ','\\geqslant':' supérieur ou égal à ','\\leqslant':' inférieur ou égal à ','\\Big':'','\\big':''};
+    if(t in W){out+=W[t];continue}
+    if(/^\d/.test(t)){out+=' '+t.replace('{,}',',').replace('.',',')+' ';continue}
+    if(t.startsWith('\\'))continue;
+    if(t==='y'){out+=' y ';continue}
+    out+=' '+t+' ';
+  }
+  return out;
+}
+/* $...$ dans le texte -> élément formule ; $$...$$ -> formule centrée. Syntaxe facultative : $tex@@lecture$ */
+function MX(h){
+  if(typeof h!=='string')return h;
+  return h.replace(/\$\$([\s\S]+?)\$\$/g,(_,b)=>mspan(b,true)).replace(/\$([^$]+?)\$/g,(_,b)=>mspan(b,false));
+}
+function texPlain(t){let s=t,prev;do{prev=s;s=s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g,'√($1)')}while(s!==prev);return s.replace(/\^\{([^{}]*)\}/g,'^$1').replace(/\\times/g,'×').replace(/\\cdot/g,'·').replace(/\\leqslant|\\leq|\\le/g,'≤').replace(/\\geqslant|\\geq|\\ge/g,'≥').replace(/\\neq|\\ne/g,'≠').replace(/\\infty/g,'∞').replace(/\\to/g,'→').replace(/\\Rightarrow/g,'⇒').replace(/\\Leftrightarrow/g,'⇔').replace(/\\mathbb\{R\}/g,'ℝ').replace(/\\in/g,'∈').replace(/\\Delta/g,'Δ').replace(/\\lim(\\limits)?_\{([^{}]*)\}/g,'lim[$2] ').replace(/\\[a-zA-Z]+/g,' ').replace(/[{}]/g,'').replace(/\\[,;!]/g,' ')}
+function mspan(b,disp){const [tex,say]=b.split('@@');return `<span class="m${disp?' dm':''}" data-tex="${esc(tex)}" data-say="${esc(say||tex2say(tex))}">${esc(texPlain(tex))}</span>`}
+function renderMath(root){if(!window.katex)return;$$('.m:not(.ok)',root).forEach(el=>{try{katex.render(el.dataset.tex,el,{displayMode:el.classList.contains('dm'),throwOnError:false,strict:false});el.classList.add('ok');el.setAttribute('role','math');el.setAttribute('aria-label',el.dataset.say)}catch(e){}})}
+
+/* ================= lecture des réponses tapées ================= */
+function normIn(s){return String(s).replace(/[−–—]/g,'-').replace(/[×·∙]/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/√/g,'sqrt').replace(/racine(carrée|carree)?/gi,'sqrt').replace(/\s+/g,'').replace(/X/g,'x').replace(/\*\*/g,'^')}
+function lex(s,vars){const T=[];let i=0;while(i<s.length){const c=s[i];if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const v=parseFloat(s.slice(i,j));if(isNaN(v))throw Error('nombre');T.push({k:'n',v});i=j}else if(s.startsWith('sqrt',i)){T.push({k:'f',v:'sqrt'});i+=4}else if(/[a-z]/i.test(c)){if(!vars.includes(c))throw Error('lettre');T.push({k:'v',v:c});i++}else if('+-*/^()'.includes(c)){T.push({k:c});i++}else throw Error('signe')}return T}
+function parseExpr(src,vars=['x'],tight=false){
+  const T=lex(normIn(src),vars);let p=0;const pk=()=>T[p],nx=()=>T[p++];
+  const startsPrim=t=>t&&(t.k==='n'||t.k==='v'||t.k==='f'||t.k==='(');
+  function expr(){let a=term();while(pk()&&(pk().k==='+'||pk().k==='-')){const o=nx().k,b=term(),A=a;a=o==='+'?e=>A(e)+b(e):e=>A(e)-b(e)}return a}
+  function term(){let a=tight?imp():unary();while(pk()&&(pk().k==='*'||pk().k==='/'||(!tight&&startsPrim(pk())))){let o='*';if(pk().k==='*'||pk().k==='/')o=nx().k;const b=tight?imp():unary(),A=a;a=o==='*'?e=>A(e)*b(e):e=>A(e)/b(e)}return a}
+  function imp(){let a=unary();while(startsPrim(pk())){const b=unary(),A=a;a=e=>A(e)*b(e)}return a}
+  function unary(){if(pk()&&pk().k==='-'){nx();const a=unary();return e=>-a(e)}if(pk()&&pk().k==='+'){nx();return unary()}return power()}
+  function power(){const a=prim();if(pk()&&pk().k==='^'){nx();const b=unary();return e=>Math.pow(a(e),b(e))}return a}
+  function prim(){const t=nx();if(!t)throw Error('fin');if(t.k==='n')return()=>t.v;if(t.k==='v')return e=>e[t.v];if(t.k==='f'){const a=pk()&&pk().k==='('?prim():power();return e=>Math.sqrt(a(e))}if(t.k==='('){const a=expr();if(!pk()||pk().k!==')')throw Error('parenthèse');nx();return a}throw Error('forme')}
+  const f=expr();if(p<T.length)throw Error('forme');return f}
+const PTS=[0.37,0.81,1.23,1.71,2.29,2.83,3.41,4.13,5.27];
+const PTSN=[-0.63,-1.37,-2.21,-3.09];
+function sameExpr(user,expected,v='x',neg=true){
+  const fu=[],fe=parseExpr(expected,[v]);
+  try{fu.push(parseExpr(user,[v]))}catch(e){}
+  try{fu.push(parseExpr(user,[v],true))}catch(e){}
+  if(!fu.length)return null;
+  const pts=neg?PTS.concat(PTSN):PTS;
+  return fu.some(f=>{let n=0;for(const x of pts){const a=fe({[v]:x});if(!isFinite(a))continue;const b=f({[v]:x});if(!isFinite(b)||Math.abs(a-b)>1e-6*Math.max(1,Math.abs(a)))return false;n++}return n>=4});
+}
+function numOf(s){try{const f=parseExpr(s,[]);const v=f({});return isFinite(v)?v:null}catch(e){return null}}
+
+/* ================= graphiques accessibles (SVG) ================= */
+let PLOTN=0;
+function plot(o){
+  const id='p'+(++PLOTN);const [x0,x1]=o.xr,[y0,y1]=o.yr;
+  const W=o.W||560,pad={l:36,r:18,t:16,b:32};
+  const ux=(W-pad.l-pad.r)/(x1-x0);let uy=ux;const Hmax=o.Hmax||640;
+  if((y1-y0)*uy>Hmax-pad.t-pad.b)uy=(Hmax-pad.t-pad.b)/(y1-y0);
+  if(o.uy)uy=o.uy*ux;
+  const H=pad.t+pad.b+(y1-y0)*uy;
+  const X=x=>pad.l+(x-x0)*ux,Y=y=>pad.t+(y1-y)*uy;
+  const gs=o.gs||1,ls=o.ls||(x1-x0>14?2:1),lsy=o.lsy||((y1-y0)>14?2:1);
+  const k=(x)=>Math.round(x*100)/100;
+  let s=`<svg viewBox="0 0 ${W} ${k(H)}" role="img" aria-label="${esc(o.aria||'Graphique')}" class="plot" id="${id}"><defs><clipPath id="${id}c"><rect x="${pad.l}" y="${pad.t}" width="${k((x1-x0)*ux)}" height="${k((y1-y0)*uy)}"/></clipPath>`;
+  ['ax','ct','cs','cm','cf','ck'].forEach(c=>{s+=`<marker id="${id}${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-${c}"/></marker>`});
+  s+='</defs>';
+  if(o.grid!==false){s+='<g class="grid">';for(let x=Math.ceil(x0/gs)*gs;x<=x1+1e-9;x+=gs)s+=`<line x1="${k(X(x))}" y1="${pad.t}" x2="${k(X(x))}" y2="${k(Y(y0))}"/>`;for(let y=Math.ceil(y0/gs)*gs;y<=y1+1e-9;y+=gs)s+=`<line x1="${pad.l}" y1="${k(Y(y))}" x2="${k(X(x1))}" y2="${k(Y(y))}"/>`;s+='</g>'}
+  const ax=Y(Math.min(Math.max(0,y0),y1)),ay=X(Math.min(Math.max(0,x0),x1));
+  s+=`<g class="axes"><line x1="${pad.l}" y1="${k(ax)}" x2="${k(X(x1)+8)}" y2="${k(ax)}" marker-end="url(#${id}ax)"/><line x1="${k(ay)}" y1="${k(Y(y0))}" x2="${k(ay)}" y2="${k(pad.t-8)}" marker-end="url(#${id}ax)"/></g><g class="tick">`;
+  for(let x=Math.ceil(x0/ls)*ls;x<=x1+1e-9;x+=ls){if(Math.abs(x)<1e-9)continue;s+=`<text x="${k(X(x))}" y="${k(ax+20)}" text-anchor="middle">${fr(x)}</text>`}
+  for(let y=Math.ceil(y0/lsy)*lsy;y<=y1+1e-9;y+=lsy){if(Math.abs(y)<1e-9)continue;s+=`<text x="${k(ay-7)}" y="${k(Y(y)+5)}" text-anchor="end">${fr(y)}</text>`}
+  if(x0<=0&&y0<=0)s+=`<text x="${k(ay-7)}" y="${k(ax+20)}" text-anchor="end">O</text>`;
+  s+='</g>';
+  const G=(st,inner)=>st?`<g data-st="${st}">${inner}</g>`:inner;
+  (o.lines||[]).forEach(l=>{let inner;const cls=l.c||'ct';if(l.vx!=null)inner=`<line x1="${k(X(l.vx))}" y1="${pad.t}" x2="${k(X(l.vx))}" y2="${k(Y(y0))}" class="ln ${cls}"${l.dash?` stroke-dasharray="${l.dash}"`:''}/>`;else{const [la,lb]=l.dom||[x0-1,x1+1];inner=`<line x1="${k(X(la))}" y1="${k(Y(l.m*la+l.p))}" x2="${k(X(lb))}" y2="${k(Y(l.m*lb+l.p))}" class="ln ${cls}"${l.dash?` stroke-dasharray="${l.dash}"`:''} clip-path="url(#${id}c)"/>`}if(l.t)inner+=lab(l.tx,l.ty,l.t,cls,l.anchor);s+=G(l.st,inner)});
+  (o.fns||[]).forEach(f=>{const [a,b]=f.dom||[x0,x1];const N=f.n||500;let d='',pen=false;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N;const y=f.f(x);if(!isFinite(y)||y>y1+(y1-y0)*2||y<y0-(y1-y0)*2){pen=false;continue}d+=(pen?'L':'M')+k(X(x))+' '+k(Y(y));pen=true}let inner=`<path d="${d}" class="fn ${f.c||'cf'}" clip-path="url(#${id}c)"${f.dash?` stroke-dasharray="${f.dash}"`:''}/>`;if(f.t)inner+=lab(f.tx,f.ty,f.t,f.c||'cf');s+=G(f.st,inner)});
+  (o.segs||[]).forEach(g=>{const cls=g.c||'cm';let inner=`<line x1="${k(X(g.x1))}" y1="${k(Y(g.y1))}" x2="${k(X(g.x2))}" y2="${k(Y(g.y2))}" class="sg ${cls}"${g.dash?` stroke-dasharray="${g.dash}"`:''}${g.arrow?` marker-end="url(#${id}${cls})"`:''}/>`;if(g.t)inner+=lab(g.tx!=null?g.tx:(g.x1+g.x2)/2,g.ty!=null?g.ty:(g.y1+g.y2)/2,g.t,cls,g.anchor,g.dy);s+=G(g.st,inner)});
+  (o.pts||[]).forEach(p=>{let inner=`<circle cx="${k(X(p.x))}" cy="${k(Y(p.y))}" r="6" class="pt ${p.c||'cp'}"/>`;if(p.t){const dx={ne:12,nw:-12,se:12,sw:-12,n:0,s:0,e:13,w:-13}[p.pos||'nw'],dy={ne:-10,nw:-10,se:22,sw:22,n:-13,s:25,e:6,w:6}[p.pos||'nw'];inner+=`<text x="${k(X(p.x)+dx)}" y="${k(Y(p.y)+dy)}" class="lb lb-${p.c||'cp'}" text-anchor="${dx>0?'start':dx<0?'end':'middle'}">${esc(p.t)}</text>`}s+=G(p.st,inner)});
+  function lab(x,y,t,cls,anchor,dy=0){return `<text x="${k(X(x)+(anchor==='start'?9:anchor==='end'?-9:0))}" y="${k(Y(y)+dy)}" class="lb lb-${cls}" text-anchor="${anchor||'middle'}">${esc(t)}</text>`}
+  return s+'</svg>';
+}
+/* triangle de lecture de pente : on avance de dx, on monte de m*dx */
+function tri(x,y,m,dx=1,st,lh,lv){return [{x1:x,y1:y,x2:x+dx,y2:y,arrow:true,t:lh||fr(dx),ty:y,dy:m>=0?22:-9,st,c:'cm'},{x1:x+dx,y1:y,x2:x+dx,y2:y+m*dx,arrow:true,t:lv||fr(m*dx),tx:x+dx,ty:y+m*dx/2,dy:6,st,c:'cm',anchor:'start',dx:9}]}
+/* figure : graphique + texte qui explique le graphique + étapes facultatives */
+function fig(o){
+  const steps=o.steps?`<div class="stepper" data-n="${o.steps.length}"><div class="st-t" aria-live="polite"></div><div class="row2"><button class="btn" data-act="st-prev">Étape précédente</button><button class="btn pri" data-act="st-next">Étape suivante</button><button class="btn" data-act="st-all">Tout voir</button></div><ol class="st-list" hidden>${o.steps.map(t=>`<li>${MX(t)}</li>`).join('')}</ol></div>`:'';
+  return `<figure class="fig"${o.steps?' data-k="1"':''}><div class="fwrap">${plot(o)}<button class="zoom" data-act="zoom" title="Agrandir le graphique" aria-label="Agrandir le graphique"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>${steps}${o.expl?`<div class="expl"><p class="ex-ttl"><b>Ce que montre le graphique</b></p>${MX(o.expl)}</div>`:''}</figure>`;
+}
+
+/* ================= petits blocs de mise en page ================= */
+const card=(t,h,c='')=>`<section class="card ${c}">${t?`<h3>${t}</h3>`:''}${h}</section>`;
+const ret=(h,t='À retenir')=>`<section class="retenir"><h3>${t}</h3>${h}</section>`;
+const meth=(t,steps)=>`<section class="meth"><h3>${t}</h3><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol></section>`;
+const attn=h=>`<div class="attn"><p><b>Attention.</b> ${h}</p></div>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const leg=(items)=>`<p class="leg notts">${items.map(([c,t])=>`<span><i class="${c}"></i>${t}</span>`).join('')}</p>`;
+const EX={};
+const X=o=>{EX[o.id]=o;return exHTML(o)};
+const XS=(t,arr)=>`<section class="card"><h3>${t}</h3><p class="note">Réponds, puis clique sur « Vérifier ».</p></section>`+arr.map(X).join('');
+
+/* ================= glossaire ================= */
+/* t : terme ; d : définition en une phrase simple ; ex : exemple ; v : formes du mot qui deviennent cliquables dans les textes */
+const GL=[
+{id:'fonction',t:'Fonction',d:'Une fonction est une règle qui associe à chaque nombre $x$ un seul nombre, noté $f(x)$.',ex:'La fonction $f$ définie par $f(x)=2x+1$ associe au nombre 3 le nombre 7.',v:['fonction','fonctions']},
+{id:'variable',t:'Variable',d:'La variable est la lettre qui représente le nombre de départ dans une fonction. On utilise souvent la lettre $x$.',ex:'Dans $f(x)=x^2$, la variable est $x$.',v:['variable','variables']},
+{id:'image',t:'Image',d:"L'image d'un nombre $a$ par la fonction $f$ est le nombre $f(a)$ obtenu en remplaçant $x$ par $a$.",ex:"Si $f(x)=x^2$, l'image de 3 est $f(3)=9$.",v:['image','images']},
+{id:'antecedent',t:'Antécédent',d:'Un antécédent de $b$ est un nombre $x$ dont l’image est $b$, c’est-à-dire tel que $f(x)=b$.',ex:'Si $f(x)=x^2$, les antécédents de 9 sont 3 et −3.',v:['antécédent','antécédents']},
+{id:'courbe',t:'Courbe représentative',d:'La courbe représentative de $f$ est l’ensemble des points de coordonnées $(x\\,;f(x))$ dans un repère. On la note souvent $\\mathcal{C}_f$.',ex:'Le point $(2\\,;4)$ est sur la courbe de la fonction carré, car $2^2=4$.',v:['courbe représentative','courbe','courbes']},
+{id:'repere',t:'Repère',d:'Un repère est formé de deux axes gradués qui se coupent : l’axe horizontal (axe des abscisses) et l’axe vertical (axe des ordonnées).',ex:'Le point O, où les deux axes se coupent, est l’origine du repère.',v:['repère','repères']},
+{id:'abscisse',t:'Abscisse',d:'L’abscisse d’un point est sa première coordonnée. On la lit sur l’axe horizontal.',ex:'Le point $A(3\\,;5)$ a pour abscisse 3.',v:['abscisse','abscisses']},
+{id:'ordonnee',t:'Ordonnée',d:'L’ordonnée d’un point est sa deuxième coordonnée. On la lit sur l’axe vertical.',ex:'Le point $A(3\\,;5)$ a pour ordonnée 5.',v:['ordonnée','ordonnées']},
+{id:'coord',t:'Coordonnées',d:'Les coordonnées d’un point sont les deux nombres qui donnent sa position : d’abord l’abscisse, ensuite l’ordonnée.',ex:'$B(-1\\,;4)$ : abscisse −1, ordonnée 4.',v:['coordonnées']},
+{id:'droite',t:'Droite (équation réduite)',d:'Une droite non verticale a une équation de la forme $y=mx+p$. Un point est sur la droite si ses coordonnées vérifient cette équation.',ex:'Le point $(1\\,;5)$ est sur la droite $y=2x+3$, car $2\\times1+3=5$.',v:['équation réduite','équations réduites']},
+{id:'coefdir',t:'Coefficient directeur',d:'Le coefficient directeur d’une droite est le nombre $m$ dans $y=mx+p$. Il indique de combien la droite monte (ou descend) quand on avance de 1 vers la droite.',ex:'La droite $y=3x-2$ a pour coefficient directeur 3 : on avance de 1, on monte de 3.',v:['coefficient directeur','coefficients directeurs']},
+{id:'pente',t:'Pente',d:'La pente d’une droite est un autre nom du coefficient directeur.',ex:'Une droite de pente −2 descend de 2 quand on avance de 1 vers la droite.',v:['pente','pentes']},
+{id:'ordorig',t:'Ordonnée à l’origine',d:'L’ordonnée à l’origine est le nombre $p$ dans $y=mx+p$. C’est l’ordonnée du point où la droite coupe l’axe vertical.',ex:'La droite $y=3x-2$ coupe l’axe vertical au point $(0\\,;-2)$.',v:["ordonnée à l'origine"]},
+{id:'paralleles',t:'Droites parallèles',d:'Deux droites non verticales sont parallèles quand elles ont le même coefficient directeur.',ex:'$y=2x+1$ et $y=2x-5$ sont parallèles.',v:['parallèle','parallèles']},
+{id:'secante',t:'Sécante',d:'Une sécante à une courbe est une droite qui coupe la courbe en au moins deux points.',ex:'La droite qui passe par deux points A et B de la courbe est une sécante.',v:['sécante','sécantes']},
+{id:'tangente',t:'Tangente',d:'La tangente à la courbe au point A d’abscisse $a$ est la droite qui passe par A et dont le coefficient directeur est le nombre dérivé $f\'(a)$. Près de A, elle suit la direction de la courbe.',ex:'Au sommet d’une parabole, la tangente est horizontale : son coefficient directeur est 0.',v:['tangente','tangentes']},
+{id:'taux',t:"Taux d'accroissement",d:"Le taux d'accroissement de $f$ entre $a$ et $b$ est le nombre $\\frac{f(b)-f(a)}{b-a}$. C'est le coefficient directeur de la sécante qui passe par les points d'abscisses $a$ et $b$.",ex:"Pour $f(x)=x^2$ entre 1 et 3 : $\\frac{9-1}{3-1}=4$.",v:["taux d'accroissement","taux de variation"]},
+{id:'h',t:'Le nombre h',d:'Dans ce chapitre, $h$ est un petit écart ajouté à $a$. On compare $f(a)$ et $f(a+h)$, puis on rend $h$ de plus en plus proche de 0.',ex:'Si $a=2$ et $h=0{,}1$, alors $a+h=2{,}1$.',v:[],nolink:true},
+{id:'limite',t:'Limite',d:'La limite d’une expression quand $h$ tend vers 0 est le nombre dont l’expression se rapproche quand $h$ devient très proche de 0.',ex:'$\\lim\\limits_{h\\to0}(5+h)=5$.',v:['limite','limites']},
+{id:'tendvers',t:'Tendre vers',d:'« $h$ tend vers 0 » veut dire : $h$ prend des valeurs de plus en plus proches de 0, sans être égal à 0. On écrit $h\\to0$.',ex:'$h$ peut prendre les valeurs 0,1 puis 0,01 puis 0,001.',v:['tend vers','tendre vers']},
+{id:'nbderive',t:'Nombre dérivé',d:'Le nombre dérivé de $f$ en $a$, noté $f\'(a)$, est la limite du taux d’accroissement $\\frac{f(a+h)-f(a)}{h}$ quand $h$ tend vers 0. C’est le coefficient directeur de la tangente en $a$.',ex:'Pour $f(x)=x^2$, le nombre dérivé en 3 est $f\'(3)=6$.',v:['nombre dérivé','nombres dérivés']},
+{id:'derivable',t:'Dérivable',d:'Une fonction est dérivable en $a$ quand le taux d’accroissement $\\frac{f(a+h)-f(a)}{h}$ a une limite qui est un nombre réel quand $h$ tend vers 0.',ex:'La fonction valeur absolue n’est pas dérivable en 0.',v:['dérivable','dérivables']},
+{id:'fderivee',t:'Fonction dérivée',d:'La fonction dérivée de $f$, notée $f\'$, est la fonction qui associe à chaque $x$ le nombre dérivé $f\'(x)$.',ex:'La fonction dérivée de $f(x)=x^2$ est $f\'(x)=2x$.',v:['fonction dérivée','fonctions dérivées','dérivée','dérivées']},
+{id:'prime',t:'Prime (le signe ′)',d:'Le petit trait ′ après le nom d’une fonction veut dire « dérivée ». On lit $f\'$ « f prime ».',ex:'$f\'(2)$ se lit « f prime de 2 ».',v:['prime']},
+{id:'deriver',t:'Dériver',d:'Dériver une fonction, c’est calculer sa fonction dérivée avec les formules du cours.',ex:'Dériver $x^3$ donne $3x^2$.',v:['dériver']},
+{id:'reel',t:'Nombre réel',d:'Un nombre réel est un nombre qui peut se placer sur une droite graduée : entier, décimal, fraction, racine carrée… L’ensemble des nombres réels se note $\\mathbb{R}$.',ex:'−3 ; 0,5 ; $\\frac{1}{3}$ ; $\\sqrt{2}$ sont des nombres réels.',v:['nombre réel','nombres réels','réel','réels']},
+{id:'intervalle',t:'Intervalle',d:'Un intervalle est l’ensemble de tous les nombres réels compris entre deux bornes.',ex:'$[0\\,;5]$ contient 0, 5 et tous les nombres entre 0 et 5.',v:['intervalle','intervalles']},
+{id:'ensdef',t:'Ensemble de définition',d:'L’ensemble de définition d’une fonction est l’ensemble des nombres $x$ pour lesquels on peut calculer $f(x)$.',ex:'Pour $f(x)=\\frac{1}{x}$, on ne peut pas diviser par 0 : l’ensemble de définition est $\\mathbb{R}$ privé de 0.',v:['ensemble de définition','définie sur']},
+{id:'valabs',t:'Valeur absolue',d:'La valeur absolue d’un nombre est ce nombre sans son signe. C’est la distance entre ce nombre et 0. On la note $|x|$.',ex:'$|-5|=5$ et $|4|=4$.',v:['valeur absolue']},
+{id:'racinecarree',t:'Racine carrée',d:'La racine carrée d’un nombre positif $a$ est le nombre positif dont le carré est égal à $a$. On la note $\\sqrt{a}$.',ex:'$\\sqrt{9}=3$ car $3^2=9$ et 3 est positif.',v:['racine carrée','racines carrées']},
+{id:'carre',t:'Fonction carré',d:'La fonction carré associe à chaque nombre $x$ le nombre $x^2$.',ex:'$(-3)^2=9$.',v:['fonction carré']},
+{id:'cube',t:'Fonction cube',d:'La fonction cube associe à chaque nombre $x$ le nombre $x^3$.',ex:'$2^3=8$ et $(-2)^3=-8$.',v:['fonction cube']},
+{id:'inverse',t:'Fonction inverse',d:'La fonction inverse associe à chaque nombre $x$ différent de 0 le nombre $\\frac{1}{x}$.',ex:'L’image de 4 est $\\frac{1}{4}=0{,}25$.',v:['fonction inverse']},
+{id:'affine',t:'Fonction affine',d:'Une fonction affine est une fonction de la forme $f(x)=mx+p$. Sa courbe est une droite.',ex:'$f(x)=3x-1$ est une fonction affine.',v:['fonction affine','fonctions affines']},
+{id:'puissance',t:'Puissance',d:'$x^n$ (lire « $x$ puissance $n$ ») est le produit de $n$ facteurs égaux à $x$.',ex:'$x^4=x\\times x\\times x\\times x$.',v:['puissance','puissances','exposant']},
+{id:'polynome',t:'Polynôme',d:'Un polynôme est une somme de termes de la forme $a\\,x^n$, avec $n$ entier positif.',ex:'$4x^3-2x+7$ est un polynôme.',v:['polynôme','polynômes']},
+{id:'trinome',t:'Trinôme du second degré',d:'Un trinôme du second degré est une expression de la forme $ax^2+bx+c$ avec $a\\neq0$.',ex:'$x^2-4x+3$ est un trinôme.',v:['trinôme','trinômes','second degré']},
+{id:'discriminant',t:'Discriminant',d:'Le discriminant du trinôme $ax^2+bx+c$ est le nombre $\\Delta=b^2-4ac$. Son signe indique le nombre de racines.',ex:'Pour $x^2-4x+3$ : $\\Delta=16-12=4$.',v:['discriminant']},
+{id:'racine',t:'Racine d’un polynôme',d:'Une racine d’une expression est une valeur de $x$ qui rend l’expression égale à 0.',ex:'1 et 3 sont les racines de $x^2-4x+3$.',v:['racine','racines']},
+{id:'developper',t:'Développer',d:'Développer, c’est transformer un produit en une somme, en multipliant chaque terme.',ex:'$3(x+2)=3x+6$.',v:['développer','développe','développement']},
+{id:'factoriser',t:'Factoriser',d:'Factoriser, c’est transformer une somme en un produit, en mettant un facteur commun en évidence.',ex:'$6h+h^2=h(6+h)$.',v:['factoriser','factorise','factorisation','facteur commun']},
+{id:'reduire',t:'Réduire',d:'Réduire une expression, c’est regrouper les termes de même nature pour l’écrire avec le moins de termes possible.',ex:'$3x+5x-2=8x-2$.',v:['réduire','réduit','réduite']},
+{id:'idrem',t:'Identités remarquables',d:'Ce sont trois égalités à connaître pour développer vite : $(a+b)^2=a^2+2ab+b^2$, $(a-b)^2=a^2-2ab+b^2$, $(a+b)(a-b)=a^2-b^2$.',ex:'$(2+h)^2=4+4h+h^2$.',v:['identité remarquable','identités remarquables']},
+{id:'somme',t:'Somme',d:'Une somme est le résultat d’une addition. Les nombres ajoutés s’appellent les termes.',ex:'$u(x)+v(x)$ est une somme.',v:['somme','sommes']},
+{id:'produit',t:'Produit',d:'Un produit est le résultat d’une multiplication. Les nombres multipliés s’appellent les facteurs.',ex:'$(2x+1)(x-3)$ est un produit de deux facteurs.',v:['produit']},
+{id:'quotient',t:'Quotient',d:'Un quotient est le résultat d’une division. On l’écrit souvent sous forme de fraction.',ex:'$\\frac{2x+1}{x-3}$ est un quotient.',v:['quotient','quotients']},
+{id:'numerateur',t:'Numérateur',d:'Le numérateur est le nombre écrit en haut d’une fraction.',ex:'Dans $\\frac{3}{4}$, le numérateur est 3.',v:['numérateur','numérateurs']},
+{id:'denominateur',t:'Dénominateur',d:'Le dénominateur est le nombre écrit en bas d’une fraction. Il ne doit jamais être égal à 0.',ex:'Dans $\\frac{3}{4}$, le dénominateur est 4.',v:['dénominateur','dénominateurs']},
+{id:'composee',t:'Fonction composée',d:'Une fonction composée applique une fonction à une expression au lieu de l’appliquer à $x$. Dans ce chapitre : $x\\mapsto g(ax+b)$.',ex:'$(3x+1)^2$ : on applique la fonction carré à $3x+1$.',v:['fonction composée','fonctions composées','composée']},
+{id:'signe',t:'Signe',d:'Le signe d’un nombre dit s’il est positif (plus grand que 0) ou négatif (plus petit que 0).',ex:'−4 est négatif ; 7 est positif.',v:['signe','signes']},
+{id:'tabsignes',t:'Tableau de signes',d:'Un tableau de signes montre, pour chaque intervalle de valeurs de $x$, si une expression est positive ou négative.',ex:'$2x-6$ est négatif avant 3 et positif après 3.',v:['tableau de signes','tableaux de signes']},
+{id:'croissante',t:'Fonction croissante',d:'Une fonction est croissante sur un intervalle quand ses images augmentent lorsque $x$ augmente. Sa courbe monte de gauche à droite.',ex:'La fonction $x\\mapsto 2x$ est croissante.',v:['croissante','croissantes']},
+{id:'decroissante',t:'Fonction décroissante',d:'Une fonction est décroissante sur un intervalle quand ses images diminuent lorsque $x$ augmente. Sa courbe descend de gauche à droite.',ex:'La fonction $x\\mapsto -3x$ est décroissante.',v:['décroissante','décroissantes']},
+{id:'tabvar',t:'Tableau de variations',d:'Un tableau de variations résume, avec des flèches, les intervalles où la fonction est croissante et ceux où elle est décroissante.',ex:'Une flèche qui monte veut dire « croissante ».',v:['tableau de variations','tableaux de variations','variations']},
+{id:'extremum',t:'Extremum (maximum, minimum)',d:'Le maximum est la plus grande valeur prise par la fonction ; le minimum est la plus petite. Les deux s’appellent des extremums.',ex:'La fonction $x\\mapsto x^2$ a un minimum égal à 0, atteint en $x=0$.',v:['extremum','extremums','maximum','minimum']},
+{id:'positionrel',t:'Position relative',d:'Étudier la position relative de deux courbes, c’est dire laquelle est au-dessus de l’autre, selon les valeurs de $x$.',ex:'On étudie le signe de la différence $f(x)-g(x)$.',v:['position relative']},
+{id:'modeliser',t:'Modéliser',d:'Modéliser une situation réelle, c’est la décrire avec une fonction pour pouvoir calculer.',ex:'On modélise le profil d’un toboggan par une fonction polynôme.',v:['modéliser','modélise','modélisation']},
+{id:'coutmarg',t:'Coût marginal',d:'Le coût marginal est le coût de production d’une unité supplémentaire. On l’estime avec la dérivée du coût total.',ex:'Si $C\'(20)=50$, produire le 21ᵉ objet coûte environ 50 €.',v:['coût marginal']},
+{id:'demontrer',t:'Démontrer, justifier',d:'Démontrer ou justifier, c’est écrire les calculs et les raisons qui prouvent un résultat, étape par étape.',ex:'« Je calcule $f(1)$ et je trouve 7, donc le point A est sur la courbe. »',v:['démontrer','justifier']}
+];
+
+/* ================= RAPPELS (3e, seconde, début de première) ================= */
+const P_RAP=[
+{id:'r-fonctions',g:'rap',n:'R1 · Fonctions et images',t:'Fonctions, images et courbes',lead:'Ce que tu as vu en 3e et en seconde. Tu en as besoin pour calculer $f(a)$ et $f(a+h)$ dans le chapitre.',h:()=>`
+${card('Une fonction, c’est une règle de calcul',`
+<p>Une <b>fonction</b> $f$ associe à chaque nombre $x$ un seul nombre, noté $f(x)$.</p>
+${ul(['La lettre $x$ s’appelle la <b>variable</b>.','Le nombre $f(x)$ s’appelle l’<b>image</b> de $x$.','Si $f(x)=b$, on dit que $x$ est un <b>antécédent</b> de $b$.'])}
+<div class="def"><p>Exemple : $f(x)=x^2-3x$.</p><p>Pour calculer l’image de 4, je remplace $x$ par 4 : $f(4)=4^2-3\\times4=16-12=4$.</p></div>`)}
+${card('Calculer une image avec un nombre négatif',`
+<p>Je remplace $x$ par le nombre, <b>entre parenthèses</b>.</p>
+<p>Avec $f(x)=x^2-3x$ et le nombre $-2$ :</p>
+$$f(-2)=(-2)^2-3\\times(-2)=4+6=10$$
+${attn('$(-2)^2=(-2)\\times(-2)=4$, mais $-2^2=-(2\\times2)=-4$. Les parenthèses changent le résultat.')}`)}
+${card('La courbe représentative',`
+<p>Dans un <b>repère</b>, la courbe de $f$ est formée de tous les points de <b>coordonnées</b> $(x\\,;f(x))$.</p>
+${ret(`<p>Le point $M(x\\,;y)$ est sur la courbe de $f$ quand $y=f(x)$.</p>`,'La règle')}
+${fig({xr:[-3,4],yr:[-2,5],fns:[{f:x=>0.5*x*x-1,t:'𝒞f',tx:-2.6,ty:3.6}],pts:[{x:2,y:1,t:'A(2 ; 1)',pos:'e'}],segs:[{x1:2,y1:0,x2:2,y2:1,c:'ck',dash:'3 4'},{x1:0,y1:1,x2:2,y2:1,c:'ck',dash:'3 4'}],aria:'Courbe de la fonction f(x)=0,5x²−1 avec le point A(2 ; 1).',
+expl:`<p>La courbe bleue représente la fonction $f(x)=0{,}5x^2-1$.</p><p>Le point A a pour abscisse 2 (on la lit en bas, sur l’axe horizontal) et pour ordonnée 1 (on la lit à gauche, sur l’axe vertical).</p><p>Le point A est sur la courbe, car $f(2)=0{,}5\\times4-1=1$.</p>`})}`)}
+${card('Nouveau en première : calculer $f(a+h)$',`
+<p>Dans le chapitre sur les dérivées, on remplace $x$ par une expression comme $3+h$. La règle ne change pas : on remplace <b>chaque</b> $x$ par $(3+h)$, avec des parenthèses.</p>
+<div class="def"><p>Avec $f(x)=x^2+x$ :</p>$$f(3+h)=(3+h)^2+(3+h)$$<p>Je <b>développe</b> : $(3+h)^2=9+6h+h^2$.</p>$$f(3+h)=9+6h+h^2+3+h=12+7h+h^2$$</div>`)}
+${XS('Je vérifie que je sais',[
+{id:'r1a',lvl:1,q:'Soit $f(x)=2x^2-1$.',parts:[{p:'Calcule $f(3)$.',t:'num',a:17}],c:'<p>Je remplace $x$ par 3 : $f(3)=2\\times3^2-1=2\\times9-1=18-1=17$.</p>'},
+{id:'r1b',lvl:1,q:'Soit $f(x)=x^2+4x$.',parts:[{p:'Calcule l’image de $-1$.',t:'num',a:-3}],c:'<p>$f(-1)=(-1)^2+4\\times(-1)=1-4=-3$.</p>'},
+{id:'r1c',lvl:1,q:'Soit $f(x)=2x^2-1$.',parts:[{p:'Le point $A(1\\,;1)$ est-il sur la courbe de $f$ ?',t:'qcm',o:['Oui, car $f(1)=1$.','Non, car $f(1)=3$.','Non, car $f(1)=-1$.']}],c:'<p>$f(1)=2\\times1^2-1=1$. L’ordonnée de A est 1. Donc A est sur la courbe.</p>'},
+{id:'r1d',lvl:2,q:'Soit $f(x)=x^2$.',parts:[{p:'Écris $f(2+h)$ sous forme développée.',t:'expr',v:'h',a:'4+4h+h^2',pre:'f(2+h) ='}],c:'<p>$f(2+h)=(2+h)^2$. J’utilise l’identité remarquable $(a+b)^2=a^2+2ab+b^2$ avec $a=2$ et $b=h$ :</p><p>$(2+h)^2=4+4h+h^2$.</p>'}
+])}`},
+
+{id:'r-droites',g:'rap',n:'R2 · Droites et pente',t:'Droites, coefficient directeur et pente',lead:'La tangente est une droite. Pour la comprendre, il faut savoir lire et calculer le coefficient directeur d’une droite.',h:()=>`
+${card('L’équation réduite d’une droite',`
+<p>Une droite qui n’est pas verticale a une <b>équation réduite</b> de la forme :</p>
+$$y=mx+p$$
+${ul(['$m$ est le <b>coefficient directeur</b>. On dit aussi la <b>pente</b>.','$p$ est l’<b>ordonnée à l’origine</b> : la droite coupe l’axe vertical au point $(0\\,;p)$.'])}`)}
+${card('Lire le coefficient directeur sur un graphique',`
+${meth('La méthode',['Je choisis un point de la droite placé sur un croisement du quadrillage.','Je me déplace de 1 carreau horizontalement, vers la droite (flèche verte horizontale).','Je compte de combien je dois monter ou descendre pour revenir sur la droite (flèche verte verticale).','Si je monte, le coefficient directeur est positif. Si je descends, il est négatif.'])}
+${fig({xr:[-1,5],yr:[-2,7],lines:[{m:2,p:-1,c:'cf',t:'y = 2x − 1',tx:3.9,ty:5.3,st:1}],pts:[{x:1,y:1,t:'A',pos:'nw',st:2}],segs:tri(1,1,2,1,3),steps:['Voici la droite d’équation $y=2x-1$.','Je choisis le point A(1 ; 1), placé sur un croisement du quadrillage.','J’avance de 1 vers la droite, puis je monte de 2 pour revenir sur la droite. Le coefficient directeur est $m=2$.'],aria:'Droite y=2x−1 avec un triangle : on avance de 1, on monte de 2.',
+expl:`<p>La droite bleue a pour équation $y=2x-1$.</p><p>Depuis le point A(1 ; 1), on avance de 1 carreau vers la droite, puis on monte de 2 carreaux pour retrouver la droite.</p><p>Le coefficient directeur vaut donc 2. C’est bien le nombre devant $x$ dans l’équation.</p>`})}
+${fig({xr:[-1,6],yr:[-1,5],lines:[{m:-0.5,p:3,c:'cf',t:'y = −0,5x + 3',tx:4.6,ty:1.9}],pts:[{x:0,y:3,t:'B',pos:'ne'}],segs:tri(0,3,-0.5,2,0,'2','−1'),aria:'Droite y=−0,5x+3 avec un triangle : on avance de 2, on descend de 1.',
+expl:`<p>Cette droite descend. Depuis le point B(0 ; 3), si on avance de 1, on n’arrive pas sur un croisement du quadrillage.</p><p>Alors on avance de 2 carreaux vers la droite. On descend de 1 carreau. Le coefficient directeur est $\\frac{-1}{2}=-0{,}5$.</p>`})}`)}
+${card('Calculer le coefficient directeur avec deux points',`
+${ret(`<p>Si $A(x_A\\,;y_A)$ et $B(x_B\\,;y_B)$ sont deux points de la droite (avec $x_A\\neq x_B$) :</p>$$m=\\frac{y_B-y_A}{x_B-x_A}$$<p>On calcule : « différence des ordonnées » divisée par « différence des abscisses ».</p>`,'La formule')}
+<div class="def"><p>Exemple : $A(1\\,;3)$ et $B(4\\,;9)$.</p><p>$m=\\frac{9-3}{4-1}=\\frac{6}{3}=2$.</p><p>Pour trouver $p$, j’utilise le point A : $3=2\\times1+p$, donc $p=1$.</p><p>L’équation de la droite (AB) est $y=2x+1$.</p></div>`)}
+${card('Cas à connaître',ul(['$m>0$ : la droite monte (de gauche à droite).','$m<0$ : la droite descend.','$m=0$ : la droite est <b>horizontale</b>. Son équation est $y=p$.','Deux droites sont <b>parallèles</b> quand elles ont le même coefficient directeur.']))}
+${XS('Je vérifie que je sais',[
+{id:'r2a',lvl:1,q:'On donne les points $A(0\\,;1)$ et $B(2\\,;7)$.',parts:[{p:'Calcule le coefficient directeur de la droite (AB).',t:'num',a:3}],c:'<p>$m=\\frac{7-1}{2-0}=\\frac{6}{2}=3$.</p>'},
+{id:'r2b',lvl:2,q:'Une droite a pour coefficient directeur 3 et passe par le point $(2\\,;5)$.',parts:[{p:'Calcule son ordonnée à l’origine $p$.',t:'num',a:-1}],c:'<p>L’équation est $y=3x+p$. Le point $(2\\,;5)$ est sur la droite, donc $5=3\\times2+p$, soit $5=6+p$. Donc $p=5-6=-1$.</p>'},
+{id:'r2c',lvl:1,q:'On considère la droite $y=-2x+4$.',parts:[{p:'Quelle droite lui est parallèle ?',t:'qcm',o:['$y=-2x-1$','$y=2x+4$','$y=4x-2$','$y=-x+4$']}],c:'<p>Deux droites parallèles ont le même coefficient directeur. Ici, c’est $-2$. La seule droite avec $-2$ devant $x$ est $y=-2x-1$.</p>'},
+{id:'r2d',lvl:1,q:'Une droite a un coefficient directeur égal à 0.',parts:[{p:'Comment est cette droite ?',t:'qcm',o:['Horizontale','Verticale','Elle monte','Elle descend']}],c:'<p>Si $m=0$, l’équation devient $y=p$ : tous les points ont la même ordonnée. La droite est horizontale.</p>'}
+])}`},
+
+{id:'r-calcul',g:'rap',n:'R3 · Calcul littéral',t:'Développer, factoriser, simplifier',lead:'Dans le calcul d’un nombre dérivé, on développe $f(a+h)$, puis on factorise par $h$, puis on simplifie.',h:()=>`
+${card('Développer',`
+${ul(['Distributivité simple : $k(a+b)=ka+kb$.','Double distributivité : $(a+b)(c+d)=ac+ad+bc+bd$.'])}
+${ret(`<p>$(a+b)^2=a^2+2ab+b^2$</p><p>$(a-b)^2=a^2-2ab+b^2$</p><p>$(a+b)(a-b)=a^2-b^2$</p>`,'Les identités remarquables')}
+<div class="def"><p>Exemples utiles pour le chapitre :</p>
+<p>$(2+h)^2=4+4h+h^2$</p><p>$(-1+h)^2=1-2h+h^2$</p><p>$3(2+h)^2=3(4+4h+h^2)=12+12h+3h^2$</p></div>`)}
+${card('Enlever des parenthèses précédées d’un signe moins',`
+<p>Un signe moins devant une parenthèse change le signe de <b>tous</b> les termes de la parenthèse.</p>
+$$-(x^2+3x-1)=-x^2-3x+1$$
+${attn('Dans $f(a+h)-f(a)$, on enlève $f(a)$ en entier. Mets $f(a)$ entre parenthèses pour ne pas oublier un signe.')}`)}
+${card('Factoriser par $h$ et simplifier',`
+<p>Quand chaque terme contient $h$, on met $h$ en <b>facteur commun</b> :</p>
+$$6h+h^2=h\\times6+h\\times h=h(6+h)$$
+<p>Ensuite, si $h\\neq0$, on peut simplifier une fraction par $h$ :</p>
+$$\\frac{6h+h^2}{h}=\\frac{h(6+h)}{h}=6+h$$`)}
+${card('Mettre au même dénominateur',`
+<p>Pour soustraire deux fractions, on les écrit avec le même dénominateur.</p>
+$$\\frac{1}{1+h}-1=\\frac{1}{1+h}-\\frac{1+h}{1+h}=\\frac{1-(1+h)}{1+h}=\\frac{-h}{1+h}$$`)}
+${XS('Je vérifie que je sais',[
+{id:'r3a',lvl:1,q:'Développe et réduis.',parts:[{p:'$(3+h)^2$',t:'expr',v:'h',a:'9+6h+h^2',pre:'(3+h)² ='}],c:'<p>$(3+h)^2=3^2+2\\times3\\times h+h^2=9+6h+h^2$.</p>'},
+{id:'r3b',lvl:1,q:'Développe et réduis.',parts:[{p:'$(x+2)(x-5)$',t:'expr',a:'x^2-3x-10',pre:'(x+2)(x−5) ='}],c:'<p>$(x+2)(x-5)=x^2-5x+2x-10=x^2-3x-10$.</p>'},
+{id:'r3c',lvl:2,q:'On suppose $h\\neq0$.',parts:[{p:'Simplifie $\\frac{5h+h^2}{h}$.',t:'expr',v:'h',a:'5+h'}],c:'<p>$5h+h^2=h(5+h)$. Donc $\\frac{5h+h^2}{h}=\\frac{h(5+h)}{h}=5+h$.</p>'},
+{id:'r3d',lvl:2,q:'Enlève les parenthèses.',parts:[{p:'$-(4-2h+h^2)$ est égal à :',t:'qcm',o:['$-4+2h-h^2$','$-4-2h+h^2$','$4-2h+h^2$','$-4+2h+h^2$']}],c:'<p>Le signe moins change le signe de chaque terme : $4$ devient $-4$ ; $-2h$ devient $+2h$ ; $h^2$ devient $-h^2$.</p>'}
+])}`},
+
+{id:'r-puissances',g:'rap',n:'R4 · Puissances, racines, fractions',t:'Puissances, racines carrées et fractions',lead:'Les formules de dérivation utilisent des puissances, des racines carrées et des fractions.',h:()=>`
+${card('Les puissances',`
+${ret(`<p>$x^n\\times x^m=x^{n+m}$</p><p>$\\frac{x^n}{x^m}=x^{n-m}$</p><p>$(x^n)^m=x^{n\\times m}$</p><p>$\\frac{1}{x^n}=x^{-n}$ (pour $x\\neq0$)</p>`,'Les règles')}
+<div class="def"><p>Exemples : $x^3\\times x^2=x^5$ ; $\\frac{x^6}{x^2}=x^4$ ; $\\frac{1}{x^2}=x^{-2}$.</p></div>`)}
+${card('Les racines carrées',`
+${ul(['$\\sqrt{a}$ existe seulement si $a\\geqslant0$.','$(\\sqrt{a})^2=a$ pour $a\\geqslant0$.','$\\sqrt{a\\times b}=\\sqrt{a}\\times\\sqrt{b}$ pour $a\\geqslant0$ et $b\\geqslant0$.','$\\frac{x}{\\sqrt{x}}=\\sqrt{x}$ pour $x>0$, car $x=\\sqrt{x}\\times\\sqrt{x}$.'])}
+${attn('$\\sqrt{a+b}$ n’est pas égal à $\\sqrt{a}+\\sqrt{b}$. Exemple : $\\sqrt{9+16}=\\sqrt{25}=5$, mais $\\sqrt{9}+\\sqrt{16}=3+4=7$.')}`)}
+${card('Les fractions',`
+${ul(['Additionner : $\\frac{a}{b}+\\frac{c}{d}=\\frac{ad+bc}{bd}$.','Multiplier : $\\frac{a}{b}\\times\\frac{c}{d}=\\frac{ac}{bd}$.','Multiplier par un nombre : $k\\times\\frac{a}{b}=\\frac{ka}{b}$.','Le dénominateur ne doit jamais être égal à 0.'])}
+<div class="def"><p>Exemple utile pour le chapitre : $4\\times\\frac{1}{2\\sqrt{x}}=\\frac{4}{2\\sqrt{x}}=\\frac{2}{\\sqrt{x}}$.</p></div>`)}
+${XS('Je vérifie que je sais',[
+{id:'r4a',lvl:1,q:'Écris sous la forme d’une seule puissance de $x$.',parts:[{p:'$x^3\\times x^4$',t:'expr',a:'x^7'}],c:'<p>On additionne les exposants : $3+4=7$. Donc $x^3\\times x^4=x^7$.</p>'},
+{id:'r4b',lvl:1,q:'Pour $x\\neq0$ :',parts:[{p:'$\\frac{1}{x^3}$ est égal à :',t:'qcm',o:['$x^{-3}$','$x^3$','$-x^3$','$\\frac{x}{3}$']}],c:'<p>La règle est $\\frac{1}{x^n}=x^{-n}$. Avec $n=3$, on obtient $x^{-3}$.</p>'},
+{id:'r4c',lvl:1,q:'Calcule.',parts:[{p:'$\\frac{1}{2}+\\frac{1}{3}$ (écris une fraction, par exemple 5/6)',t:'num',a:5/6}],c:'<p>$\\frac{1}{2}+\\frac{1}{3}=\\frac{3}{6}+\\frac{2}{6}=\\frac{5}{6}$.</p>'},
+{id:'r4d',lvl:2,q:'Pour $x>0$ :',parts:[{p:'$\\frac{x}{\\sqrt{x}}$ est égal à :',t:'qcm',o:['$\\sqrt{x}$','$x$','$1$','$x^2$']}],c:'<p>$x=\\sqrt{x}\\times\\sqrt{x}$, donc $\\frac{x}{\\sqrt{x}}=\\frac{\\sqrt{x}\\times\\sqrt{x}}{\\sqrt{x}}=\\sqrt{x}$.</p>'}
+])}`},
+
+{id:'r-reference',g:'rap',n:'R5 · Fonctions de référence',t:'Les fonctions de référence',lead:'Les formules de dérivées du cours portent sur ces fonctions. Il faut connaître leur courbe et leur ensemble de définition.',h:()=>`
+${card('Tableau résumé',`<div class="scroll"><table><thead><tr><th>Fonction</th><th>Expression</th><th>Ensemble de définition</th><th>Courbe</th></tr></thead><tbody>
+<tr><td>Affine</td><td>$mx+p$</td><td>$\\mathbb{R}$ (tous les nombres)</td><td>une droite</td></tr>
+<tr><td>Carré</td><td>$x^2$</td><td>$\\mathbb{R}$</td><td>une parabole</td></tr>
+<tr><td>Cube</td><td>$x^3$</td><td>$\\mathbb{R}$</td><td>une courbe en forme de S couché</td></tr>
+<tr><td>Inverse</td><td>$\\frac{1}{x}$</td><td>$\\mathbb{R}$ privé de 0 (on ne divise pas par 0)</td><td>une hyperbole, en deux morceaux</td></tr>
+<tr><td>Racine carrée</td><td>$\\sqrt{x}$</td><td>$[0\\,;+\\infty[@@de 0 à plus l'infini$ (les nombres positifs ou nuls)</td><td>une demi-courbe qui part de O</td></tr>
+<tr><td>Valeur absolue</td><td>$|x|$</td><td>$\\mathbb{R}$</td><td>un V, avec une pointe en O</td></tr></tbody></table></div>`)}
+${card('La fonction carré',fig({xr:[-3,3],yr:[-1,6],fns:[{f:x=>x*x,t:'y = x²',tx:1.9,ty:5.2}],aria:'Parabole de la fonction carré.',expl:'<p>La courbe est une parabole. Elle descend jusqu’au point O(0 ; 0), puis elle monte. Elle est symétrique par rapport à l’axe vertical : $(-2)^2=2^2=4$.</p>'}))}
+${card('La fonction inverse',fig({xr:[-4,4],yr:[-4,4],fns:[{f:x=>1/x,t:'y = 1/x',tx:2.2,ty:1.2}],aria:'Hyperbole de la fonction inverse, en deux morceaux.',expl:'<p>La courbe est formée de deux morceaux séparés. Il n’y a pas de point pour $x=0$, car on ne peut pas calculer $\\frac{1}{0}$.</p><p>Pour $x$ positif, $\\frac{1}{x}$ est positif. Pour $x$ négatif, $\\frac{1}{x}$ est négatif.</p>'}))}
+${card('La fonction racine carrée',fig({xr:[-1,9],yr:[-1,4],fns:[{f:x=>Math.sqrt(x),dom:[0,9],t:'y = √x',tx:6.5,ty:3.1}],aria:'Courbe de la fonction racine carrée, qui part de l’origine.',expl:'<p>La courbe commence au point O(0 ; 0) et monte de plus en plus lentement. Il n’y a rien à gauche de 0 : on ne calcule pas la racine carrée d’un nombre négatif.</p><p>Points faciles : $\\sqrt{1}=1$, $\\sqrt{4}=2$, $\\sqrt{9}=3$.</p>'}))}
+${card('La fonction cube',fig({xr:[-2.5,2.5],yr:[-5,5],fns:[{f:x=>x*x*x,t:'y = x³',tx:1.2,ty:4.2}],aria:'Courbe de la fonction cube.',expl:'<p>La courbe monte toujours. Elle passe par O(0 ; 0). Pour $x$ négatif, $x^3$ est négatif : $(-2)^3=-8$.</p>'}))}
+${card('La fonction valeur absolue',`<p>La <b>valeur absolue</b> d’un nombre est ce nombre sans son signe : $|-5|=5$ et $|4|=4$.</p>${ul(['Si $x\\geqslant0$, alors $|x|=x$.','Si $x\\leqslant0$, alors $|x|=-x$.'])}${fig({xr:[-4,4],yr:[-1,4],fns:[{f:x=>Math.abs(x),t:'y = |x|',tx:2.6,ty:3.4}],aria:'Courbe en V de la fonction valeur absolue.',expl:'<p>La courbe a la forme d’un V. À gauche de O, c’est la droite $y=-x$. À droite de O, c’est la droite $y=x$. Au point O, il y a une pointe : nous verrons que la fonction n’est pas dérivable en 0.</p>'})}`)}
+${XS('Je vérifie que je sais',[
+{id:'r5a',lvl:1,q:'Fonction inverse $f(x)=\\frac{1}{x}$.',parts:[{p:'Quel est son ensemble de définition ?',t:'qcm',o:['$\\mathbb{R}$ privé de 0','$\\mathbb{R}$','$[0\\,;+\\infty[@@de 0 à plus l’infini$','$]0\\,;+\\infty[@@de 0 exclu à plus l’infini$']}],c:'<p>On ne peut pas diviser par 0. Tous les autres nombres sont possibles. L’ensemble de définition est $\\mathbb{R}$ privé de 0.</p>'},
+{id:'r5b',lvl:1,q:'Calcule.',parts:[{p:'$|-7|$',t:'num',a:7}],c:'<p>La valeur absolue enlève le signe : $|-7|=7$.</p>'},
+{id:'r5c',lvl:1,q:'Fonction racine carrée.',parts:[{p:'Pour quels nombres peut-on calculer $\\sqrt{x}$ ?',t:'qcm',o:['Pour $x\\geqslant0$','Pour tous les nombres','Pour $x\\leqslant0$','Pour $x\\neq0$']}],c:'<p>La racine carrée d’un nombre négatif n’existe pas. On calcule $\\sqrt{x}$ seulement pour $x\\geqslant0$.</p>'}
+])}`},
+
+{id:'r-signe',g:'rap',n:'R6 · Signe et trinôme',t:'Signe d’une expression et trinôme du second degré',lead:'Pour trouver où la tangente est horizontale, ou pour étudier les variations, il faut résoudre $f\'(x)=0$ et étudier le signe de $f\'(x)$.',h:()=>`
+${card('Le signe de $ax+b$',`
+<p>L’expression $ax+b$ (avec $a\\neq0$) vaut 0 pour $x=-\\frac{b}{a}$.</p>
+${ul(['Si $a>0$ : $ax+b$ est négatif avant ce nombre et positif après.','Si $a<0$ : $ax+b$ est positif avant ce nombre et négatif après.'])}
+<div class="def"><p>Exemple : $2x-6=0$ pour $x=3$. Comme $a=2>0$ :</p></div>
+<div class="scroll"><table><tbody><tr><th>$x$</th><td>$-\\infty@@moins l'infini$</td><td></td><td>3</td><td></td><td>$+\\infty@@plus l'infini$</td></tr><tr><th>signe de $2x-6$</th><td></td><td>moins</td><td>0</td><td>plus</td><td></td></tr></tbody></table></div>`)}
+${card('Le signe d’un produit',`<p>Un produit de deux facteurs est positif quand les deux facteurs ont le même signe. Il est négatif quand ils ont des signes différents.</p><p>On fait une ligne par facteur dans le tableau de signes, puis une ligne pour le produit.</p>`)}
+${card('Le trinôme du second degré (début de première)',`
+<p>Pour $ax^2+bx+c$ avec $a\\neq0$, on calcule le <b>discriminant</b> : $\\Delta=b^2-4ac$.</p>
+${ul(['Si $\\Delta>0$ : deux racines $x_1=\\frac{-b-\\sqrt{\\Delta}}{2a}$ et $x_2=\\frac{-b+\\sqrt{\\Delta}}{2a}$.','Si $\\Delta=0$ : une seule racine $x_0=-\\frac{b}{2a}$.','Si $\\Delta<0$ : pas de racine.'])}
+${ret('<p>Le trinôme a le signe de $a$ en dehors des racines, et le signe contraire entre les racines.</p>','Le signe du trinôme')}
+<div class="def"><p>Exemple : $x^2-4x+3$. $\\Delta=(-4)^2-4\\times1\\times3=16-12=4$.</p><p>$x_1=\\frac{4-2}{2}=1$ et $x_2=\\frac{4+2}{2}=3$.</p><p>$a=1>0$ : le trinôme est positif avant 1, négatif entre 1 et 3, positif après 3.</p></div>`)}
+${XS('Je vérifie que je sais',[
+{id:'r6a',lvl:1,q:'On considère $2x-6$.',parts:[{p:'Pour $x=5$, quel est le signe de $2x-6$ ?',t:'qcm',o:['Positif','Négatif','Nul']}],c:'<p>$2\\times5-6=4$, qui est positif. C’est normal : $5>3$, et l’expression est positive après 3.</p>'},
+{id:'r6b',lvl:2,q:'On considère $x^2-4x+3$.',parts:[{p:'Donne les deux racines. Sépare-les par un point-virgule.',t:'nums',a:[1,3]}],c:'<p>$\\Delta=16-12=4$. $x_1=\\frac{4-2}{2}=1$ et $x_2=\\frac{4+2}{2}=3$.</p>'},
+{id:'r6c',lvl:2,q:'On considère $x^2+x+1$.',parts:[{p:'Calcule le discriminant $\\Delta$.',t:'num',a:-3}],c:'<p>$\\Delta=1^2-4\\times1\\times1=1-4=-3$. Il est négatif : le trinôme n’a pas de racine.</p>'},
+{id:'r6d',lvl:2,q:'On considère $3x^2-12$.',parts:[{p:'Donne les deux racines. Sépare-les par un point-virgule.',t:'nums',a:[-2,2]}],c:'<p>$3x^2-12=0$ donne $x^2=4$, donc $x=-2$ ou $x=2$.</p>'}
+])}`}
+];
+
+/* ================= COURS ================= */
+const P_COU=[
+{id:'c-taux',g:'cou',n:'C1 · Taux d’accroissement',t:'La pente d’une sécante : le taux d’accroissement',lead:'Première étape du chapitre : mesurer la pente d’une droite qui coupe la courbe en deux points.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['Ce qu’est une sécante à une courbe.','Calculer le taux d’accroissement d’une fonction entre deux nombres $a$ et $b$.','Écrire ce taux avec $a$ et $a+h$.']),'obj')}
+${card('La sécante (AB)',`
+<p>On place deux points A et B sur la courbe de $f$. A a pour abscisse $a$, B a pour abscisse $b$.</p>
+<p>La droite (AB) coupe la courbe en deux points : on l’appelle une <b>sécante</b>.</p>
+${leg([['lf','courbe de f'],['ls','sécante (AB)'],['lm','écarts mesurés']])}
+${fig({xr:[-0.5,7.5],yr:[-1,8],fns:[{f:x=>-0.5*x*x+4*x-2,t:'𝒞f',tx:6.6,ty:3.3,st:1}],pts:[{x:2,y:4,t:'A',pos:'nw',st:2},{x:4,y:6,t:'B',pos:'n',st:2}],segs:[{x1:2,y1:0,x2:2,y2:4,c:'ck',dash:'3 4',st:2},{x1:0,y1:4,x2:2,y2:4,c:'ck',dash:'3 4',st:2},{x1:4,y1:0,x2:4,y2:6,c:'ck',dash:'3 4',st:2},{x1:0,y1:6,x2:4,y2:6,c:'ck',dash:'3 4',st:2},{x1:2,y1:4,x2:4,y2:4,arrow:true,t:'b − a = 2',dy:24,st:4},{x1:4,y1:4,x2:4,y2:6,arrow:true,t:'f(b) − f(a) = 2',tx:4,ty:5,anchor:'start',dy:6,st:4}],lines:[{m:1,p:2,c:'cs',t:'(AB)',tx:6.3,ty:7.6,st:3}],
+steps:['Voici la courbe de la fonction $f$.','On place le point A d’abscisse $a=2$ et le point B d’abscisse $b=4$. On lit $f(2)=4$ et $f(4)=6$.','On trace la sécante (AB).','On mesure les écarts : horizontalement $b-a=2$, verticalement $f(b)-f(a)=2$. La pente de (AB) est $\\frac{2}{2}=1$.'],
+aria:'Courbe de f avec deux points A(2 ; 4) et B(4 ; 6) et la sécante (AB).',
+expl:`<p>La courbe bleue est la courbe de $f$. Les points A(2 ; 4) et B(4 ; 6) sont sur la courbe.</p><p>La droite violette en pointillés courts est la sécante (AB).</p><p>La flèche verte horizontale mesure l’écart entre les abscisses : $4-2=2$. La flèche verte verticale mesure l’écart entre les ordonnées : $6-4=2$.</p><p>La pente de la sécante est l’écart vertical divisé par l’écart horizontal : $\\frac{2}{2}=1$.</p>`})}`)}
+${ret(`<p>Le <b>taux d’accroissement</b> de $f$ entre $a$ et $b$ est :</p>$$\\frac{f(b)-f(a)}{b-a}$$<p>C’est le coefficient directeur (la pente) de la sécante (AB).</p>`,'Définition')}
+${card('Exemple de calcul',`<p>$f(x)=x^2$, entre $a=1$ et $b=3$.</p>${ul(['$f(1)=1$ et $f(3)=9$.','Taux d’accroissement : $\\frac{f(3)-f(1)}{3-1}=\\frac{9-1}{2}=\\frac{8}{2}=4$.'])}<p>La sécante qui passe par les points d’abscisses 1 et 3 a une pente égale à 4.</p>`)}
+${card('Le même taux avec $a$ et $a+h$',`
+<p>Dans la suite, on appelle $h$ l’écart entre les deux abscisses. Le deuxième point a donc pour abscisse $a+h$.</p>
+<p>L’écart horizontal est $(a+h)-a=h$. Le taux d’accroissement devient :</p>
+$$\\frac{f(a+h)-f(a)}{h}$$
+<div class="def"><p>Exemple : $f(x)=x^2$ et $a=3$.</p><p>$f(3+h)=(3+h)^2=9+6h+h^2$ et $f(3)=9$.</p><p>$\\frac{f(3+h)-f(3)}{h}=\\frac{9+6h+h^2-9}{h}=\\frac{6h+h^2}{h}=\\frac{h(6+h)}{h}=6+h$.</p></div>`)}
+${XS('Je vérifie que j’ai compris',[
+{id:'c1a',lvl:1,q:'Soit $f(x)=x^2$.',parts:[{p:'Calcule le taux d’accroissement de $f$ entre 1 et 4.',t:'num',a:5}],c:'<p>$f(1)=1$ et $f(4)=16$. Taux : $\\frac{16-1}{4-1}=\\frac{15}{3}=5$.</p>'},
+{id:'c1b',lvl:1,q:'Taux d’accroissement entre $a$ et $a+h$.',parts:[{p:'Quel est le dénominateur de ce taux ?',t:'qcm',o:['$h$','$a$','$a+h$','$f(a)$']}],c:'<p>Le dénominateur est l’écart entre les abscisses : $(a+h)-a=h$.</p>'}
+])}`},
+
+{id:'c-nombre-derive',g:'cou',n:'C2 · Nombre dérivé',t:'Le nombre dérivé $f\'(a)$',lead:'On rapproche le deuxième point du premier. La pente de la sécante se rapproche d’un nombre : le nombre dérivé.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['Comprendre ce qui se passe quand $h$ tend vers 0.','Connaître la définition du nombre dérivé $f\'(a)$.','Calculer $f\'(a)$ avec la limite du taux d’accroissement.','Reconnaître une fonction qui n’est pas dérivable en un point.']),'obj')}
+${card('Expérience : le point M se rapproche du point A',`
+<p>Ici, $f(x)=0{,}5x^2$ et A est le point d’abscisse 2. Le point M a pour abscisse $2+h$.</p>
+<p>Déplace le curseur pour rendre $h$ de plus en plus petit. Lis le texte sous le graphique.</p>
+<div class="widget" data-w="secante"></div>`)}
+${card('Ce que l’on observe',`
+<div class="scroll"><table><thead><tr><th>$h$</th><th>1</th><th>0,1</th><th>0,01</th><th>0,001</th></tr></thead><tbody><tr><th>pente de (AM)</th><td>2,5</td><td>2,05</td><td>2,005</td><td>2,0005</td></tr></tbody></table></div>
+<p>Quand $h$ se rapproche de 0, la pente de la sécante (AM) se rapproche de 2.</p>
+<p>On écrit : $\\lim\\limits_{h\\to0}\\frac{f(2+h)-f(2)}{h}=2$@@la limite quand h tend vers 0 du taux d'accroissement est égale à 2. On lit « limite quand $h$ tend vers 0 ».</p>
+<p>Le nombre 2 s’appelle le <b>nombre dérivé</b> de $f$ en 2. On le note $f\'(2)$.</p>`)}
+${ret(`<p>La fonction $f$ est <b>dérivable</b> en $a$ si le taux d’accroissement $\\frac{f(a+h)-f(a)}{h}$ se rapproche d’un nombre réel $L$ quand $h$ tend vers 0 :</p>$$\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}=L$$<p>Ce nombre $L$ est le <b>nombre dérivé</b> de $f$ en $a$. On le note $f\'(a)$ (on lit « f prime de a »).</p>`,'Définition')}
+${card('Calculer une limite simple',`
+<p>Quand l’expression ne contient plus de $h$ au dénominateur, on remplace $h$ par 0.</p>
+<div class="def"><p>$\\lim\\limits_{h\\to0}(6+h)=6+0=6$ ; $\\lim\\limits_{h\\to0}(3-2h)=3$.</p></div>
+${attn('Dans $\\frac{6h+h^2}{h}$, on ne peut pas remplacer $h$ par 0 tout de suite : on obtiendrait une division par 0. Il faut d’abord factoriser par $h$ et simplifier.')}`)}
+${meth('Méthode : calculer $f\'(a)$ avec la définition',['Je calcule $f(a)$.','Je calcule $f(a+h)$ et je développe.','Je calcule $f(a+h)-f(a)$. Je factorise par $h$.','Je divise par $h$ et je simplifie.','Je cherche la limite quand $h$ tend vers 0 : je remplace $h$ par 0.','Je conclus : « $f$ est dérivable en $a$ et $f\'(a)=\\ldots$ ».'])}
+${card('Exemple : $f(x)=x^2-x+2$ en $a=1$',`
+<ol>
+<li>$f(1)=1-1+2=2$.</li>
+<li>$f(1+h)=(1+h)^2-(1+h)+2=1+2h+h^2-1-h+2=2+h+h^2$.</li>
+<li>$f(1+h)-f(1)=2+h+h^2-2=h+h^2=h(1+h)$.</li>
+<li>$\\frac{f(1+h)-f(1)}{h}=\\frac{h(1+h)}{h}=1+h$.</li>
+<li>$\\lim\\limits_{h\\to0}(1+h)=1$.</li>
+<li>$f$ est dérivable en 1 et $f\'(1)=1$.</li></ol>`)}
+${card('Quand la fonction n’est pas dérivable',`
+<h4>La fonction valeur absolue en 0</h4>
+<p>$\\frac{f(0+h)-f(0)}{h}=\\frac{|h|}{h}$. Si $h>0$, ce quotient vaut 1. Si $h<0$, il vaut $-1$.</p>
+<p>Le taux ne se rapproche pas d’<b>un seul</b> nombre. La fonction valeur absolue n’est pas dérivable en 0.</p>
+${fig({xr:[-3,3],yr:[-1,3],fns:[{f:x=>Math.abs(x),t:'y = |x|',tx:2,ty:2.6}],pts:[{x:0,y:0,t:'pointe',pos:'se'}],aria:'Courbe en V de la valeur absolue, avec la pointe en O.',expl:'<p>À gauche de O, la courbe a une pente égale à $-1$. À droite de O, elle a une pente égale à 1. Au point O, la courbe fait une pointe : il n’y a pas une seule tangente. La fonction n’est pas dérivable en 0.</p>'})}
+<h4>La fonction racine carrée en 0</h4>
+<p>$\\frac{\\sqrt{h}-\\sqrt{0}}{h}=\\frac{\\sqrt{h}}{h}=\\frac{1}{\\sqrt{h}}$. Quand $h$ se rapproche de 0, ce nombre devient de plus en plus grand. Il ne se rapproche pas d’un nombre réel : la fonction racine carrée n’est pas dérivable en 0.</p>`)}
+${XS('Je vérifie que j’ai compris',[
+{id:'c2a',lvl:1,q:'Calcule la limite.',parts:[{p:'$\\lim\\limits_{h\\to0}(3-2h)$',t:'num',a:3}],c:'<p>Il n’y a pas de $h$ au dénominateur. Je remplace $h$ par 0 : $3-2\\times0=3$.</p>'},
+{id:'c2b',lvl:1,q:'Le nombre dérivé $f\'(a)$ est :',parts:[{p:'Choisis la bonne réponse.',t:'qcm',o:['la limite du taux d’accroissement quand $h$ tend vers 0','la valeur de $f$ en $a$','le taux d’accroissement entre 0 et $a$','l’ordonnée à l’origine de la courbe']}],c:'<p>Par définition, $f\'(a)=\\lim\\limits_{h\\to0}\\frac{f(a+h)-f(a)}{h}$.</p>'},
+{id:'c2c',lvl:1,q:'Fonction valeur absolue.',parts:[{p:'Est-elle dérivable en 0 ?',t:'qcm',o:['Non','Oui']}],c:'<p>Non. Le taux $\\frac{|h|}{h}$ vaut 1 si $h>0$ et $-1$ si $h<0$ : il ne se rapproche pas d’un seul nombre.</p>'}
+])}`},
+
+{id:'c-tangente',g:'cou',n:'C3 · Tangente',t:'La tangente à une courbe',lead:'La tangente est la droite qui suit la direction de la courbe en un point. Sa pente est le nombre dérivé.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['La définition de la tangente.','Lire graphiquement un nombre dérivé.','Tracer une tangente quand on connaît $f\'(a)$.']),'obj')}
+${ret(`<p>La <b>tangente</b> à la courbe de $f$ au point A d’abscisse $a$ est la droite :</p>${ul(['qui passe par le point $A(a\\,;f(a))$ ;','dont le coefficient directeur est le nombre dérivé $f\'(a)$.'])}`,'Définition')}
+<p class="note">Dans l’expérience de la partie C2, quand M se rapproche de A, la sécante (AM) se rapproche de la tangente en A.</p>
+${meth('Méthode : lire $f\'(a)$ sur un graphique',['Je repère le point A de la courbe d’abscisse $a$ et la tangente en A.','Depuis A, j’avance de 1 carreau horizontalement, vers la droite.','Je compte de combien je monte ou je descends pour revenir sur la tangente.','Je monte : $f\'(a)$ est positif. Je descends : $f\'(a)$ est négatif. La tangente est horizontale : $f\'(a)=0$.'])}
+${leg([['lf','courbe de f'],['lt','tangente'],['lm','lecture de la pente']])}
+${fig({xr:[-1,6],yr:[-1,7],fns:[{f:x=>x*x-4*x+5,t:'𝒞f',tx:4.75,ty:5.3,st:1}],pts:[{x:3,y:2,t:'A',pos:'nw',st:2}],lines:[{m:2,p:-4,c:'ct',t:'tangente en A',tx:4.6,ty:6.6,st:3,anchor:'end'}],segs:tri(3,2,2,1,4),
+steps:['Voici la courbe de $f(x)=x^2-4x+5$.','Le point A a pour abscisse 3. Son ordonnée est $f(3)=9-12+5=2$.','La tangente en A est tracée en orange, en tirets longs.','Depuis A, j’avance de 1, puis je monte de 2 pour revenir sur la tangente. Donc $f\'(3)=2$.'],
+aria:'Parabole de f(x)=x²−4x+5, point A(3 ; 2), tangente en A et triangle : avancer de 1, monter de 2.',
+expl:'<p>La courbe bleue est une parabole. Le point A(3 ; 2) est sur la courbe.</p><p>La droite orange en tirets longs est la tangente en A : elle touche la courbe en A et suit sa direction.</p><p>Les flèches vertes montrent la lecture : on avance de 1 vers la droite, puis on monte de 2. Le nombre dérivé en 3 est donc $f\'(3)=2$.</p>'})}
+${card('La tangente horizontale',`${fig({xr:[-1,5],yr:[-1,6],fns:[{f:x=>x*x-4*x+5,t:'𝒞f',tx:0.3,ty:5.4}],pts:[{x:2,y:1,t:'S',pos:'s'}],lines:[{m:0,p:1,c:'ct',t:'y = 1',tx:4.4,ty:1.4}],aria:'Parabole avec sa tangente horizontale au sommet S(2 ; 1).',expl:'<p>Au point le plus bas de la parabole, S(2 ; 1), la tangente orange est horizontale.</p><p>Une droite horizontale a un coefficient directeur égal à 0. Donc $f\'(2)=0$.</p>'})}
+${ret('<p>La tangente en A est horizontale (parallèle à l’axe des abscisses) $\\Leftrightarrow$@@équivaut à $f\'(a)=0$.</p>','À retenir')}`)}
+${card('Tracer une tangente quand on connaît $f\'(a)$',`
+${meth('La méthode',['Je place le point $A(a\\,;f(a))$ sur la courbe.','Depuis A, j’avance de 1 vers la droite et je monte de $f\'(a)$ (ou je descends si $f\'(a)$ est négatif). J’obtiens un deuxième point B.','Si $f\'(a)$ est une fraction comme $-\\frac{1}{2}$, j’avance du dénominateur (2) et je monte ou descends du numérateur ($-1$).','Je trace la droite (AB) à la règle.'])}
+${fig({xr:[-4,5],yr:[-2,4],fns:[{f:x=>-0.25*x*x+2.25,t:'𝒞f',tx:-3.4,ty:-0.4}],pts:[{x:1,y:2,t:'A',pos:'nw'},{x:3,y:1,t:'B',pos:'ne',c:'cm'}],lines:[{m:-0.5,p:2.5,c:'ct',t:'tangente en A',tx:-1.2,ty:3.6}],segs:tri(1,2,-0.5,2,0,'2','−1'),aria:'Tracé de la tangente en A(1 ; 2) avec f′(1)=−1/2 : on avance de 2, on descend de 1.',expl:'<p>On sait que $f\'(1)=-\\frac{1}{2}$ et que A(1 ; 2) est sur la courbe.</p><p>Depuis A, on avance de 2 vers la droite et on descend de 1 : on arrive au point B(3 ; 1).</p><p>La tangente est la droite (AB), en orange.</p>'})}`)}
+${card('Expérience : déplacer le point de contact',`<p>Ici, $f(x)=0{,}5x^3-1{,}5x$. Déplace le curseur : la tangente suit le point A. Lis la valeur de $f\'(a)$.</p><div class="widget" data-w="tangente"></div>`)}
+${XS('Je vérifie que j’ai compris',[
+{id:'c3a',lvl:1,q:'La tangente à la courbe au point d’abscisse 4 est horizontale.',parts:[{p:'Combien vaut $f\'(4)$ ?',t:'num',a:0}],c:'<p>Une droite horizontale a un coefficient directeur égal à 0. Donc $f\'(4)=0$.</p>'},
+{id:'c3b',lvl:1,q:'On sait que $A(2\\,;3)$ est sur la courbe et que $f\'(2)=-1$.',parts:[{p:'Depuis A, j’avance de 1 vers la droite. Pour revenir sur la tangente, je dois :',t:'qcm',o:['descendre de 1','monter de 1','descendre de 2','rester à la même hauteur']}],c:'<p>$f\'(2)=-1$ est négatif : je descends de 1. J’arrive au point (3 ; 2), qui est sur la tangente.</p>'}
+])}`},
+
+{id:'c-equation',g:'cou',n:'C4 · Équation de la tangente',t:'L’équation de la tangente',lead:'On connaît un point de la tangente et sa pente : on peut écrire son équation.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['Connaître la formule de l’équation de la tangente.','L’utiliser pour écrire l’équation sous la forme $y=mx+p$.']),'obj')}
+${ret(`<p>Une équation de la tangente à la courbe de $f$ au point d’abscisse $a$ est :</p>$$y=f'(a)(x-a)+f(a)@@y égale f prime de a, multiplié par, x moins a, plus f de a$$`,'Propriété')}
+${card('Pourquoi cette formule ?',`<p>La tangente est une droite de coefficient directeur $f\'(a)$ : son équation est $y=f\'(a)\\,x+p$.</p><p>Elle passe par $A(a\\,;f(a))$, donc $f(a)=f\'(a)\\times a+p$. On obtient $p=f(a)-f\'(a)\\times a$.</p><p>En remplaçant : $y=f\'(a)\\,x+f(a)-f\'(a)\\,a=f\'(a)(x-a)+f(a)$.</p>`)}
+${meth('Méthode',['Je calcule $f(a)$.','Je calcule $f\'(a)$ (avec la limite, ou plus tard avec les formules de dérivées).','Je remplace dans $y=f\'(a)(x-a)+f(a)$.','Je développe et je réduis pour obtenir $y=mx+p$.','Je vérifie : pour $x=a$, je dois retrouver $y=f(a)$.'])}
+${card('Exemple : $f(x)=x^2-2x+3$ au point d’abscisse 2',`
+<ol><li>$f(2)=4-4+3=3$.</li>
+<li>$f(2+h)=(2+h)^2-2(2+h)+3=4+4h+h^2-4-2h+3=3+2h+h^2$. Donc $\\frac{f(2+h)-f(2)}{h}=\\frac{2h+h^2}{h}=2+h$, qui tend vers 2. Donc $f\'(2)=2$.</li>
+<li>$y=2(x-2)+3$.</li>
+<li>$y=2x-4+3$, soit $y=2x-1$.</li>
+<li>Vérification : pour $x=2$, $y=2\\times2-1=3=f(2)$.</li></ol>
+${fig({xr:[-1,4.5],yr:[-2,7],fns:[{f:x=>x*x-2*x+3,t:'𝒞f',tx:-0.4,ty:6.4}],pts:[{x:2,y:3,t:'A(2 ; 3)',pos:'nw'}],lines:[{m:2,p:-1,c:'ct',t:'y = 2x − 1',tx:2.5,ty:6.3,anchor:'end'}],aria:'Courbe de f(x)=x²−2x+3 et sa tangente y=2x−1 au point A(2 ; 3).',expl:'<p>La courbe bleue est celle de $f$. La droite orange en tirets longs est la tangente au point A(2 ; 3). Son équation est $y=2x-1$ : elle coupe l’axe vertical en $-1$ et monte de 2 quand on avance de 1.</p>'})}`)}
+${XS('Je vérifie que j’ai compris',[
+{id:'c4a',lvl:1,q:'On sait que $f(1)=3$ et $f\'(1)=2$.',parts:[{p:'Écris l’équation réduite de la tangente au point d’abscisse 1.',t:'eq',a:'2x+1',pre:'y ='}],c:'<p>$y=f\'(1)(x-1)+f(1)=2(x-1)+3=2x-2+3=2x+1$.</p>'}
+])}`},
+
+{id:'c-usuelles',g:'cou',n:'C5 · Dérivées usuelles',t:'La fonction dérivée et les dérivées usuelles',lead:'Avec les formules, on calcule $f\'(x)$ pour tous les $x$ en une seule fois, sans limite.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['Ce qu’est la fonction dérivée $f\'$.','Les formules des dérivées des fonctions de référence.']),'obj')}
+${ret(`<p>$f$ est <b>dérivable sur un intervalle</b> $I$ si elle est dérivable en chaque nombre $x$ de $I$.</p><p>La <b>fonction dérivée</b> de $f$, notée $f\'$, associe à chaque $x$ de $I$ le nombre dérivé $f\'(x)$.</p>`,'Définition')}
+${card('Le tableau des dérivées usuelles',`<div class="scroll"><table class="form"><thead><tr><th>Fonction $f$</th><th>Fonction dérivée $f'$</th><th>Pour quels $x$ ?</th></tr></thead><tbody>
+<tr><td>$f(x)=k$ ($k$ est un nombre)</td><td>$f'(x)=0$</td><td>tous les réels</td></tr>
+<tr><td>$f(x)=mx$</td><td>$f'(x)=m$</td><td>tous les réels</td></tr>
+<tr><td>$f(x)=x^2$</td><td>$f'(x)=2x$</td><td>tous les réels</td></tr>
+<tr><td>$f(x)=x^n$ ($n\\geqslant1$ entier)</td><td>$f'(x)=n\\,x^{n-1}$</td><td>tous les réels</td></tr>
+<tr><td>$f(x)=\\frac{1}{x}$</td><td>$f'(x)=-\\frac{1}{x^2}$</td><td>$x\\neq0$</td></tr>
+<tr><td>$f(x)=\\frac{1}{x^n}$ ($n\\geqslant1$ entier)</td><td>$f'(x)=-\\frac{n}{x^{n+1}}$</td><td>$x\\neq0$</td></tr>
+<tr><td>$f(x)=\\sqrt{x}$</td><td>$f'(x)=\\frac{1}{2\\sqrt{x}}@@1 sur, 2 racine carrée de x$</td><td>$x>0$</td></tr></tbody></table></div>`)}
+${card('Comprendre chaque formule',ul([
+'Une fonction constante a une courbe horizontale : sa pente est 0 partout.',
+'La courbe de $mx$ est une droite de pente $m$ : la dérivée est ce nombre $m$.',
+'Pour $x^n$ : on écrit l’exposant $n$ devant, puis on enlève 1 à l’exposant. Exemple : $x^5$ donne $5x^4$.',
+'Pour $\\frac{1}{x^n}$ : même idée avec un signe moins, et l’exposant du bas augmente de 1. Exemple : $\\frac{1}{x^3}$ donne $-\\frac{3}{x^4}$.',
+'La racine carrée n’est pas dérivable en 0 (voir partie C2).']))}
+${card('Exemples',`<p>$f(x)=x^5 \\Rightarrow f'(x)=5x^4$@@f de x égale x puissance 5, donc f prime de x égale 5 x puissance 4</p><p>$g(x)=\\frac{1}{x^4}\\Rightarrow g'(x)=-\\frac{4}{x^5}$</p><p>$h(x)=-7x\\Rightarrow h'(x)=-7$</p><p>$k(x)=12\\Rightarrow k'(x)=0$</p><p>Avec $f(x)=x^2$ : $f'(x)=2x$, donc $f'(3)=6$. On retrouve le résultat obtenu avec la limite dans la partie C1.</p>`)}
+${XS('Je vérifie que j’ai compris',[
+{id:'c5a',lvl:1,q:'Soit $f(x)=x^6$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'6x^5',pre:"f′(x) ="}],c:'<p>On écrit l’exposant 6 devant et on enlève 1 à l’exposant : $f\'(x)=6x^5$.</p>'},
+{id:'c5b',lvl:1,q:'Soit $f(x)=\\frac{1}{x}$.',parts:[{p:'Quelle est sa dérivée ?',t:'qcm',o:['$-\\frac{1}{x^2}$','$\\frac{1}{x^2}$','$-\\frac{1}{x}$','$1$']}],c:'<p>C’est une formule du cours : la dérivée de $\\frac{1}{x}$ est $-\\frac{1}{x^2}$.</p>'}
+])}`},
+
+{id:'c-operations',g:'cou',n:'C6 · Opérations',t:'Dériver une somme, un produit, un quotient',lead:'Une fonction est souvent construite avec deux fonctions plus simples, appelées $u$ et $v$. Des formules permettent de la dériver.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['Reconnaître la forme d’une fonction : somme, produit par un nombre, produit, inverse, quotient.','Appliquer la bonne formule.']),'obj')}
+${card('Le tableau des formules',`<p>$u$ et $v$ sont deux fonctions dérivables. $k$ est un nombre réel.</p><div class="scroll"><table class="form"><thead><tr><th>Forme de $f$</th><th>Dérivée $f'$</th></tr></thead><tbody>
+<tr><td>Somme : $u+v$</td><td>$u'+v'$</td></tr>
+<tr><td>Produit par un nombre : $k\\,u$</td><td>$k\\,u'$</td></tr>
+<tr><td>Produit : $u\\,v$</td><td>$u'v+u\\,v'@@u prime v plus u v prime$</td></tr>
+<tr><td>Inverse : $\\frac{1}{u}$ (avec $u\\neq0$)</td><td>$-\\frac{u'}{u^2}@@moins u prime sur u au carré$</td></tr>
+<tr><td>Quotient : $\\frac{u}{v}$ (avec $v\\neq0$)</td><td>$\\frac{u'v-u\\,v'}{v^2}@@la fraction : u prime v moins u v prime, sur v au carré$</td></tr></tbody></table></div>`)}
+${meth('Méthode',['Je regarde la forme de $f$ : somme, produit, inverse ou quotient ?','J’écris $u(x)$ et $v(x)$, puis je calcule $u\'(x)$ et $v\'(x)$ <b>à part</b>.','J’écris la formule, puis je remplace.','Pour un quotient : je développe et je réduis le numérateur, mais je laisse le dénominateur $v(x)^2$ sous la forme d’un carré.'])}
+${card('Exemple 1 · Une somme',`<p>$f(x)=3x^2+4\\sqrt{x}$ sur $]0\\,;+\\infty[$@@de 0 exclu à plus l'infini.</p><p>$u(x)=3x^2$ donne $u'(x)=3\\times2x=6x$. $v(x)=4\\sqrt{x}$ donne $v'(x)=4\\times\\frac{1}{2\\sqrt{x}}=\\frac{2}{\\sqrt{x}}$.</p><p>$f'(x)=6x+\\frac{2}{\\sqrt{x}}$.</p>`)}
+${card('Exemple 2 · Un produit',`<p>$f(x)=(x^2+1)(3x-2)$.</p><p><span class="cu">$u(x)=x^2+1$, $u'(x)=2x$</span> ; <span class="ct">$v(x)=3x-2$, $v'(x)=3$</span>.</p>$$f'(x)=u'v+uv'=2x(3x-2)+(x^2+1)\\times3$$$$f'(x)=6x^2-4x+3x^2+3=9x^2-4x+3$$`)}
+${card('Exemple 3 · Un inverse',`<p>$f(x)=\\frac{1}{x^2+3}$. $u(x)=x^2+3$, $u'(x)=2x$.</p>$$f'(x)=-\\frac{u'(x)}{u(x)^2}=-\\frac{2x}{(x^2+3)^2}$$`)}
+${card('Exemple 4 · Un quotient',`<p>$f(x)=\\frac{x+4}{2x-1}$ pour $x\\neq\\frac{1}{2}$.</p><p><span class="cu">$u(x)=x+4$, $u'(x)=1$</span> ; <span class="ct">$v(x)=2x-1$, $v'(x)=2$</span>.</p>$$f'(x)=\\frac{1\\times(2x-1)-(x+4)\\times2}{(2x-1)^2}=\\frac{2x-1-2x-8}{(2x-1)^2}=\\frac{-9}{(2x-1)^2}$$`)}
+${attn('La dérivée d’un produit n’est pas le produit des dérivées. Exemple : $x\\times x=x^2$ a pour dérivée $2x$. Mais la dérivée de $x$ est 1, et $1\\times1=1$, qui n’est pas égal à $2x$.')}
+${XS('Je vérifie que j’ai compris',[
+{id:'c6a',lvl:1,q:'Soit $f(x)=5x^3-2x$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'15x^2-2',pre:"f′(x) ="}],c:'<p>$5x^3$ a pour dérivée $5\\times3x^2=15x^2$. $-2x$ a pour dérivée $-2$. Donc $f\'(x)=15x^2-2$.</p>'},
+{id:'c6b',lvl:1,q:'Soit $f(x)=u(x)\\,v(x)$.',parts:[{p:'Quelle est la formule de $f\'(x)$ ?',t:'qcm',o:["$u'(x)v(x)+u(x)v'(x)$","$u'(x)v'(x)$","$u'(x)v(x)-u(x)v'(x)$","$\\frac{u'(x)}{v'(x)}$"]}],c:'<p>La formule du produit est $(uv)\'=u\'v+uv\'$.</p>'}
+])}`},
+
+{id:'c-composee',g:'cou',n:'C7 · Dérivée de g(ax+b)',t:'La dérivée d’une fonction composée $g(ax+b)$',lead:'Quand on applique une fonction de référence à une expression comme $3x+1$, une formule courte donne la dérivée.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['Reconnaître une expression de la forme $g(ax+b)$.','Calculer sa dérivée sans oublier le nombre $a$.']),'obj')}
+${ret(`<p>Si $f(x)=g(ax+b)$, alors :</p>$$f'(x)=a\\times g'(ax+b)$$<p>On dérive la fonction $g$ en gardant $ax+b$ à l’intérieur, puis on multiplie par $a$ (le nombre devant $x$).</p>`,'Propriété')}
+${card('Les cas les plus fréquents',`<div class="scroll"><table class="form"><thead><tr><th>Fonction</th><th>Dérivée</th></tr></thead><tbody>
+<tr><td>$(ax+b)^n$</td><td>$n\\times a\\times(ax+b)^{n-1}$</td></tr>
+<tr><td>$\\sqrt{ax+b}$</td><td>$\\frac{a}{2\\sqrt{ax+b}}$</td></tr>
+<tr><td>$\\frac{1}{ax+b}$</td><td>$-\\frac{a}{(ax+b)^2}$</td></tr></tbody></table></div>`)}
+${card('Exemples',`<p>$f(x)=(2x-1)^3$ : $g(X)=X^3$, $g'(X)=3X^2$, $a=2$.</p>$$f'(x)=2\\times3(2x-1)^2=6(2x-1)^2$$<p>$h(x)=\\sqrt{4x+1}$ : $g(X)=\\sqrt{X}$, $g'(X)=\\frac{1}{2\\sqrt{X}}$, $a=4$.</p>$$h'(x)=4\\times\\frac{1}{2\\sqrt{4x+1}}=\\frac{2}{\\sqrt{4x+1}}$$`)}
+${attn('L’erreur la plus fréquente est d’oublier de multiplier par $a$. Exemple : la dérivée de $(5x+2)^2$ est $2\\times5(5x+2)=10(5x+2)$, et pas $2(5x+2)$.')}
+${XS('Je vérifie que j’ai compris',[
+{id:'c7a',lvl:1,q:'Soit $f(x)=(3x+1)^2$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'6(3x+1)',pre:"f′(x) =",err:[['2(3x+1)','Tu as oublié de multiplier par $a=3$.']]}],c:'<p>$a=3$ et la dérivée de $X^2$ est $2X$. Donc $f\'(x)=3\\times2(3x+1)=6(3x+1)=18x+6$.</p>'}
+])}`},
+
+{id:'c-variations',g:'cou',n:'C8 · Dérivée et variations',t:'Pour aller plus loin : signe de la dérivée et variations',lead:'Cette partie est souvent étudiée dans le chapitre suivant. Elle est presque toujours utilisée dans les problèmes de fin de première.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['Le lien entre le signe de $f\'(x)$ et le sens de variation de $f$.','Dresser un tableau de variations et trouver un extremum.']),'obj')}
+${card('L’idée',`<p>Si toutes les tangentes montent sur un intervalle, la courbe monte. Si toutes les tangentes descendent, la courbe descend.</p>
+${fig({xr:[-2.5,2.5],yr:[-3,3],fns:[{f:x=>0.5*x*x*x-1.5*x,t:'𝒞f',tx:2.1,ty:2.7}],lines:[{m:4.5,p:8,c:'ct',dom:[-2.7,-1.3]},{m:-1.5,p:0,c:'ct',dom:[-0.9,0.9]},{m:4.5,p:-8,c:'ct',dom:[1.3,2.7]}],pts:[{x:-2,y:-1,t:'f′(−2) = 4,5 > 0',pos:'e'},{x:0,y:0,t:'f′(0) = −1,5 < 0',pos:'ne'},{x:2,y:1,t:'f′(2) = 4,5 > 0',pos:'w'}],aria:'Courbe d’une fonction cubique avec trois tangentes : deux qui montent, une qui descend.',expl:'<p>À gauche ($x=-2$) et à droite ($x=2$), les tangentes orange montent : la dérivée est positive et la courbe monte.</p><p>Au milieu ($x=0$), la tangente descend : la dérivée est négative et la courbe descend.</p>'})}`)}
+${ret(`<p>Sur un intervalle $I$ :</p>${ul(['si $f\'(x)>0$ pour tout $x$ de $I$ (sauf peut-être en quelques points), alors $f$ est <b>croissante</b> sur $I$ ;','si $f\'(x)<0$, alors $f$ est <b>décroissante</b> sur $I$ ;','si $f\'(x)=0$ pour tout $x$, alors $f$ est constante.'])}<p>Si $f\'$ s’annule en $a$ en changeant de signe, $f$ a un <b>extremum</b> (maximum ou minimum) en $a$.</p>`,'Propriété')}
+${meth('Méthode : étudier les variations de $f$',['Je calcule $f\'(x)$.','J’étudie le signe de $f\'(x)$ (avec un tableau de signes).','J’en déduis le tableau de variations : signe plus = flèche qui monte, signe moins = flèche qui descend.','Je calcule les valeurs de $f$ aux points où les flèches changent de sens.'])}
+${card('Exemple : $f(x)=x^3-3x+1$',`<p>$f'(x)=3x^2-3=3(x-1)(x+1)$. Les racines sont $-1$ et $1$. Le coefficient de $x^2$ est $3>0$ : $f'(x)$ est positif en dehors de $[-1\\,;1]$ et négatif entre $-1$ et 1.</p>
+<p>$f(-1)=-1+3+1=3$ et $f(1)=1-3+1=-1$.</p>
+<div class="scroll"><table><tbody><tr><th>$x$</th><td>$-\\infty@@moins l'infini$</td><td></td><td>$-1$</td><td></td><td>$1$</td><td></td><td>$+\\infty@@plus l'infini$</td></tr><tr><th>signe de $f'(x)$</th><td></td><td>plus</td><td>0</td><td>moins</td><td>0</td><td>plus</td><td></td></tr><tr><th>variations de $f$</th><td></td><td>croissante ↗</td><td>3 (maximum local)</td><td>décroissante ↘</td><td>−1 (minimum local)</td><td>croissante ↗</td><td></td></tr></tbody></table></div>`)}
+${XS('Je vérifie que j’ai compris',[
+{id:'c8a',lvl:1,q:'On sait que $f\'(x)<0$ pour tout $x$ de $[2\\,;5]$.',parts:[{p:'Sur $[2\\,;5]$, la fonction $f$ est :',t:'qcm',o:['décroissante','croissante','constante']}],c:'<p>Une dérivée négative veut dire que la fonction est décroissante.</p>'}
+])}`},
+
+{id:'c-methodes',g:'cou',n:'C9 · Méthodes pour les problèmes',t:'Traduire une phrase de l’énoncé en calcul',lead:'Dans les problèmes, chaque phrase de l’énoncé correspond à un calcul précis. Ce tableau t’aide à trouver lequel.',h:()=>`
+${card('Le tableau de traduction',`<div class="scroll"><table class="form"><thead><tr><th>La phrase de l’énoncé</th><th>Ce que j’écris ou je calcule</th></tr></thead><tbody>
+<tr><td>« La courbe passe par le point $(a\\,;b)$. »</td><td>$f(a)=b$</td></tr>
+<tr><td>« Lire graphiquement $f'(a)$. »</td><td>Coefficient directeur de la tangente en $a$ : j’avance de 1 et je compte.</td></tr>
+<tr><td>« La tangente en $a$ a pour coefficient directeur $m$. »</td><td>$f'(a)=m$</td></tr>
+<tr><td>« La tangente est horizontale » ou « parallèle à l’axe des abscisses ».</td><td>Je résous $f'(x)=0$.</td></tr>
+<tr><td>« La tangente est parallèle à la droite $y=mx+p$. »</td><td>Je résous $f'(x)=m$.</td></tr>
+<tr><td>« Déterminer une équation de la tangente en $a$. »</td><td>$y=f'(a)(x-a)+f(a)$</td></tr>
+<tr><td>« La tangente en A passe aussi par le point B. »</td><td>$f'(a)$ = coefficient directeur de (AB) $=\\frac{y_B-y_A}{x_B-x_A}$.</td></tr>
+<tr><td>« Calculer $f'(a)$ à l’aide de la définition. »</td><td>Limite du taux $\\frac{f(a+h)-f(a)}{h}$ quand $h$ tend vers 0.</td></tr>
+<tr><td>« Montrer que $f'(x)=$ (une expression donnée). »</td><td>Je calcule $f'(x)$, puis je développe les deux expressions pour vérifier qu’elles sont égales.</td></tr>
+<tr><td>« Déterminer $a$, $b$, $c$… »</td><td>Chaque information donne une équation. Je résous les équations une par une.</td></tr>
+<tr><td>« Position de la courbe par rapport à la tangente. »</td><td>J’étudie le signe de $f(x)-(mx+p)$. Positif : la courbe est au-dessus.</td></tr>
+<tr><td>« Étudier les variations de $f$. »</td><td>Signe de $f'(x)$, puis tableau de variations.</td></tr>
+<tr><td>« Coût marginal » (économie).</td><td>On l’estime par $C'(q)$.</td></tr></tbody></table></div>`)}
+${card('Conseils pour l’épreuve anticipée de mathématiques',ul([
+'À la fin de la première, il y a une épreuve écrite de mathématiques de 2 heures. Elle commence par des questions à choix multiples sur les automatismes, puis il y a des exercices.',
+'La calculatrice n’est pas autorisée à cette épreuve. Entraîne-toi à faire tous les calculs de ce chapitre à la main.',
+'Les questions d’un exercice s’enchaînent : le résultat d’une question sert souvent pour la suivante. Si tu ne trouves pas une question, utilise le résultat donné dans l’énoncé pour continuer.',
+'Écris chaque étape : la formule, puis le remplacement, puis le résultat.',
+'Vérifie une équation de tangente : pour $x=a$, tu dois retrouver $f(a)$.']))}
+<div class="row2"><a class="btn pri" href="#ex-problemes">Aller aux problèmes de synthèse</a></div>`}
+];
+
+/* ================= EXERCICES PAR FAMILLE ================= */
+/* chaque famille : un rappel de méthode, un ou deux exemples résolus (étape par étape), puis des exercices de niveau 1, 2 et 3 */
+const FAM=[
+{id:'ex-taux',n:'E1 · Taux d’accroissement',t:'Famille 1 · Calculer un taux d’accroissement',lead:'Calculer la pente d’une droite ou d’une sécante.',
+meth:['J’identifie les deux abscisses $a$ et $b$.','Je calcule $f(a)$ et $f(b)$.','Je calcule $\\frac{f(b)-f(a)}{b-a}$.'],
+w:[{t:'Exemple résolu',q:'Soit $f(x)=x^2-x$. Calcule le taux d’accroissement de $f$ entre 1 et 3.',steps:[
+{t:'Étape 1 · Les abscisses',h:'<p>$a=1$ et $b=3$.</p>'},
+{t:'Étape 2 · Les images',h:'<p>$f(1)=1^2-1=0$.</p><p>$f(3)=3^2-3=9-3=6$.</p>'},
+{t:'Étape 3 · Le taux',h:'<p>$\\frac{f(3)-f(1)}{3-1}=\\frac{6-0}{2}=3$.</p>'},
+{t:'Conclusion',h:'<p>Le taux d’accroissement de $f$ entre 1 et 3 est égal à 3. La sécante qui passe par les points d’abscisses 1 et 3 a pour coefficient directeur 3.</p>'}]}],
+ex:[
+{id:'e1a',lvl:1,q:'On donne les points $A(1\\,;2)$ et $B(4\\,;11)$.',parts:[{p:'Calcule le coefficient directeur de la droite (AB).',t:'num',a:3}],hint:'<p>$m=\\frac{y_B-y_A}{x_B-x_A}$.</p>',c:'<p>$m=\\frac{11-2}{4-1}=\\frac{9}{3}=3$.</p>'},
+{id:'e1b',lvl:1,q:'Soit $f(x)=x^2$.',parts:[{p:'Calcule le taux d’accroissement de $f$ entre 2 et 5.',t:'num',a:7}],hint:'<p>Calcule d’abord $f(2)$ et $f(5)$.</p>',c:'<p>$f(2)=4$ et $f(5)=25$.</p><p>$\\frac{f(5)-f(2)}{5-2}=\\frac{25-4}{3}=\\frac{21}{3}=7$.</p>'},
+{id:'e1c',lvl:2,q:'Soit $f(x)=\\frac{1}{x}$.',parts:[{p:'Calcule le taux d’accroissement de $f$ entre 1 et 2. Écris un nombre décimal ou une fraction.',t:'num',a:-0.5}],hint:'<p>$f(1)=1$ et $f(2)=\\frac{1}{2}$.</p>',c:'<p>$\\frac{f(2)-f(1)}{2-1}=\\frac{\\frac{1}{2}-1}{1}=-\\frac{1}{2}=-0{,}5$.</p><p>Le taux est négatif : la sécante descend.</p>'},
+{id:'e1d',lvl:2,q:'Soit $f(x)=2x^2-3x+1$.',parts:[{p:'Calcule $f(1)$.',t:'num',a:0},{p:'Développe et réduis $f(1+h)-f(1)$.',t:'expr',v:'h',a:'h+2h^2',pre:'f(1+h) − f(1) ='},{p:'Écris le taux d’accroissement $\\frac{f(1+h)-f(1)}{h}$ le plus simplement possible ($h\\neq0$).',t:'expr',v:'h',a:'1+2h'}],hint:'<p>$(1+h)^2=1+2h+h^2$. Puis multiplie par 2.</p>',c:'<p>$f(1)=2-3+1=0$.</p><p>$f(1+h)=2(1+h)^2-3(1+h)+1=2(1+2h+h^2)-3-3h+1=2+4h+2h^2-3-3h+1=h+2h^2$.</p><p>Donc $f(1+h)-f(1)=h+2h^2$.</p><p>$\\frac{h+2h^2}{h}=\\frac{h(1+2h)}{h}=1+2h$.</p>'},
+{id:'e1e',lvl:3,q:'On a tracé la courbe de $f(x)=0{,}5x^2$ et deux de ses points A et B.',g:{xr:[-3,5],yr:[-1,9],fns:[{f:x=>0.5*x*x,t:'𝒞f',tx:-2.4,ty:4.3}],pts:[{x:-2,y:2,t:'A',pos:'nw'},{x:4,y:8,t:'B',pos:'nw'}],aria:'Parabole y=0,5x² avec les points A(−2 ; 2) et B(4 ; 8).',expl:'<p>La courbe bleue est celle de $f(x)=0{,}5x^2$. Le point A a pour coordonnées (−2 ; 2). Le point B a pour coordonnées (4 ; 8).</p>'},parts:[{p:'Lis les coordonnées et calcule le coefficient directeur de la sécante (AB).',t:'num',a:1},{p:'Écris l’équation réduite de la droite (AB).',t:'eq',a:'x+4',pre:'y ='}],hint:'<p>A(−2 ; 2) et B(4 ; 8). Pour $p$, remplace les coordonnées de A dans $y=mx+p$.</p>',c:'<p>$m=\\frac{8-2}{4-(-2)}=\\frac{6}{6}=1$.</p><p>$y=x+p$ et A est sur la droite : $2=-2+p$, donc $p=4$. L’équation est $y=x+4$.</p><p>Vérification avec B : $4+4=8$.</p>'}
+]},
+
+{id:'ex-limite',n:'E2 · f′(a) par la limite',t:'Famille 2 · Calculer un nombre dérivé avec la définition',lead:'Démontrer qu’une fonction est dérivable en $a$ et calculer $f\'(a)$ avec la limite du taux d’accroissement.',
+meth:['Je calcule $f(a)$.','Je calcule $f(a+h)$ et je développe.','Je calcule $f(a+h)-f(a)$ et je factorise par $h$.','Je simplifie par $h$.','Je remplace $h$ par 0 pour trouver la limite.','Je conclus.'],
+w:[{t:'Exemple résolu',q:'Soit $f(x)=x^2+3x-1$. Démontre que $f$ est dérivable en 1 et calcule $f\'(1)$.',steps:[
+{t:'Étape 1 · Calculer $f(1)$',h:'<p>$f(1)=1+3-1=3$.</p>'},
+{t:'Étape 2 · Calculer $f(1+h)$',h:'<p>$f(1+h)=(1+h)^2+3(1+h)-1=1+2h+h^2+3+3h-1=3+5h+h^2$.</p>'},
+{t:'Étape 3 · La différence',h:'<p>$f(1+h)-f(1)=3+5h+h^2-3=5h+h^2=h(5+h)$.</p>'},
+{t:'Étape 4 · Le taux simplifié',h:'<p>Pour $h\\neq0$ : $\\frac{f(1+h)-f(1)}{h}=\\frac{h(5+h)}{h}=5+h$.</p>'},
+{t:'Étape 5 · La limite',h:'<p>$\\lim\\limits_{h\\to0}(5+h)=5$.</p>'},
+{t:'Conclusion',h:'<p>La limite est un nombre réel. Donc $f$ est dérivable en 1, et $f\'(1)=5$.</p>'}]}],
+ex:[
+{id:'e2a',lvl:1,q:'Calcule chaque limite.',parts:[{p:'$\\lim\\limits_{h\\to0}(4+h)$',t:'num',a:4},{p:'$\\lim\\limits_{h\\to0}(7-3h)$',t:'num',a:7},{p:'$\\lim\\limits_{h\\to0}(2h-1)$',t:'num',a:-1}],hint:'<p>Il n’y a pas de $h$ au dénominateur : remplace $h$ par 0.</p>',c:'<p>$4+0=4$ ; $7-3\\times0=7$ ; $2\\times0-1=-1$.</p>'},
+{id:'e2b',lvl:2,q:'Soit $f(x)=x^2-2x+4$. On veut calculer $f\'(3)$.',parts:[{p:'Calcule $f(3)$.',t:'num',a:7},{p:'Simplifie le taux $\\frac{f(3+h)-f(3)}{h}$ pour $h\\neq0$.',t:'expr',v:'h',a:'4+h'},{p:'Donne $f\'(3)$.',t:'num',a:4}],hint:'<p>$f(3+h)=(3+h)^2-2(3+h)+4$. Développe $(3+h)^2=9+6h+h^2$.</p>',c:'<p>$f(3)=9-6+4=7$.</p><p>$f(3+h)=9+6h+h^2-6-2h+4=7+4h+h^2$.</p><p>$f(3+h)-f(3)=4h+h^2=h(4+h)$, donc le taux vaut $4+h$.</p><p>$\\lim\\limits_{h\\to0}(4+h)=4$, donc $f\'(3)=4$.</p>'},
+{id:'e2c',lvl:2,q:'Soit $f(x)=3x^2$. On veut calculer $f\'(-1)$.',parts:[{p:'Simplifie le taux $\\frac{f(-1+h)-f(-1)}{h}$ pour $h\\neq0$.',t:'expr',v:'h',a:'-6+3h'},{p:'Donne $f\'(-1)$.',t:'num',a:-6}],hint:'<p>$(-1+h)^2=1-2h+h^2$.</p>',c:'<p>$f(-1)=3\\times1=3$.</p><p>$f(-1+h)=3(1-2h+h^2)=3-6h+3h^2$.</p><p>$f(-1+h)-f(-1)=-6h+3h^2=h(-6+3h)$. Le taux vaut $-6+3h$.</p><p>Sa limite quand $h$ tend vers 0 est $-6$. Donc $f\'(-1)=-6$.</p>'},
+{id:'e2d',lvl:3,q:'Soit $f(x)=\\frac{3}{x}$ pour $x\\neq0$. On veut calculer $f\'(1)$.',parts:[{p:'Écris $f(1+h)-f(1)$ sous la forme d’une seule fraction.',t:'expr',v:'h',a:'-3h/(1+h)',pre:'f(1+h) − f(1) ='},{p:'Simplifie le taux $\\frac{f(1+h)-f(1)}{h}$.',t:'expr',v:'h',a:'-3/(1+h)'},{p:'Donne $f\'(1)$.',t:'num',a:-3}],hint:'<p>$\\frac{3}{1+h}-3=\\frac{3}{1+h}-\\frac{3(1+h)}{1+h}$.</p>',c:'<p>$f(1+h)-f(1)=\\frac{3}{1+h}-3=\\frac{3-3(1+h)}{1+h}=\\frac{3-3-3h}{1+h}=\\frac{-3h}{1+h}$.</p><p>Je divise par $h$ : $\\frac{-3h}{1+h}\\times\\frac{1}{h}=\\frac{-3}{1+h}$.</p><p>Quand $h$ tend vers 0, $1+h$ tend vers 1, donc le taux tend vers $\\frac{-3}{1}=-3$. Donc $f\'(1)=-3$.</p>'},
+{id:'e2e',lvl:3,q:'Soit $f(x)=|x-2|$.',parts:[{p:'Pour $h\\neq0$, que vaut $\\frac{f(2+h)-f(2)}{h}$ ?',t:'qcm',o:['$\\frac{|h|}{h}$, qui vaut 1 si $h>0$ et $-1$ si $h<0$','$h$','$1$ pour toutes les valeurs de $h$','$0$']},{p:'La fonction $f$ est-elle dérivable en 2 ?',t:'qcm',o:['Non','Oui, et $f\'(2)=1$','Oui, et $f\'(2)=0$']}],hint:'<p>$f(2+h)=|2+h-2|=|h|$ et $f(2)=0$.</p>',c:'<p>$f(2+h)-f(2)=|h|-0=|h|$. Le taux vaut $\\frac{|h|}{h}$.</p><p>Si $h>0$, $|h|=h$ et le taux vaut 1. Si $h<0$, $|h|=-h$ et le taux vaut $-1$.</p><p>Le taux ne se rapproche pas d’un seul nombre : $f$ n’est pas dérivable en 2. Sa courbe a une pointe au point (2 ; 0).</p>'},
+{id:'e2f',lvl:3,q:'Soit $f(x)=x^2-4$.',parts:[{p:'Calcule $f\'(3)$ avec la définition.',t:'num',a:6},{p:'Écris l’équation réduite de la tangente au point d’abscisse 3.',t:'eq',a:'6x-13',pre:'y ='}],hint:'<p>$f(3)=5$. Puis $f(3+h)=(3+h)^2-4$.</p>',c:'<p>$f(3)=9-4=5$. $f(3+h)=9+6h+h^2-4=5+6h+h^2$.</p><p>$f(3+h)-f(3)=6h+h^2=h(6+h)$ ; le taux vaut $6+h$ ; sa limite est 6. Donc $f\'(3)=6$.</p><p>Tangente : $y=6(x-3)+5=6x-18+5=6x-13$.</p>'}
+]},
+
+{id:'ex-lecture',n:'E3 · Lire f′(a) sur un graphique',t:'Famille 3 · Lire un nombre dérivé sur un graphique',lead:'Le nombre dérivé $f\'(a)$ est le coefficient directeur de la tangente en $a$.',
+meth:['Je repère le point de la courbe d’abscisse $a$ et la tangente en ce point.','Depuis ce point, j’avance de 1 vers la droite (ou de 2, de 3… si cela tombe mieux sur le quadrillage).','Je compte de combien je monte (positif) ou je descends (négatif) pour revenir sur la tangente.','Je divise l’écart vertical par l’écart horizontal.'],
+w:[{t:'Exemple résolu',q:'On a tracé la courbe de $f$ et ses tangentes aux points d’abscisses 0 et 4. Lis $f\'(0)$ et $f\'(4)$.',
+g:{xr:[-1,5.5],yr:[-1,6],fns:[{f:x=>-0.5*x*x+2*x+1,t:'𝒞f',tx:2,ty:3.5,st:1}],pts:[{x:0,y:1,t:'A',pos:'nw',st:1},{x:4,y:1,t:'B',pos:'ne',st:1}],lines:[{m:2,p:1,c:'ct',st:2,t:'T₁',tx:0.7,ty:3.4,anchor:'end'},{m:-2,p:9,c:'ct',st:3,t:'T₂',tx:3.35,ty:3.4,anchor:'start'}],segs:[...tri(0,1,2,1,2),...tri(4,1,-2,1,3)],steps:['Voici la courbe et les points A (abscisse 0) et B (abscisse 4).','Tangente en A : j’avance de 1, je monte de 2. Donc $f\'(0)=2$.','Tangente en B : j’avance de 1, je descends de 2. Donc $f\'(4)=-2$.'],aria:'Parabole avec deux tangentes : en A(0 ; 1) la tangente monte de 2, en B(4 ; 1) elle descend de 2.',expl:'<p>La tangente T₁ en A(0 ; 1) monte : en avançant de 1, on monte de 2.</p><p>La tangente T₂ en B(4 ; 1) descend : en avançant de 1, on descend de 2.</p>'},
+steps:[{t:'Lecture en A',h:'<p>Depuis A(0 ; 1), j’avance de 1 : j’arrive à l’abscisse 1. Je monte de 2 pour retrouver la tangente T₁. Donc $f\'(0)=2$.</p>'},{t:'Lecture en B',h:'<p>Depuis B(4 ; 1), j’avance de 1. Je descends de 2 pour retrouver la tangente T₂. Donc $f\'(4)=-2$.</p>'}]}],
+ex:[
+{id:'e3a',lvl:1,q:'On a tracé la courbe de $f$ et sa tangente au point d’abscisse 1.',g:{xr:[-1.5,3.5],yr:[-1,5],fns:[{f:x=>-x*x+2*x+3,t:'𝒞f',tx:-1,ty:1.5}],pts:[{x:1,y:4,t:'A',pos:'n'}],lines:[{m:0,p:4,c:'ct',t:'tangente',tx:2.7,ty:4.35}],aria:'Parabole avec son sommet A(1 ; 4) et une tangente horizontale.',expl:'<p>Le point A(1 ; 4) est le point le plus haut de la courbe. La tangente orange en A est horizontale.</p>'},parts:[{p:'Lis $f\'(1)$.',t:'num',a:0}],hint:'<p>Quel est le coefficient directeur d’une droite horizontale ?</p>',c:'<p>La tangente est horizontale : en avançant de 1, on ne monte pas et on ne descend pas. Donc $f\'(1)=0$.</p>'},
+{id:'e3b',lvl:1,q:'On a tracé la courbe de $f$ et ses tangentes aux points d’abscisses 0 et 4.',g:{xr:[-1,5.5],yr:[-2,4],fns:[{f:x=>0.5*x*x-2*x+1,t:'𝒞f',tx:-0.6,ty:3.5}],pts:[{x:0,y:1,t:'A',pos:'nw'},{x:4,y:1,t:'B',pos:'nw'}],lines:[{m:-2,p:1,c:'ct',t:'T₁',tx:1.3,ty:-1.3},{m:2,p:-7,c:'ct',t:'T₂',tx:5.15,ty:2.2}],aria:'Parabole avec deux tangentes : en A(0 ; 1) et en B(4 ; 1).',expl:'<p>Le point A a pour coordonnées (0 ; 1) et le point B (4 ; 1). La tangente T₁ en A descend. La tangente T₂ en B monte.</p>'},parts:[{p:'Lis $f\'(0)$.',t:'num',a:-2},{p:'Lis $f\'(4)$.',t:'num',a:2}],hint:'<p>Depuis le point, avance de 1 carreau, puis compte les carreaux jusqu’à la tangente.</p>',c:'<p>En A(0 ; 1) : j’avance de 1, je descends de 2. Donc $f\'(0)=-2$.</p><p>En B(4 ; 1) : j’avance de 1, je monte de 2. Donc $f\'(4)=2$.</p>'},
+{id:'e3c',lvl:2,q:'On a tracé la courbe de $f$ et sa tangente au point A d’abscisse 3.',g:{xr:[-2,6],yr:[-1,3],fns:[{f:x=>(x-1)*(x-1)/8-0.5,t:'𝒞f',tx:-1.4,ty:1.2}],pts:[{x:3,y:0,t:'A',pos:'nw'}],lines:[{m:0.5,p:-1.5,c:'ct',t:'tangente',tx:5.2,ty:0.55}],aria:'Courbe de f avec la tangente au point A(3 ; 0).',expl:'<p>Le point A a pour coordonnées (3 ; 0). La tangente orange monte doucement. Elle passe aussi par le point (5 ; 1).</p>'},parts:[{p:'Lis $f\'(3)$. Tu peux écrire une fraction ou un nombre décimal.',t:'num',a:0.5}],hint:'<p>En avançant de 1, on n’arrive pas sur un croisement. Avance de 2 carreaux.</p>',c:'<p>Depuis A(3 ; 0), si j’avance de 2, je monte de 1 : la tangente passe par (5 ; 1).</p><p>$f\'(3)=\\frac{1}{2}=0{,}5$.</p>'},
+{id:'e3d',lvl:2,q:'On a tracé la courbe de $f$ et ses tangentes aux points d’abscisses 0 et 4.',g:{xr:[-2,5.5],yr:[-3,5],fns:[{f:x=>-0.5*x*x+x+3,t:'𝒞f',tx:0.9,ty:2.4}],pts:[{x:0,y:3,t:'A',pos:'nw'},{x:4,y:-1,t:'B',pos:'w'}],lines:[{m:1,p:3,c:'ct',t:'T₁',tx:-1.5,ty:2.2},{m:-3,p:11,c:'ct',t:'T₂',tx:4.85,ty:-1.9,anchor:'start'}],aria:'Courbe de f avec deux tangentes : en A(0 ; 3) et en B(4 ; −1).',expl:'<p>Le point A a pour coordonnées (0 ; 3) et le point B (4 ; −1). La tangente T₁ en A monte. La tangente T₂ en B descend fortement.</p>'},parts:[{p:'Lis $f\'(0)$.',t:'num',a:1},{p:'Lis $f\'(4)$.',t:'num',a:-3}],hint:'<p>Pour T₂, depuis B(4 ; −1), avance de 1 et compte les carreaux vers le bas.</p>',c:'<p>En A(0 ; 3) : j’avance de 1, je monte de 1. $f\'(0)=1$.</p><p>En B(4 ; −1) : j’avance de 1, je descends de 3 (j’arrive au point (5 ; −4)). $f\'(4)=-3$.</p>'},
+{id:'e3e',lvl:3,q:'On a tracé la courbe de $f$ et sa tangente au point A.',g:{xr:[-1,4],yr:[-2,5],fns:[{f:x=>x*x-2*x,t:'𝒞f',tx:-0.6,ty:3.6}],pts:[{x:2,y:0,t:'A',pos:'nw'}],lines:[{m:2,p:-4,c:'ct',t:'tangente',tx:3.75,ty:2.3,anchor:'start'}],aria:'Parabole avec la tangente au point A(2 ; 0).',expl:'<p>Le point A est sur l’axe horizontal, à l’abscisse 2. La tangente orange passe par A et par le point (3 ; 2).</p>'},parts:[{p:'Donne $f(2)$.',t:'num',a:0},{p:'Lis $f\'(2)$.',t:'num',a:2},{p:'Écris l’équation réduite de la tangente en A.',t:'eq',a:'2x-4',pre:'y ='}],hint:'<p>Utilise $y=f\'(a)(x-a)+f(a)$ avec $a=2$.</p>',c:'<p>A a pour coordonnées (2 ; 0), donc $f(2)=0$.</p><p>Depuis A, j’avance de 1 et je monte de 2 : $f\'(2)=2$.</p><p>$y=2(x-2)+0=2x-4$.</p>'}
+]},
+
+{id:'ex-tracer',n:'E4 · Tracer une tangente',t:'Famille 4 · Tracer une tangente avec $f\'(a)$',lead:'Utiliser le nombre dérivé pour trouver un deuxième point de la tangente.',
+meth:['Je place le point $A(a\\,;f(a))$.','J’avance de 1 et je monte de $f\'(a)$ (je descends s’il est négatif). Si $f\'(a)$ est une fraction $\\frac{p}{q}$, j’avance de $q$ et je monte de $p$.','Je trace la droite qui passe par A et par ce deuxième point.'],
+w:[{t:'Exemple résolu',q:'Le point $A(1\\,;2)$ est sur la courbe de $f$, et $f\'(1)=3$. Trace la tangente en A.',
+g:{xr:[-2,3],yr:[-1,6],fns:[{f:x=>x*x+x,t:'𝒞f',tx:-1.6,ty:2.2,st:1}],pts:[{x:1,y:2,t:'A',pos:'nw',st:1},{x:2,y:5,t:'B',pos:'w',c:'cm',st:3}],segs:tri(1,2,3,1,2),lines:[{m:3,p:-1,c:'ct',st:4,t:'tangente',tx:2.3,ty:3.6,anchor:'start'}],steps:['Je place le point A(1 ; 2) sur la courbe.','Depuis A, j’avance de 1 et je monte de 3.','J’arrive au point B(2 ; 5).','Je trace la droite (AB) : c’est la tangente en A.'],aria:'Tracé de la tangente en A(1 ; 2) avec f′(1)=3.',expl:'<p>Depuis A(1 ; 2), on avance de 1 et on monte de 3. On obtient B(2 ; 5). La tangente est la droite (AB), en orange.</p>'},
+steps:[{t:'Le deuxième point',h:'<p>$f\'(1)=3$ : depuis A(1 ; 2), j’avance de 1 (abscisse 2) et je monte de 3 (ordonnée $2+3=5$). J’obtiens B(2 ; 5).</p>'},{t:'Le tracé',h:'<p>Je trace la droite (AB) à la règle, de part et d’autre de A.</p>'}]}],
+ex:[
+{id:'e4a',lvl:1,q:'Le point $A(2\\,;1)$ est sur la courbe de $f$, et $f\'(2)=4$.',parts:[{p:'Depuis A, j’avance de 1. J’arrive au point d’abscisse 3. Quelle est l’ordonnée du point de la tangente ?',t:'num',a:5}],hint:'<p>Je monte de $f\'(2)$.</p>',c:'<p>Je monte de 4 : $1+4=5$. Le point (3 ; 5) est sur la tangente.</p>'},
+{id:'e4b',lvl:1,q:'Le point $A(-1\\,;4)$ est sur la courbe de $f$, et $f\'(-1)=-2$.',parts:[{p:'Depuis A, j’avance de 1. Quelle est l’ordonnée du point de la tangente d’abscisse 0 ?',t:'num',a:2}],hint:'<p>$f\'(-1)$ est négatif : je descends.</p>',c:'<p>Je descends de 2 : $4-2=2$. Le point (0 ; 2) est sur la tangente.</p>'},
+{id:'e4c',lvl:2,q:'Le point $A(2\\,;3)$ est sur la courbe de $f$, et $f\'(2)=-\\frac{1}{2}$.',parts:[{p:'J’avance de 2. Quelle est l’abscisse du point obtenu ?',t:'num',a:4},{p:'Quelle est son ordonnée ?',t:'num',a:2}],hint:'<p>$-\\frac{1}{2}$ : on avance de 2 (le dénominateur), on descend de 1.</p>',c:'<p>J’avance de 2 : abscisse $2+2=4$. Je descends de 1 : ordonnée $3-1=2$. Le point (4 ; 2) est sur la tangente.</p>'},
+{id:'e4d',lvl:2,q:'La courbe de $f(x)=0{,}5x^2$ passe par $A(2\\,;2)$, et $f\'(2)=2$. Trois droites sont tracées.',g:{xr:[-1,4],yr:[-1,6],fns:[{f:x=>0.5*x*x,t:'𝒞f',tx:-0.7,ty:1.3}],pts:[{x:2,y:2,t:'A',pos:'nw'}],lines:[{m:2,p:-2,c:'ct',t:'d1',tx:3.75,ty:4.9},{m:1,p:0,c:'cs',t:'d2',tx:3.75,ty:3.2},{m:2,p:0,c:'cm',t:'d3',tx:2.5,ty:5.6}],aria:'Parabole y=0,5x² avec le point A(2 ; 2) et trois droites d1, d2, d3.',expl:'<p>La droite d1 (orange, tirets longs) passe par A et monte de 2 quand on avance de 1.</p><p>La droite d2 (violette, tirets courts) passe par A et monte de 1 quand on avance de 1.</p><p>La droite d3 (verte, trait plein) monte de 2 quand on avance de 1, mais elle ne passe pas par A : elle passe par O.</p>'},parts:[{p:'Quelle droite est la tangente en A ?',t:'qcm',o:['d1','d2','d3']}],hint:'<p>La tangente doit passer par A <b>et</b> avoir pour coefficient directeur $f\'(2)=2$.</p>',c:'<p>d2 passe par A mais sa pente est 1. d3 a une pente de 2 mais ne passe pas par A. Seule d1 passe par A avec une pente de 2 : c’est la tangente.</p>'},
+{id:'e4e',lvl:3,q:'Le point $A(3\\,;1)$ est sur la courbe de $f$, et $f\'(3)=\\frac{1}{3}$.',parts:[{p:'Je veux un deuxième point de la tangente placé sur un croisement du quadrillage. De combien dois-je avancer ?',t:'num',a:3},{p:'Donne l’ordonnée du point obtenu.',t:'num',a:2},{p:'Écris l’équation réduite de la tangente.',t:'eq',a:'x/3',pre:'y ='}],hint:'<p>$\\frac{1}{3}$ : on avance de 3, on monte de 1.</p>',c:'<p>J’avance de 3 et je monte de 1 : j’arrive au point (6 ; 2).</p><p>Équation : $y=\\frac{1}{3}(x-3)+1=\\frac{1}{3}x-1+1=\\frac{1}{3}x$. La tangente passe par l’origine O.</p>'}
+]},
+
+{id:'ex-equation',n:'E5 · Équation de tangente',t:'Famille 5 · Écrire l’équation d’une tangente',lead:'Utiliser la formule $y=f\'(a)(x-a)+f(a)$.',
+meth:['J’écris $a$, $f(a)$ et $f\'(a)$.','Je remplace dans $y=f\'(a)(x-a)+f(a)$.','Je développe et je réduis.','Je vérifie : pour $x=a$, je retrouve $f(a)$.'],
+w:[{t:'Exemple résolu',q:'On sait que $f(2)=-1$ et $f\'(2)=3$. Détermine l’équation réduite de la tangente au point d’abscisse 2.',steps:[
+{t:'Étape 1 · Les données',h:'<p>$a=2$ ; $f(a)=-1$ ; $f\'(a)=3$.</p>'},
+{t:'Étape 2 · La formule',h:'<p>$y=f\'(2)(x-2)+f(2)=3(x-2)+(-1)$.</p>'},
+{t:'Étape 3 · Développer et réduire',h:'<p>$y=3x-6-1=3x-7$.</p>'},
+{t:'Étape 4 · Vérifier',h:'<p>Pour $x=2$ : $y=3\\times2-7=-1=f(2)$. Le résultat est juste.</p>'}]}],
+ex:[
+{id:'e5a',lvl:1,q:'$a=1$ ; $f(1)=4$ ; $f\'(1)=-3$.',parts:[{p:'Écris l’équation réduite de la tangente au point d’abscisse 1.',t:'eq',a:'-3x+7',pre:'y ='}],hint:'<p>$y=-3(x-1)+4$.</p>',c:'<p>$y=-3(x-1)+4=-3x+3+4=-3x+7$.</p><p>Vérification : $-3\\times1+7=4$.</p>'},
+{id:'e5b',lvl:1,q:'$a=0$ ; $f(0)=-2$ ; $f\'(0)=5$.',parts:[{p:'Écris l’équation réduite de la tangente au point d’abscisse 0.',t:'eq',a:'5x-2',pre:'y ='}],hint:'<p>Avec $a=0$, $(x-0)=x$.</p>',c:'<p>$y=5(x-0)+(-2)=5x-2$.</p>'},
+{id:'e5c',lvl:2,q:'$a=4$ ; $f(4)=\\frac{1}{2}$ ; $f\'(4)=\\frac{1}{2}$.',parts:[{p:'Écris l’équation réduite de la tangente au point d’abscisse 4.',t:'eq',a:'0.5x-1.5',pre:'y ='}],hint:'<p>$y=\\frac{1}{2}(x-4)+\\frac{1}{2}$.</p>',c:'<p>$y=\\frac{1}{2}(x-4)+\\frac{1}{2}=\\frac{1}{2}x-2+\\frac{1}{2}=\\frac{1}{2}x-\\frac{3}{2}$.</p><p>Soit $y=0{,}5x-1{,}5$.</p>'},
+{id:'e5d',lvl:2,q:'$a=-2$ ; $f(-2)=3$ ; $f\'(-2)=-\\frac{1}{2}$.',parts:[{p:'Écris l’équation réduite de la tangente au point d’abscisse $-2$.',t:'eq',a:'-0.5x+2',pre:'y ='}],hint:'<p>$x-(-2)=x+2$.</p>',c:'<p>$y=-\\frac{1}{2}(x+2)+3=-\\frac{1}{2}x-1+3=-\\frac{1}{2}x+2$.</p>'},
+{id:'e5e',lvl:3,q:'La tangente à la courbe de $f$ au point d’abscisse 3 a pour coefficient directeur 2. Elle passe par le point $(1\\,;-1)$.',parts:[{p:'Écris l’équation réduite de cette tangente.',t:'eq',a:'2x-3',pre:'y ='},{p:'Déduis-en $f(3)$.',t:'num',a:3}],hint:'<p>La tangente a pour équation $y=2x+p$. Utilise le point $(1\\,;-1)$ pour trouver $p$.</p>',c:'<p>$y=2x+p$ et $-1=2\\times1+p$, donc $p=-3$. L’équation est $y=2x-3$.</p><p>Le point de contact A d’abscisse 3 est sur la tangente : $f(3)=2\\times3-3=3$.</p>'}
+]},
+
+{id:'ex-usuelles',n:'E6 · Dérivées usuelles',t:'Famille 6 · Utiliser le tableau des dérivées usuelles',lead:'Reconnaître une fonction de référence et écrire sa dérivée.',
+meth:['Je reconnais la forme : nombre, $mx$, $x^n$, $\\frac{1}{x}$, $\\frac{1}{x^n}$ ou $\\sqrt{x}$.','J’écris la dérivée avec le tableau du cours.'],
+w:[{t:'Exemple résolu',q:'Donne la dérivée de chaque fonction.',steps:[
+{t:'$f(x)=7$',h:'<p>C’est un nombre constant : $f\'(x)=0$.</p>'},
+{t:'$g(x)=-4x$',h:'<p>C’est la forme $mx$ avec $m=-4$ : $g\'(x)=-4$.</p>'},
+{t:'$h(x)=x^6$',h:'<p>Forme $x^n$ avec $n=6$ : $h\'(x)=6x^5$.</p>'},
+{t:'$k(x)=\\frac{1}{x^3}$',h:'<p>Forme $\\frac{1}{x^n}$ avec $n=3$ : $k\'(x)=-\\frac{3}{x^4}$.</p>'},
+{t:'$m(x)=\\sqrt{x}$',h:'<p>$m\'(x)=\\frac{1}{2\\sqrt{x}}$, pour $x>0$.</p>'}]}],
+ex:[
+{id:'e6a',lvl:1,q:'Donne la dérivée.',parts:[{p:'$f(x)=x^4$',t:'expr',a:'4x^3',pre:'f′(x) ='},{p:'$g(x)=9$',t:'expr',a:'0',pre:'g′(x) ='},{p:'$h(x)=2x$',t:'expr',a:'2',pre:'h′(x) ='},{p:'$k(x)=x$',t:'expr',a:'1',pre:'k′(x) ='}],hint:'<p>$x$ s’écrit aussi $1\\times x$.</p>',c:'<p>$f\'(x)=4x^3$ ; $g\'(x)=0$ ; $h\'(x)=2$ ; $k\'(x)=1$.</p>'},
+{id:'e6b',lvl:2,q:'Donne la dérivée.',parts:[{p:'$f(x)=x^7$',t:'expr',a:'7x^6',pre:'f′(x) ='},{p:'$g(x)=\\frac{1}{x}$',t:'expr',a:'-1/x^2',pre:'g′(x) =',err:[['1/x^2','Il manque le signe moins.']]},{p:'$h(x)=\\frac{1}{x^2}$',t:'expr',a:'-2/x^3',pre:'h′(x) ='}],hint:'<p>Pour $\\frac{1}{x^n}$, la dérivée est $-\\frac{n}{x^{n+1}}$.</p>',c:'<p>$f\'(x)=7x^6$.</p><p>$g\'(x)=-\\frac{1}{x^2}$.</p><p>$h\'(x)=-\\frac{2}{x^3}$ (formule avec $n=2$).</p>'},
+{id:'e6c',lvl:2,q:'Donne la dérivée.',parts:[{p:'$f(x)=\\frac{1}{x^5}$',t:'expr',a:'-5/x^6',pre:'f′(x) ='},{p:'$g(x)=-7x$',t:'expr',a:'-7',pre:'g′(x) ='}],hint:'<p>$n=5$, donc l’exposant du bas devient 6.</p>',c:'<p>$f\'(x)=-\\frac{5}{x^6}$ ; $g\'(x)=-7$.</p>'},
+{id:'e6d',lvl:3,q:'Soit $f(x)=\\sqrt{x}$ pour $x>0$.',parts:[{p:'Calcule $f\'(4)$.',t:'num',a:0.25},{p:'Écris l’équation réduite de la tangente au point d’abscisse 4.',t:'eq',a:'0.25x+1',pre:'y ='}],hint:'<p>$f\'(x)=\\frac{1}{2\\sqrt{x}}$ et $\\sqrt{4}=2$.</p>',c:'<p>$f\'(4)=\\frac{1}{2\\times2}=\\frac{1}{4}=0{,}25$. Et $f(4)=2$.</p><p>$y=\\frac{1}{4}(x-4)+2=\\frac{1}{4}x-1+2=\\frac{1}{4}x+1$.</p>'}
+]},
+
+{id:'ex-somme',n:'E7 · Sommes et polynômes',t:'Famille 7 · Dériver une somme et un produit par un nombre',lead:'Dériver terme par terme, en gardant les nombres devant.',
+meth:['Je sépare la fonction en termes (séparés par + ou −).','Je dérive chaque terme : $(k\\,u)\'=k\\,u\'$.','J’additionne les dérivées. La dérivée d’un nombre seul est 0.'],
+w:[{t:'Exemple résolu',q:'Dérive $f(x)=4x^3-5x^2+2x-7$.',steps:[
+{t:'Terme 1',h:'<p>$4x^3$ : $4\\times3x^2=12x^2$.</p>'},
+{t:'Terme 2',h:'<p>$-5x^2$ : $-5\\times2x=-10x$.</p>'},
+{t:'Terme 3',h:'<p>$2x$ : $2$.</p>'},
+{t:'Terme 4',h:'<p>$-7$ : $0$.</p>'},
+{t:'Résultat',h:'<p>$f\'(x)=12x^2-10x+2$.</p>'}]}],
+ex:[
+{id:'e7a',lvl:1,q:'Donne la dérivée.',parts:[{p:'$f(x)=3x^2+5x-1$',t:'expr',a:'6x+5',pre:'f′(x) ='},{p:'$g(x)=-2x^3+x^2-4$',t:'expr',a:'-6x^2+2x',pre:'g′(x) ='}],hint:'<p>Dérive chaque terme séparément.</p>',c:'<p>$f\'(x)=3\\times2x+5=6x+5$.</p><p>$g\'(x)=-2\\times3x^2+2x-0=-6x^2+2x$.</p>'},
+{id:'e7b',lvl:1,q:'Donne la dérivée.',parts:[{p:'$f(x)=0{,}5x^4-3x$',t:'expr',a:'2x^3-3',pre:'f′(x) ='}],hint:'<p>$0{,}5\\times4=2$.</p>',c:'<p>$f\'(x)=0{,}5\\times4x^3-3=2x^3-3$.</p>'},
+{id:'e7c',lvl:2,q:'Donne la dérivée (pour $x>0$).',parts:[{p:'$f(x)=\\frac{5}{x}+2\\sqrt{x}$',t:'expr',a:'-5/x^2+1/sqrt(x)',pre:'f′(x) ='},{p:'$g(x)=3x^2-\\frac{2}{x}$',t:'expr',a:'6x+2/x^2',pre:'g′(x) ='}],hint:'<p>$\\frac{5}{x}=5\\times\\frac{1}{x}$ et $2\\sqrt{x}=2\\times\\sqrt{x}$.</p>',c:'<p>$\\frac{5}{x}$ a pour dérivée $5\\times\\left(-\\frac{1}{x^2}\\right)=-\\frac{5}{x^2}$. $2\\sqrt{x}$ a pour dérivée $2\\times\\frac{1}{2\\sqrt{x}}=\\frac{1}{\\sqrt{x}}$.</p><p>$f\'(x)=-\\frac{5}{x^2}+\\frac{1}{\\sqrt{x}}$.</p><p>$-\\frac{2}{x}$ a pour dérivée $-2\\times\\left(-\\frac{1}{x^2}\\right)=\\frac{2}{x^2}$. Donc $g\'(x)=6x+\\frac{2}{x^2}$.</p>'},
+{id:'e7d',lvl:3,q:'Soit $f(x)=x^3-6x^2+9x+1$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'3x^2-12x+9',pre:'f′(x) ='},{p:'Calcule $f\'(1)$.',t:'num',a:0},{p:'Calcule $f\'(2)$.',t:'num',a:-3},{p:'En quels points la tangente est-elle horizontale ? Donne les deux abscisses, séparées par un point-virgule.',t:'nums',a:[1,3]}],hint:'<p>Tangente horizontale : $f\'(x)=0$. Divise $3x^2-12x+9$ par 3.</p>',c:'<p>$f\'(x)=3x^2-12x+9$.</p><p>$f\'(1)=3-12+9=0$ ; $f\'(2)=12-24+9=-3$.</p><p>$f\'(x)=0 \\Leftrightarrow 3(x^2-4x+3)=0$. $\\Delta=16-12=4$ : $x=\\frac{4-2}{2}=1$ ou $x=\\frac{4+2}{2}=3$.</p><p>La tangente est horizontale aux points d’abscisses 1 et 3.</p>'}
+]},
+
+{id:'ex-produit',n:'E8 · Produits',t:'Famille 8 · Dériver un produit $u\\times v$',lead:'Utiliser la formule $(uv)\'=u\'v+uv\'$.',
+meth:['J’écris $u(x)$ et $v(x)$.','Je calcule $u\'(x)$ et $v\'(x)$.','J’écris $f\'(x)=u\'(x)v(x)+u(x)v\'(x)$.','Je développe et je réduis.'],
+w:[{t:'Exemple résolu',q:'Dérive $f(x)=(2x+1)(x^2-3)$.',steps:[
+{t:'Étape 1 · u et v',h:'<p><span class="cu">$u(x)=2x+1$ ; $u\'(x)=2$</span>.</p><p><span class="ct">$v(x)=x^2-3$ ; $v\'(x)=2x$</span>.</p>'},
+{t:'Étape 2 · La formule',h:'<p>$f\'(x)=u\'v+uv\'=2(x^2-3)+(2x+1)\\times2x$.</p>'},
+{t:'Étape 3 · Développer',h:'<p>$f\'(x)=2x^2-6+4x^2+2x$.</p>'},
+{t:'Étape 4 · Réduire',h:'<p>$f\'(x)=6x^2+2x-6$.</p>'}]}],
+ex:[
+{id:'e8a',lvl:1,q:'Soit $f(x)=(x+3)(x-5)$.',parts:[{p:'Donne $f\'(x)$ réduit.',t:'expr',a:'2x-2',pre:'f′(x) =',err:[['1','Tu as multiplié les deux dérivées. La formule est $u\'v+uv\'$.']]}],hint:'<p>$u\'(x)=1$ et $v\'(x)=1$.</p>',c:'<p>$u=x+3$, $u\'=1$ ; $v=x-5$, $v\'=1$.</p><p>$f\'(x)=1\\times(x-5)+(x+3)\\times1=x-5+x+3=2x-2$.</p>'},
+{id:'e8b',lvl:1,q:'Soit $f(x)=(4x-1)(2x+3)$.',parts:[{p:'Donne $f\'(x)$ réduit.',t:'expr',a:'16x+10',pre:'f′(x) =',err:[['8','Tu as multiplié les deux dérivées. La formule est $u\'v+uv\'$.']]}],hint:'<p>$u\'(x)=4$ et $v\'(x)=2$.</p>',c:'<p>$f\'(x)=4(2x+3)+(4x-1)\\times2=8x+12+8x-2=16x+10$.</p>'},
+{id:'e8c',lvl:2,q:'Soit $f(x)=x^2(3x-2)$.',parts:[{p:'Donne $f\'(x)$ réduit.',t:'expr',a:'9x^2-4x',pre:'f′(x) ='}],hint:'<p>$u(x)=x^2$, $v(x)=3x-2$.</p>',c:'<p>$u\'=2x$, $v\'=3$.</p><p>$f\'(x)=2x(3x-2)+x^2\\times3=6x^2-4x+3x^2=9x^2-4x$.</p>'},
+{id:'e8d',lvl:2,q:'Soit $f(x)=(x^2+1)(x-4)$.',parts:[{p:'Donne $f\'(x)$ réduit.',t:'expr',a:'3x^2-8x+1',pre:'f′(x) ='}],hint:'<p>$u\'(x)=2x$ et $v\'(x)=1$.</p>',c:'<p>$f\'(x)=2x(x-4)+(x^2+1)\\times1=2x^2-8x+x^2+1=3x^2-8x+1$.</p>'},
+{id:'e8e',lvl:3,q:'Soit $f(x)=x\\sqrt{x}$ pour $x>0$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'1.5*sqrt(x)',pre:'f′(x) ='}],hint:'<p>$u(x)=x$ et $v(x)=\\sqrt{x}$. Puis utilise $\\frac{x}{\\sqrt{x}}=\\sqrt{x}$.</p>',c:'<p>$u\'=1$ et $v\'=\\frac{1}{2\\sqrt{x}}$.</p><p>$f\'(x)=1\\times\\sqrt{x}+x\\times\\frac{1}{2\\sqrt{x}}=\\sqrt{x}+\\frac{\\sqrt{x}}{2}=\\frac{3}{2}\\sqrt{x}$.</p>'},
+{id:'e8f',lvl:3,q:'Soit $f(x)=(x^2-9)(2x+6)$.',parts:[{p:'Donne $f\'(x)$ réduit.',t:'expr',a:'6x^2+12x-18',pre:'f′(x) ='},{p:'Résous $f\'(x)=0$. Donne les deux solutions, séparées par un point-virgule.',t:'nums',a:[-3,1]}],hint:'<p>$6x^2+12x-18=6(x^2+2x-3)$. Cherche les racines de $x^2+2x-3$.</p>',c:'<p>$f\'(x)=2x(2x+6)+(x^2-9)\\times2=4x^2+12x+2x^2-18=6x^2+12x-18$.</p><p>$6x^2+12x-18=6(x^2+2x-3)$. $\\Delta=4+12=16$ ; $x=\\frac{-2-4}{2}=-3$ ou $x=\\frac{-2+4}{2}=1$.</p><p>Donc $f\'(x)=6(x+3)(x-1)$ et les solutions sont $-3$ et 1.</p>'}
+]},
+
+{id:'ex-quotient',n:'E9 · Inverses et quotients',t:'Famille 9 · Dériver un inverse $\\frac{1}{u}$ et un quotient $\\frac{u}{v}$',lead:'Utiliser $\\left(\\frac{1}{u}\\right)\'=-\\frac{u\'}{u^2}$ et $\\left(\\frac{u}{v}\\right)\'=\\frac{u\'v-uv\'}{v^2}$.',
+meth:['J’écris $u(x)$ (et $v(x)$), puis $u\'(x)$ (et $v\'(x)$).','J’applique la formule. Je mets des parenthèses autour de chaque expression.','Je développe et je réduis le numérateur.','Je laisse le dénominateur sous forme de carré.'],
+w:[{t:'Exemple résolu 1 · Un inverse',q:'Dérive $f(x)=\\frac{1}{x^2+4}$.',steps:[
+{t:'Étape 1 · u',h:'<p>$u(x)=x^2+4$ ; $u\'(x)=2x$.</p>'},
+{t:'Étape 2 · La formule',h:'<p>$f\'(x)=-\\frac{u\'(x)}{u(x)^2}=-\\frac{2x}{(x^2+4)^2}$.</p>'}]},
+{t:'Exemple résolu 2 · Un quotient',q:'Dérive $f(x)=\\frac{2x+1}{x-3}$ pour $x\\neq3$.',steps:[
+{t:'Étape 1 · u et v',h:'<p><span class="cu">$u(x)=2x+1$ ; $u\'(x)=2$</span>. <span class="ct">$v(x)=x-3$ ; $v\'(x)=1$</span>.</p>'},
+{t:'Étape 2 · La formule',h:'<p>$f\'(x)=\\frac{2(x-3)-(2x+1)\\times1}{(x-3)^2}$.</p>'},
+{t:'Étape 3 · Le numérateur',h:'<p>$2x-6-2x-1=-7$.</p>'},
+{t:'Résultat',h:'<p>$f\'(x)=\\frac{-7}{(x-3)^2}$.</p>'}]}],
+ex:[
+{id:'e9a',lvl:1,q:'Soit $f(x)=\\frac{1}{3x-2}$ pour $x\\neq\\frac{2}{3}$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'-3/(3x-2)^2',pre:'f′(x) ='}],hint:'<p>$u(x)=3x-2$ et $u\'(x)=3$.</p>',c:'<p>$f\'(x)=-\\frac{3}{(3x-2)^2}$.</p>'},
+{id:'e9b',lvl:1,q:'Soit $f(x)=\\frac{x+2}{x-1}$ pour $x\\neq1$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'-3/(x-1)^2',pre:'f′(x) =',err:[['3/(x-1)^2','Le numérateur est $u\'v-uv\'$, dans cet ordre. Tu as inversé.']]}],hint:'<p>$u\'=1$ et $v\'=1$.</p>',c:'<p>$f\'(x)=\\frac{1\\times(x-1)-(x+2)\\times1}{(x-1)^2}=\\frac{x-1-x-2}{(x-1)^2}=\\frac{-3}{(x-1)^2}$.</p>'},
+{id:'e9c',lvl:2,q:'Soit $f(x)=\\frac{1}{x^2+x}$ (pour $x\\neq0$ et $x\\neq-1$).',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'-(2x+1)/(x^2+x)^2',pre:'f′(x) ='}],hint:'<p>$u\'(x)=2x+1$.</p>',c:'<p>$f\'(x)=-\\frac{2x+1}{(x^2+x)^2}$.</p>'},
+{id:'e9d',lvl:2,q:'Soit $f(x)=\\frac{3x-1}{2x+5}$ pour $x\\neq-\\frac{5}{2}$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'17/(2x+5)^2',pre:'f′(x) ='}],hint:'<p>$u\'=3$ et $v\'=2$.</p>',c:'<p>$f\'(x)=\\frac{3(2x+5)-(3x-1)\\times2}{(2x+5)^2}=\\frac{6x+15-6x+2}{(2x+5)^2}=\\frac{17}{(2x+5)^2}$.</p>'},
+{id:'e9e',lvl:3,q:'Soit $f(x)=\\frac{x^2}{x+1}$ pour $x\\neq-1$.',parts:[{p:'Donne $f\'(x)$ avec un numérateur réduit.',t:'expr',a:'(x^2+2x)/(x+1)^2',pre:'f′(x) ='}],hint:'<p>$u\'=2x$ et $v\'=1$.</p>',c:'<p>$f\'(x)=\\frac{2x(x+1)-x^2\\times1}{(x+1)^2}=\\frac{2x^2+2x-x^2}{(x+1)^2}=\\frac{x^2+2x}{(x+1)^2}$.</p>'},
+{id:'e9f',lvl:3,q:'Soit $f(x)=\\frac{x^2-3}{x-2}$ pour $x\\neq2$.',parts:[{p:'Donne $f\'(x)$ avec un numérateur réduit.',t:'expr',a:'(x^2-4x+3)/(x-2)^2',pre:'f′(x) ='},{p:'En quels points la tangente est-elle horizontale ? Donne les abscisses, séparées par un point-virgule.',t:'nums',a:[1,3]}],hint:'<p>Une fraction est nulle quand son numérateur est nul.</p>',c:'<p>$f\'(x)=\\frac{2x(x-2)-(x^2-3)\\times1}{(x-2)^2}=\\frac{2x^2-4x-x^2+3}{(x-2)^2}=\\frac{x^2-4x+3}{(x-2)^2}$.</p><p>$f\'(x)=0 \\Leftrightarrow x^2-4x+3=0$. $\\Delta=4$, donc $x=1$ ou $x=3$ (ces deux nombres sont différents de 2).</p>'}
+]},
+
+{id:'ex-composee',n:'E10 · Dérivée de g(ax+b)',t:'Famille 10 · Dériver $g(ax+b)$',lead:'Utiliser $f\'(x)=a\\times g\'(ax+b)$, sans oublier le nombre $a$.',
+meth:['Je repère l’expression $ax+b$ et le nombre $a$.','Je reconnais la fonction $g$ : $X^n$, $\\sqrt{X}$ ou $\\frac{1}{X}$.','J’écris $a\\times g\'(ax+b)$.'],
+w:[{t:'Exemple résolu',q:'Dérive $f(x)=(3x-2)^4$ et $h(x)=\\sqrt{2x+6}$.',steps:[
+{t:'Pour f',h:'<p>$a=3$ ; $g(X)=X^4$ ; $g\'(X)=4X^3$.</p><p>$f\'(x)=3\\times4(3x-2)^3=12(3x-2)^3$.</p>'},
+{t:'Pour h',h:'<p>$a=2$ ; $g(X)=\\sqrt{X}$ ; $g\'(X)=\\frac{1}{2\\sqrt{X}}$.</p><p>$h\'(x)=2\\times\\frac{1}{2\\sqrt{2x+6}}=\\frac{1}{\\sqrt{2x+6}}$.</p>'}]}],
+ex:[
+{id:'e10a',lvl:1,q:'Soit $f(x)=(2x+5)^2$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'4(2x+5)',pre:'f′(x) =',err:[['2(2x+5)','Tu as oublié de multiplier par $a=2$.']]}],hint:'<p>$a=2$ et la dérivée de $X^2$ est $2X$.</p>',c:'<p>$f\'(x)=2\\times2(2x+5)=4(2x+5)=8x+20$.</p>'},
+{id:'e10b',lvl:1,q:'Soit $f(x)=(5x-1)^3$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'15(5x-1)^2',pre:'f′(x) =',err:[['3(5x-1)^2','Tu as oublié de multiplier par $a=5$.']]}],hint:'<p>$a=5$ et la dérivée de $X^3$ est $3X^2$.</p>',c:'<p>$f\'(x)=5\\times3(5x-1)^2=15(5x-1)^2$.</p>'},
+{id:'e10c',lvl:2,q:'Soit $f(x)=\\sqrt{3x+1}$ pour $x>-\\frac{1}{3}$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'3/(2sqrt(3x+1))',pre:'f′(x) ='}],hint:'<p>$a=3$.</p>',c:'<p>$f\'(x)=3\\times\\frac{1}{2\\sqrt{3x+1}}=\\frac{3}{2\\sqrt{3x+1}}$.</p>'},
+{id:'e10d',lvl:2,q:'Soit $f(x)=\\frac{1}{4x-3}$ pour $x\\neq\\frac{3}{4}$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'-4/(4x-3)^2',pre:'f′(x) ='}],hint:'<p>$a=4$ et la dérivée de $\\frac{1}{X}$ est $-\\frac{1}{X^2}$.</p>',c:'<p>$f\'(x)=4\\times\\left(-\\frac{1}{(4x-3)^2}\\right)=-\\frac{4}{(4x-3)^2}$.</p>'},
+{id:'e10e',lvl:3,q:'Soit $f(x)=\\sqrt{8-2x}$ pour $x<4$.',parts:[{p:'Donne $f\'(x)$.',t:'expr',a:'-1/sqrt(8-2x)',pre:'f′(x) ='},{p:'Calcule $f\'(2)$.',t:'num',a:-0.5}],hint:'<p>$8-2x=-2x+8$ : ici $a=-2$.</p>',c:'<p>$f\'(x)=-2\\times\\frac{1}{2\\sqrt{8-2x}}=-\\frac{1}{\\sqrt{8-2x}}$.</p><p>$f\'(2)=-\\frac{1}{\\sqrt{4}}=-\\frac{1}{2}$.</p>'}
+]},
+
+{id:'ex-problemes',n:'E11 · Problèmes de synthèse',t:'Famille 11 · Problèmes de synthèse',lead:'Des problèmes complets, comme dans les devoirs et à l’épreuve anticipée de fin de première. Chaque question utilise une partie du cours.',
+meth:['Je lis tout l’énoncé une première fois.','Pour chaque phrase, j’utilise le tableau de traduction (partie C9).','Je fais les questions dans l’ordre : une question sert souvent pour la suivante.','Je vérifie mes résultats quand c’est possible.'],
+w:[{t:'Exemple résolu · Un problème complet',q:'Soit $f(x)=x^2-4x+1$. (1) Calcule $f\'(x)$. (2) Écris l’équation de la tangente T au point d’abscisse 3. (3) En quel point la tangente est-elle horizontale ? (4) Étudie la position de la courbe par rapport à T.',steps:[
+{t:'(1) La dérivée',h:'<p>$f\'(x)=2x-4$.</p>'},
+{t:'(2) La tangente en 3',h:'<p>$f(3)=9-12+1=-2$ et $f\'(3)=6-4=2$.</p><p>$y=2(x-3)-2=2x-8$. La tangente T a pour équation $y=2x-8$.</p>'},
+{t:'(3) Tangente horizontale',h:'<p>$f\'(x)=0 \\Leftrightarrow 2x-4=0 \\Leftrightarrow x=2$. $f(2)=4-8+1=-3$. La tangente est horizontale au point (2 ; −3).</p>'},
+{t:'(4) Position relative',h:'<p>$f(x)-(2x-8)=x^2-4x+1-2x+8=x^2-6x+9=(x-3)^2$.</p><p>Un carré est toujours positif ou nul. Donc la courbe est au-dessus de la tangente T, et elle la touche seulement au point d’abscisse 3.</p>'}],
+g:{xr:[-1,6],yr:[-4,6],fns:[{f:x=>x*x-4*x+1,t:'𝒞f',tx:-0.5,ty:5}],lines:[{m:2,p:-8,c:'ct',t:'T',tx:5.5,ty:2.2},{m:0,p:-3,c:'ct',t:'y = −3',tx:4.6,ty:-2.6}],pts:[{x:3,y:-2,t:'A',pos:'nw'},{x:2,y:-3,t:'S',pos:'s'}],aria:'Parabole, tangente T en A(3 ; −2) et tangente horizontale en S(2 ; −3).',expl:'<p>La courbe bleue est au-dessus de la tangente T (orange) partout. Elles se touchent seulement en A(3 ; −2). La tangente au point S(2 ; −3) est horizontale.</p>'}}],
+ex:[
+{id:'p1',lvl:3,title:'Problème 1 · Lecture, tangente et variations (type épreuve anticipée)',q:'<p>La fonction $f$ est définie sur $]0\\,;+\\infty[$@@l’intervalle de 0 exclu à plus l’infini. Sa courbe passe par le point $A(1\\,;7)$. La tangente à la courbe en A passe aussi par le point $B(3\\,;1)$.</p>',g:{xr:[0,6.5],yr:[0,10],fns:[{f:x=>x+2+4/x,dom:[0.35,6.5],t:'𝒞f',tx:5.6,ty:9.2}],pts:[{x:1,y:7,t:'A',pos:'e'},{x:3,y:1,t:'B',pos:'e'}],lines:[{m:-3,p:10,c:'ct',t:'tangente en A',tx:2.4,ty:3.6,anchor:'start'}],aria:'Courbe de f sur ]0 ; 6,5] avec le point A(1 ; 7), le point B(3 ; 1) et la tangente en A.',expl:'<p>La courbe bleue descend jusqu’à l’abscisse 2, puis elle monte. La tangente orange passe par A(1 ; 7) et par B(3 ; 1).</p>'},
+parts:[{p:'1. a) Donne $f(1)$.',t:'num',a:7},{p:'1. b) Donne $f\'(1)$.',t:'num',a:-3},{p:'1. c) Écris l’équation réduite de la tangente en A.',t:'eq',a:'-3x+10',pre:'y ='},
+{p:'2. On admet que $f(x)=x+2+\\frac{4}{x}$. a) Calcule $f\'(x)$.',t:'expr',a:'1-4/x^2',pre:'f′(x) ='},
+{p:'2. b) On peut écrire $f\'(x)=\\frac{(x-2)(x+2)}{x^2}$. Quel est le signe de $f\'(x)$ sur $]0\\,;+\\infty[$ ?',t:'qcm',o:['Négatif sur $]0\\,;2[$ et positif sur $]2\\,;+\\infty[$','Positif sur $]0\\,;2[$ et négatif sur $]2\\,;+\\infty[$','Toujours positif','Toujours négatif']},
+{p:'2. c) Quelle est la valeur minimale de $f$ sur $]0\\,;+\\infty[$ ?',t:'num',a:6},
+{p:'3. a) La tangente en un point C est parallèle à la droite $y=\\frac{3}{4}x+1$. Quelle est l’abscisse de C ?',t:'num',a:4},{p:'3. b) Écris l’équation réduite de la tangente en C.',t:'eq',a:'0.75x+4',pre:'y ='}],
+hint:'<p>1. b) $f\'(1)$ est le coefficient directeur de la droite (AB). 3. a) Des droites parallèles ont le même coefficient directeur : résous $f\'(x)=\\frac{3}{4}$.</p>',
+c:`<p><b>1. a)</b> A est sur la courbe : $f(1)=7$.</p><p><b>1. b)</b> $f'(1)$ est le coefficient directeur de la tangente (AB) : $\\frac{1-7}{3-1}=\\frac{-6}{2}=-3$.</p><p><b>1. c)</b> $y=-3(x-1)+7=-3x+10$. Vérification avec B : $-9+10=1$.</p>
+<p><b>2. a)</b> $f'(x)=1+0+4\\times\\left(-\\frac{1}{x^2}\\right)=1-\\frac{4}{x^2}=\\frac{x^2-4}{x^2}=\\frac{(x-2)(x+2)}{x^2}$.</p>
+<p><b>2. b)</b> Sur $]0\\,;+\\infty[$, $x+2>0$ et $x^2>0$. Le signe de $f'(x)$ est celui de $x-2$ : négatif avant 2, positif après 2.</p>
+<p><b>2. c)</b> $f$ est décroissante sur $]0\\,;2]$ puis croissante sur $[2\\,;+\\infty[$. Le minimum est $f(2)=2+2+\\frac{4}{2}=6$.</p>
+<p><b>3. a)</b> $f'(x)=\\frac{3}{4} \\Leftrightarrow 1-\\frac{4}{x^2}=\\frac{3}{4} \\Leftrightarrow \\frac{4}{x^2}=\\frac{1}{4} \\Leftrightarrow x^2=16$. Comme $x>0$, $x=4$.</p>
+<p><b>3. b)</b> $f(4)=4+2+1=7$. $y=\\frac{3}{4}(x-4)+7=\\frac{3}{4}x-3+7=\\frac{3}{4}x+4$.</p>`},
+{id:'p2',lvl:3,title:'Problème 2 · Retrouver une fonction avec des conditions',q:'<p>On cherche une fonction $f(x)=ax^2+bx+c$ (avec $a$, $b$, $c$ des nombres réels) telle que :</p><ul><li>la courbe passe par le point $(0\\,;3)$ ;</li><li>la tangente au point d’abscisse 0 a pour coefficient directeur $-2$ ;</li><li>la courbe passe par le point $(2\\,;3)$.</li></ul>',
+parts:[{p:'1. Calcule $f(0)$ avec l’expression de $f$. Déduis-en $c$.',t:'num',a:3},{p:'2. $f\'(x)=2ax+b$. Que vaut $b$ ?',t:'num',a:-2},{p:'3. Utilise le troisième point pour trouver $a$.',t:'num',a:1},{p:'4. Écris $f(x)$.',t:'expr',a:'x^2-2x+3',pre:'f(x) ='}],
+hint:'<p>Chaque information donne une équation : $f(0)=3$, $f\'(0)=-2$, $f(2)=3$.</p>',
+c:'<p><b>1.</b> $f(0)=a\\times0+b\\times0+c=c$. La courbe passe par $(0\\,;3)$, donc $c=3$.</p><p><b>2.</b> $f\'(0)=2a\\times0+b=b$. Le coefficient directeur de la tangente en 0 est $f\'(0)=-2$, donc $b=-2$.</p><p><b>3.</b> $f(2)=4a+2b+c=4a-4+3=4a-1$. Comme $f(2)=3$ : $4a-1=3$, donc $a=1$.</p><p><b>4.</b> $f(x)=x^2-2x+3$.</p>'},
+{id:'p3',lvl:3,title:'Problème 3 · Tangentes horizontales',q:'<p>Soit $f(x)=x^3-3x+1$ définie sur $\\mathbb{R}$.</p>',g:{xr:[-2.5,2.5],yr:[-2,4],fns:[{f:x=>x*x*x-3*x+1,t:'𝒞f',tx:2.25,ty:3.3}],lines:[{m:0,p:3,c:'ct',t:'y = 3',tx:-1.9,ty:3.35},{m:0,p:-1,c:'ct',t:'y = −1',tx:2,ty:-1.35}],aria:'Courbe de f(x)=x³−3x+1 avec deux tangentes horizontales.',expl:'<p>La courbe monte, puis descend, puis monte. Les deux tangentes horizontales (orange) touchent la courbe en haut de la « bosse » et en bas du « creux ».</p>'},
+parts:[{p:'1. Calcule $f\'(x)$.',t:'expr',a:'3x^2-3',pre:'f′(x) ='},{p:'2. Résous $f\'(x)=0$. Donne les deux solutions, séparées par un point-virgule.',t:'nums',a:[-1,1]},{p:'3. Écris l’équation de la tangente au point d’abscisse 1.',t:'eq',a:'-1',pre:'y ='},{p:'4. Écris l’équation de la tangente au point d’abscisse $-1$.',t:'eq',a:'3',pre:'y ='}],
+hint:'<p>Une tangente horizontale a une équation de la forme $y=f(a)$.</p>',
+c:'<p><b>1.</b> $f\'(x)=3x^2-3$.</p><p><b>2.</b> $3x^2-3=0 \\Leftrightarrow x^2=1 \\Leftrightarrow x=-1$ ou $x=1$.</p><p><b>3.</b> $f(1)=1-3+1=-1$ et $f\'(1)=0$ : $y=0\\times(x-1)-1$, soit $y=-1$.</p><p><b>4.</b> $f(-1)=-1+3+1=3$ et $f\'(-1)=0$ : $y=3$.</p>'},
+{id:'p4',lvl:3,title:'Problème 4 · Position de la courbe et de la tangente',q:'<p>Soit $f(x)=x^2$ et T la tangente à la courbe au point d’abscisse 1.</p>',
+parts:[{p:'1. Écris l’équation réduite de T.',t:'eq',a:'2x-1',pre:'y ='},{p:'2. Calcule et réduis $f(x)-(2x-1)$.',t:'expr',a:'x^2-2x+1',pre:'f(x) − (2x − 1) ='},{p:'3. Que peut-on conclure ?',t:'qcm',o:['La courbe est au-dessus de T pour tous les $x$.','La courbe est en dessous de T pour tous les $x$.','La courbe est au-dessus de T seulement pour $x>1$.']}],
+hint:'<p>$x^2-2x+1$ est une identité remarquable.</p>',
+c:'<p><b>1.</b> $f(1)=1$ ; $f\'(x)=2x$ donc $f\'(1)=2$. $y=2(x-1)+1=2x-1$.</p><p><b>2.</b> $f(x)-(2x-1)=x^2-2x+1=(x-1)^2$.</p><p><b>3.</b> Un carré est toujours positif ou nul : $f(x)-(2x-1)\\geqslant0$. Donc la courbe est au-dessus de T pour tous les $x$. Elles se touchent seulement au point d’abscisse 1.</p>'},
+{id:'p5',lvl:3,title:'Problème 5 · Modéliser le profil d’un toboggan',q:'<p>Le profil d’un toboggan est modélisé par la courbe d’une fonction $f(x)=ax^3+bx^2+cx+d$ sur $[0\\,;4]$ (les longueurs sont en mètres).</p><ul><li>Le haut du toboggan est au point $(0\\,;4)$ et la pente y est nulle : $f(0)=4$ et $f\'(0)=0$.</li><li>Le bas du toboggan est au point $(4\\,;0)$ et la pente y est nulle : $f(4)=0$ et $f\'(4)=0$.</li></ul>',g:{xr:[-0.5,4.5],yr:[-0.5,4.5],fns:[{f:x=>x*x*x/8-0.75*x*x+4,dom:[0,4],t:'profil',tx:2.9,ty:2.2}],pts:[{x:0,y:4,t:'haut',pos:'ne'},{x:4,y:0,t:'bas',pos:'n'}],aria:'Profil d’un toboggan qui part du point (0 ; 4) et arrive au point (4 ; 0).',expl:'<p>La courbe part du haut, au point (0 ; 4), avec une pente nulle. Elle descend, puis elle arrive en bas, au point (4 ; 0), avec une pente nulle.</p>'},
+parts:[{p:'1. Quelle est l’expression de $f\'(x)$ ?',t:'qcm',o:['$3ax^2+2bx+c$','$ax^2+bx+c$','$3ax^2+2bx+c+d$','$3x^2+2x+1$']},{p:'2. Avec $f(0)=4$, trouve $d$.',t:'num',a:4},{p:'3. Avec $f\'(0)=0$, trouve $c$.',t:'num',a:0},{p:'4. Les conditions en 4 donnent $64a+16b+4=0$ et $48a+8b=0$. Calcule $a$ (une fraction ou un décimal).',t:'num',a:0.125},{p:'5. Calcule $b$.',t:'num',a:-0.75},{p:'6. Calcule la pente du toboggan au point d’abscisse 2, c’est-à-dire $f\'(2)$.',t:'num',a:-1.5}],
+hint:'<p>4. De $48a+8b=0$, on tire $b=-6a$. Remplace $b$ dans la première équation.</p>',
+c:'<p><b>1.</b> On dérive chaque terme : $f\'(x)=3ax^2+2bx+c$ (la dérivée de $d$ est 0).</p><p><b>2.</b> $f(0)=d=4$.</p><p><b>3.</b> $f\'(0)=c=0$.</p><p><b>4.</b> $f(4)=64a+16b+0+4=0$ et $f\'(4)=48a+8b+0=0$. La deuxième équation donne $b=-6a$. Dans la première : $64a-96a+4=0$, donc $-32a=-4$ et $a=\\frac{4}{32}=\\frac{1}{8}=0{,}125$.</p><p><b>5.</b> $b=-6\\times\\frac{1}{8}=-\\frac{3}{4}=-0{,}75$. Donc $f(x)=\\frac{1}{8}x^3-\\frac{3}{4}x^2+4$.</p><p><b>6.</b> $f\'(x)=\\frac{3}{8}x^2-\\frac{3}{2}x$. $f\'(2)=\\frac{3}{8}\\times4-3=1{,}5-3=-1{,}5$. Au milieu, le toboggan descend de 1,5 m quand on avance de 1 m.</p>'},
+{id:'p6',lvl:2,title:'Problème 6 · Le coût marginal (lien avec l’économie)',q:'<p>Une entreprise fabrique $q$ objets par jour, avec $q$ entre 0 et 50. Le coût total de fabrication, en euros, est $C(q)=q^2+10q+100$.</p><p>En économie, le coût marginal est le coût de fabrication d’un objet de plus. On l’estime par $C\'(q)$.</p>',
+parts:[{p:'1. Calcule $C\'(q)$.',t:'expr',v:'q',a:'2q+10',pre:'C′(q) ='},{p:'2. Calcule $C\'(20)$.',t:'num',a:50},{p:'3. Calcule $C(21)-C(20)$, le coût exact du 21ᵉ objet.',t:'num',a:51},{p:'4. Que veut dire $C\'(20)=50$ ?',t:'qcm',o:['Quand l’entreprise fabrique 20 objets, fabriquer un objet de plus coûte environ 50 €.','Fabriquer 20 objets coûte 50 € en tout.','Chaque objet coûte toujours 50 €.']}],
+hint:'<p>3. $C(21)=441+210+100$ et $C(20)=400+200+100$.</p>',
+c:'<p><b>1.</b> $C\'(q)=2q+10$.</p><p><b>2.</b> $C\'(20)=40+10=50$.</p><p><b>3.</b> $C(21)=441+210+100=751$ et $C(20)=400+200+100=700$. $C(21)-C(20)=51$.</p><p><b>4.</b> $C\'(20)=50$ est une bonne estimation du coût du 21ᵉ objet (le coût exact est 51 €).</p>'},
+{id:'p7',lvl:3,title:'Problème 7 · Des tangentes qui passent par un point donné',q:'<p>Soit $f(x)=x^2$. On cherche les tangentes à la courbe de $f$ qui passent par le point $E(1\\,;-3)$. Ce point n’est pas sur la courbe.</p>',
+parts:[{p:'1. Quelle est l’équation de la tangente au point d’abscisse $a$ ?',t:'qcm',o:['$y=2ax-a^2$','$y=2ax+a^2$','$y=a^2x-2a$','$y=2x-a$']},{p:'2. Le point E est sur cette tangente. Quelle équation vérifie $a$ ?',t:'qcm',o:['$a^2-2a-3=0$','$a^2+2a-3=0$','$2a-3=0$','$a^2-3=0$']},{p:'3. Donne les deux valeurs de $a$, séparées par un point-virgule.',t:'nums',a:[-1,3]},{p:'4. Écris l’équation de la tangente pour la plus grande valeur de $a$.',t:'eq',a:'6x-9',pre:'y ='}],
+hint:'<p>1. $f(a)=a^2$ et $f\'(a)=2a$. 2. Remplace $x$ par 1 et $y$ par $-3$.</p>',
+c:'<p><b>1.</b> $y=f\'(a)(x-a)+f(a)=2a(x-a)+a^2=2ax-2a^2+a^2=2ax-a^2$.</p><p><b>2.</b> E(1 ; −3) est sur la tangente : $-3=2a\\times1-a^2$, donc $a^2-2a-3=0$.</p><p><b>3.</b> $\\Delta=4+12=16$ ; $a=\\frac{2-4}{2}=-1$ ou $a=\\frac{2+4}{2}=3$.</p><p><b>4.</b> Pour $a=3$ : $y=6x-9$. Vérification avec E : $6-9=-3$. Pour $a=-1$, on obtient $y=-2x-1$.</p>'}
+]}
+];
+
+/* ================= FICHE MÉMO ================= */
+const P_MEMO={id:'memo',g:'cou',n:'Fiche mémo',t:'Fiche mémo : tout le chapitre sur une page',lead:'À relire avant un contrôle. Tu peux l’imprimer.',h:()=>`
+<div class="row2" style="margin:0 0 14px"><button class="btn" data-act="print">Imprimer la fiche</button></div>
+${card('1. Taux d’accroissement et nombre dérivé',`<p>Taux d’accroissement entre $a$ et $a+h$ : $\\frac{f(a+h)-f(a)}{h}$ = pente de la sécante.</p><p>Nombre dérivé : $f'(a)=\\lim\\limits_{h\\to0}\\frac{f(a+h)-f(a)}{h}$, si cette limite est un nombre réel.</p><p>Méthode : $f(a)$ → $f(a+h)$ développé → différence factorisée par $h$ → simplifier par $h$ → remplacer $h$ par 0.</p><p>Pas dérivables : $|x|$ en 0 (pointe) ; $\\sqrt{x}$ en 0.</p>`)}
+${card('2. Tangente',`<p>Tangente en $A(a\\,;f(a))$ : la droite qui passe par A et de coefficient directeur $f'(a)$.</p><p>Équation : $y=f'(a)(x-a)+f(a)$@@y égale f prime de a, multiplié par, x moins a, plus f de a.</p><p>Lecture graphique : depuis A, avancer de 1, compter la montée (+) ou la descente (−).</p><p>Tangente horizontale $\\Leftrightarrow f'(a)=0$@@équivaut à f prime de a égale 0. Tangente parallèle à $y=mx+p$ $\\Leftrightarrow f'(a)=m$@@équivaut à f prime de a égale m.</p>`)}
+${card('3. Dérivées usuelles',`<div class="scroll"><table class="form"><tbody>
+<tr><td>$k$</td><td>$0$</td></tr><tr><td>$mx$</td><td>$m$</td></tr><tr><td>$x^2$</td><td>$2x$</td></tr><tr><td>$x^n$</td><td>$nx^{n-1}$</td></tr><tr><td>$\\frac{1}{x}$</td><td>$-\\frac{1}{x^2}$</td></tr><tr><td>$\\frac{1}{x^n}$</td><td>$-\\frac{n}{x^{n+1}}$</td></tr><tr><td>$\\sqrt{x}$</td><td>$\\frac{1}{2\\sqrt{x}}@@1 sur, 2 racine carrée de x$ (pour $x>0$)</td></tr></tbody></table></div>`)}
+${card('4. Opérations',`<div class="scroll"><table class="form"><tbody>
+<tr><td>$u+v$</td><td>$u'+v'$</td></tr><tr><td>$ku$</td><td>$ku'$</td></tr><tr><td>$uv$</td><td>$u'v+uv'@@u prime v plus u v prime$</td></tr><tr><td>$\\frac{1}{u}$</td><td>$-\\frac{u'}{u^2}@@moins u prime sur u au carré$</td></tr><tr><td>$\\frac{u}{v}$</td><td>$\\frac{u'v-uv'}{v^2}@@la fraction : u prime v moins u v prime, sur v au carré$</td></tr><tr><td>$g(ax+b)$</td><td>$a\\,g'(ax+b)$</td></tr></tbody></table></div>`)}
+${card('5. Pour les problèmes',ul(['La courbe passe par $(a\\,;b)$ : $f(a)=b$.','Signe de $f\'$ : $f\'>0$ donne $f$ croissante ; $f\'<0$ donne $f$ décroissante.','Position courbe / tangente : signe de $f(x)-(mx+p)$.','Vérifier une tangente : pour $x=a$, on retrouve $f(a)$.']))}`};
+
+/* ================= QUIZ FLASH ================= */
+/* o[0] est la bonne réponse (les choix sont mélangés à l’affichage) ; to : partie du cours à revoir */
+const QZ=[
+{q:'Le nombre dérivé $f\'(a)$ est :',o:['le coefficient directeur de la tangente au point d’abscisse $a$','l’image de $a$ par $f$','l’abscisse du point de contact','l’ordonnée à l’origine de la tangente'],to:'c-tangente'},
+{q:'Dérivée de $x^3$ :',o:['$3x^2$','$x^2$','$3x$','$3x^3$'],to:'c-usuelles'},
+{q:'Dérivée de $\\frac{1}{x}$ :',o:['$-\\frac{1}{x^2}$','$\\frac{1}{x^2}$','$-\\frac{1}{x}$','$x$'],to:'c-usuelles'},
+{q:'Dérivée de $\\sqrt{x}$ (pour $x>0$) :',o:['$\\frac{1}{2\\sqrt{x}}@@1 sur, 2 racine carrée de x$','$2\\sqrt{x}$','$\\frac{1}{\\sqrt{x}}$','$\\frac{\\sqrt{x}}{2}$'],to:'c-usuelles'},
+{q:'Dérivée de la fonction constante $f(x)=5$ :',o:['$0$','$5$','$1$','$5x$'],to:'c-usuelles'},
+{q:'Dérivée de $-3x$ :',o:['$-3$','$3$','$-3x$','$0$'],to:'c-usuelles'},
+{q:'La tangente au point d’abscisse $a$ est horizontale. Alors :',o:['$f\'(a)=0$','$f(a)=0$','$a=0$','$f\'(a)=1$'],to:'c-tangente'},
+{q:'Équation de la tangente au point d’abscisse $a$ :',o:['$y=f\'(a)(x-a)+f(a)@@y égale f prime de a, multiplié par, x moins a, plus f de a$','$y=f(a)(x-a)+f\'(a)$','$y=f\'(a)\\,x+f(a)$','$y=f\'(x)(x-a)+f(a)$'],to:'c-equation'},
+{q:'Soit $f(x)=x^2+3$. Le nombre dérivé en 1 est :',o:['$2$','$4$','$0$','$-2$'],to:'c-usuelles'},
+{q:'Soit $f(x)=-x^2+1$. La tangente en 0 a pour équation :',o:['$y=1$','$y=0$','$y=-x+1$','$y=x+1$'],to:'c-equation'},
+{q:'$\\lim\\limits_{h\\to0}(3+2h)$ est égale à :',o:['$3$','$5$','$0$','$2$'],to:'c-nombre-derive'},
+{q:'Le taux d’accroissement de $f$ entre $a$ et $b$ est :',o:['$\\frac{f(b)-f(a)}{b-a}$','$\\frac{b-a}{f(b)-f(a)}$','$f(b)-f(a)$','$\\frac{f(b)+f(a)}{b+a}$'],to:'c-taux'},
+{q:'La dérivée de $u\\,v$ est :',o:["$u'v+uv'$","$u'v'$","$u'v-uv'$","$\\frac{u'}{v'}$"],to:'c-operations'},
+{q:'La dérivée de $\\frac{u}{v}$ est :',o:["$\\frac{u'v-uv'}{v^2}$","$\\frac{u'v+uv'}{v^2}$","$\\frac{u'}{v'}$","$\\frac{uv'-u'v}{v^2}$"],to:'c-operations'},
+{q:'La dérivée de $\\frac{1}{u}$ est :',o:["$-\\frac{u'}{u^2}$","$\\frac{1}{u'}$","$\\frac{u'}{u^2}$","$-\\frac{1}{u^2}$"],to:'c-operations'},
+{q:'La dérivée de $g(ax+b)$ est :',o:["$a\\,g'(ax+b)$","$g'(ax+b)$","$g'(a)$","$b\\,g'(ax+b)$"],to:'c-composee'},
+{q:'La dérivée de $(2x+1)^2$ est :',o:['$4(2x+1)$','$2(2x+1)$','$2x+1$','$4x$'],to:'c-composee'},
+{q:'La fonction valeur absolue est-elle dérivable en 0 ?',o:['Non','Oui','Seulement si $h>0$'],to:'c-nombre-derive'},
+{q:'Si $f\'(x)>0$ pour tout $x$ d’un intervalle, alors sur cet intervalle $f$ est :',o:['croissante','décroissante','constante','nulle'],to:'c-variations'},
+{q:'Coefficient directeur de la droite qui passe par $A(0\\,;1)$ et $B(2\\,;5)$ :',o:['$2$','$4$','$\\frac{1}{2}$','$3$'],to:'r-droites'},
+{q:'On sait que $f(2)=4$ et $f\'(2)=-1$. La tangente en 2 a pour équation :',o:['$y=-x+6$','$y=-x+4$','$y=4x-1$','$y=-x+2$'],to:'c-equation'},
+{q:'Dérivée de $3x^2-5x+2$ :',o:['$6x-5$','$6x-5+2$','$3x-5$','$6x^2-5x$'],to:'c-operations'},
+{q:'La tangente en A est parallèle à la droite $y=4x-1$. Alors :',o:['$f\'(a)=4$','$f(a)=4$','$f\'(a)=-1$','$f\'(a)=0$'],to:'c-methodes'},
+{q:'La courbe de $f$ passe par le point $(2\\,;5)$. Cela veut dire :',o:['$f(2)=5$','$f(5)=2$','$f\'(2)=5$','$f\'(5)=2$'],to:'c-methodes'},
+{q:'$(3+h)^2$ est égal à :',o:['$9+6h+h^2$','$9+h^2$','$9+3h+h^2$','$6+6h+h^2$'],to:'r-calcul'}
+];
+
+/* ================= assemblage des pages ================= */
+const LV={1:['Niveau 1 · Je commence','Des exercices courts, proches de l’exemple résolu.'],2:['Niveau 2 · Je m’entraîne','Des calculs un peu plus longs.'],3:['Niveau 3 · Je vais plus loin','Des exercices qui ressemblent aux contrôles.']};
+const stars=n=>`<span class="lvl" aria-label="niveau ${n} sur 3">${'★'.repeat(n)}<span class="d">${'★'.repeat(3-n)}</span></span>`;
+function workedHTML(w,k){return `<section class="worked" data-wk="${k}"><h3>${w.t}</h3><div class="ex-q"><p>${w.q}</p></div>${w.g?fig(w.g):''}<div class="wsteps">${w.steps.map((s,i)=>`<div class="wstep"${i?' hidden':''}><h4>${s.t}</h4>${s.h}</div>`).join('')}</div><div class="row2"><button class="btn pri" data-act="w-next">Étape suivante</button><button class="btn" data-act="w-all">Tout afficher</button></div></section>`}
+function famHTML(f){
+  let h=meth('La méthode',f.meth);
+  h+=f.w.map((w,i)=>workedHTML(w,f.id+i)).join('');
+  h+=`<div class="card notts"><p class="score" data-fprog="${f.id}"></p><div class="prog"><i data-fbar="${f.id}" style="width:0"></i></div></div>`;
+  [1,2,3].forEach(l=>{const xs=f.ex.filter(e=>e.lvl===l);if(!xs.length)return;h+=`<div class="lv-h"><h3>${LV[l][0]}</h3><p>${LV[l][1]}</p></div>`+xs.map(X).join('')});
+  return h;
+}
+const homeP={id:'accueil',g:'home',n:'Accueil',t:'Les dérivées · Première spécialité mathématiques',lead:'Bonjour Noor. Cet outil t’aide à comprendre, à mémoriser et à utiliser tout le chapitre sur la dérivation.',h:()=>`
+${card('Le parcours conseillé',`<div class="g2">
+<a class="tile k-rap" href="#r-fonctions"><b>1. Les rappels</b><p>Ce qu’il faut savoir de la 3e et de la seconde : fonctions, droites, calcul.</p></a>
+<a class="tile k-cou" href="#c-taux"><b>2. Le cours</b><p>Neuf parties courtes, avec des graphiques expliqués et des questions de vérification.</p></a>
+<a class="tile k-exo" href="#ex-taux"><b>3. Les exercices</b><p>Onze familles. Dans chaque famille : la méthode, un exemple résolu, puis des exercices de plus en plus difficiles.</p></a>
+<a class="tile k-qz" href="#quiz"><b>4. Le quiz flash</b><p>Dix questions rapides pour vérifier ce que tu as retenu.</p></a></div>`)}
+${card('Comment utiliser l’outil',ul([
+'Les mots <span class="gl" style="pointer-events:none">soulignés en pointillés</span> sont dans le glossaire. Clique dessus pour lire leur définition.',
+'Le bouton « Lire la page » lit le texte à voix haute. Le bouton « Cliquer pour écouter » permet d’écouter un mot ou une phrase en cliquant dessus. Les réglages de la voix sont dans « Réglages ».',
+'Sur chaque graphique, le bouton en haut à droite l’agrandit. Sous chaque graphique, un texte explique ce qu’il montre.',
+'Dans les graphiques : la courbe est en <span class="cu">bleu, trait plein</span> ; la tangente est en <span class="ct">orange, tirets longs</span> ; la sécante est en <span class="cs">violet, tirets courts</span> ; les mesures sont des <span class="cg">flèches vertes</span>.',
+'Pour écrire une réponse : tape par exemple <b>3x^2 - 4x + 1</b> (le signe ^ veut dire « puissance »), <b>1/(2√x)</b> ou <b>-3/(x-1)^2</b>. Les boutons sous la case t’aident à écrire. Sous la case, tu vois comment ta réponse est comprise.',
+'Ta progression est enregistrée sur cet appareil.']))}
+${card('Ma progression',`<div id="homeprog"></div>`)}
+${card('L’objectif',`<p>À la fin, tu dois savoir résoudre des problèmes complets : lire un nombre dérivé, écrire une équation de tangente, dériver une fonction, trouver une tangente horizontale, retrouver une fonction avec des conditions. Ce sont les questions des contrôles et de l’épreuve anticipée de mathématiques de fin de première.</p><p class="note">Ce chapitre suit l’ordre du chapitre « Dérivation » de ton manuel : nombre dérivé, tangente, dérivées usuelles, opérations, fonction composée.</p>`)}`};
+const quizP={id:'quiz',g:'qz',n:'Quiz flash',t:'Quiz flash',lead:'Dix questions tirées au hasard dans tout le chapitre. Une question à la fois.',h:()=>`<div id="quizbox"></div>`};
+const glossP={id:'glossaire',g:'gl',n:'Glossaire',t:'Glossaire',lead:'Tous les mots difficiles du chapitre, avec une phrase simple et un exemple.',h:()=>{const letters=[...new Set(GL.map(g=>g.t[0].toUpperCase().normalize('NFD')[0]))].sort();const sorted=GL.slice().sort((a,b)=>a.t.localeCompare(b.t,'fr'));return `<input class="gsearch notts" id="gsearch" type="search" placeholder="Chercher un mot…" aria-label="Chercher un mot dans le glossaire"><nav class="alpha notts" aria-label="Lettres">${letters.map(l=>`<a href="#glossaire" data-act="alpha" data-l="${l}">${l}</a>`).join('')}</nav><div class="card nogl" id="glist">${sorted.map(g=>`<div class="gitem" id="g-${g.id}" data-l="${g.t[0].toUpperCase().normalize('NFD')[0]}" data-s="${esc((g.t+' '+g.d).toLowerCase())}"><h4>${g.t}</h4><p>${g.d}</p><p><b>Exemple :</b> ${g.ex}</p><button class="btn sm" data-act="say-g" data-g="${g.id}">Écouter</button></div>`).join('')}</div>`}};
+const S=[homeP,...P_RAP,...P_COU,P_MEMO,...FAM.map(f=>({id:f.id,g:'exo',n:f.n,t:f.t,lead:f.lead,fam:f,h:()=>famHTML(f)})),quizP,glossP];
+const GROUPS=[['home','Commencer'],['rap','Rappels (3e, seconde)'],['cou','Cours'],['exo','Exercices par famille'],['qz','S’évaluer'],['gl','Outils']];
+const KIND={rap:'Rappel',cou:'Cours',exo:'Exercices',qz:'Quiz',gl:'Glossaire',home:'Accueil'};
+/* repérer les exercices de chaque page */
+const PAGE_EX={};S.forEach(p=>{const before=new Set(Object.keys(EX));try{p.h()}catch(e){console.error(p.id,e)}PAGE_EX[p.id]=Object.keys(EX).filter(k=>!before.has(k))});
+let RES=store.get('res',{});
+const pageDone=id=>(PAGE_EX[id]||[]).filter(k=>RES[k]).length;
+
+/* ================= navigation ================= */
+const view=$('#view'),nav=$('#nav');let cur=null;
+function buildNav(){nav.innerHTML=GROUPS.map(([g,l])=>{const ps=S.filter(p=>p.g===g||(g==='cou'&&p.id==='memo'));return `<h2>${l}</h2>`+ps.map(p=>{const n=(PAGE_EX[p.id]||[]).length;return `<a href="#${p.id}" class="k-${p.g}${p.id===cur?' on':''}" data-id="${p.id}"${p.id===cur?' aria-current="page"':''}><span class="n">${p.n}</span>${n?`<span class="bd">${pageDone(p.id)}/${n}</span>`:''}</a>`}).join('')}).join('')}
+function go(id){
+  const i=S.findIndex(p=>p.id===id);if(i<0)return go('accueil');const p=S[i];cur=id;
+  if(TTS.state!=='idle'&&!TTS.autoNav)TTS.stop();
+  const prev=S[i-1],next=S[i+1];
+  view.innerHTML=`<div class="wrap"><span class="pnum k-${p.g}">${KIND[p.g]}</span><h2 class="pt">${MX(p.t)}</h2><p class="lead">${MX(p.lead)}</p>${MX(p.h())}<nav class="pnav notts">${prev?`<a class="btn" href="#${prev.id}">← ${prev.n}</a>`:'<span></span>'}${next?`<a class="btn pri" href="#${next.id}">${next.n} →</a>`:''}</nav></div>`;
+  document.title=p.n+' · Les dérivées';
+  afterRender(view);
+  if(id==='quiz')quizStart();
+  if(id==='accueil')homeProg();
+  if(p.fam)famProg(p.fam.id);
+  buildNav();window.scrollTo(0,0);$('#main').focus({preventScroll:true});
+  nav.classList.remove('open');$('#bd').hidden=true;
+}
+function afterRender(root){renderMath(root);linkGloss(root);initFigs(root);initWidgets(root);$$('[data-ex]',root).forEach(b=>{if(RES[b.dataset.ex])markDone(b)});$$('.ans',root).forEach(updPreview)}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'accueil'));
+
+/* ================= glossaire cliquable ================= */
+const GBY=Object.fromEntries(GL.map(g=>[g.id,g]));
+const norm=s=>s.toLowerCase().replace(/’/g,"'");
+const VMAP=new Map();GL.forEach(g=>{if(!g.nolink)g.v.forEach(v=>VMAP.set(norm(v),g))});
+const ALTS=[...VMAP.keys()].sort((a,b)=>b.length-a.length).map(v=>v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]"));
+const GRX=new RegExp("(^|[^\\p{L}\\p{N}\\-])("+ALTS.join('|')+")(?![\\p{L}\\p{N}\\-])","giu");
+const SCOPE='.card,.ex,.worked,.retenir,.meth,.attn,.cor,.hint,.fig';
+function linkScope(sc){if(sc.closest('.nogl'))return;const used=new Set();const tw=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('button,.gl,h1,h2,h3,h4,input,select,label,.nogl,.notts,a,.m,svg,.lvl'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+for(const n of nodes){const t=n.nodeValue;GRX.lastIndex=0;let m,last=0,frag=null;while((m=GRX.exec(t))){const word=m[2],start=m.index+m[1].length;const g=VMAP.get(norm(word));if(!g||used.has(g.id))continue;used.add(g.id);frag=frag||document.createDocumentFragment();frag.append(t.slice(last,start));const b=document.createElement('button');b.type='button';b.className='gl';b.dataset.g=g.id;b.textContent=word;b.title='Voir la définition';frag.append(b);last=start+word.length}if(frag){frag.append(t.slice(last));n.replaceWith(frag)}}}
+function linkGloss(root){const all=$$(SCOPE,root);const tops=all.filter(el=>!el.parentElement.closest(SCOPE));if(root.matches&&root.matches(SCOPE))linkScope(root);else tops.forEach(linkScope)}
+const pop=$('#pop');
+function showPop(g,btn){pop.innerHTML=MX(`<h4>${g.t}</h4><p>${g.d}</p><p><b>Exemple :</b> ${g.ex}</p><div class="row2"><button class="btn sm" data-act="say-g" data-g="${g.id}">Écouter</button><button class="btn sm" data-act="go-g" data-g="${g.id}">Voir le glossaire</button><button class="btn sm" data-act="close-pop">Fermer</button></div>`);renderMath(pop);pop.hidden=false;const r=btn.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';pop.style.top=(r.bottom+h+8<innerHeight?r.bottom+6:Math.max(60,r.top-h-6))+'px';$('button',pop).focus({preventScroll:true})}
+function closePop(){pop.hidden=true}
+const sayOf=html=>{const d=document.createElement('div');d.innerHTML=MX(html);$$('.m',d).forEach(m=>m.replaceWith(' '+m.dataset.say+' '));return d.textContent.replace(/\s+/g,' ').trim()};
+
+/* ================= figures : étapes, agrandissement ================= */
+function initFigs(root){$$('figure.fig[data-k]',root).forEach(f=>stepFig(f,1))}
+function stepFig(f,k){const n=+$('.stepper',f).dataset.n;k=Math.max(1,Math.min(n,k));f.dataset.k=k;$$('[data-st]',f).forEach(g=>g.style.display=(+g.dataset.st<=k)?'':'none');const li=$$('.st-list li',f)[k-1];const t=$('.st-t',f);t.innerHTML=`Étape ${k} sur ${n} : `;if(li){const c=li.cloneNode(true);t.append(...c.childNodes)}const [bp,bn]=[$('[data-act=st-prev]',f),$('[data-act=st-next]',f)];bp.disabled=k<=1;bn.disabled=k>=n}
+function zoom(btn){const svg=btn.closest('.fwrap').querySelector('svg').cloneNode(true);svg.removeAttribute('id');$$('[data-st]',svg).forEach(g=>{});const d=document.createElement('div');d.id='zoomdlg';d.setAttribute('role','dialog');d.setAttribute('aria-label','Graphique agrandi');d.innerHTML=`<div class="in"><div class="row2" style="justify-content:flex-end;margin:0 0 6px"><button class="btn" data-act="zclose">Fermer</button></div></div>`;$('.in',d).append(svg);const ex=btn.closest('figure').querySelector('.expl');if(ex)$('.in',d).append(ex.cloneNode(true));document.body.append(d);$('[data-act=zclose]',d).focus()}
+
+/* ================= outils interactifs ================= */
+const f2=v=>fr(Math.round(v*100)/100);
+function initWidgets(root){$$('.widget[data-w]',root).forEach(w=>{if(w.dataset.on)return;w.dataset.on=1;(WIDGETS[w.dataset.w]||(()=>{}))(w)})}
+const WIDGETS={
+secante(w){const f=x=>0.5*x*x,a=2;
+  w.innerHTML=`<h4 class="notts">Rapprocher M de A</h4><div class="slid notts"><label for="sh">valeur de h</label><input type="range" id="sh" min="0" max="300" value="0" aria-describedby="shl"><output id="sho"></output></div><div class="seg-btns notts"><button class="btn sm" data-h="2">h = 2</button><button class="btn sm" data-h="1">h = 1</button><button class="btn sm" data-h="0.1">h = 0,1</button><button class="btn sm" data-h="0.01">h = 0,01</button><label class="ck" style="min-height:0"><input type="checkbox" id="stg"> Afficher la tangente en A</label></div><div class="wplot"></div><div class="live" id="shl" aria-live="polite"></div>`;
+  const inp=$('#sh',w),out=$('#sho',w),tg=$('#stg',w);
+  const hOf=v=>2.2*Math.pow(10,-v/100);
+  function draw(h){const xm=a+h,ym=f(xm),m=(ym-f(a))/h;out.textContent=f2(h).replace(/,?0+$/,'')||'0';
+    $('.wplot',w).innerHTML=`<div class="fwrap">${plot({xr:[-1,5.5],yr:[-1,9],fns:[{f,t:'𝒞f',tx:-0.6,ty:1.6}],lines:[{m,p:f(a)-m*a,c:'cs',t:'(AM)',...(()=>{const pp=f(a)-m*a;let xl=(7.6-pp)/m;if(!(xl<5))xl=5;return {tx:xl+0.12,ty:m*xl+pp-0.15,anchor:'start'}})()},...(tg.checked?[{m:2,p:-2,c:'ct'}]:[])],pts:[{x:a,y:f(a),t:'A',pos:'nw'},{x:xm,y:ym,t:'M',pos:'e',c:'cs'}],aria:`Sécante (AM) avec h = ${fr(h)}`})}</div>`;
+    const near=h<0.05;$('#shl',w).innerHTML=`<p>$h$ vaut ${fr(Math.round(h*1000)/1000)}. Le point M a pour abscisse $2+h$, soit ${fr(Math.round(xm*1000)/1000)}.</p><p>La pente de la sécante (AM) est égale à ${fr(Math.round(m*10000)/10000)}.</p><p>${near?'Le point M est presque sur le point A. La sécante est presque confondue avec la tangente : sa pente est presque égale à 2.':'Rends $h$ plus petit : la pente se rapproche de 2.'}</p>`;$('#shl',w).innerHTML=MX($('#shl',w).innerHTML);renderMath(w)}
+  inp.addEventListener('input',()=>draw(hOf(+inp.value)));tg.addEventListener('change',()=>draw(hOf(+inp.value)));
+  $$('[data-h]',w).forEach(b=>b.addEventListener('click',()=>{const h=+b.dataset.h;inp.value=Math.round(-100*Math.log10(h/2.2));draw(h)}));
+  draw(hOf(0))},
+tangente(w){const f=x=>0.5*x*x*x-1.5*x,d=x=>1.5*x*x-1.5;
+  w.innerHTML=`<h4 class="notts">Déplacer le point A</h4><div class="slid notts"><label for="ta">valeur de a</label><input type="range" id="ta" min="-20" max="20" value="10"><output id="tao"></output></div><div class="wplot"></div><div class="live" id="tal" aria-live="polite"></div>`;
+  const inp=$('#ta',w);
+  function draw(){const a=+inp.value/10,fa=f(a),m=d(a);$('#tao',w).textContent=fr(a);
+    $('.wplot',w).innerHTML=`<div class="fwrap">${plot({xr:[-2.5,2.5],yr:[-3,3],fns:[{f,t:'𝒞f',tx:2.25,ty:2.6}],lines:[{m,p:fa-m*a,c:'ct'}],pts:[{x:a,y:fa,t:'A',pos:m>=0?'nw':'ne'}],segs:Math.abs(m)<6&&Math.abs(m)>0.04?tri(a,fa,m,1):[],aria:`Tangente au point d’abscisse ${fr(a)}`})}</div>`;
+    const sens=Math.abs(m)<1e-9?'La tangente est horizontale : $f\'(a)=0$.':m>0?'La tangente monte : $f\'(a)$ est positif.':'La tangente descend : $f\'(a)$ est négatif.';
+    $('#tal',w).innerHTML=MX(`<p>$a$ vaut ${fr(a)}. Le point A a pour coordonnées (${fr(a)} ; ${f2(fa)}).</p><p>Le nombre dérivé est $f'(a)$ = ${f2(m)}.</p><p>${sens}</p>`);renderMath(w)}
+  inp.addEventListener('input',draw);draw()}
+};
+
+/* ================= exercices ================= */
+function partHTML(pt,i){
+  const fb=`<div class="pfb" hidden aria-live="polite"></div>`;
+  if(pt.t==='qcm'){const order=shuffle(pt.o.map((o,j)=>j));return `<div class="part" data-p="${i}"><div class="pq">${pt.p}</div>${order.map(j=>`<button class="opt" data-act="qcm" data-i="${j}">${pt.o[j]}</button>`).join('')}${fb}</div>`}
+  const isE=pt.t==='expr'||pt.t==='eq',v=pt.v||'x';
+  const kb=isE?`<div class="kb notts" aria-label="Aide à l’écriture">${[[v,v],['²','^2'],['³','^3'],['^','^'],['√( )','√()'],['/','/'],['( )','()'],['−','-'],['+','+']].map(([l,ins])=>`<button type="button" data-act="kb" data-ins="${esc(ins)}" aria-label="insérer ${esc(l)}">${esc(l)}</button>`).join('')}</div><div class="preview notts" aria-hidden="true"></div>`:'';
+  return `<div class="part" data-p="${i}"><div class="pq">${pt.p}</div><div class="ansrow">${pt.pre?`<span class="pre">${esc(pt.pre)}</span>`:''}<input class="ans${isE?'':' short'}" type="text" autocomplete="off" spellcheck="false" aria-label="Ta réponse" data-v="${v}"><button class="btn sm" data-act="chk">Vérifier</button></div>${kb}${fb}</div>`;
+}
+function exHTML(ex){const n=ex.parts.length;return `<div class="ex" data-ex="${ex.id}"><div class="ex-h notts"><span>${ex.title||'Exercice'}</span>${stars(ex.lvl||1)}<span class="stt"></span></div><div class="ex-q">${/^\s*</.test(ex.q)?ex.q:`<p>${ex.q}</p>`}</div>${ex.g?fig(ex.g):''}${ex.parts.map(partHTML).join('')}<div class="row2 notts">${ex.hint?'<button class="btn" data-act="hint">Un indice</button>':''}<button class="btn" data-act="cor">Voir la correction détaillée</button><button class="btn" data-act="retry">Recommencer</button></div>${ex.hint?`<div class="hint" hidden><p><b>Indice.</b></p>${ex.hint}</div>`:''}<div class="cor" hidden><h4>Correction détaillée</h4>${ex.c}</div></div>`}
+function tex4(s){s=normIn(s);return s.replace(/sqrt\(([^()]*)\)/g,'\\sqrt{$1}').replace(/sqrt([a-z0-9])/g,'\\sqrt{$1}').replace(/\^\(([^()]*)\)/g,'^{$1}').replace(/\^(-?[0-9.]+)/g,'^{$1}').replace(/\*/g,'\\times ').replace(/\./g,'{,}')}
+function updPreview(inp){const pv=inp.closest('.part')&&$('.preview',inp.closest('.part'));if(!pv)return;const v=inp.value.trim();if(!v){pv.textContent='';return}pv.innerHTML='Tu as écrit : '+mspan(tex4(v.replace(/^\s*y\s*=\s*/i,'')),false);renderMath(pv)}
+function pfb(part,ok,html){const f=$('.pfb',part);f.hidden=false;f.className='pfb'+(ok===true?' good':ok===false?' bad':'');f.innerHTML=MX(html);renderMath(f)}
+function partState(box){return box._st||(box._st={})}
+function checkPart(box,ex,i){
+  const part=$(`.part[data-p="${i}"]`,box),pt=ex.parts[i],inp=$('.ans',part);let raw=inp.value.trim();
+  if(!raw){pfb(part,null,'<p>Écris ta réponse dans la case.</p>');return}
+  let ok=false,msg='';
+  if(pt.t==='num'){const v=numOf(raw);if(v==null){pfb(part,null,'<p>Écris un nombre. Tu peux écrire une fraction comme 1/2 ou un nombre à virgule comme 0,5.</p>');return}ok=Math.abs(v-pt.a)<=(pt.tol||1e-6)}
+  else if(pt.t==='nums'){const vs=raw.split(/;|\bet\b/).map(s=>s.trim()).filter(Boolean).map(numOf);if(vs.some(v=>v==null)||!vs.length){pfb(part,null,'<p>Écris des nombres séparés par un point-virgule. Exemple : −3 ; 1</p>');return}const a=pt.a.slice().sort((p,q)=>p-q),b=vs.slice().sort((p,q)=>p-q);ok=a.length===b.length&&a.every((x,j)=>Math.abs(x-b[j])<1e-6);if(!ok&&b.length!==a.length)msg=`Il faut ${a.length} nombres.`}
+  else{let s=raw.replace(/^\s*y\s*=\s*/i,'').replace(/^\s*[a-zA-Z]\s*[′']?\s*\(\s*[a-z]\s*\)\s*=\s*/,'').replace(/^\s*[a-zA-Z]\s*\(\s*[a-z0-9+\-\s]*\)\s*[−-]\s*\(?[^=]*=\s*/,'');const r=sameExpr(s,pt.a,pt.v||'x');if(r===null){pfb(part,null,'<p>Je ne comprends pas ce que tu as écrit. Vérifie les parenthèses et les signes. Exemple d’écriture : 3x^2 - 4x + 1</p>');return}ok=r;if(!ok&&pt.err)for(const [e,m] of pt.err){try{if(sameExpr(s,e,pt.v||'x')){msg=m;break}}catch(er){}}}
+  partState(box)[i]=ok;
+  pfb(part,ok,ok?'<p><b>Juste !</b></p>':`<p><b>Pas encore.</b> ${msg||'Relis ton calcul. Tu peux demander un indice ou regarder la correction.'}</p>`);
+  afterCheck(box,ex);
+}
+function afterCheck(box,ex){const st=partState(box);if(ex.parts.every((p,i)=>st[i]===true)){RES[ex.id]=1;store.set('res',RES);markDone(box);buildNav();if(cur&&S.find(p=>p.id===cur&&p.fam))famProg(cur)}}
+function markDone(box){box.classList.add('done');const s=$('.stt',box);if(s){s.textContent='Réussi ✓';s.classList.add('ok')}}
+function famProg(id){const ids=PAGE_EX[id]||[],d=ids.filter(k=>RES[k]).length;const p=$(`[data-fprog="${id}"]`),b=$(`[data-fbar="${id}"]`);if(p)p.textContent=`Exercices réussis : ${d} sur ${ids.length}`;if(b)b.style.width=(ids.length?100*d/ids.length:0)+'%'}
+function homeProg(){const el=$('#homeprog');if(!el)return;const grp=[['rap','Rappels'],['cou','Cours'],['exo','Exercices']];el.innerHTML=grp.map(([g,l])=>{const ids=S.filter(p=>p.g===g).flatMap(p=>PAGE_EX[p.id]||[]);const d=ids.filter(k=>RES[k]).length;return `<p><b>${l}</b> : ${d} sur ${ids.length} réussis</p><div class="prog"><i style="width:${ids.length?100*d/ids.length:0}%"></i></div>`}).join('')+`<div class="row2"><button class="btn sm" data-act="reset">Effacer ma progression</button></div>`}
+
+/* ================= quiz ================= */
+let QS=null;
+function quizStart(){QS={list:shuffle(QZ).slice(0,10),i:0,ok:0,miss:[]};quizShow()}
+function quizShow(){const box=$('#quizbox');if(!box)return;if(QS.i>=QS.list.length){const to=[...new Set(QS.miss.map(q=>q.to))];box.innerHTML=MX(`<div class="card"><h3>Résultat</h3><p class="score">${QS.ok} bonnes réponses sur ${QS.list.length}.</p>${to.length?`<p>Parties du cours à revoir :</p><ul>${to.map(t=>{const p=S.find(s=>s.id===t);return `<li><a href="#${t}">${p?p.n:t}</a></li>`}).join('')}</ul>`:'<p>Bravo, tout est juste.</p>'}<div class="row2"><button class="btn pri" data-act="qz-new">Nouvelle série de 10 questions</button></div></div>`);renderMath(box);return}
+  const q=QS.list[QS.i],order=shuffle(q.o.map((o,j)=>j));box.innerHTML=MX(`<div class="ex" data-qz="1"><div class="ex-h notts"><span>Question ${QS.i+1} sur ${QS.list.length}</span><span class="stt">${QS.ok} juste${QS.ok>1?'s':''}</span></div><div class="pq"><p>${q.q}</p></div>${order.map(j=>`<button class="opt" data-act="qz" data-i="${j}">${q.o[j]}</button>`).join('')}<div class="pfb" hidden></div><div class="row2"><button class="btn pri" data-act="qz-next" hidden>Question suivante</button></div></div>`);renderMath(box);linkGloss(box)}
+
+/* ================= synthèse vocale ================= */
+const synth=window.speechSynthesis;const HL=!!(window.CSS&&CSS.highlights&&window.Highlight);
+const TTS={s:Object.assign({voice:'',rate:0.9,pitch:1,vol:1,hs:true,hw:true,click:'mot',auto:false},store.get('tts',{})),voices:[],items:[],i:0,state:'idle',tok:0,single:false,clickOn:false,autoNav:false,
+score(v){let s=0;const n=v.name;if(/^fr[-_]FR/i.test(v.lang))s+=20;else if(/^fr/i.test(v.lang))s+=10;if(/natural|neural/i.test(n))s+=60;if(/online/i.test(n))s+=30;if(/google/i.test(n))s+=35;if(/premium|enhanced|améliorée|siri/i.test(n))s+=40;if(/denise|henri|vivienne|eloise|remy|rémy|amélie|amelie|thomas|audrey|aurélie|marie|daniel/i.test(n))s+=8;return s},
+load(){if(!synth)return;TTS.voices=synth.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>TTS.score(b)-TTS.score(a));fillVoices()},
+voice(){return TTS.voices.find(v=>v.voiceURI===TTS.s.voice)||TTS.voices[0]||null},
+utter(text){const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';const v=TTS.voice();if(v){u.voice=v;u.lang=v.lang}u.rate=TTS.s.rate;u.pitch=TTS.s.pitch;u.volume=TTS.s.vol;return u},
+blocks(){const SEL='h2,h3,h4,p,li,th,td,.opt,.pq,.st-t';return $$(SEL+',.m.dm',view).filter(el=>!el.closest('.notts,.st-list,svg')&&el.getClientRects().length&&(el.matches('.dm')?!el.parentElement.closest(SEL):!el.querySelector(SEL)))},
+build(){const items=[];for(const el of TTS.blocks()){const map=tmap(el);const re=/[^.!?…]*[.!?…]+[»")\]]*|[^.!?…]+$/g;let m;while((m=re.exec(map.t))){const raw=m[0];if(!/[\p{L}\p{N}]/u.test(raw))continue;const lead=raw.length-raw.trimStart().length;const s=m.index+lead,e=m.index+raw.trimEnd().length;items.push({el,map,s,e,text:map.t.slice(s,e)})}}return items},
+ok(){if(!synth){msgTTS('La synthèse vocale n’est pas disponible dans ce navigateur. Essaie avec Edge, Chrome ou Safari.');return false}if(synth.getVoices().length&&!TTS.voices.length){msgTTS('Aucune voix française n’est installée sur cet appareil. Ajoute une voix française dans les réglages du système (langue et voix), puis recharge la page.');return false}return true},
+read(){if(!TTS.ok())return;TTS.stop();TTS.items=TTS.build();TTS.i=0;TTS.single=false;TTS.state='play';TTS.next();ui()},
+next(){if(TTS.state!=='play')return;if(TTS.i>=TTS.items.length){TTS.finish();return}const it=TTS.items[TTS.i];const tok=++TTS.tok;hlSent(it);const u=TTS.utter(it.text);u.onboundary=e=>{if(tok!==TTS.tok)return;if(e.name&&e.name!=='word')return;hlWord(it,e.charIndex,e.charLength)};u.onend=()=>{if(tok!==TTS.tok)return;TTS.i++;TTS.next()};u.onerror=e=>{if(tok!==TTS.tok)return;if(e.error==='interrupted'||e.error==='canceled')return;TTS.i++;TTS.next()};synth.speak(u)},
+pause(){if(TTS.state==='play'){TTS.state='pause';TTS.tok++;synth.cancel()}else if(TTS.state==='pause'){TTS.state='play';TTS.next()}ui()},
+stop(){TTS.state='idle';TTS.tok++;if(synth)synth.cancel();clearHL();TTS.items=[];ui()},
+finish(){clearHL();TTS.state='idle';ui();if(TTS.s.auto&&!TTS.single){const i=S.findIndex(s=>s.id===cur);const nx=S[i+1];if(nx){TTS.autoNav=true;location.hash=nx.id;setTimeout(()=>{TTS.autoNav=false;TTS.read()},600)}}},
+say(text){if(!TTS.ok())return;TTS.stop();synth.speak(TTS.utter(text))}};
+function msgTTS(t){openSet();const m=$('#ttsmsg');m.hidden=false;m.textContent=t}
+function tmap(el){if(el.classList.contains('m')){const say=' '+(el.dataset.say||el.textContent)+' ';return{t:say,nodes:[{el,a:0,L:say.length}]}}const nodes=[];let t='';(function walk(n){for(const c of n.childNodes){if(c.nodeType===3){nodes.push({n:c,a:t.length,L:c.nodeValue.length});t+=c.nodeValue}else if(c.nodeType===1){if(c.classList.contains('m')){const say=' '+(c.dataset.say||c.textContent)+' ';nodes.push({el:c,a:t.length,L:say.length});t+=say}else if(c.matches('.notts,svg,script,style,.kb,.preview,input'))continue;else walk(c)}}})(el);return{t,nodes}}
+function mkRange(map,s,e){const r=document.createRange();let ok1=false,ok2=false;for(const x of map.nodes){if(!ok1&&s>=x.a&&s<x.a+x.L){if(x.n)r.setStart(x.n,s-x.a);else r.setStartBefore(x.el);ok1=true}if(!ok2&&e>x.a&&e<=x.a+x.L){if(x.n)r.setEnd(x.n,e-x.a);else r.setEndAfter(x.el);ok2=true}}return ok1&&ok2?r:null}
+function hlSent(it){clearHL();if(TTS.s.hs){let done=false;if(HL){try{const r=mkRange(it.map,it.s,it.e);if(r){CSS.highlights.set('tts-sent',new Highlight(r));done=true}}catch(e){}}if(!done)it.el.classList.add('reading')}const b=it.el.getBoundingClientRect();if(b.top<70||b.bottom>innerHeight-20)it.el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function hlWord(it,ci,cl){if(!TTS.s.hw||!HL||ci==null)return;let len=cl;if(!len){const mm=/^[\p{L}\p{N}'’-]+/u.exec(it.text.slice(ci));len=mm?mm[0].length:0}if(!len)return;try{const r=mkRange(it.map,it.s+ci,it.s+ci+len);if(r)CSS.highlights.set('tts-word',new Highlight(r))}catch(e){}}
+function clearHL(){if(HL){CSS.highlights.delete('tts-sent');CSS.highlights.delete('tts-word')}$$('.reading').forEach(e=>e.classList.remove('reading'))}
+const BLK='h2,h3,h4,p,li,th,td,.opt,.pq,.st-t';
+function readAt(x,y,target){const mel=target.closest('.m');if(mel){TTS.say(mel.dataset.say);return}let node=null,off=0;if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){node=p.offsetNode;off=p.offset}}else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){node=r.startContainer;off=r.startOffset}}if(!node||node.nodeType!==3)return;const blk=node.parentElement.closest(BLK)||node.parentElement;const map=tmap(blk);const base=map.nodes.find(z=>z.n===node);if(!base)return;const abs=base.a+off;let a=abs,b=abs;const W=/[\p{L}\p{N}'’-]/u;if(TTS.s.click==='mot'){while(a>0&&W.test(map.t[a-1]))a--;while(b<map.t.length&&W.test(map.t[b]))b++}else{while(a>0&&!/[.!?…]/.test(map.t[a-1]))a--;while(b<map.t.length&&!/[.!?…]/.test(map.t[b]))b++;if(b<map.t.length)b++;while(a<b&&/\s/.test(map.t[a]))a++}if(b<=a)return;TTS.stop();TTS.items=[{el:blk,map,s:a,e:b,text:map.t.slice(a,b)}];TTS.i=0;TTS.single=true;TTS.state='play';TTS.next();ui()}
+function ui(){$('#bRead').disabled=false;$('#bPause').disabled=TTS.state==='idle';$('#bStop').disabled=TTS.state==='idle';$('#bPauseL').textContent=TTS.state==='pause'?'Reprendre':'Pause';$('#bClick').setAttribute('aria-pressed',String(TTS.clickOn))}
+function fillVoices(){const sel=$('#sVoice');$('#noSynth').hidden=!!synth;$('#noVoice').hidden=!synth||TTS.voices.length>0;sel.innerHTML=TTS.voices.map((v,i)=>`<option value="${esc(v.voiceURI)}">${i<3&&TTS.score(v)>=40?'★ ':''}${esc(v.name)} (${esc(v.lang)})</option>`).join('');const cv=TTS.voice();if(cv)sel.value=cv.voiceURI}
+function saveTTS(){store.set('tts',TTS.s)}
+const DISP=Object.assign({size:'n',airy:false,font:'noto',theme:'auto',hc:false},store.get('disp',{}));
+function applyDisp(){const h=document.documentElement;h.classList.toggle('big',DISP.size==='b');h.classList.toggle('xbig',DISP.size==='x');h.classList.toggle('airy',!!DISP.airy);h.classList.toggle('atk',DISP.font==='atk');h.classList.toggle('hc',!!DISP.hc);if(DISP.theme==='auto')h.removeAttribute('data-theme');else h.dataset.theme=DISP.theme}
+function openSet(){const s=TTS.s;$('#sRate').value=s.rate;$('#sPitch').value=s.pitch;$('#sVol').value=s.vol;$('#sHs').checked=s.hs;$('#sHw').checked=s.hw;$('#sClick').value=s.click;$('#sAuto').checked=s.auto;$('#dSize').value=DISP.size;$('#dAiry').checked=DISP.airy;$('#dFont').value=DISP.font;$('#dTheme').value=DISP.theme;$('#dHc').checked=DISP.hc;outs();$('#set').hidden=false;$('#sVoice').focus()}
+function outs(){$('#oRate').textContent=String(TTS.s.rate).replace('.',',');$('#oPitch').textContent=String(TTS.s.pitch).replace('.',',');$('#oVol').textContent=Math.round(TTS.s.vol*100)+' %'}
+$('#sVoice').addEventListener('change',e=>{TTS.s.voice=e.target.value;saveTTS()});
+[['sRate','rate'],['sPitch','pitch'],['sVol','vol']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{TTS.s[k]=+e.target.value;outs();saveTTS()}));
+[['sHs','hs'],['sHw','hw'],['sAuto','auto']].forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{TTS.s[k]=e.target.checked;saveTTS()}));
+$('#sClick').addEventListener('change',e=>{TTS.s.click=e.target.value;saveTTS()});
+[['dSize','size','value'],['dAiry','airy','checked'],['dFont','font','value'],['dTheme','theme','value'],['dHc','hc','checked']].forEach(([id,k,p])=>$('#'+id).addEventListener('change',e=>{DISP[k]=e.target[p];store.set('disp',DISP);applyDisp()}));
+$('#sTest').addEventListener('click',()=>TTS.say('Bonjour Noor. Voici la voix choisie. Le nombre dérivé de f en a se note f prime de a.'));
+$('#sClose').addEventListener('click',()=>{$('#set').hidden=true;$('#bSet').focus()});
+$('#bRead').addEventListener('click',()=>TTS.read());$('#bPause').addEventListener('click',()=>TTS.pause());$('#bStop').addEventListener('click',()=>TTS.stop());
+$('#bClick').addEventListener('click',()=>{TTS.clickOn=!TTS.clickOn;ui()});
+$('#bGloss').addEventListener('click',()=>{location.hash='glossaire'});$('#bSet').addEventListener('click',()=>{$('#set').hidden?openSet():($('#set').hidden=true)});
+$('#bMenu').addEventListener('click',()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);$('#bd').hidden=!o});
+$('#bd').addEventListener('click',()=>{nav.classList.remove('open');$('#bd').hidden=true});
+
+/* ================= interactions ================= */
+document.addEventListener('input',e=>{const t=e.target;if(t.matches('.ans'))updPreview(t);if(t.id==='gsearch'){const q=t.value.toLowerCase().trim();$$('#glist .gitem').forEach(g=>g.hidden=q&&!g.dataset.s.includes(q))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('#zoomdlg');if(z){z.remove();return}if(!pop.hidden)closePop();else if(!$('#set').hidden)$('#set').hidden=true}if(e.key==='Enter'&&e.target.matches('.ans')){e.preventDefault();$('[data-act=chk]',e.target.closest('.part')).click()}});
+document.addEventListener('click',e=>{const t=e.target;
+if(t.id==='zoomdlg'){t.remove();return}
+if(!pop.hidden&&!t.closest('#pop')&&!t.closest('.gl'))closePop();
+const gl=t.closest('.gl');if(gl&&gl.dataset.g){e.preventDefault();showPop(GBY[gl.dataset.g],gl);return}
+const btn=t.closest('[data-act]');
+if(!btn){if(TTS.clickOn&&t.closest('#view')&&!t.closest('a,input,textarea,select,label,svg'))readAt(e.clientX,e.clientY,t);return}
+const act=btn.dataset.act,box=btn.closest('[data-ex]'),ex=box&&EX[box.dataset.ex];
+switch(act){
+case 'chk':checkPart(box,ex,+btn.closest('.part').dataset.p);break;
+case 'qcm':{const part=btn.closest('.part'),i=+part.dataset.p,pt=ex.parts[i];if(part.dataset.done)return;part.dataset.done=1;const j=+btn.dataset.i,ok=j===0;$$('.opt',part).forEach(o=>{o.disabled=true;if(+o.dataset.i===0)o.classList.add('good');else if(o===btn)o.classList.add('bad')});partState(box)[i]=ok;pfb(part,ok,ok?'<p><b>Juste !</b></p>':`<p><b>Pas encore.</b> La bonne réponse est encadrée en vert.</p>`);afterCheck(box,ex);break}
+case 'kb':{const inp=$('.ans',btn.closest('.part'));const ins=btn.dataset.ins;const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??inp.value.length;inp.value=inp.value.slice(0,s)+ins+inp.value.slice(en);const pos=s+(ins.endsWith('()')?ins.length-1:ins.length);inp.focus();inp.setSelectionRange(pos,pos);updPreview(inp);break}
+case 'hint':{const h=$('.hint',box);h.hidden=!h.hidden;if(!h.hidden&&!h.dataset.r){h.dataset.r=1;renderMath(h)}break}
+case 'cor':{const c=$('.cor',box);c.hidden=!c.hidden;btn.textContent=c.hidden?'Voir la correction détaillée':'Cacher la correction';if(!c.hidden&&!c.dataset.r){c.dataset.r=1;renderMath(c);linkScope(c)}break}
+case 'retry':{const d=document.createElement('div');d.innerHTML=MX(exHTML(ex));const nb=d.firstElementChild;box.replaceWith(nb);afterRender(nb);if(RES[ex.id])markDone(nb);break}
+case 'w-next':{const w=btn.closest('.worked');const h=$$('.wstep[hidden]',w)[0];if(h){h.hidden=false;h.scrollIntoView({block:'nearest'})}if(!$$('.wstep[hidden]',w).length)btn.disabled=true;break}
+case 'w-all':{const w=btn.closest('.worked');$$('.wstep',w).forEach(s=>s.hidden=false);$('[data-act=w-next]',w).disabled=true;break}
+case 'st-prev':case 'st-next':case 'st-all':{const f=btn.closest('figure');const n=+$('.stepper',f).dataset.n;stepFig(f,act==='st-all'?n:(+f.dataset.k+(act==='st-next'?1:-1)));break}
+case 'zoom':zoom(btn);break;
+case 'zclose':$('#zoomdlg').remove();break;
+case 'say-g':{const g=GBY[btn.dataset.g];TTS.say(sayOf(`${g.t}. ${g.d} Exemple : ${g.ex}`));break}
+case 'go-g':{closePop();const id=btn.dataset.g;location.hash='glossaire';setTimeout(()=>{const el=document.getElementById('g-'+id);if(el){el.scrollIntoView({block:'center'});el.style.background='var(--hls)'}},80);break}
+case 'close-pop':closePop();break;
+case 'alpha':{e.preventDefault();const el=$(`#glist .gitem[data-l="${btn.dataset.l}"]`);if(el)el.scrollIntoView({block:'start'});break}
+case 'qz':{const card=btn.closest('.ex');if(card.dataset.done)return;card.dataset.done=1;const q=QS.list[QS.i],ok=+btn.dataset.i===0;if(ok)QS.ok++;else QS.miss.push(q);$$('.opt',card).forEach(o=>{o.disabled=true;if(+o.dataset.i===0)o.classList.add('good');else if(o===btn)o.classList.add('bad')});const p=S.find(s=>s.id===q.to);const f=$('.pfb',card);f.hidden=false;f.className='pfb '+(ok?'good':'bad');f.innerHTML=ok?'<p><b>Juste !</b></p>':`<p><b>Pas encore.</b> La bonne réponse est encadrée en vert. Pour revoir : <a href="#${q.to}">${p?p.n:''}</a>.</p>`;const nb=$('[data-act=qz-next]',card);nb.hidden=false;nb.focus();break}
+case 'qz-next':QS.i++;quizShow();break;
+case 'qz-new':quizStart();break;
+case 'print':window.print();break;
+case 'reset':if(confirmReset()){RES={};store.set('res',RES);buildNav();homeProg()}break}});
+function confirmReset(){const b=$('[data-act=reset]');if(b.dataset.sure){return true}b.dataset.sure=1;b.textContent='Clique encore pour confirmer';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Effacer ma progression'}},4000);return false}
+
+/* ================= démarrage ================= */
+applyDisp();
+if(synth){TTS.load();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=TTS.load;setTimeout(TTS.load,700);setTimeout(TTS.load,2000)}else fillVoices();
+ui();go(location.hash.slice(1)||'accueil');
+window.addEventListener('load',()=>{if(window.katex)renderMath(document.body)});
+
+</script>
+</body>
+</html>
