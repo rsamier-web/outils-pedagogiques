@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les dérivées · Première spécialité mathématiques</title>
+<meta name="claude:search" content="Application de révision de mathématiques pour la classe de première, spécialité, sur la dérivation : taux d’accroissement, nombre dérivé, tangente, dérivées usuelles et opérations. On y lit des rappels et un cours en langage simple avec graphiques expliqués et animés, un glossaire cliquable, des exercices corrigés par famille avec exemples résolus, des problèmes de synthèse et un quiz. Interface sobre de type bureau KDE Breeze, avec synthèse vocale réglable.">
 <meta name="description" content="Application pour comprendre, mémoriser et utiliser le chapitre sur la dérivation en première générale (spécialité mathématiques) : rappels de 3e et de seconde, cours en langage simple avec graphiques expliqués, glossaire cliquable, exercices corrigés par famille, problèmes de synthèse, quiz et synthèse vocale.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -1193,7 +1194,7 @@ case 'alpha':{e.preventDefault();const el=$(`#glist .gitem[data-l="${btn.dataset
 case 'qz':{const card=btn.closest('.ex');if(card.dataset.done)return;card.dataset.done=1;const q=QS.list[QS.i],ok=+btn.dataset.i===0;if(ok)QS.ok++;else QS.miss.push(q);$$('.opt',card).forEach(o=>{o.disabled=true;if(+o.dataset.i===0)o.classList.add('good');else if(o===btn)o.classList.add('bad')});const p=S.find(s=>s.id===q.to);const f=$('.pfb',card);f.hidden=false;f.className='pfb '+(ok?'good':'bad');f.innerHTML=ok?'<p><b>Juste !</b></p>':`<p><b>Pas encore.</b> La bonne réponse est encadrée en vert. Pour revoir : <a href="#${q.to}">${p?p.n:''}</a>.</p>`;const nb=$('[data-act=qz-next]',card);nb.hidden=false;nb.focus();break}
 case 'qz-next':QS.i++;quizShow();break;
 case 'qz-new':quizStart();break;
-case 'print':window.print();break;
+case 'print':try{window.print()}catch(er){}break;
 case 'reset':if(confirmReset()){RES={};store.set('res',RES);buildNav();homeProg()}break}});
 function confirmReset(){const b=$('[data-act=reset]');if(b.dataset.sure){return true}b.dataset.sure=1;b.textContent='Clique encore pour confirmer';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Effacer ma progression'}},4000);return false}
 
