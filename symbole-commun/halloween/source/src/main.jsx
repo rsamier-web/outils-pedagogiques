@@ -2,16 +2,24 @@ import React, { useState, useEffect, useRef, useCallback, useLayoutEffect } from
 import { createRoot } from "react-dom/client";
 import HALLOWEEN from "./data-halloween.json";
 import NOEL from "./data-noel.json";
+import HARRY from "./data-harry-potter.json";
 import { genererCartes, symboleCommun, disposer } from "./deck.js";
 
-const CARTES = genererCartes(7);
-
-/* ---------- Thèmes : même jeu, deux jeux de 57 images ---------- */
+/* ---------- Thèmes : même jeu, 57 images (8 par carte) ou 31 images (6 par carte) ---------- */
+const CARTES_57 = genererCartes(7);
+const CARTES_31 = genererCartes(5);
+const CREDIT_ARASAAC = (
+  <>Pictogrammes : Sergio Palao · <a href="https://arasaac.org" target="_blank" rel="noopener">ARASAAC</a> (Gouvernement d'Aragon) · licence CC BY-NC-SA</>
+);
+const CREDIT_NOUN = (
+  <>Icônes : Locad, SoyGalem et Made x Made · <a href="https://thenounproject.com" target="_blank" rel="noopener">The Noun Project</a> · licence CC BY 3.0</>
+);
 const THEMES = {
-  halloween: { nom: "Halloween", data: HALLOWEEN, logo: "logo-halloween.png" },
-  noel: { nom: "Noël", data: NOEL, logo: "logo-noel.png" },
+  halloween: { nom: "Halloween", data: HALLOWEEN, logo: "logo-halloween.png", cartes: CARTES_57, credit: CREDIT_ARASAAC },
+  noel: { nom: "Noël", data: NOEL, logo: "logo-noel.png", cartes: CARTES_57, credit: CREDIT_ARASAAC },
+  "harry-potter": { nom: "Harry Potter", data: HARRY, logo: "logo-harry-potter.png", cartes: CARTES_31, credit: CREDIT_NOUN },
 };
-const ORDRE_THEMES = ["halloween", "noel"];
+const ORDRE_THEMES = ["halloween", "noel", "harry-potter"];
 function themeValide(t) { return Object.prototype.hasOwnProperty.call(THEMES, t) ? t : null; }
 // Lien direct vers un thème : ?theme=noel (ou #noel)
 function themeDansAdresse() {
@@ -49,6 +57,8 @@ function ecrirePrefs(p) {
 
 /* ---------- Synthèse vocale ---------- */
 function motBrut(mot) { return mot.replace(/[\[\]]/g, ""); }
+// Texte lu à voix haute (« dit » corrige la prononciation de certains noms propres)
+function oral(item) { return item.dit || motBrut(item.mot); }
 let voixFr = null;
 function choisirVoix() {
   try {
@@ -170,7 +180,7 @@ function Accueil({ prefs, setPrefs, onJouer, onImagier }) {
         <div className="groupe">
           <h2>Règle du jeu</h2>
           <ol className="regle">
-            <li>Deux cartes rondes s'affichent, avec 8 images sur chacune.</li>
+            <li>Deux cartes rondes s'affichent, avec {th.cartes[0].length} images sur chacune.</li>
             <li>Une seule image se trouve sur les deux cartes : c'est le <strong>symbole commun</strong>.</li>
             <li>Clique sur cette image <strong>sur chacune des deux cartes</strong> pour marquer un point.</li>
             <li>Dis le mot à voix haute : entends-tu <span className="graph son-ch">ch</span>, <span className="graph son-j">j</span>, ou aucun des deux ?</li>
@@ -197,17 +207,13 @@ function Accueil({ prefs, setPrefs, onJouer, onImagier }) {
           </p>
         )}
       </section>
-      <Credits />
+      <Credits theme={prefs.theme} />
     </main>
   );
 }
 
-function Credits() {
-  return (
-    <footer className="credits">
-      Pictogrammes : Sergio Palao · <a href="https://arasaac.org" target="_blank" rel="noopener">ARASAAC</a> (Gouvernement d'Aragon) · licence CC BY-NC-SA
-    </footer>
-  );
+function Credits({ theme }) {
+  return <footer className="credits">{THEMES[theme].credit}</footer>;
 }
 
 /* ---------- Imagier ---------- */
@@ -224,7 +230,7 @@ function Imagier({ prefs, onRetour }) {
           <h2>{SONS[son].titre}</h2>
           <div className="imagier">
             {DATA.filter((d) => d.son === son).map((d) => (
-              <button key={d.id} className="vignette" onClick={() => dire(motBrut(d.mot))} title="Écouter le mot">
+              <button key={d.id} className="vignette" onClick={() => dire(oral(d))} title="Écouter le mot">
                 <img src={d.img} alt="" draggable="false" />
                 <Mot item={d} couleurs={prefs.couleurs} />
               </button>
@@ -232,7 +238,7 @@ function Imagier({ prefs, onRetour }) {
           </div>
         </section>
       ))}
-      <Credits />
+      <Credits theme={prefs.theme} />
     </main>
   );
 }
@@ -291,7 +297,7 @@ function useTailleCartes(ref) {
   return dim;
 }
 
-function tirerPaire(precedente) {
+function tirerPaire(CARTES, precedente) {
   let a, b;
   do {
     a = Math.floor(Math.random() * CARTES.length);
@@ -303,10 +309,11 @@ function tirerPaire(precedente) {
 /* ---------- Partie ---------- */
 function Partie({ prefs, onFin }) {
   const DATA = THEMES[prefs.theme].data;
+  const CARTES = THEMES[prefs.theme].cartes;
   const zone = useRef(null);
   const { taille, sens } = useTailleCartes(zone);
   const nouvelleManche = (prec) => {
-    const p = tirerPaire(prec);
+    const p = tirerPaire(CARTES, prec);
     return { paire: p, dispoA: disposer(CARTES[p[0]], prefs.rotation), dispoB: disposer(CARTES[p[1]], prefs.rotation) };
   };
   const [manche, setManche] = useState(() => nouvelleManche(null));
@@ -329,7 +336,7 @@ function Partie({ prefs, onFin }) {
         trouves: bon ? [...s.trouves, commun] : s.trouves,
       }));
       setEtat(bon ? "reussite" : "erreur");
-      if (bon && prefs.voix) dire(motBrut(DATA[commun].mot));
+      if (bon && prefs.voix) dire(oral(DATA[commun]));
     }, 250);
     return () => clearTimeout(t);
   }, [selA, selB]); // eslint-disable-line
@@ -380,7 +387,7 @@ function Partie({ prefs, onFin }) {
                 <img className="dialogue-img" src={DATA[commun].img} alt="" />
                 <div className="dialogue-mot">
                   <Mot item={DATA[commun]} couleurs={prefs.couleurs} />
-                  <button className="btn rond" onClick={() => dire(motBrut(DATA[commun].mot))} title="Écouter le mot" aria-label="Écouter le mot">{Ico.son}</button>
+                  <button className="btn rond" onClick={() => dire(oral(DATA[commun]))} title="Écouter le mot" aria-label="Écouter le mot">{Ico.son}</button>
                 </div>
               </div>
               <div className="dialogue-actions">
@@ -440,7 +447,7 @@ function Bilan({ res, prefs, onRejouer, onAccueil }) {
           <button className="btn primaire" onClick={onRejouer} autoFocus>{Ico.play}<span>Nouvelle partie</span></button>
         </div>
       </section>
-      <Credits />
+      <Credits theme={prefs.theme} />
     </main>
   );
 }

@@ -1,8 +1,8 @@
 {
   "id": "symbole-commun-halloween",
-  "name": "Symbole commun · Halloween et Noël (sons ch et j)",
+  "name": "Symbole commun · Halloween, Noël et Harry Potter (sons ch et j)",
   "short_name": "Symbole commun",
-  "description": "Jeu du symbole commun sur les thèmes d'Halloween et de Noël pour travailler les sons ch et j.",
+  "description": "Jeu du symbole commun sur les thèmes d'Halloween, de Noël et de Harry Potter pour travailler les sons ch et j.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
@@ -10,10 +10,28 @@
   "orientation": "any",
   "background_color": "#eff0f1",
   "theme_color": "#eff0f1",
-  "categories": ["education", "games"],
+  "categories": [
+    "education",
+    "games"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

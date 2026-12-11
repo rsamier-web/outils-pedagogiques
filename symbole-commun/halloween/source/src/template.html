@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Symbole commun · Halloween et Noël</title>
-<meta name="description" content="Jeu du symbole commun sur les thèmes d'Halloween et de Noël pour travailler les sons ch et j.">
+<title>Symbole commun · Halloween, Noël et Harry Potter</title>
+<meta name="description" content="Jeu du symbole commun sur les thèmes d'Halloween, de Noël et de Harry Potter pour travailler les sons ch et j.">
 <meta name="theme-color" content="#eff0f1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -64,7 +64,7 @@ a{color:var(--accent-fonce)}
 .option input:checked + .coche::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 
 /* Choix du thème */
-.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .theme{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border:1px solid var(--bord);border-radius:3px;background:var(--vue);color:var(--texte);font:inherit;font-weight:600;text-align:left;cursor:pointer;transition:border-color .12s,background .12s}
 .theme img{flex:none;width:48px;height:48px}
 @media (hover:hover){.theme:hover{border-color:var(--accent)}}

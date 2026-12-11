@@ -1,7 +1,8 @@
 // Génération des cartes du jeu « Symbole commun » (principe du Dobble).
 // Plan projectif fini d'ordre n (n premier) : n² + n + 1 symboles et autant de cartes,
 // n + 1 symboles par carte, et deux cartes quelconques partagent exactement un symbole.
-// Ici n = 7 : 57 symboles, 57 cartes de 8 symboles.
+// n = 7 : 57 symboles, 57 cartes de 8 symboles (Halloween, Noël).
+// n = 5 : 31 symboles, 31 cartes de 6 symboles (Harry Potter).
 
 export function genererCartes(n = 7) {
   const cartes = [];
@@ -45,20 +46,23 @@ export function melanger(tab) {
   return t;
 }
 
-// Disposition des 8 images sur une carte : une au centre, sept en couronne.
+// Disposition des images sur une carte : une au centre, les autres en couronne
+// (8 images = 1 + 7 pour les thèmes de 57 images ; 6 images = 1 + 5 pour les thèmes de 31 images).
 // Les coordonnées sont exprimées en fraction du rayon de la carte.
 export function disposer(symboles, rotation) {
   const ordre = melanger(symboles);
+  const couronne = ordre.length - 1;
+  const grand = couronne <= 5; // moins d'images par carte : images plus grandes
   const decalage = Math.random() * Math.PI * 2;
   return ordre.map((id, k) => {
     let x = 0, y = 0;
-    let taille = 0.42 + Math.random() * 0.06;
+    let taille = grand ? 0.52 + Math.random() * 0.06 : 0.42 + Math.random() * 0.06;
     if (k > 0) {
-      const a = decalage + ((k - 1) * 2 * Math.PI) / 7 + (Math.random() - 0.5) * 0.12;
-      const r = 0.6 + (Math.random() - 0.5) * 0.05;
+      const a = decalage + ((k - 1) * 2 * Math.PI) / couronne + (Math.random() - 0.5) * 0.12;
+      const r = (grand ? 0.62 : 0.6) + (Math.random() - 0.5) * 0.05;
       x = Math.cos(a) * r;
       y = Math.sin(a) * r;
-      taille = 0.36 + Math.random() * 0.08;
+      taille = grand ? 0.48 + Math.random() * 0.08 : 0.36 + Math.random() * 0.08;
     }
     const angle = rotation ? Math.round((Math.random() - 0.5) * 120) : 0;
     return { id, x, y, taille, angle };
