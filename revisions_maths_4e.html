@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths 4e — comprendre, retenir, s'entraîner</title>
+<meta name="claude:search" content="Application de révision de mathématiques pour la classe de 4e : multiples et diviseurs, fractions et nombres rationnels, produits en croix, carrés et racines carrées, théorème de Pythagore, solides, pyramides, cônes et cylindres. On y lit des notions courtes illustrées, on se teste avec des quiz et des flashcards à répétition espacée, puis on s'entraîne avec des exemples résolus et des exercices progressifs corrigés jusqu'aux problèmes type brevet (DNB). Interface sobre façon bureau KDE Plasma (Breeze), avec barre latérale et onglets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--win:light-dark(#eff0f1,#202326);--view:light-dark(#ffffff,#141618);--bar:light-dark(#dee0e2,#272a2e);--ink:light-dark(#232629,#fcfcfc);--mut:light-dark(#62686d,#a1a9b1);--line:light-dark(#c4c7ca,#3e4347);--btn:light-dark(#fcfcfc,#292c30);--hov:light-dark(#eaf5fc,#1c2a33);--sel:light-dark(#d6ecf9,#173244);--acc:#3daee9;--accd:light-dark(#1d78b0,#5cc0f0);--accbg:light-dark(#e6f4fc,#142c3a);--or:light-dark(#c25100,#f67400);--orbg:light-dark(#fdf0e4,#33230f);--ok:light-dark(#1a7f45,#2ecc71);--okbg:light-dark(#e3f5ea,#12301e);--bad:light-dark(#b8302a,#ed5a64);--badbg:light-dark(#fbe7e9,#3a1a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--win);color:var(--ink);font:16px/1.55 'Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}h1{font-size:clamp(26px,4vw,34px);font-weight:700}h2{font-size:22px;font-weight:600}h3{font-size:19px;font-weight:600}
+a{color:var(--accd)}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* layout */
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);grid-template-rows:50px minmax(0,1fr);min-height:100vh}
+.tb{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.tb .logo{width:28px;height:28px;flex:none}.tb b{font-size:16px}.tb .crumb{color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb .sp{flex:1}
+.tb .stat{font-size:13px;color:var(--mut);white-space:nowrap}
+.hb{display:none;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:5px;background:var(--btn);cursor:pointer}
+.side{background:var(--view);border-right:1px solid var(--line);padding:8px 8px 30px;position:sticky;top:50px;height:calc(100vh - 50px);overflow:auto}
+.side h4{font-size:12.5px;color:var(--mut);font-weight:600;margin:16px 10px 4px}
+.side a{display:flex;align-items:center;gap:10px;padding:7px 9px;margin:1px 0;border-radius:4px;color:inherit;text-decoration:none;border:1px solid transparent;font-size:15px;line-height:1.25}
+.side a:hover{background:var(--hov)}.side a.on{background:var(--sel);border-color:var(--acc)}
+.ic{width:28px;height:28px;border-radius:5px;display:grid;place-items:center;background:var(--accbg);font-size:13px;font-weight:700;color:var(--accd);flex:none}
+.side small{margin-left:auto;color:var(--mut);font-size:12px;flex:none}
+main{padding:26px clamp(14px,3.2vw,40px) 70px;max-width:1100px;width:100%}
+.veil{display:none}
+@media(max-width:880px){.app{grid-template-columns:minmax(0,1fr)}.hb{display:grid}.side{position:fixed;left:0;top:50px;bottom:0;height:auto;width:min(310px,86vw);z-index:30;transform:translateX(-102%);transition:transform .2s;box-shadow:0 8px 30px #0004}.side.open{transform:none}.veil.open{display:block;position:fixed;inset:50px 0 0;background:#0003;z-index:25}.tb .stat{display:none}}
+/* widgets */
+.card{background:var(--view);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:5px;background:var(--btn);cursor:pointer;font-size:15px}
+.btn:hover:not(:disabled){border-color:var(--acc);background:var(--hov)}.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}.btn.pri:hover:not(:disabled){background:#2a9ad3}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mut{color:var(--mut)}.small{font-size:14px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:18px 0 20px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;font-size:15px;color:var(--mut)}
+.tabs button:hover{color:var(--ink)}.tabs button.on{border-bottom-color:var(--acc);color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips button{border:1px solid var(--line);background:var(--btn);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:14px;min-height:36px}
+.chips button.on{background:var(--sel);border-color:var(--acc);font-weight:600}
+.blue{color:var(--accd);font-weight:600}.orange{color:var(--or);font-weight:600}
+.key{margin-top:14px;padding:10px 14px;background:var(--accbg);border-left:4px solid var(--acc);border-radius:3px}
+.warn{padding:10px 14px;background:var(--orbg);border-left:4px solid var(--or);border-radius:3px}
+/* math */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.94em;margin:0 .12em;line-height:1.15}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .22em 1px}.fr>span:last-child{padding-top:1px}
+.rt{white-space:nowrap}.rt>span{border-top:1.5px solid currentColor;padding:0 .12em;margin-left:1px}
+/* svg */
+figure{margin:0}figure svg{width:100%;max-width:380px;height:auto;display:block;margin:auto}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}svg .thin{stroke-width:1.3}svg .dash{stroke-dasharray:5 4;stroke-width:1.6}
+svg .hl{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round}svg .ho{fill:none;stroke:var(--or);stroke-width:2.6;stroke-dasharray:6 4}
+svg .fa{fill:var(--acc)}svg .fb{fill:var(--acc);fill-opacity:.28}svg .fo{fill:var(--or);fill-opacity:.28}svg .fg{fill:var(--mut);fill-opacity:.14}svg .fe{stroke:var(--ink);stroke-width:1.4}svg .fe:not(.fb):not(.fo):not(.fg){fill:none}
+svg text{fill:var(--ink);font-size:14px;font-family:inherit}svg text.b{fill:var(--accd);font-weight:700}svg text.o{fill:var(--or);font-weight:700}svg text.sm{font-size:12px;fill:var(--mut)}svg .dot{fill:var(--ink)}
+</style>
+</head>
+<body>
+<div id="root"><p style="padding:40px;font-size:18px">Chargement de Maths 4e…</p></div>
+<style>
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:22px}
+.hero p{font-size:17px;max-width:60ch}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:6px 0 26px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--view)}
+.steps div{padding:12px 14px;border-right:1px solid var(--line)}.steps div:last-child{border-right:0}
+.steps b{display:block;font-size:15px}.steps span{font-size:13.5px;color:var(--mut)}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:700;margin-bottom:6px}
+@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}.steps div:nth-child(2){border-right:0}.steps div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.chc{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;padding:14px 16px}
+.chc:hover{border-color:var(--acc)}
+.chc .h{display:flex;gap:10px;align-items:center;font-weight:600;line-height:1.25}
+.bar{height:6px;border-radius:3px;background:var(--win);overflow:hidden;border:1px solid var(--line)}.bar>span{display:block;height:100%;background:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14.5px;margin:4px 0 22px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend .l1::before{background:var(--acc)}.legend .l2::before{background:var(--or)}
+/* learn */
+.stepper{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px}
+.stepper button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--btn);cursor:pointer;font-weight:600}
+.stepper button.past{background:var(--accbg)}.stepper button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.lc{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.lc.hasfig{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);align-items:start}
+@media(max-width:760px){.lc.hasfig{grid-template-columns:minmax(0,1fr)}}
+.tx ul,.tx ol{padding-left:1.3em;margin:.4em 0}.tx li{margin:.25em 0}.tx p{margin:.4em 0}
+.chk{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}.chk p{margin:.3em 0 .6em}
+.ans{padding:8px 12px;background:var(--okbg);border-radius:4px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:.5em 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}table.t th{background:var(--win);font-weight:600}
+table.pt{border-collapse:collapse;margin:.6em 0}table.pt td{border:1px solid var(--ink);padding:5px 14px;text-align:center}table.pt td.o{color:var(--or);font-weight:700}
+.conv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.6em 0}.conv span{padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--win);font-weight:600}.conv i{font-style:normal;color:var(--accd);font-size:13px;font-weight:600}
+.sqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:5px;margin:.6em 0}.sqs span{padding:4px 6px;border:1px solid var(--line);border-radius:4px;text-align:center;font-size:14px;background:var(--win)}
+ol.red{padding-left:1.3em}ol.red li{margin:.35em 0}
+/* keep */
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.kp .card{padding:12px 16px}.kp .n{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:4px}.kp .f{font-size:17px}
+/* flash */
+.fc{display:grid;place-items:center;text-align:center;min-height:230px;width:100%;padding:28px;font-size:20px;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--view);line-height:1.5}
+.fc.back{background:var(--accbg);border-color:var(--acc)}.fc small{display:block;font-size:13px;color:var(--mut);margin-bottom:10px}
+.boxes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.boxes span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--view)}
+/* quiz */
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:5px;background:var(--btn);cursor:pointer;min-height:46px;font-size:16px;display:flex;align-items:center;gap:10px}
+.opt:hover:not(:disabled){border-color:var(--acc)}.opt:disabled{cursor:default}
+.opt.good{background:var(--okbg);border-color:var(--ok)}.opt.badc{background:var(--badbg);border-color:var(--bad)}
+.fbk{padding:10px 14px;border-radius:4px;margin-top:6px}.fbk.y{background:var(--okbg)}.fbk.n{background:var(--badbg)}
+.prog{height:5px;background:var(--line);border-radius:3px;margin:8px 0 16px;overflow:hidden}.prog span{display:block;height:100%;background:var(--acc)}
+.big{font-size:44px;font-weight:700;line-height:1}
+/* exercises */
+.we{border-left:4px solid var(--acc)}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--win);margin-right:6px;white-space:nowrap}
+.badge.l1{border-color:var(--acc);color:var(--accd)}.badge.l2{border-color:var(--ok);color:var(--ok)}.badge.l3{border-color:var(--or);color:var(--or)}.badge.done{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.wsteps{list-style:none;padding:0;margin:12px 0;counter-reset:s}
+.wsteps li{counter-increment:s;padding:8px 0 8px 40px;position:relative;border-top:1px solid var(--line)}
+.wsteps li::before{content:counter(s);position:absolute;left:4px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--accbg);color:var(--accd);font-weight:700;font-size:13px;display:grid;place-items:center}
+.why{color:var(--mut);font-size:14.5px;font-style:italic;margin-top:2px}
+.ex{margin-top:12px}.ex .st{margin:8px 0 10px}
+.inp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.inp label{font-size:14px;color:var(--mut)}
+.inp input{font-size:16px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--view);width:150px}
+.inp input:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 2px var(--accbg)}
+.sol{margin:10px 0 0;padding:10px 14px 10px 34px;background:var(--win);border-radius:4px}.sol li{margin:.3em 0}
+.hint{margin-top:8px}
+.prob .ctx{padding:12px 14px;background:var(--win);border-radius:4px;margin:8px 0 6px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:12.5px;padding:2px 8px;border-radius:3px;background:var(--accbg);color:var(--accd)}
+.part{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.trap{margin:.3em 0;padding-left:4px}
+.formsec{margin-bottom:26px}
+footer{margin-top:40px;font-size:13px;color:var(--mut)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+/* ---------- helpers d'écriture mathématique ---------- */
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const R=x=>`<span class="rt">√<span>${x}</span></span>`;
+const sf=(x,y,n,d,c='')=>`<text x="${x}" y="${y-5}" text-anchor="middle" class="${c}">${n}</text><line x1="${x-11}" x2="${x+11}" y1="${y}" y2="${y}" class="ln thin"/><text x="${x}" y="${y+15}" text-anchor="middle" class="${c}">${d}</text>`;
+const box=(x,y,w,h,dx,dy)=>`<path class="ln" d="M${x} ${y}h${w}v${h}h${-w}Z M${x} ${y}l${dx} ${-dy}h${w}l${-dx} ${dy} M${x+w+dx} ${y-dy}v${h}l${-dx} ${dy}"/><path class="ln dash" d="M${x} ${y+h}l${dx} ${-dy}h${w} M${x+dx} ${y+h-dy}v${-h}"/>`;
+const cylS=(cx,t,b,rx,ry)=>`<ellipse cx="${cx}" cy="${t}" rx="${rx}" ry="${ry}" class="ln"/><path class="ln" d="M${cx-rx} ${t}V${b}A${rx} ${ry} 0 0 0 ${cx+rx} ${b}V${t}"/><path class="ln dash" d="M${cx-rx} ${b}A${rx} ${ry} 0 0 1 ${cx+rx} ${b}"/>`;
+const coneS=(cx,b,ay,rx,ry)=>`<path class="ln" d="M${cx-rx} ${b}L${cx} ${ay}L${cx+rx} ${b}A${rx} ${ry} 0 0 1 ${cx-rx} ${b}"/><path class="ln dash" d="M${cx-rx} ${b}A${rx} ${ry} 0 0 1 ${cx+rx} ${b}"/>`;
+const pyrS=(x,y,w,dx,dy,ax,ay)=>`<path class="ln" d="M${x} ${y}H${x+w}L${x+w+dx} ${y-dy}L${ax} ${ay}Z M${x+w} ${y}L${ax} ${ay}"/><path class="ln dash" d="M${x} ${y}L${x+dx} ${y-dy}L${x+w+dx} ${y-dy} M${x+dx} ${y-dy}L${ax} ${ay}"/>`;
+const prismS=(x,y,w,h,dx,dy)=>{const L=[x,y+h],Rr=[x+w,y+h],T=[x+w/2,y];const p=(a)=>`${a[0]} ${a[1]}`,q=(a)=>`${a[0]+dx} ${a[1]-dy}`;
+ return `<path class="ln" d="M${p(L)}L${p(Rr)}L${p(T)}Z M${p(T)}L${q(T)}L${q(Rr)}L${p(Rr)}"/><path class="ln dash" d="M${p(L)}L${q(L)}L${q(Rr)} M${q(L)}L${q(T)}"/>`};
+const S=s=>`<svg viewBox="${s[0]}" role="img" aria-label="${s[1]}">${s[2]}</svg>`;
+
+const FIG={
+dots:(()=>{let c='';for(let r=0;r<3;r++)for(let k=0;k<4;k++)c+=`<circle cx="${30+k*32}" cy="${30+r*32}" r="11" class="fa"/>`;
+ return S(['0 0 330 130','12 points rangés en 3 lignes de 4',c+`<text x="12" y="122" class="sm">3 lignes de 4</text><text x="170" y="40" class="b">12 = 3 × 4</text><text x="170" y="68">12 est un multiple de 3</text><text x="170" y="92">3 est un diviseur de 12</text>`])})(),
+primes:(()=>{let c='';const P=[2,3,5,7,11,13,17,19,23,29];for(let n=1;n<=30;n++){const i=n-1,x=8+(i%6)*40,y=8+Math.floor(i/6)*40,p=P.includes(n);
+ c+=`<rect x="${x}" y="${y}" width="36" height="36" rx="4" class="${p?'fb':'fg'}"/><text x="${x+18}" y="${y+23}" text-anchor="middle" class="${p?'b':n==1?'sm':''}">${n}</text>`}
+ return S(['0 0 330 210','Les nombres de 1 à 30, nombres premiers en bleu',c+`<text x="256" y="40" class="b">premiers</text><text x="256" y="60" class="sm">exactement</text><text x="256" y="76" class="sm">2 diviseurs</text><text x="256" y="190" class="sm">1 n'est pas</text><text x="256" y="205" class="sm">premier</text>`])})(),
+frac:S(['0 0 330 110','Une barre partagée en 3 dont 2 parts colorées, et une barre partagée en 6 dont 4 parts colorées : même longueur colorée',
+ [0,1,2].map(i=>`<rect x="${10+80*i}" y="10" width="80" height="32" class="${i<2?'fb':''} fe"/>`).join('')+[0,1,2,3,4,5].map(i=>`<rect x="${10+40*i}" y="64" width="40" height="32" class="${i<4?'fb':''} fe"/>`).join('')+`<line x1="170" x2="170" y1="4" y2="104" class="ho"/>`+sf(285,30,2,3,'b')+sf(285,84,4,6,'b')]),
+addf:S(['0 0 330 130','Un tiers plus un quart égale sept douzièmes',
+ [...Array(12)].map((_,i)=>`<rect x="${10+20*i}" y="14" width="20" height="30" class="${i<4?'fb':i<7?'fo':''} fe"/>`).join('')+`<text x="50" y="64" text-anchor="middle" class="b">4/12 = 1/3</text><text x="120" y="84" text-anchor="middle" class="o">3/12 = 1/4</text><text x="10" y="118">1/3 + 1/4 = 4/12 + 3/12 = </text><text x="208" y="118" class="b">7/12</text>`]),
+mult:S(['0 0 360 160','Rectangle unité : trois quarts de la largeur et deux tiers de la hauteur se recouvrent sur 6 cases sur 12',
+ `<rect x="20" y="10" width="180" height="120" class="fb"/><rect x="20" y="10" width="240" height="80" class="fo"/>`+[1,2,3].map(i=>`<line x1="${20+60*i}" x2="${20+60*i}" y1="10" y2="130" class="fe"/>`).join('')+[1,2].map(i=>`<line x1="20" x2="260" y1="${10+40*i}" y2="${10+40*i}" class="fe"/>`).join('')+`<rect x="20" y="10" width="240" height="120" class="fe"/><text x="110" y="150" text-anchor="middle" class="b">3/4 de la largeur</text><text x="272" y="50" class="o">2/3 de la</text><text x="272" y="68" class="o">hauteur</text><text x="272" y="112">6 cases</text><text x="272" y="130">sur 12</text>`]),
+cross:S(['0 0 300 125','Produit en croix : a sur b égale c sur d, donc a fois d égale b fois c',
+ `<line x1="58" y1="44" x2="142" y2="88" class="hl"/><line x1="58" y1="88" x2="142" y2="44" stroke="var(--or)" stroke-width="4" stroke-linecap="round"/>`+sf(50,62,'a','b')+`<text x="100" y="67" text-anchor="middle">=</text>`+sf(150,62,'c','d')+`<text x="205" y="44" class="b">a × d</text><text x="225" y="68" text-anchor="middle">=</text><text x="205" y="94" class="o">b × c</text>`]),
+sq:S(['0 0 330 175','Carré de 7 unités de côté : aire 49',
+ `<rect x="20" y="10" width="140" height="140" class="fb"/>`+[1,2,3,4,5,6].map(i=>`<line x1="${20+20*i}" x2="${20+20*i}" y1="10" y2="150" class="fe" stroke-opacity=".4"/><line y1="${10+20*i}" y2="${10+20*i}" x1="20" x2="160" class="fe" stroke-opacity=".4"/>`).join('')+`<rect x="20" y="10" width="140" height="140" class="ln"/><text x="90" y="170" text-anchor="middle" class="o">côté = 7</text><text x="180" y="60" class="b">Aire = 7² = 49</text><text x="180" y="92">côté = √49 = 7</text><text x="180" y="122" class="sm">carré ⇄ racine carrée</text>`]),
+line:S(['0 0 330 95','Droite graduée : racine de 50 est entre 7 et 8, très près de 7',
+ `<line x1="15" x2="315" y1="45" y2="45" class="ln"/>`+[[7,40],[8,160],[9,280]].map(([n,x])=>`<line x1="${x}" x2="${x}" y1="38" y2="52" class="ln"/><text x="${x}" y="72" text-anchor="middle">${n}</text><text x="${x}" y="90" text-anchor="middle" class="sm">${n}² = ${n*n}</text>`).join('')+`<circle cx="48.5" cy="45" r="6" fill="var(--or)"/><text x="56" y="24" class="o">√50 ≈ 7,07</text>`]),
+tri:S(['0 0 300 170','Triangle ABC rectangle en A ; le côté BC, opposé à l\'angle droit, est l\'hypoténuse',
+ `<path d="M40 140H230L40 30Z" class="ln"/><path d="M40 128h12v12" class="ln thin"/><line x1="230" y1="140" x2="40" y2="30" class="hl"/><text x="24" y="156">A</text><text x="236" y="156">B</text><text x="24" y="28">C</text><text x="126" y="66" class="b" transform="rotate(30 126 66)">hypoténuse</text><text x="135" y="160" text-anchor="middle" class="sm">côté de l'angle droit</text><text x="32" y="92" text-anchor="middle" class="sm" transform="rotate(-90 32 92)">côté</text>`]),
+pyth:S(['0 0 340 300','Triangle rectangle de côtés 3, 4 et 5 avec un carré construit sur chaque côté : 9 plus 16 égale 25',
+ `<path d="M130 190H230V290H130Z" class="fg"/><path d="M130 190V115H55V190Z" class="fg"/><path d="M230 190L130 115L205 15L305 90Z" class="fb"/><path d="M130 190H230L130 115Z" class="ln"/><path d="M130 178h12v12" class="ln thin"/><path d="M130 190H230V290H130Z M130 190V115H55V190Z" class="fe"/><path d="M230 190L130 115L205 15L305 90Z" class="fe"/><line x1="230" y1="190" x2="130" y2="115" class="hl"/>`+
+ `<text x="180" y="246" text-anchor="middle">4² = 16</text><text x="92" y="157" text-anchor="middle">3² = 9</text><text x="217" y="108" text-anchor="middle" class="b">5² = 25</text><text x="180" y="184" text-anchor="middle" class="sm">4</text><text x="140" y="166" text-anchor="middle" class="sm">3</text><text x="245" y="250" class="b">9 + 16</text><text x="245" y="270" class="b">= 25</text>`]),
+solids:(()=>{const lab=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" class="sm">${t}</text>`;
+ return S(['0 0 330 220','Six solides usuels : cube, pavé droit, prisme droit, cylindre, pyramide, cône',
+ box(20,40,48,48,18,14)+lab(55,105,'Cube')+box(124,52,62,34,18,14)+lab(165,105,'Pavé droit')+prismS(228,34,56,52,20,14)+lab(270,105,'Prisme droit')+
+ cylS(55,135,190,30,8)+lab(55,215,'Cylindre')+pyrS(132,192,52,18,16,166,125)+lab(165,215,'Pyramide')+coneS(270,190,125,32,8)+lab(270,215,'Cône')])})(),
+pave:S(['0 0 320 175','Pavé droit en perspective cavalière, arêtes cachées en pointillés',
+ box(40,70,150,80,70,45)+`<text x="115" y="168" text-anchor="middle" class="b">L</text><text x="26" y="115" class="o">h</text><text x="232" y="132" class="b">l</text><text x="150" y="168" class="sm">face avant en vraie grandeur</text>`]),
+pyr:S(['0 0 320 175','Pyramide à base carrée, hauteur en orange perpendiculaire à la base',
+ `<path d="M40 150H180L230 115H90Z" class="fb"/>`+pyrS(40,150,140,50,35,135,22)+`<line x1="135" y1="22" x2="135" y2="132.5" class="ho"/><circle cx="135" cy="132.5" r="3" class="dot"/><path d="M135 124h8v8" class="ln thin"/><text x="141" y="80" class="o">h</text><text x="200" y="166" class="b">base</text><text x="138" y="16">S</text>`]),
+pyrPave:S(['0 0 300 175','Pavé ABCDEFGH ; la pyramide ADCH a pour base le triangle ADC et pour hauteur l\'arête DH',
+ `<path d="M30 150L90 110L230 110Z" class="fb"/>`+box(30,80,140,70,60,40)+`<line x1="90" y1="110" x2="90" y2="40" class="ho" style="stroke-dasharray:none"/><path d="M30 150L90 40L230 110" fill="none" stroke="var(--acc)" stroke-width="2.4"/>`+
+ [['A',18,166],['B',172,166],['C',236,124],['D',96,126],['E',16,80],['F',174,96],['G',236,38],['H',78,34]].map(([t,x,y])=>`<text x="${x}" y="${y}">${t}</text>`).join('')+`<text x="98" y="78" class="o">DH</text><text x="120" y="140" class="b">ADC</text>`]),
+cone:S(['0 0 300 175','Cône de révolution : rayon r, hauteur h, génératrice g',
+ coneS(130,140,22,72,18)+`<line x1="130" y1="22" x2="130" y2="140" class="ho"/><line x1="130" y1="140" x2="202" y2="140" class="hl"/><path d="M130 130h10v10" class="ln thin"/><circle cx="130" cy="140" r="3" class="dot"/><text x="112" y="88" class="o">h</text><text x="160" y="132" class="b">r</text><text x="178" y="80">g</text><text x="214" y="60" class="sm">g² = r² + h²</text>`]),
+cyl:S(['0 0 300 175','Cylindre de révolution : rayon r, hauteur h',
+ cylS(130,35,140,62,15)+`<line x1="130" y1="35" x2="130" y2="140" class="ho"/><line x1="130" y1="35" x2="192" y2="35" class="hl"/><circle cx="130" cy="35" r="3" class="dot"/><circle cx="130" cy="140" r="3" class="dot"/><text x="158" y="49" class="b">r</text><text x="138" y="95" class="o">h</text><text x="210" y="160" class="sm">base cachée</text><text x="210" y="173" class="sm">en pointillés</text>`]),
+cylPat:S(['0 0 300 185','Patron du cylindre : un rectangle de longueur 2πr et de largeur h, et deux disques',
+ `<circle cx="130" cy="30" r="25" class="fb"/><circle cx="130" cy="30" r="25" class="fe"/><rect x="30" y="55" width="200" height="70" class="fg"/><rect x="30" y="55" width="200" height="70" class="fe"/><circle cx="130" cy="150" r="25" class="fb"/><circle cx="130" cy="150" r="25" class="fe"/><line x1="130" y1="30" x2="155" y2="30" class="hl"/><text x="138" y="24" class="b">r</text><text x="130" y="95" text-anchor="middle" class="b">longueur = 2πr</text><line x1="245" x2="245" y1="55" y2="125" class="ho"/><text x="252" y="95" class="o">h</text>`]),
+};
+
+/* ---------- contenus des chapitres ---------- */
+const CH=[
+{id:'multiples',t:'Multiples et diviseurs',ic:'÷',goal:'Reconnaître multiples et diviseurs, utiliser les critères de divisibilité, les nombres premiers.',
+learn:[
+ {h:'Multiple, diviseur : deux façons de dire la même chose',fig:FIG.dots,b:`Quand on peut écrire <b>a = b × k</b> avec k entier, on dit que :<ul><li><b>a</b> est un <span class="blue">multiple</span> de b ;</li><li><b>b</b> est un <span class="blue">diviseur</span> de a ;</li><li>a est <b>divisible</b> par b.</li></ul>`,key:'b divise a ⇔ la division euclidienne de a par b tombe juste (reste 0).',chk:{q:'7 est-il un diviseur de 91 ?',a:'Oui, car 91 = 7 × 13 (reste 0).'}},
+ {h:'Les critères de divisibilité',b:`<table class="t"><tr><th>Divisible par</th><th>si…</th><th>Exemple</th></tr><tr><td>2</td><td>chiffre des unités 0, 2, 4, 6 ou 8</td><td>358</td></tr><tr><td>3</td><td>somme des chiffres multiple de 3</td><td>471 (4+7+1 = 12)</td></tr><tr><td>4</td><td>les deux derniers chiffres forment un multiple de 4</td><td>1 316 (16)</td></tr><tr><td>5</td><td>chiffre des unités 0 ou 5</td><td>2 345</td></tr><tr><td>9</td><td>somme des chiffres multiple de 9</td><td>5 382 (5+3+8+2 = 18)</td></tr><tr><td>10</td><td>chiffre des unités 0</td><td>7 140</td></tr></table>`,key:'Les critères évitent de poser la division : on regarde seulement les chiffres.',chk:{q:'2 346 est-il divisible par 3 ? par 9 ?',a:'2 + 3 + 4 + 6 = 15 : multiple de 3 mais pas de 9. Divisible par 3, pas par 9.'}},
+ {h:'Les nombres premiers',fig:FIG.primes,b:`Un nombre <span class="blue">premier</span> a <b>exactement deux diviseurs</b> : 1 et lui-même.<ul><li>1 n'est pas premier (un seul diviseur).</li><li>2 est le seul nombre premier pair.</li></ul>Tout entier supérieur à 1 se décompose en <b>produit de facteurs premiers</b> :<br>60 = 2 × 2 × 3 × 5 = 2² × 3 × 5.`,key:'Pour savoir si n est premier : on teste la division par 2, 3, 5, 7, 11… tant que le carré du diviseur ne dépasse pas n.',chk:{q:'91 est-il premier ?',a:'Non : 91 = 7 × 13.'}},
+],
+keep:[['Multiple / diviseur','a = b × k (k entier) : a multiple de b, b diviseur de a'],['Divisible par 2','unités 0, 2, 4, 6 ou 8'],['Divisible par 3','somme des chiffres multiple de 3'],['Divisible par 4','deux derniers chiffres multiple de 4'],['Divisible par 5','unités 0 ou 5'],['Divisible par 9','somme des chiffres multiple de 9'],['Nombre premier','exactement 2 diviseurs : 1 et lui-même'],['Premiers inférieurs à 30','2, 3, 5, 7, 11, 13, 17, 19, 23, 29']],
+traps:['1 n\'est pas un nombre premier.','Un nombre divisible par 9 est divisible par 3, mais pas l\'inverse : 12 est divisible par 3, pas par 9.','« 5 est un multiple de 15 » est faux : c\'est 15 qui est un multiple de 5.'],
+cards:[['Que signifie « b est un diviseur de a » ?','a = b × k avec k entier : la division de a par b tombe juste.'],['Critère de divisibilité par 3 ?','La somme des chiffres est un multiple de 3.'],['Critère de divisibilité par 9 ?','La somme des chiffres est un multiple de 9.'],['Critère de divisibilité par 4 ?','Le nombre formé par les deux derniers chiffres est un multiple de 4.'],['Définition d\'un nombre premier ?','Un entier qui a exactement deux diviseurs : 1 et lui-même.'],['Les nombres premiers inférieurs à 30 ?','2, 3, 5, 7, 11, 13, 17, 19, 23, 29'],['Décompose 60 en facteurs premiers.','60 = 2² × 3 × 5']],
+quiz:[
+ {q:'Lequel de ces nombres est divisible par 9 ?',o:['3 474','2 345','1 006','7 100'],c:0,e:'3 + 4 + 7 + 4 = 18, multiple de 9.'},
+ {q:'Lequel est un nombre premier ?',o:['53','51','57','49'],c:0,e:'51 = 3 × 17 ; 57 = 3 × 19 ; 49 = 7 × 7. 53 n\'a que 1 et 53 comme diviseurs.'},
+ {q:'Combien 24 a-t-il de diviseurs ?',o:['8','6','4','12'],c:0,e:'1, 2, 3, 4, 6, 8, 12, 24 : 8 diviseurs.'},
+ {q:'La décomposition de 72 en facteurs premiers est :',o:['2³ × 3²','8 × 9','2² × 3³','2 × 36'],c:0,e:'72 = 8 × 9 = 2³ × 3². 8, 9 et 36 ne sont pas premiers.'},
+ {q:'« 5 est un multiple de 15 » est :',o:['Faux','Vrai'],c:0,e:'15 = 5 × 3 : c\'est 15 qui est un multiple de 5.'},
+],
+fam:[
+ {n:'Multiples, diviseurs, critères',we:{st:'7 est-il un diviseur de 91 ? 91 est-il divisible par 3 ?',steps:[['91 ÷ 7 = 13, reste 0','On calcule la division : elle tombe juste.'],['Donc 91 = 7 × 13 : 7 est un diviseur de 91.','On traduit avec le vocabulaire.'],['9 + 1 = 10, qui n\'est pas un multiple de 3.','Critère de divisibilité par 3 : on additionne les chiffres.'],['Donc 91 n\'est pas divisible par 3.','Conclusion.']]},
+ ex:[
+  {lv:1,st:'Donne la liste de tous les diviseurs de 36. Combien y en a-t-il ?',ans:9,ask:'Nombre de diviseurs',hint:'Cherche les produits égaux à 36 : 1 × 36, 2 × 18…',sol:['1 × 36 ; 2 × 18 ; 3 × 12 ; 4 × 9 ; 6 × 6.','Diviseurs : 1, 2, 3, 4, 6, 9, 12, 18, 36.','Il y en a <b>9</b>.']},
+  {lv:2,st:'Le nombre 2 340 est-il divisible par 2 ? par 3 ? par 4 ? par 5 ? par 9 ?',hint:'Utilise les critères un par un : unités, somme des chiffres, deux derniers chiffres.',sol:['Unités 0 → divisible par 2 et par 5.','2 + 3 + 4 + 0 = 9 → divisible par 3 et par 9.','Deux derniers chiffres : 40 = 4 × 10 → divisible par 4.','2 340 est divisible par 2, 3, 4, 5 et 9.']},
+  {lv:3,st:'Un fleuriste dispose de 84 roses et 60 tulipes. Il veut composer le plus grand nombre possible de bouquets identiques en utilisant toutes ses fleurs. Combien de bouquets ? Que contient chaque bouquet ?',ans:12,ask:'Nombre de bouquets',hint:'Le nombre de bouquets doit diviser 84 ET 60 : cherche leur plus grand diviseur commun.',sol:['Diviseurs de 60 : 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60.','Parmi eux, ceux qui divisent aussi 84 : 1, 2, 3, 4, 6, 12.','Le plus grand est <b>12</b> : 12 bouquets.','Chaque bouquet : 84 ÷ 12 = 7 roses et 60 ÷ 12 = 5 tulipes.']},
+ ]},
+ {n:'Nombres premiers et décomposition',we:{st:'Décompose 84 en produit de facteurs premiers.',steps:[['84 = 2 × 42','On divise par le plus petit nombre premier possible : 2.'],['42 = 2 × 21','On recommence avec le quotient.'],['21 = 3 × 7','21 est impair ; on essaie 3.'],['7 est premier : on s\'arrête.',''],['84 = 2 × 2 × 3 × 7 = 2² × 3 × 7','On regroupe avec des puissances.']]},
+ ex:[
+  {lv:1,st:'97 est-il un nombre premier ?',hint:'Teste les divisions par 2, 3, 5, 7. Pourquoi peut-on s\'arrêter à 7 ?',sol:['97 est impair ; 9 + 7 = 16 n\'est pas multiple de 3 ; il ne finit ni par 0 ni par 5 ; 97 = 7 × 13 + 6.','On peut s\'arrêter : 11 × 11 = 121 dépasse 97.','97 est <b>premier</b>.']},
+  {lv:2,st:'Décompose 150 en produit de facteurs premiers.',hint:'Commence par diviser par 2.',sol:['150 = 2 × 75','75 = 3 × 25','25 = 5 × 5','150 = 2 × 3 × 5²']},
+  {lv:3,st:`Utilise les décompositions de 84 et de 60 pour rendre la fraction ${F(84,60)} irréductible.`,ans:1.4,ask:'Fraction irréductible',hint:'84 = 2² × 3 × 7 et 60 = 2² × 3 × 5 : quels facteurs sont communs ?',sol:['84 = 2² × 3 × 7 et 60 = 2² × 3 × 5.','Facteurs communs : 2² × 3 = 12.',`${F(84,60)} = ${F('7 × 12','5 × 12')} = ${F(7,5)}`]},
+ ]},
+]},
+
+{id:'fractions',t:'Fractions : comparer, additionner',ic:'⅔',goal:'Simplifier, mettre au même dénominateur, comparer, additionner et soustraire.',
+learn:[
+ {h:'Des écritures différentes pour le même nombre',fig:FIG.frac,b:`On ne change pas une fraction en <b>multipliant</b> (ou en divisant) son numérateur et son dénominateur <b>par le même nombre non nul</b>.<p>${F(2,3)} = ${F('2 × 2','3 × 2')} = ${F(4,6)}</p><p>Simplifier, c'est diviser en haut et en bas : ${F(12,18)} = ${F('12 ÷ 6','18 ÷ 6')} = ${F(2,3)}.</p>`,key:'Une fraction est <b>irréductible</b> quand on ne peut plus la simplifier.',chk:{q:`Complète : ${F(3,5)} = ${F('…',20)}`,a:`${F(3,5)} = ${F(12,20)} (on multiplie par 4 en haut et en bas).`}},
+ {h:'Mettre au même dénominateur',b:`Pour comparer ou additionner deux fractions, on les écrit avec le <b>même dénominateur</b> : un <span class="blue">multiple commun</span> des deux dénominateurs, le plus petit possible.<p>Exemple : ${F(5,6)} et ${F(3,4)}.</p><ul><li>Multiples de 6 : 6, <b>12</b>, 18…</li><li>Multiples de 4 : 4, 8, <b>12</b>…</li></ul><p>${F(5,6)} = ${F(10,12)} et ${F(3,4)} = ${F(9,12)}, donc ${F(5,6)} > ${F(3,4)}.</p>`,key:'Avec le même dénominateur, la plus grande fraction est celle qui a le plus grand numérateur.',chk:{q:`Quel dénominateur commun choisir pour ${F(1,6)} et ${F(4,9)} ?`,a:'18 : c\'est le plus petit multiple commun de 6 et de 9.'}},
+ {h:'Additionner et soustraire',fig:FIG.addf,b:`Une fois au même dénominateur, on <b>additionne (ou soustrait) les numérateurs</b> et on <b>garde le dénominateur</b>.<p>${F(1,3)} + ${F(1,4)} = ${F(4,12)} + ${F(3,12)} = ${F(7,12)}</p>`,key:`On n'additionne <b>jamais</b> les dénominateurs : ${F(1,3)} + ${F(1,4)} ≠ ${F(2,7)}.`,chk:{q:`Calcule ${F(5,6)} − ${F(1,3)}.`,a:`${F(5,6)} − ${F(2,6)} = ${F(3,6)} = ${F(1,2)}.`}},
+],
+keep:[['Égalité de fractions',`${F('a','b')} = ${F('a × k','b × k')} (k ≠ 0)`],['Addition',`${F('a','c')} + ${F('b','c')} = ${F('a + b','c')}`],['Soustraction',`${F('a','c')} − ${F('b','c')} = ${F('a − b','c')}`],['Comparer','même dénominateur → on compare les numérateurs'],['Entier en fraction',`3 = ${F(3,1)} = ${F(12,4)}`]],
+traps:[`${F(1,3)} + ${F(1,4)} ≠ ${F(2,7)} : on n'additionne pas les dénominateurs.`,'Si on multiplie le dénominateur, on multiplie aussi le numérateur par le même nombre.','Toujours simplifier le résultat final.'],
+cards:[['Comment additionner deux fractions ?','On les met au même dénominateur, on additionne les numérateurs, on garde le dénominateur.'],['Quand peut-on simplifier une fraction ?','Quand le numérateur et le dénominateur ont un diviseur commun autre que 1.'],[`Simplifie ${F(18,24)}.`,`${F(3,4)} (on divise par 6).`],['Comment comparer deux fractions ?','On les met au même dénominateur et on compare les numérateurs.'],['Qu\'est-ce qu\'une fraction irréductible ?','Une fraction qu\'on ne peut plus simplifier.']],
+quiz:[
+ {q:`${F(2,5)} + ${F(1,3)} = ?`,o:[F(11,15),F(3,8),F(3,15),F(2,15)],c:0,e:`${F(6,15)} + ${F(5,15)} = ${F(11,15)}.`},
+ {q:`Quelle fraction est égale à ${F(3,4)} ?`,o:[F(15,20),F(6,7),F(9,16),F(4,5)],c:0,e:'On multiplie par 5 en haut et en bas.'},
+ {q:'Quelle est la plus grande ?',o:[F(2,3),F(5,8),F(7,12),F(1,2)],c:0,e:`Sur 24 : ${F(16,24)}, ${F(15,24)}, ${F(14,24)}, ${F(12,24)}.`},
+ {q:`${F(7,6)} − ${F(1,2)} = ?`,o:[F(2,3),F(6,4),F(1,2),F(4,3)],c:0,e:`${F(7,6)} − ${F(3,6)} = ${F(4,6)} = ${F(2,3)}.`},
+ {q:`2 + ${F(3,5)} = ?`,o:[F(13,5),F(5,5),F(5,7),F(6,5)],c:0,e:`2 = ${F(10,5)}, donc ${F(10,5)} + ${F(3,5)} = ${F(13,5)}.`},
+],
+fam:[
+ {n:'Simplifier et comparer',we:{st:`Compare ${F(5,6)} et ${F(7,9)}.`,steps:[['Multiples de 6 : 6, 12, <b>18</b>… Multiples de 9 : 9, <b>18</b>…','On cherche le plus petit multiple commun des dénominateurs.'],[`${F(5,6)} = ${F('5 × 3','6 × 3')} = ${F(15,18)}`,'On multiplie en haut et en bas par le même nombre.'],[`${F(7,9)} = ${F('7 × 2','9 × 2')} = ${F(14,18)}`,''],[`15 > 14 donc ${F(5,6)} > ${F(7,9)}.`,'Même dénominateur : on compare les numérateurs.']]},
+ ex:[
+  {lv:1,st:`Rends irréductible ${F(42,56)}.`,ans:.75,ask:'Fraction irréductible',hint:'42 et 56 sont tous les deux dans la table de 7.',sol:[`${F(42,56)} = ${F('42 ÷ 7','56 ÷ 7')} = ${F(6,8)}`,`${F(6,8)} = ${F('6 ÷ 2','8 ÷ 2')} = ${F(3,4)}`,'Plus rapide : diviser directement par 14.']},
+  {lv:2,st:`Compare ${F(3,4)} et ${F(5,7)}.`,hint:'4 et 7 n\'ont pas de diviseur commun : le dénominateur commun est 4 × 7.',sol:['Dénominateur commun : 28.',`${F(3,4)} = ${F(21,28)} et ${F(5,7)} = ${F(20,28)}.`,`21 > 20 donc ${F(3,4)} > ${F(5,7)}.`]},
+  {lv:2,st:`Range dans l'ordre croissant : ${F(2,3)} ; ${F(5,6)} ; ${F(7,12)} ; ${F(3,4)}.`,hint:'Tous les dénominateurs divisent 12.',sol:['Dénominateur commun : 12.',`${F(2,3)} = ${F(8,12)} ; ${F(5,6)} = ${F(10,12)} ; ${F(3,4)} = ${F(9,12)}.`,`${F(7,12)} < ${F(2,3)} < ${F(3,4)} < ${F(5,6)}`]},
+ ]},
+ {n:'Additionner et soustraire',we:{st:`Calcule ${F(2,3)} + ${F(5,4)}.`,steps:[['Dénominateur commun : 12.','12 est le plus petit multiple commun de 3 et de 4.'],[`${F(2,3)} = ${F(8,12)} et ${F(5,4)} = ${F(15,12)}`,'On transforme chaque fraction.'],[`${F(8,12)} + ${F(15,12)} = ${F(23,12)}`,'On additionne les numérateurs, on garde le dénominateur.'],[`${F(23,12)} est irréductible.`,'23 est premier : on ne peut pas simplifier.']]},
+ ex:[
+  {lv:1,st:`Calcule ${F(1,6)} + ${F(3,4)}.`,ans:11/12,hint:'Dénominateur commun : 12.',sol:[`${F(2,12)} + ${F(9,12)}`,`= ${F(11,12)}`]},
+  {lv:2,st:`Calcule ${F(5,8)} − ${F(1,6)}.`,ans:11/24,hint:'Cherche un multiple commun de 8 et 6.',sol:['Dénominateur commun : 24.',`${F(15,24)} − ${F(4,24)} = ${F(11,24)}`]},
+  {lv:2,st:`Calcule 3 − ${F(2,5)} + ${F(1,10)}.`,ans:2.7,hint:'Écris 3 comme une fraction de dénominateur 10.',sol:[`3 = ${F(30,10)} et ${F(2,5)} = ${F(4,10)}`,`${F(30,10)} − ${F(4,10)} + ${F(1,10)} = ${F(27,10)}`]},
+  {lv:3,st:`Dans un collège de 600 élèves, ${F(1,3)} des élèves sont demi-pensionnaires et ${F(2,5)} sont externes. Les autres sont internes. Quelle fraction des élèves est interne ? Combien y a-t-il d'internes ?`,ans:160,ask:'Nombre d\'internes',unit:'élèves',hint:`Tous les élèves représentent 1 = ${F(15,15)}.`,sol:[`Total : 1 = ${F(15,15)}.`,`${F(15,15)} − ${F(5,15)} − ${F(6,15)} = ${F(4,15)} des élèves sont internes.`,`${F(4,15)} × 600 = 4 × 40 = <b>160 internes</b>.`]},
+ ]},
+]},
+
+{id:'rationnels',t:'Multiplier, diviser, nombres rationnels',ic:'×',goal:'Multiplier et diviser des fractions, gérer les signes et les priorités.',
+learn:[
+ {h:'Multiplier deux fractions',fig:FIG.mult,b:`On multiplie <b>les numérateurs entre eux</b> et <b>les dénominateurs entre eux</b> :<p>${F(2,3)} × ${F(3,4)} = ${F('2 × 3','3 × 4')} = ${F(6,12)} = ${F(1,2)}</p><p>Prendre une fraction d'une quantité, c'est multiplier : ${F(2,3)} de 45 = ${F(2,3)} × 45 = 30.</p>`,key:'Simplifie avant de multiplier : les calculs restent petits.',chk:{q:`Calcule ${F(3,4)} de 60.`,a:'60 ÷ 4 × 3 = 45.'}},
+ {h:'Diviser par une fraction',b:`L'<span class="blue">inverse</span> d'un nombre x non nul est le nombre qui, multiplié par x, donne 1. L'inverse de ${F('c','d')} est ${F('d','c')}.<p><b>Diviser par une fraction revient à multiplier par son inverse :</b></p><p>${F(4,5)} ÷ ${F(2,3)} = ${F(4,5)} × ${F(3,2)} = ${F(12,10)} = ${F(6,5)}</p>`,key:`Combien de demi-litres dans 3 L ? 3 ÷ ${F(1,2)} = 3 × 2 = 6.`,chk:{q:`Quel est l'inverse de 5 ? de −${F(2,7)} ?`,a:`L'inverse de 5 est ${F(1,5)} ; celui de −${F(2,7)} est −${F(7,2)}.`}},
+ {h:'Nombres rationnels : signes et priorités',b:`Un nombre <span class="blue">rationnel</span> est un quotient ${F('a','b')} de deux entiers (b ≠ 0) : −${F(3,4)} ; 0,5 = ${F(1,2)} ; 7 = ${F(7,1)}…<p><b>Règle des signes</b> pour × et ÷ : deux signes identiques → résultat positif ; deux signes contraires → résultat négatif.</p><p>${F('−3',4)} = ${F(3,'−4')} = −${F(3,4)} et ${F('−3','−4')} = ${F(3,4)}</p><p><b>Priorités</b> : parenthèses, puis × et ÷, puis + et −.</p>`,key:'Un produit est négatif s\'il contient un nombre <b>impair</b> de facteurs négatifs.',chk:{q:'Signe de (−2) × (−5) × (−1) ?',a:'Trois facteurs négatifs (nombre impair) : négatif. Le produit vaut −10.'}},
+],
+keep:[['Produit',`${F('a','b')} × ${F('c','d')} = ${F('a × c','b × d')}`],['Quotient',`${F('a','b')} ÷ ${F('c','d')} = ${F('a','b')} × ${F('d','c')}`],['Inverse',`inverse de ${F('a','b')} : ${F('b','a')}`],['Fraction d\'une quantité',`${F('a','b')} de Q = ${F('a','b')} × Q`],['Signes',`${F('−a','b')} = ${F('a','−b')} = −${F('a','b')}`],['Priorités','( ) puis × ÷ puis + −']],
+traps:['Pour multiplier, on ne met pas au même dénominateur.','Diviser par une fraction : on multiplie par l\'inverse de la <b>deuxième</b>.','5 − 3 × 2 = 5 − 6 = −1 (et non 2 × 2 = 4) : la multiplication passe avant.','Dans 2 × (5 − 3 × (−10)), on calcule d\'abord la parenthèse intérieure : 3 × (−10) = −30.'],
+cards:[['Comment multiplier deux fractions ?','Numérateur × numérateur, dénominateur × dénominateur.'],['Comment diviser par une fraction ?','On multiplie par son inverse.'],[`Inverse de ${F(3,7)} ?`,F(7,3)],['Signe d\'un produit de 5 facteurs négatifs ?','Négatif : nombre impair de facteurs négatifs.'],['Ordre des priorités opératoires ?','Parenthèses, puis × et ÷, puis + et −.'],[`${F(2,3)} de 90 = ?`,'60']],
+quiz:[
+ {q:`${F(3,5)} × ${F(10,9)} = ?`,o:[F(2,3),F(13,14),F(30,14),F(3,2)],c:0,e:`${F(30,45)} = ${F(2,3)}.`},
+ {q:`${F(2,7)} ÷ ${F(4,21)} = ?`,o:[F(3,2),F(8,147),F(2,3),F(1,6)],c:0,e:`${F(2,7)} × ${F(21,4)} = ${F(42,28)} = ${F(3,2)}.`},
+ {q:`Le signe de ${F('−6','−11')} est :`,o:['positif','négatif'],c:0,e:'Deux signes identiques : positif.'},
+ {q:`5 − 3 × ${F(1,3)} = ?`,o:['4',F(2,3),'−4',F(14,3)],c:0,e:'La multiplication d\'abord : 3 × ⅓ = 1, puis 5 − 1 = 4.'},
+ {q:'L\'inverse de −4 est :',o:[`−${F(1,4)}`,'4',F(1,4),'−4'],c:0,e:`(−4) × (−${F(1,4)}) = 1.`},
+],
+fam:[
+ {n:'Multiplier',we:{st:`Calcule et simplifie ${F(14,15)} × ${F(10,21)}.`,steps:[[`= ${F('14 × 10','15 × 21')}`,'On écrit le produit sans calculer tout de suite.'],[`= ${F('2 × 7 × 2 × 5','3 × 5 × 3 × 7')}`,'On décompose pour repérer les facteurs communs.'],[`= ${F('2 × 2','3 × 3')}`,'On simplifie par 7 et par 5.'],[`= ${F(4,9)}`,'Résultat irréductible.']]},
+ ex:[
+  {lv:1,st:`Calcule ${F(3,4)} × ${F(8,9)}.`,ans:2/3,hint:'8 = 4 × 2 et 9 = 3 × 3.',sol:[`= ${F('3 × 8','4 × 9')} = ${F('3 × 4 × 2','4 × 3 × 3')}`,`= ${F(2,3)}`]},
+  {lv:2,st:`Calcule ${F('−5',6)} × ${F(9,10)}.`,ans:-.75,hint:'Commence par le signe, puis simplifie.',sol:['Un seul facteur négatif → résultat négatif.',`= −${F('5 × 9','6 × 10')} = −${F('5 × 3 × 3','2 × 3 × 2 × 5')}`,`= −${F(3,4)}`]},
+  {lv:3,st:`Un vélo coûte 240 €. Pendant les soldes, son prix baisse de ${F(3,8)}. Quel est le nouveau prix ?`,ans:150,unit:'€',hint:`Calcule d'abord le montant de la baisse : ${F(3,8)} de 240.`,sol:[`Baisse : ${F(3,8)} × 240 = 240 ÷ 8 × 3 = 90 €.`,'Nouveau prix : 240 − 90 = <b>150 €</b>.',`Autre méthode : il reste ${F(5,8)} du prix : ${F(5,8)} × 240 = 150 €.`]},
+ ]},
+ {n:'Diviser',we:{st:`Calcule ${F(4,5)} ÷ ${F(2,3)}.`,steps:[[`= ${F(4,5)} × ${F(3,2)}`,'Diviser par ⅔, c\'est multiplier par son inverse 3/2.'],[`= ${F('4 × 3','5 × 2')} = ${F(12,10)}`,'Produit de fractions.'],[`= ${F(6,5)}`,'On simplifie par 2.']]},
+ ex:[
+  {lv:1,st:`Calcule ${F(7,3)} ÷ ${F(14,9)}.`,ans:1.5,hint:`Multiplie par ${F(9,14)}.`,sol:[`= ${F(7,3)} × ${F(9,14)} = ${F('7 × 9','3 × 14')}`,`= ${F('7 × 3 × 3','3 × 7 × 2')} = ${F(3,2)}`]},
+  {lv:2,st:`Calcule ${F('−3',4)} ÷ 6.`,ans:-.125,hint:`L'inverse de 6 est ${F(1,6)}.`,sol:[`6 = ${F(6,1)} ; son inverse est ${F(1,6)}.`,`${F('−3',4)} × ${F(1,6)} = ${F('−3',24)} = −${F(1,8)}`]},
+  {lv:3,st:`Une bouteille contient ${F(3,4)} L de jus. On remplit des verres de ${F(1,8)} L. Combien de verres peut-on remplir ?`,ans:6,unit:'verres',hint:`On cherche combien de fois ${F(1,8)} est contenu dans ${F(3,4)}.`,sol:[`C'est une division : ${F(3,4)} ÷ ${F(1,8)}.`,`${F(3,4)} × 8 = ${F(24,4)} = 6`,'On peut remplir <b>6 verres</b>.']},
+ ]},
+ {n:'Enchaîner les opérations',we:{st:`Calcule A = ${F(1,2)} + ${F(3,2)} × ${F(5,9)}.`,steps:[[`A = ${F(1,2)} + ${F(15,18)}`,'Priorité à la multiplication.'],[`A = ${F(1,2)} + ${F(5,6)}`,'On simplifie 15/18 par 3.'],[`A = ${F(3,6)} + ${F(5,6)} = ${F(8,6)}`,'Même dénominateur, puis addition.'],[`A = ${F(4,3)}`,'On simplifie par 2.']]},
+ ex:[
+  {lv:2,st:`Calcule B = (${F(2,3)} − ${F(1,4)}) × ${F(12,5)}.`,ans:1,hint:'Les parenthèses d\'abord.',sol:[`Parenthèse : ${F(8,12)} − ${F(3,12)} = ${F(5,12)}`,`B = ${F(5,12)} × ${F(12,5)} = ${F(60,60)} = 1`]},
+  {lv:2,st:`Calcule C = 2 − ${F(3,4)} ÷ ${F(3,8)}.`,ans:0,hint:'La division passe avant la soustraction.',sol:[`Division d'abord : ${F(3,4)} × ${F(8,3)} = ${F(24,12)} = 2`,'C = 2 − 2 = 0']},
+  {lv:3,st:`Calcule D = (${F('−2',3)}) × (${F('−9',4)}) + ${F(1,2)}.`,ans:2,hint:'Produit de deux négatifs → positif.',sol:['Le produit est positif (deux facteurs négatifs).',`${F(2,3)} × ${F(9,4)} = ${F(18,12)} = ${F(3,2)}`,`D = ${F(3,2)} + ${F(1,2)} = ${F(4,2)} = 2`]},
+  {lv:3,st:'Calcule Z = 2 × (5 − 3 × (−10)) − 10 × 2.',ans:50,hint:'Commence par la parenthèse ; à l\'intérieur, la multiplication passe avant.',sol:['3 × (−10) = −30','5 − (−30) = 5 + 30 = 35','Z = 2 × 35 − 10 × 2 = 70 − 20 = 50']},
+ ]},
+]},
+
+{id:'croix',t:'Produits en croix et proportionnalité',ic:'⤨',goal:'Utiliser l\'égalité des produits en croix, calculer une quatrième proportionnelle.',
+learn:[
+ {h:'L\'égalité des produits en croix',fig:FIG.cross,b:`Si ${F('a','b')} = ${F('c','d')} (b et d non nuls), alors <b>a × d = b × c</b>.<br>Et réciproquement : si a × d = b × c, les fractions sont égales.<p>Exemple : ${F(6,8)} = ${F(9,12)} car 6 × 12 = 72 et 8 × 9 = 72.</p>`,key:'C\'est un test rapide pour savoir si deux fractions sont égales.',chk:{q:`${F(4,7)} et ${F(12,21)} sont-elles égales ?`,a:'4 × 21 = 84 et 7 × 12 = 84 : oui.'}},
+ {h:'Calculer une quatrième proportionnelle',b:`Dans un <b>tableau de proportionnalité</b>, si on connaît trois nombres, on calcule le quatrième par produit en croix.<table class="pt"><tr><td>5</td><td>8</td></tr><tr><td>12</td><td class="o">x</td></tr></table>5 × <span class="orange">x</span> = 12 × 8, donc <span class="orange">x</span> = ${F('12 × 8',5)} = 19,2.`,key:'x = (produit des deux nombres de la diagonale complète) ÷ (le troisième nombre).',chk:{q:`Trouve x si ${F(3,4)} = ${F('x',20)}.`,a:'x = 3 × 20 ÷ 4 = 15.'}},
+ {h:'Où s\'en servir ?',b:`<ul><li><b>Recettes et prix</b> : quantités proportionnelles.</li><li><b>Échelles</b> : 1/25 000 signifie 1 cm sur la carte pour 25 000 cm en réalité.</li><li><b>Pourcentages</b> : ${F('part','total')} = ${F('p',100)}.</li><li><b>Vitesses</b> : distance et durée à vitesse constante.</li><li><b>Conversions</b> : 1 h = 60 min, 1 pouce = 2,54 cm…</li></ul>`,key:'Avant d\'utiliser le produit en croix, vérifie que la situation est bien proportionnelle.',chk:{q:'La taille d\'un enfant est-elle proportionnelle à son âge ?',a:'Non : doubler l\'âge ne double pas la taille.'}},
+],
+keep:[['Produits en croix',`${F('a','b')} = ${F('c','d')} ⇔ a × d = b × c`],['Quatrième proportionnelle',`${F('a','b')} = ${F('c','x')} ⇔ x = ${F('b × c','a')}`],['Pourcentage',`p = ${F('part','total')} × 100`],['Échelle',`${F('distance sur le plan','distance réelle')} (même unité)`],['Vitesse','v = d ÷ t ; d = v × t ; t = d ÷ v'],['Durées','1 h 30 min = 1,5 h ; 15 min = 0,25 h']],
+traps:['Ne pas appliquer le produit en croix si la situation n\'est pas proportionnelle.','Pour une échelle, les deux distances doivent être dans la même unité.','1 h 30 min = 1,5 h et non 1,3 h.'],
+cards:[['Égalité des produits en croix ?',`${F('a','b')} = ${F('c','d')} ⇔ a × d = b × c`],[`Trouve x : ${F(3,4)} = ${F('x',20)}`,'x = 3 × 20 ÷ 4 = 15'],['Que signifie une échelle 1/25 000 ?','1 cm sur la carte représente 25 000 cm, soit 250 m, en réalité.'],['Comment calculer un pourcentage ?',`p = ${F('part','total')} × 100`],['Formule de la vitesse moyenne ?','v = d ÷ t'],['1 h 15 min en heures décimales ?','1,25 h']],
+quiz:[
+ {q:`Si ${F('x',6)} = ${F(10,15)}, alors x =`,o:['4','9','25','2,5'],c:0,e:'x = 6 × 10 ÷ 15 = 60 ÷ 15 = 4.'},
+ {q:'Laquelle de ces égalités est vraie ?',o:[`${F(14,18)} = ${F(35,45)}`,`${F(3,4)} = ${F(4,5)}`,`${F(6,9)} = ${F(9,12)}`],c:0,e:'14 × 45 = 630 et 18 × 35 = 630.'},
+ {q:'3 stylos coûtent 4,50 €. 7 stylos coûtent :',o:['10,50 €','8,50 €','31,50 €','9 €'],c:0,e:'7 × 4,50 ÷ 3 = 10,50 €.'},
+ {q:'18 élèves sur 24 ont un vélo. Quel pourcentage ?',o:['75 %','18 %','66 %','80 %'],c:0,e:'18 ÷ 24 × 100 = 75.'},
+ {q:'Sur une carte au 1/50 000, 4 cm représentent :',o:['2 km','200 m','20 km','50 km'],c:0,e:'4 × 50 000 = 200 000 cm = 2 km.'},
+],
+fam:[
+ {n:'Égalités et inconnues',we:{st:`Les fractions ${F(21,35)} et ${F(3,5)} sont-elles égales ? Puis trouve x tel que ${F('x',6)} = ${F(15,9)}.`,steps:[['21 × 5 = 105 et 35 × 3 = 105','On calcule les deux produits en croix.'],['Les produits sont égaux : les fractions sont égales.',''],['x × 9 = 6 × 15','Égalité des produits en croix.'],[`x = ${F('6 × 15',9)} = ${F(90,9)} = 10`,'On divise par le nombre qui multiplie x.']]},
+ ex:[
+  {lv:1,st:`${F(14,18)} et ${F(35,45)} sont-elles égales ?`,hint:'Calcule 14 × 45 et 18 × 35.',sol:['14 × 45 = 630 ; 18 × 35 = 630.','Les produits sont égaux : les fractions sont égales.']},
+  {lv:1,st:`Trouve x : ${F(7,'x')} = ${F(21,12)}.`,ans:4,hint:'7 × 12 = x × 21.',sol:['7 × 12 = x × 21','x = 84 ÷ 21 = 4']},
+  {lv:2,st:`Trouve x : ${F('x','2,5')} = ${F(6,4)}.`,ans:3.75,hint:'x × 4 = 2,5 × 6.',sol:['x × 4 = 2,5 × 6 = 15','x = 15 ÷ 4 = 3,75']},
+ ]},
+ {n:'Problèmes de proportionnalité',we:{st:'5 kg de pommes coûtent 12 €. Combien coûtent 8 kg ?',steps:[['Le prix est proportionnel à la masse.','On vérifie que la situation est proportionnelle.'],['<table class="pt"><tr><td>Masse (kg)</td><td>5</td><td>8</td></tr><tr><td>Prix (€)</td><td>12</td><td class="o">x</td></tr></table>','On range les données dans un tableau.'],[`x = ${F('8 × 12',5)} = ${F(96,5)} = 19,2`,'Produit en croix.'],['8 kg coûtent <b>19,20 €</b>.','On conclut avec l\'unité.']]},
+ ex:[
+  {lv:1,st:'Une recette pour 6 personnes demande 250 g de farine. Quelle masse pour 9 personnes ?',ans:375,unit:'g',hint:'Tableau : 6 → 250 ; 9 → x.',sol:['x = 9 × 250 ÷ 6','x = 2 250 ÷ 6 = 375 g']},
+  {lv:2,st:'Sur une carte à l\'échelle 1/25 000, deux villages sont à 6 cm l\'un de l\'autre. Quelle est la distance réelle en km ?',ans:1.5,unit:'km',hint:'1 cm représente 25 000 cm.',sol:['Distance réelle : 6 × 25 000 = 150 000 cm.','150 000 cm = 1 500 m = 1,5 km.']},
+  {lv:3,st:'Une voiture consomme 6,5 L aux 100 km. Le gazole coûte 1,85 € le litre. Combien coûte un trajet de 340 km ? (arrondi au centime)',ans:40.89,tol:.011,unit:'€',hint:'Deux étapes : le volume de carburant, puis le prix.',sol:['Carburant : 340 × 6,5 ÷ 100 = 22,1 L.','Prix : 22,1 × 1,85 = 40,885 €.','Le trajet coûte environ <b>40,89 €</b>.']},
+  {lv:3,st:'Un cycliste parcourt 45 km en 1 h 30 min. Quelle est sa vitesse moyenne ?',ans:30,unit:'km/h',hint:'1 h 30 min = 1,5 h (et non 1,3 h).',sol:['1 h 30 min = 1,5 h.','v = 45 ÷ 1,5 = 30 km/h.']},
+ ]},
+]},
+
+{id:'carres',t:'Carrés et racines carrées',ic:'√',goal:'Calculer des carrés, connaître les carrés parfaits, utiliser et encadrer une racine carrée.',
+learn:[
+ {h:'Le carré d\'un nombre',fig:FIG.sq,b:`Le <span class="blue">carré</span> de a est <b>a² = a × a</b>. C'est l'aire d'un carré de côté a.<p>7² = 49 ; 0,3² = 0,09 ; (−5)² = 25.</p><p class="warn">−5² = −(5 × 5) = −25, alors que (−5)² = (−5) × (−5) = 25.</p>`,key:'Le carré d\'un nombre est toujours positif (ou nul).',chk:{q:'Calcule (−4)² et −4².',a:'(−4)² = 16 et −4² = −16.'}},
+ {h:'La racine carrée',b:`La <span class="blue">racine carrée</span> d'un nombre positif a, notée ${R('a')}, est le nombre <b>positif</b> dont le carré est a.<p>${R(49)} = 7 car 7² = 49 et 7 ≥ 0.</p>Carrés parfaits à connaître :<div class="sqs">${[...Array(15)].map((_,i)=>`<span>${i+1}² = ${(i+1)**2}</span>`).join('')}</div>`,key:`${R('a')} n'existe que si a ≥ 0. Et (${R('a')})² = a.`,chk:{q:`Calcule ${R(81)} et ${R('0,25')}.`,a:'9 et 0,5 (car 0,5² = 0,25).'}},
+ {h:'Encadrer une racine carrée',fig:FIG.line,b:`Si a n'est pas un carré parfait, on encadre ${R('a')} entre deux entiers consécutifs grâce aux carrés parfaits.<p>49 < 50 < 64 donc 7 < ${R(50)} < 8. La calculatrice donne ${R(50)} ≈ 7,07.</p>`,key:`${R('a + b')} ≠ ${R('a')} + ${R('b')} : ${R('9 + 16')} = ${R(25)} = 5, mais ${R(9)} + ${R(16)} = 7.`,chk:{q:`Encadre ${R(30)} entre deux entiers consécutifs.`,a:`25 < 30 < 36 donc 5 < ${R(30)} < 6.`}},
+],
+keep:[['Carré','a² = a × a'],['Racine carrée',`${R('a')} ≥ 0 et (${R('a')})² = a, pour a ≥ 0`],['Carrés parfaits','1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225'],['Signes','(−a)² = a² mais −a² = −(a²)'],['Carré : côté et aire',`A = c² ; c = ${R('A')}`]],
+traps:['3² = 9 et non 6 : ce n\'est pas 3 × 2.','−3² = −9 : le carré ne porte que sur le 3.',`${R('a + b')} ≠ ${R('a')} + ${R('b')}.`],
+cards:[['13² = ?','169'],['15² = ?','225'],[`${R(144)} = ?`,'12'],['Définition de √a ?','Le nombre positif dont le carré est a (a ≥ 0).'],['(−6)² et −6² ?','(−6)² = 36 ; −6² = −36'],[`${R('0,49')} = ?`,'0,7'],['Entre quels entiers est √40 ?','36 < 40 < 49 donc entre 6 et 7.']],
+quiz:[
+ {q:'(−7)² =',o:['49','−49','14','−14'],c:0,e:'(−7) × (−7) = 49.'},
+ {q:`${R(121)} =`,o:['11','60,5','12','−11'],c:0,e:'11² = 121 et 11 est positif.'},
+ {q:`Entre quels entiers se trouve ${R(90)} ?`,o:['9 et 10','8 et 9','45 et 46','10 et 11'],c:0,e:'81 < 90 < 100.'},
+ {q:'3 × 2² =',o:['12','36','10','24'],c:0,e:'Le carré d\'abord : 2² = 4, puis 3 × 4 = 12.'},
+ {q:'Un carré a une aire de 64 cm². Son côté mesure :',o:['8 cm','32 cm','16 cm','4 cm'],c:0,e:`${R(64)} = 8.`},
+],
+fam:[
+ {n:'Calculer avec les carrés',we:{st:'Calcule A = 3 × 4² − 5².',steps:[['4² = 16 et 5² = 25','Les carrés passent avant la multiplication.'],['A = 3 × 16 − 25','On remplace.'],['A = 48 − 25','Multiplication avant soustraction.'],['A = 23','']]},
+ ex:[
+  {lv:1,st:'Calcule −5² + (−5)².',ans:0,hint:'Attention à la place des parenthèses.',sol:['−5² = −25 ; (−5)² = 25','−25 + 25 = 0']},
+  {lv:1,st:`Calcule ${R(144)} − ${R(36)}.`,ans:6,hint:'12² = 144.',sol:['12 − 6 = 6']},
+  {lv:2,st:'Calcule B = 2 × 3² + (2 × 3)².',ans:54,hint:'Dans (2 × 3)², la parenthèse d\'abord.',sol:['2 × 9 + 6²','= 18 + 36 = 54']},
+  {lv:2,st:`Compare ${R('9 + 16')} et ${R(9)} + ${R(16)}.`,hint:'Calcule les deux séparément.',sol:[`${R('9 + 16')} = ${R(25)} = 5`,`${R(9)} + ${R(16)} = 3 + 4 = 7`,'Ils sont différents : on ne « coupe » pas une racine sur une somme.']},
+ ]},
+ {n:'Encadrer et résoudre',we:{st:`Encadre ${R(70)} entre deux entiers consécutifs, puis donne son arrondi au dixième.`,steps:[['64 < 70 < 81','On cherche les carrés parfaits qui entourent 70.'],[`donc 8 < ${R(70)} < 9`,'On prend les racines.'],[`Calculatrice : ${R(70)} ≈ 8,366…`,''],[`${R(70)} ≈ 8,4 au dixième près.`,'Le chiffre des centièmes (6) est ≥ 5 : on arrondit au-dessus.']]},
+ ex:[
+  {lv:1,st:`Encadre ${R(130)} entre deux entiers consécutifs.`,hint:'Quels carrés parfaits entourent 130 ?',sol:['121 < 130 < 144',`donc 11 < ${R(130)} < 12`]},
+  {lv:2,st:'Une pièce carrée a une aire de 2,25 m². Quelle est la longueur de son côté ?',ans:1.5,unit:'m',hint:'c² = 2,25.',sol:[`c = ${R('2,25')}`,'c = 1,5 m (car 1,5² = 2,25)']},
+  {lv:3,st:'Un jardin carré a une aire de 50 m². Quelle longueur de grillage faut-il pour le clôturer ? (arrondi au dixième)',ans:28.3,tol:.06,unit:'m',hint:'Trouve d\'abord le côté, puis le périmètre.',sol:[`Côté : c = ${R(50)} ≈ 7,071 m.`,'Périmètre : 4 × 7,071 ≈ 28,28 m.','Il faut environ <b>28,3 m</b> de grillage.']},
+ ]},
+]},
+
+{id:'pythagore',t:'Théorème de Pythagore',ic:'◺',goal:'Calculer une longueur dans un triangle rectangle ; prouver qu\'un triangle est (ou n\'est pas) rectangle.',
+learn:[
+ {h:'Le triangle rectangle et son hypoténuse',fig:FIG.tri,b:`Dans un triangle rectangle, l'<span class="blue">hypoténuse</span> est le côté <b>opposé à l'angle droit</b>. C'est toujours le <b>plus long</b> côté.<p>Ici, ABC est rectangle en A : l'hypoténuse est [BC].</p>`,key:'Repère d\'abord l\'angle droit, puis le côté en face : c\'est l\'hypoténuse.',chk:{q:'EFG est rectangle en F. Quelle est son hypoténuse ?',a:'[EG], le côté opposé au sommet F.'}},
+ {h:'Le théorème de Pythagore',fig:FIG.pyth,b:`<b>Si</b> un triangle ABC est rectangle en A, <b>alors</b> <span class="blue">BC²</span> = AB² + AC².<p>Le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.</p><p>Avec 3, 4 et 5 : 3² + 4² = 9 + 16 = 25 = 5².</p>`,key:'Il sert à <b>calculer une longueur</b> dans un triangle dont on sait qu\'il est rectangle.',chk:{q:'ABC est rectangle en A, AB = 6 et AC = 8. BC = ?',a:'BC² = 36 + 64 = 100, donc BC = 10.'}},
+ {h:'La réciproque et la contraposée',b:`Pour <b>prouver</b> qu'un triangle est (ou n'est pas) rectangle, on compare le carré du plus grand côté avec la somme des carrés des deux autres :<ul><li>si c'est <b>égal</b> → le triangle est rectangle (<span class="blue">réciproque</span>) ;</li><li>si c'est <b>différent</b> → il n'est pas rectangle (<span class="blue">contraposée</span>).</li></ul>`,key:'On calcule les deux membres <b>séparément</b>, sans écrire une égalité qu\'on ne connaît pas encore.',chk:{q:'Un triangle de côtés 5, 6 et 8 est-il rectangle ?',a:'8² = 64 ; 5² + 6² = 61. 64 ≠ 61 : non.'}},
+ {h:'La rédaction attendue au brevet',b:`<ol class="red"><li><b>On sait que</b> le triangle ABC est rectangle en A.</li><li><b>D'après le théorème de Pythagore</b> : BC² = AB² + AC².</li><li><b>Calcul</b> : BC² = 6² + 8² = 36 + 64 = 100.</li><li><b>Donc</b> BC = ${R(100)} = 10 cm.</li></ol>`,key:'Données → propriété → calcul → conclusion avec l\'unité.'},
+],
+keep:[['Théorème','ABC rectangle en A ⇒ BC² = AB² + AC²'],['Hypoténuse','côté opposé à l\'angle droit, le plus long'],['Côté de l\'angle droit','AB² = BC² − AC²'],['Réciproque','BC² = AB² + AC² ⇒ rectangle en A'],['Contraposée','BC² ≠ AB² + AC² ⇒ pas rectangle'],['Triplets utiles','3-4-5 ; 6-8-10 ; 5-12-13 ; 8-15-17']],
+traps:['Pour un côté de l\'angle droit, on <b>soustrait</b> : AB² = BC² − AC².','Penser à prendre la racine carrée à la fin.','Pour la réciproque, le plus grand côté se place seul.'],
+cards:[['Énonce le théorème de Pythagore.','Si ABC est rectangle en A, alors BC² = AB² + AC².'],['Qu\'est-ce que l\'hypoténuse ?','Le côté opposé à l\'angle droit, le plus long.'],['Comment calculer un côté de l\'angle droit ?','AB² = BC² − AC² (on soustrait).'],['À quoi sert la réciproque ?','À prouver qu\'un triangle est rectangle.'],['À quoi sert la contraposée ?','À prouver qu\'un triangle n\'est pas rectangle.'],['Un triplet pythagoricien avec 13 ?','5 – 12 – 13 (25 + 144 = 169).']],
+quiz:[
+ {q:'ABC est rectangle en B. L\'hypoténuse est :',o:['[AC]','[AB]','[BC]'],c:0,e:'C\'est le côté opposé au sommet B.'},
+ {q:'DEF est rectangle en D, DE = 5, DF = 12. EF =',o:['13','17','√119','7'],c:0,e:'EF² = 25 + 144 = 169, EF = 13.'},
+ {q:'RST est rectangle en R, ST = 10, RS = 6. RT =',o:['8','4','√136','16'],c:0,e:'RT² = 100 − 36 = 64, RT = 8.'},
+ {q:'Un triangle a pour côtés 7, 24 et 25. Il est :',o:['rectangle','non rectangle'],c:0,e:'25² = 625 et 7² + 24² = 49 + 576 = 625.'},
+ {q:'Pour prouver qu\'un triangle n\'est PAS rectangle, on utilise :',o:['la contraposée','le théorème direct','la réciproque'],c:0,e:'Si BC² ≠ AB² + AC², le triangle n\'est pas rectangle.'},
+],
+fam:[
+ {n:'Calculer l\'hypoténuse',we:{st:'ABC est rectangle en A, AB = 6 cm et AC = 8 cm. Calcule BC.',steps:[['Le triangle ABC est rectangle en A.','On cite la donnée qui permet d\'utiliser Pythagore.'],['D\'après le théorème de Pythagore : BC² = AB² + AC².','L\'hypoténuse [BC] est seule à gauche.'],['BC² = 6² + 8² = 36 + 64 = 100','On remplace et on calcule.'],['BC = √100 = 10 cm','On prend la racine carrée : une longueur est positive.']]},
+ ex:[
+  {lv:1,st:'EFG est rectangle en E, EF = 5 cm et EG = 12 cm. Calcule FG.',ans:13,unit:'cm',hint:'L\'hypoténuse est [FG].',sol:['FG² = EF² + EG² = 25 + 144 = 169','FG = √169 = 13 cm']},
+  {lv:2,st:'RST est rectangle en R, RS = 4 cm et RT = 7 cm. Calcule ST, arrondi au dixième.',ans:8.1,tol:.06,unit:'cm',hint:'ST² = 4² + 7².',sol:['ST² = 16 + 49 = 65','ST = √65 ≈ 8,06, soit 8,1 cm']},
+  {lv:3,st:'Un écran mesure 48 cm de large et 27 cm de haut. Sa taille s\'exprime par la diagonale, en pouces (1 pouce = 2,54 cm). Quelle est la taille de l\'écran ? (arrondi à l\'unité)',ans:22,tol:.5,unit:'pouces',hint:'La diagonale est l\'hypoténuse d\'un triangle rectangle.',sol:['d² = 48² + 27² = 2 304 + 729 = 3 033','d = √3 033 ≈ 55,07 cm','55,07 ÷ 2,54 ≈ 21,7 : environ <b>22 pouces</b>.']},
+ ]},
+ {n:'Calculer un côté de l\'angle droit',we:{st:'MNP est rectangle en M, NP = 13 cm et MN = 5 cm. Calcule MP.',steps:[['MNP est rectangle en M : l\'hypoténuse est [NP].',''],['NP² = MN² + MP², donc MP² = NP² − MN²','On isole le côté cherché : on soustrait.'],['MP² = 169 − 25 = 144',''],['MP = √144 = 12 cm','']]},
+ ex:[
+  {lv:1,st:'Un triangle rectangle a une hypoténuse de 10 cm et un côté de 6 cm. Calcule le troisième côté.',ans:8,unit:'cm',hint:'On soustrait : x² = 10² − 6².',sol:['x² = 100 − 36 = 64','x = 8 cm']},
+  {lv:2,st:'Une échelle de 5 m est posée contre un mur vertical. Son pied est à 1,4 m du mur. À quelle hauteur touche-t-elle le mur ?',ans:4.8,unit:'m',hint:'Le mur et le sol forment un angle droit ; l\'échelle est l\'hypoténuse.',sol:['h² = 5² − 1,4² = 25 − 1,96 = 23,04','h = √23,04 = 4,8 m']},
+  {lv:3,st:'Un cône a une génératrice de 13 cm et un rayon de base de 5 cm. Calcule sa hauteur.',ans:12,unit:'cm',hint:'Hauteur, rayon et génératrice forment un triangle rectangle.',sol:['La hauteur est perpendiculaire à la base : triangle rectangle dont l\'hypoténuse est la génératrice.','h² = 13² − 5² = 169 − 25 = 144','h = 12 cm']},
+ ]},
+ {n:'Prouver qu\'un triangle est rectangle (ou non)',we:{st:'Un triangle a pour côtés 9 cm, 12 cm et 15 cm. Est-il rectangle ?',steps:[['Le plus grand côté mesure 15 cm.','C\'est lui qui serait l\'hypoténuse.'],['15² = 225','On calcule séparément.'],['9² + 12² = 81 + 144 = 225',''],['Égalité : d\'après la réciproque du théorème de Pythagore, le triangle est rectangle.','On nomme la propriété utilisée.']]},
+ ex:[
+  {lv:1,st:'Côtés 5 cm, 6 cm et 8 cm : le triangle est-il rectangle ?',hint:'Compare 8² et 5² + 6².',sol:['8² = 64 ; 5² + 6² = 25 + 36 = 61','64 ≠ 61 : d\'après la contraposée, il n\'est pas rectangle.']},
+  {lv:2,st:'Côtés 2,5 cm ; 6 cm ; 6,5 cm : le triangle est-il rectangle ?',hint:'Le plus grand côté est 6,5.',sol:['6,5² = 42,25','2,5² + 6² = 6,25 + 36 = 42,25','Égalité : le triangle est rectangle (réciproque).']},
+  {lv:3,st:'Un menuisier fabrique un cadre de 60 cm sur 80 cm. Il mesure la diagonale : 1 m. Les angles de son cadre sont-ils droits ?',hint:'Travaille dans la même unité : 1 m = 100 cm.',sol:['On travaille en cm : 60, 80 et 100.','100² = 10 000 ; 60² + 80² = 3 600 + 6 400 = 10 000.','Égalité : le triangle est rectangle, l\'angle est droit.']},
+ ]},
+]},
+
+{id:'solides',t:'Solides usuels et volumes',ic:'▣',goal:'Reconnaître et représenter les solides, convertir les volumes, calculer le volume d\'un prisme.',
+learn:[
+ {h:'Reconnaître les solides',fig:FIG.solids,b:`<ul><li><b>Prisme droit</b> : deux bases polygones superposables, faces latérales rectangles. Le <b>pavé droit</b> et le <b>cube</b> en sont des cas particuliers.</li><li><b>Cylindre de révolution</b> : deux bases disques.</li><li><b>Pyramide</b> : une base polygone, des faces latérales triangulaires qui se rejoignent au <b>sommet</b>.</li><li><b>Cône de révolution</b> : une base disque et un sommet.</li></ul>`,key:'Deux bases → prisme ou cylindre. Une base et un sommet → pyramide ou cône.',chk:{q:'Un solide a une base hexagonale et 6 faces triangulaires. Lequel ?',a:'Une pyramide à base hexagonale.'}},
+ {h:'Représenter en perspective cavalière',fig:FIG.pave,b:`<ul><li>La face avant est dessinée en <b>vraie grandeur</b>.</li><li>Les arêtes parallèles restent <b>parallèles</b>.</li><li>Les arêtes <b>cachées</b> sont en <b>pointillés</b>.</li><li>Les arêtes « fuyantes » (profondeur) sont raccourcies.</li></ul>Un <span class="blue">patron</span> est un dessin à plat qui, une fois plié, forme le solide.`,key:'Sur un schéma à main levée, code les longueurs égales et les angles droits.',chk:{q:'Combien d\'arêtes cachées sur un pavé dessiné en perspective ?',a:'3 arêtes cachées, qui partent du même sommet.'}},
+ {h:'Les unités de volume',b:`Entre deux unités voisines, on multiplie (ou divise) par <b>1 000</b> :<div class="conv"><span>m³</span><i>× 1 000 →</i><span>dm³</span><i>× 1 000 →</i><span>cm³</span><i>× 1 000 →</i><span>mm³</span></div><ul><li>1 dm³ = <b>1 L</b></li><li>1 cm³ = <b>1 mL</b></li><li>1 m³ = <b>1 000 L</b></li></ul><p>Exemple : 45 cm³ = 45 × 1 000 = <b>45 000 mm³</b>.</p>`,key:'Volumes : × 1 000 entre unités voisines (et non × 10 ou × 100).',chk:{q:'49 cm³ = … mm³',a:'49 × 1 000 = 49 000 mm³.'}},
+ {h:'Volume du prisme droit et du pavé',b:`<p><b>V = aire de la base × hauteur</b></p><ul><li>Pavé droit : V = L × l × h</li><li>Cube : V = c³</li><li>Prisme à base triangulaire : on calcule l'aire du triangle, puis on multiplie par la hauteur du prisme.</li></ul>`,key:'La hauteur d\'un prisme est la distance entre ses deux bases.',chk:{q:'Un pavé mesure 5 cm × 3 cm × 3 cm. Volume ?',a:'5 × 3 × 3 = 45 cm³.'}},
+],
+keep:[['Prisme droit','V = aire de la base × h'],['Pavé droit','V = L × l × h'],['Cube','V = c³'],['Conversions','1 m³ = 1 000 dm³ ; 1 dm³ = 1 000 cm³ ; 1 cm³ = 1 000 mm³'],['Contenances','1 dm³ = 1 L ; 1 cm³ = 1 mL ; 1 m³ = 1 000 L'],['Pyramide à base de n côtés','n + 1 faces, 2n arêtes, n + 1 sommets']],
+traps:['45 cm³ = 45 000 mm³ (et non 4 500) : on multiplie par 1 000.','Aire en cm², volume en cm³ : vérifie l\'unité.','En perspective, ne pas oublier les arêtes cachées en pointillés.'],
+cards:[['1 dm³ = ? L','1 L'],['cm³ → mm³ : on multiplie par ?','1 000'],['Volume d\'un pavé droit ?','V = L × l × h'],['Volume d\'un prisme droit ?','V = aire de la base × hauteur'],['Nombre de faces d\'une pyramide à base carrée ?','5 faces (1 carré + 4 triangles).'],['Nombre d\'arêtes d\'un cube ?','12'],['1 m³ = ? L','1 000 L']],
+quiz:[
+ {q:'3,5 L =',o:['3,5 dm³','35 cm³','350 cm³','0,35 m³'],c:0,e:'1 L = 1 dm³.'},
+ {q:'2 cm³ =',o:['2 000 mm³','200 mm³','20 mm³','0,002 mm³'],c:0,e:'× 1 000 entre cm³ et mm³.'},
+ {q:'Combien d\'arêtes a un cube ?',o:['12','8','6','24'],c:0,e:'4 en haut, 4 en bas, 4 verticales.'},
+ {q:'Volume d\'un pavé de 2 cm × 3 cm × 10 cm :',o:['60 cm³','15 cm³','60 cm²','30 cm³'],c:0,e:'2 × 3 × 10 = 60, en cm³.'},
+ {q:'Un patron formé de 2 triangles et 3 rectangles est celui :',o:['d\'un prisme à base triangulaire','d\'une pyramide','d\'un cône','d\'un pavé'],c:0,e:'2 bases triangulaires + 3 faces latérales rectangulaires.'},
+],
+fam:[
+ {n:'Convertir des volumes',we:{st:'Convertis 3,2 dm³ en cm³, puis en litres.',steps:[['dm³ → cm³ : on multiplie par 1 000.','Unité plus petite → nombre plus grand.'],['3,2 dm³ = 3 200 cm³',''],['1 dm³ = 1 L, donc 3,2 dm³ = 3,2 L.','Correspondance à connaître.']]},
+ ex:[
+  {lv:1,st:'45 cm³ = … mm³',ans:45000,unit:'mm³',hint:'× 1 000.',sol:['45 × 1 000 = 45 000 mm³']},
+  {lv:1,st:'2 500 cm³ = … L',ans:2.5,unit:'L',hint:'Passe d\'abord en dm³.',sol:['2 500 cm³ = 2,5 dm³ = 2,5 L']},
+  {lv:2,st:'0,75 m³ = … L',ans:750,unit:'L',hint:'1 m³ = 1 000 L.',sol:['0,75 m³ = 750 dm³ = 750 L']},
+ ]},
+ {n:'Volume des prismes',we:{st:'Calcule le volume d\'un pavé droit de 5 cm × 3 cm × 3 cm, en cm³ puis en mm³.',steps:[['V = L × l × h','Formule du pavé.'],['V = 5 × 3 × 3 = 45 cm³',''],['45 cm³ = 45 × 1 000 = 45 000 mm³','× 1 000 entre cm³ et mm³.']]},
+ ex:[
+  {lv:1,st:'Volume d\'un cube d\'arête 4 cm ?',ans:64,unit:'cm³',hint:'V = c³.',sol:['V = 4 × 4 × 4 = 64 cm³']},
+  {lv:2,st:'Un prisme droit a pour base un triangle rectangle dont les côtés de l\'angle droit mesurent 3 cm et 4 cm. Sa hauteur est 10 cm. Volume ?',ans:60,unit:'cm³',hint:'Aire du triangle rectangle = produit des côtés de l\'angle droit ÷ 2.',sol:['Aire de la base : 3 × 4 ÷ 2 = 6 cm²','V = 6 × 10 = 60 cm³']},
+  {lv:3,st:'Un aquarium en forme de pavé mesure 60 cm × 30 cm × 40 cm. On le remplit aux trois quarts. Combien de litres d\'eau contient-il ?',ans:54,unit:'L',hint:'Calcule le volume total, convertis en L, puis prends les 3/4.',sol:['V = 60 × 30 × 40 = 72 000 cm³ = 72 L','¾ × 72 = 54 L']},
+ ]},
+ {n:'Patrons et représentations',we:{st:'Décris le patron d\'une pyramide à base carrée et compte ses faces, arêtes et sommets.',steps:[['Patron : un carré (la base) et 4 triangles isocèles accolés à ses côtés.','Chaque côté de la base porte une face latérale.'],['Faces : 1 + 4 = 5',''],['Arêtes : 4 (base) + 4 (latérales) = 8',''],['Sommets : 4 (base) + 1 (sommet) = 5','']]},
+ ex:[
+  {lv:1,st:'Combien de faces, d\'arêtes et de sommets a une pyramide à base hexagonale ?',hint:'Utilise la règle n + 1, 2n, n + 1 avec n = 6.',sol:['Faces : 6 + 1 = 7','Arêtes : 6 + 6 = 12','Sommets : 6 + 1 = 7']},
+  {lv:2,st:'Le patron d\'un cylindre de rayon 2 cm et de hauteur 5 cm contient un rectangle. Quelle est sa longueur ? (arrondi au mm)',ans:12.6,tol:.06,ask:'Longueur du rectangle',unit:'cm',hint:'Le rectangle s\'enroule autour du disque.',sol:['La longueur du rectangle est le périmètre du disque : 2πr.','2 × π × 2 = 4π ≈ 12,6 cm','Sa largeur est la hauteur : 5 cm.']},
+  {lv:2,st:'Dessine à main levée un cylindre de rayon 2 cm et de hauteur 5 cm en perspective. Quels éléments ne faut-il pas oublier ?',hint:'Pense aux bases, aux parties cachées et au codage.',sol:['Deux ellipses (les bases) reliées par deux segments verticaux.','La moitié arrière de l\'ellipse du bas en pointillés.','Les centres des bases, l\'axe en pointillés, et le codage r = 2 cm, h = 5 cm.']},
+ ]},
+]},
+
+{id:'pyramides',t:'Pyramides et cônes',ic:'△',goal:'Calculer le volume d\'une pyramide et d\'un cône de révolution.',
+learn:[
+ {h:'Volume d\'une pyramide',fig:FIG.pyr,b:`<p><b>V = ${F('aire de la base × hauteur',3)}</b></p>La <span class="orange">hauteur</span> est le segment issu du sommet, <b>perpendiculaire</b> à la base.<p>Une pyramide occupe exactement <b>le tiers</b> du prisme de même base et de même hauteur.</p>`,key:'① Identifier la base et calculer son aire. ② Multiplier par la hauteur. ③ Diviser par 3.',chk:{q:'Pyramide à base carrée de côté 6 cm et de hauteur 5 cm : volume ?',a:'6 × 6 × 5 ÷ 3 = 60 cm³.'}},
+ {h:'Bien identifier la base',fig:FIG.pyrPave,b:`Dans le pavé ABCDEFGH, la pyramide ADCH a pour base le <span class="blue">triangle rectangle ADC</span> et pour hauteur l'arête <span class="orange">[DH]</span>, perpendiculaire à cette base.<p>Avec AD = 3 cm, DC = 5 cm et DH = 3 cm :</p><ul><li>aire de ADC = 3 × 5 ÷ 2 = 7,5 cm²</li><li>V = 7,5 × 3 ÷ 3 = 7,5 cm³ = 7 500 mm³</li></ul>`,key:'La base n\'est pas forcément « en bas » : c\'est la face opposée au sommet, et la hauteur lui est perpendiculaire.'},
+ {h:'Le cône de révolution',fig:FIG.cone,b:`Un cône est engendré par un triangle rectangle qui tourne autour d'un côté de l'angle droit.<ul><li>Base : un disque de <span class="blue">rayon r</span>.</li><li><span class="orange">Hauteur h</span> : du sommet au centre de la base.</li></ul><p><b>V = ${F('π × r² × h',3)}</b></p>`,key:'Génératrice g ≠ hauteur h ! Elles sont liées par Pythagore : g² = r² + h².',chk:{q:'Cône de rayon 3 cm et de hauteur 4 cm : volume ?',a:'π × 9 × 4 ÷ 3 = 12π ≈ 37,7 cm³.'}},
+],
+keep:[['Pyramide',`V = ${F('B × h',3)} (B = aire de la base)`],['Cône de révolution',`V = ${F('π × r² × h',3)}`],['Aire du disque','A = π × r²'],['Aire du triangle',`A = ${F('base × hauteur',2)}`],['Cône : génératrice','g² = r² + h²']],
+traps:['Ne pas oublier de diviser par 3.','Rayon = diamètre ÷ 2.','r² = r × r, et non r × 2.','Valeur exacte (12π) ou valeur approchée (37,7) : lis bien la consigne.'],
+cards:[['Volume d\'une pyramide ?',`V = ${F('aire de la base × hauteur',3)}`],['Volume d\'un cône ?',`V = ${F('π × r² × h',3)}`],['Aire d\'un disque ?','A = π × r²'],['Lien entre génératrice, rayon et hauteur d\'un cône ?','g² = r² + h² (Pythagore)'],['Pyramide et prisme de même base et même hauteur ?','La pyramide a un volume 3 fois plus petit.']],
+quiz:[
+ {q:'Volume d\'une pyramide de base 12 cm² et de hauteur 5 cm :',o:['20 cm³','60 cm³','180 cm³','17 cm³'],c:0,e:'12 × 5 ÷ 3 = 20.'},
+ {q:'Valeur exacte du volume d\'un cône de rayon 3 cm et de hauteur 5 cm :',o:['15π cm³','45π cm³','5π cm³','15 cm³'],c:0,e:'π × 9 × 5 ÷ 3 = 15π.'},
+ {q:'Un cône a un diamètre de 10 cm. Son rayon est :',o:['5 cm','10 cm','20 cm','√10 cm'],c:0,e:'r = d ÷ 2.'},
+ {q:'Une pyramide et un prisme ont même base et même hauteur. Le volume de la pyramide est :',o:['le tiers de celui du prisme','la moitié','le même','le triple'],c:0,e:'V(pyramide) = B × h ÷ 3.'},
+],
+fam:[
+ {n:'Volume d\'une pyramide',we:{st:'Une pyramide a pour base un rectangle de 6 cm sur 4 cm et pour hauteur 5 cm. Calcule son volume.',steps:[['Aire de la base : B = 6 × 4 = 24 cm²','On identifie la base (un rectangle).'],['V = B × h ÷ 3 = 24 × 5 ÷ 3','Formule de la pyramide.'],['V = 120 ÷ 3 = 40 cm³','']]},
+ ex:[
+  {lv:1,st:'Pyramide à base carrée de côté 6 cm, de hauteur 5 cm. Volume ?',ans:60,unit:'cm³',hint:'Aire du carré : 6 × 6.',sol:['B = 36 cm²','V = 36 × 5 ÷ 3 = 60 cm³']},
+  {lv:2,st:'Dans un pavé droit ABCDEFGH, AD = 3 cm, DC = 5 cm et DH = 3 cm. Calcule le volume de la pyramide ADCH en mm³.',ans:7500,unit:'mm³',hint:'La base est le triangle rectangle ADC ; la hauteur est [DH].',sol:['Base : triangle ADC rectangle en D : 3 × 5 ÷ 2 = 7,5 cm²','V = 7,5 × 3 ÷ 3 = 7,5 cm³','7,5 cm³ = 7 500 mm³']},
+  {lv:3,st:'La pyramide du Louvre a une base carrée de 35 m de côté et une hauteur de 21,6 m. Calcule son volume.',ans:8820,unit:'m³',hint:'B = 35².',sol:['B = 35² = 1 225 m²','V = 1 225 × 21,6 ÷ 3 = 8 820 m³']},
+ ]},
+ {n:'Volume d\'un cône',we:{st:'Un cône a un rayon de 2,5 cm et une hauteur de 6 cm. Calcule son volume, arrondi au mm³.',steps:[['V = π × r² × h ÷ 3','Formule du cône.'],['V = π × 6,25 × 6 ÷ 3','r² = 2,5 × 2,5 = 6,25.'],['V = 12,5π ≈ 39,270 cm³','Valeur exacte, puis valeur approchée.'],['39,270 cm³ ≈ 39 270 mm³','On convertit (× 1 000) puis on arrondit.']]},
+ ex:[
+  {lv:1,st:'Cône de rayon 3 cm et de hauteur 4 cm : volume arrondi au dixième ?',ans:37.7,tol:.06,unit:'cm³',hint:'r² = 9.',sol:['V = π × 9 × 4 ÷ 3 = 12π','≈ 37,7 cm³']},
+  {lv:2,st:'Un cône a un diamètre de 10 cm et une hauteur de 12 cm. Volume arrondi à l\'unité ?',ans:314,tol:.6,unit:'cm³',hint:'Attention : diamètre, pas rayon.',sol:['r = 10 ÷ 2 = 5 cm','V = π × 25 × 12 ÷ 3 = 100π ≈ 314 cm³']},
+  {lv:3,st:'Un cornet de glace conique a un rayon de 3 cm et une génératrice de 5 cm. Calcule son volume (arrondi au cm³).',ans:38,tol:.6,unit:'cm³',hint:'Il manque la hauteur : utilise Pythagore.',sol:['h² = 5² − 3² = 16, donc h = 4 cm','V = π × 9 × 4 ÷ 3 = 12π ≈ 37,7','≈ 38 cm³']},
+ ]},
+]},
+
+{id:'cylindres',t:'Cylindres de révolution',ic:'◎',goal:'Décrire, représenter un cylindre et calculer son volume.',
+learn:[
+ {h:'Décrire un cylindre',fig:FIG.cyl,b:`Un cylindre de révolution est engendré par un rectangle qui tourne autour d'un de ses côtés.<ul><li>Deux <b>bases</b> : des disques superposables de <span class="blue">rayon r</span>.</li><li>La <span class="orange">hauteur h</span> : la distance entre les deux bases.</li></ul>`,key:'En perspective, les disques deviennent des ellipses ; la moitié cachée de la base du bas est en pointillés.'},
+ {h:'Volume du cylindre',b:`Comme pour un prisme : V = aire de la base × hauteur.<p><b>V = π × r² × h</b></p><p>Exemple : r = 2 cm, h = 5 cm → V = π × 4 × 5 = 20π ≈ 62,8 cm³.</p>`,key:'Un cône de même base et de même hauteur a un volume 3 fois plus petit.',chk:{q:'Cylindre de rayon 3 cm et de hauteur 10 cm : volume exact ?',a:'π × 9 × 10 = 90π cm³.'}},
+ {h:'Patron et aire latérale',fig:FIG.cylPat,b:`Le patron d'un cylindre : <b>deux disques</b> et <b>un rectangle</b>.<ul><li>Longueur du rectangle = <b>périmètre du disque</b> : 2πr.</li><li>Largeur = la hauteur h.</li></ul><p>Aire latérale = 2πr × h.</p>`,key:'Périmètre du cercle : 2πr, ou π × diamètre.'},
+],
+keep:[['Volume','V = π × r² × h'],['Aire latérale','A = 2πr × h'],['Périmètre du cercle','P = 2πr = π × d'],['Cylindre et cône','V(cône) = V(cylindre) ÷ 3 (même r, même h)']],
+traps:['Utiliser le rayon, pas le diamètre.','π × r² ≠ (π × r)².','Arrondir seulement à la fin du calcul.'],
+cards:[['Volume d\'un cylindre ?','V = π × r² × h'],['Aire latérale d\'un cylindre ?','2πr × h'],['Périmètre d\'un cercle ?','2πr'],['Que contient le patron d\'un cylindre ?','2 disques et 1 rectangle de longueur 2πr.'],['Cône et cylindre de même r et h ?','Le cône a un volume 3 fois plus petit.']],
+quiz:[
+ {q:'Volume exact d\'un cylindre de rayon 3 cm et de hauteur 10 cm :',o:['90π cm³','30π cm³','60π cm³','900π cm³'],c:0,e:'π × 9 × 10 = 90π.'},
+ {q:'Le patron d\'un cylindre contient :',o:['2 disques et 1 rectangle','1 disque et 1 triangle','2 disques et 2 rectangles'],c:0,e:'Le rectangle s\'enroule pour former la surface latérale.'},
+ {q:'Un cylindre et un cône ont même rayon et même hauteur. Combien de cônes pleins pour remplir le cylindre ?',o:['3','2','π','4'],c:0,e:'V(cône) = V(cylindre) ÷ 3.'},
+ {q:'Une boîte cylindrique a un diamètre de 8 cm. Le rayon à utiliser est :',o:['4 cm','8 cm','16 cm'],c:0,e:'r = d ÷ 2.'},
+],
+fam:[
+ {n:'Volume du cylindre',we:{st:'Un cylindre a un rayon de 2 cm et une hauteur de 5 cm. Calcule son volume exact, puis arrondi au dixième.',steps:[['V = π × r² × h','Formule.'],['V = π × 2² × 5 = π × 4 × 5','On remplace : r² = 4.'],['V = 20π cm³','Valeur exacte.'],['V ≈ 62,8 cm³','Calculatrice, arrondi au dixième.']]},
+ ex:[
+  {lv:1,st:'Cylindre de diamètre 8 cm et de hauteur 10 cm. Volume arrondi au cm³ ?',ans:503,tol:.6,unit:'cm³',hint:'r = 4 cm.',sol:['r = 4 cm','V = π × 16 × 10 = 160π ≈ 502,65','≈ 503 cm³']},
+  {lv:2,st:'Une canette a un rayon de 3,3 cm et une hauteur de 11,5 cm. Peut-elle contenir 33 cL ?',ans:393,tol:1,ask:'Volume (arrondi au cm³)',unit:'cm³',hint:'1 cm³ = 1 mL et 33 cL = 330 mL.',sol:['V = π × 3,3² × 11,5 = π × 10,89 × 11,5 ≈ 393 cm³','393 cm³ = 393 mL = 39,3 cL','39,3 cL > 33 cL : oui.']},
+  {lv:3,st:'Une citerne cylindrique a un rayon de 1,5 m et une hauteur de 4 m. Combien de litres contient-elle pleine ? (arrondi au litre)',ans:28274,tol:1,unit:'L',hint:'Calcule en m³, puis 1 m³ = 1 000 L.',sol:['V = π × 1,5² × 4 = 9π ≈ 28,274 m³','1 m³ = 1 000 L','≈ 28 274 L']},
+ ]},
+ {n:'Solides composés et problèmes',we:{st:'Un silo est formé d\'un cylindre (r = 3 m, h = 10 m) surmonté d\'un cône de même rayon et de hauteur 4 m. Calcule son volume.',steps:[['V(cylindre) = π × 9 × 10 = 90π','On découpe en solides connus.'],['V(cône) = π × 9 × 4 ÷ 3 = 12π',''],['V = 90π + 12π = 102π','On additionne les valeurs exactes.'],['V ≈ 320,4 m³','On arrondit à la fin seulement.']]},
+ ex:[
+  {lv:2,st:'Une boîte cylindrique doit contenir 1 L et avoir un rayon de 5 cm. Quelle doit être sa hauteur ? (arrondi au mm)',ans:12.7,tol:.06,unit:'cm',hint:'1 L = 1 000 cm³ ; π × 25 × h = 1 000.',sol:['1 L = 1 000 cm³','π × 25 × h = 1 000','h = 1 000 ÷ (25π) ≈ 12,7 cm']},
+  {lv:3,st:'Un verre cylindrique (r = 3 cm, h = 9 cm) est plein d\'eau. On verse l\'eau dans des verres coniques de même rayon et de même hauteur. Combien de verres coniques peut-on remplir ?',ans:3,unit:'verres',hint:'Compare les deux formules de volume.',sol:['V(cylindre) = π × 9 × 9 = 81π','V(cône) = 81π ÷ 3 = 27π','81π ÷ 27π = 3 verres']},
+ ]},
+]},
+];
+
+/* ---------- problèmes type DNB (chapitres mélangés) ---------- */
+const DNB=[
+ {t:'La piscine hors-sol',tags:['cylindres','croix'],ctx:'Une famille installe une piscine cylindrique de 3,6 m de diamètre. On la remplit d\'eau sur une hauteur de 1,2 m avec un tuyau dont le débit est de 20 L par minute.',
+  parts:[
+   {st:'Calcule le volume d\'eau en m³ (arrondi au centième).',ans:12.21,tol:.006,unit:'m³',hint:'Rayon = diamètre ÷ 2.',sol:['r = 3,6 ÷ 2 = 1,8 m','V = π × 1,8² × 1,2 = 3,888π ≈ 12,21 m³']},
+   {st:'Combien de litres cela représente-t-il ? (arrondi au litre)',ans:12215,tol:1.5,unit:'L',hint:'1 m³ = 1 000 L.',sol:['3,888π m³ ≈ 12,2145 m³','≈ 12 215 L']},
+   {st:'Combien de temps faut-il pour la remplir ? Donne le résultat en minutes, puis en heures et minutes.',ans:611,tol:1,ask:'Durée en minutes',unit:'min',hint:'Le temps est proportionnel au volume : 20 L ↔ 1 min.',sol:['12 215 ÷ 20 ≈ 611 minutes','611 = 10 × 60 + 11','Environ <b>10 h 11 min</b>.']},
+  ]},
+ {t:'Le jardin partagé',tags:['fractions','rationnels','croix'],ctx:`Un jardin partagé de 240 m² est réparti ainsi : ${F(2,5)} pour les légumes, ${F(1,4)} pour les fleurs, le reste pour les plantes aromatiques.`,
+  parts:[
+   {st:'Quelle fraction du jardin occupent les aromatiques ?',ans:.35,ask:'Fraction',hint:'Le jardin entier, c\'est 1. Dénominateur commun : 20.',sol:[`1 − ${F(2,5)} − ${F(1,4)} = ${F(20,20)} − ${F(8,20)} − ${F(5,20)} = ${F(7,20)}`]},
+   {st:'Quelle surface occupent-elles ?',ans:84,unit:'m²',hint:`Calcule ${F(7,20)} de 240.`,sol:[`${F(7,20)} × 240 = 7 × 12 = 84 m²`]},
+   {st:'On plante 3 pieds de tomates pour 2 m² sur toute la partie légumes. Combien de pieds faut-il ?',ans:144,unit:'pieds',hint:'Calcule d\'abord la surface des légumes.',sol:[`Légumes : ${F(2,5)} × 240 = 96 m²`,'96 ÷ 2 × 3 = 144 pieds']},
+  ]},
+ {t:'Le carrelage',tags:['multiples'],ctx:'Une pièce rectangulaire mesure 3,60 m sur 2,40 m. On veut la recouvrir de dalles carrées identiques, les plus grandes possibles, sans aucune découpe. Le côté d\'une dalle est un nombre entier de centimètres.',
+  parts:[
+   {st:'Quelle est la longueur du côté d\'une dalle ?',ans:120,unit:'cm',hint:'Le côté doit diviser 360 et 240 : cherche leur plus grand diviseur commun.',sol:['360 = 2³ × 3² × 5 et 240 = 2⁴ × 3 × 5','Plus grand diviseur commun : 2³ × 3 × 5 = 120','Dalles de 120 cm de côté.']},
+   {st:'Combien de dalles faut-il ?',ans:6,unit:'dalles',hint:'Combien de dalles dans la longueur ? dans la largeur ?',sol:['360 ÷ 120 = 3 et 240 ÷ 120 = 2','3 × 2 = 6 dalles']},
+  ]},
+ {t:'La rampe d\'accès',tags:['pythagore','croix','carres'],ctx:'Pour accéder à une estrade de 0,5 m de haut, on installe une rampe qui commence au sol à 6 m du pied de l\'estrade. Le règlement de la salle impose une pente d\'au plus 10 %.',
+  parts:[
+   {st:'Calcule la longueur de la rampe (arrondi au cm).',ans:6.02,tol:.006,unit:'m',hint:'Le sol et l\'estrade forment un angle droit.',sol:['La rampe est l\'hypoténuse d\'un triangle rectangle de côtés 6 m et 0,5 m.','L² = 36 + 0,25 = 36,25','L = √36,25 ≈ 6,02 m']},
+   {st:'La pente est le rapport hauteur ÷ longueur au sol, exprimé en %. La rampe respecte-t-elle le règlement ?',ans:8.3,tol:.06,ask:'Pente en % (au dixième)',unit:'%',hint:'0,5 ÷ 6, puis × 100.',sol:['0,5 ÷ 6 ≈ 0,0833','Pente ≈ 8,3 %','8,3 % ≤ 10 % : la rampe est conforme.']},
+  ]},
+ {t:'Le cornet de glace',tags:['pyramides','pythagore','solides'],ctx:'Un glacier remplit ras bord des cornets coniques de rayon 3 cm et de génératrice 10 cm. Il dispose d\'un bac de 2 L de glace.',
+  parts:[
+   {st:'Calcule la hauteur d\'un cornet (arrondi au mm).',ans:9.5,tol:.06,unit:'cm',hint:'g² = r² + h².',sol:['h² = 10² − 3² = 91','h = √91 ≈ 9,5 cm']},
+   {st:'Calcule le volume d\'un cornet (arrondi au cm³).',ans:90,tol:.6,unit:'cm³',hint:'Garde √91 dans le calcul pour plus de précision.',sol:['V = π × 9 × √91 ÷ 3 = 3π√91','V ≈ 89,9 cm³, soit environ 90 cm³']},
+   {st:'Combien de cornets complets peut-il remplir ?',ans:22,unit:'cornets',hint:'2 L = 2 000 cm³.',sol:['2 L = 2 000 cm³','2 000 ÷ 89,9 ≈ 22,2','22 cornets complets.']},
+  ]},
+ {t:'L\'aquarium et la pierre',tags:['solides','fractions'],ctx:'Un aquarium en forme de pavé droit mesure 50 cm de long, 30 cm de large et 40 cm de haut. Il est rempli d\'eau aux trois quarts de sa hauteur.',
+  parts:[
+   {st:'Quel volume d\'eau contient-il, en litres ?',ans:45,unit:'L',hint:'Hauteur d\'eau : ¾ de 40 cm.',sol:['Hauteur d\'eau : ¾ × 40 = 30 cm','V = 50 × 30 × 30 = 45 000 cm³ = 45 L']},
+   {st:'On plonge une pierre de 1,5 dm³. De combien de centimètres le niveau monte-t-il ?',ans:1,unit:'cm',hint:'Le volume de la pierre = surface du fond × hausse du niveau.',sol:['1,5 dm³ = 1 500 cm³','Surface du fond : 50 × 30 = 1 500 cm²','Hausse : 1 500 ÷ 1 500 = 1 cm']},
+  ]},
+];
+
+/* ---------- application ---------- */
+{
+const {useState,useEffect,useMemo}=React;
+const html=htm.bind(React.createElement);
+const H=s=>({dangerouslySetInnerHTML:{__html:s}});
+const LS='maths4e-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}};
+const save=s=>{try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const num=s=>{s=String(s).trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[−–]/g,'-').replace(/[≈€%a-zA-Z²³]+$/,'');if(!s)return NaN;
+ if(s.includes('/')){const [a,b]=s.split('/');const x=Number(a),y=Number(b);return y?x/y:NaN}return Number(s)};
+const tolOf=e=>e.tol!=null?e.tol:.005+Math.abs(e.ans)*1e-4;
+const LV={1:['Automatisme','l1'],2:['Application','l2'],3:['Problème type DNB','l3']};
+const CHN=Object.fromEntries(CH.map(c=>[c.id,c.t]));
+CH.forEach(c=>{c.exIds=c.fam.flatMap((f,fi)=>f.ex.map((e,ei)=>`${c.id}-${fi}-${ei}`));c.cardList=c.cards.map(([q,a],i)=>({id:`${c.id}-c${i}`,q,a,ch:c.id}))});
+const ALLCARDS=CH.flatMap(c=>c.cardList);
+const ALLQ=CH.flatMap(c=>c.quiz.map(q=>({...q,ch:c.id})));
+const ROUTES={accueil:'Accueil',flashcards:'Flashcards',automatismes:'Automatismes',dnb:'Problèmes type DNB',formulaire:'Formulaire'};
+const parse=h=>{h=decodeURIComponent((h||'').replace(/^#/,''));if(h.startsWith('ch-')&&CH.some(c=>c.id===h.slice(3)))return {v:'ch',id:h.slice(3)};return ROUTES[h]?{v:h}:{v:'accueil'}};
+
+function useStore(){const [st,set]=useState(()=>({done:{},box:{},quiz:{},...load()}));
+ const up=f=>set(p=>{const n=f(p);save(n);return n});return [st,up]}
+
+/* ---- Notions ---- */
+function Learn({ch,onDone}){
+ const [i,setI]=useState(0);const [show,setShow]=useState(false);
+ useEffect(()=>setShow(false),[i]);
+ const c=ch.learn[i],last=i===ch.learn.length-1;
+ return html`<div>
+  <div className="stepper">${ch.learn.map((x,k)=>html`<button key=${k} className=${k===i?'on':k<i?'past':''} onClick=${()=>setI(k)} aria-label=${'Notion '+(k+1)}>${k+1}</button>`)}<span className="mut small">Notion ${i+1} sur ${ch.learn.length} — une idée à la fois</span></div>
+  <article className=${'card lc'+(c.fig?' hasfig':'')}>
+   ${c.fig&&html`<figure ...${H(c.fig)}></figure>`}
+   <div><h3>${c.h}</h3><div className="tx" ...${H(c.b)}></div>
+    ${c.key&&html`<div className="key" ...${H(c.key)}></div>`}
+    ${c.chk&&html`<div className="chk"><p><b>Vérifie que tu as compris : </b><span ...${H(c.chk.q)}></span></p>${show?html`<p className="ans" ...${H(c.chk.a)}></p>`:html`<button className="btn" onClick=${()=>setShow(true)}>J'ai répondu dans ma tête → voir</button>`}</div>`}
+   </div></article>
+  <div className="nav"><button className="btn" disabled=${i===0} onClick=${()=>setI(i-1)}>← Précédent</button>
+   ${last?html`<button className="btn pri" onClick=${onDone}>Passer à « À retenir » →</button>`:html`<button className="btn pri" onClick=${()=>setI(i+1)}>Notion suivante →</button>`}</div>
+ </div>`}
+
+/* ---- À retenir ---- */
+function Keep({ch}){return html`<div>
+ <div className="kp">${ch.keep.map(([n,f],k)=>html`<div key=${k} className="card"><div className="n">${n}</div><div className="f" ...${H(f)}></div></div>`)}</div>
+ <h3 style=${{marginTop:'26px'}}>Pièges fréquents</h3>
+ <div className="card">${ch.traps.map((t,k)=>html`<p key=${k} className="trap">⚠ <span ...${H(t)}></span></p>`)}</div></div>`}
+
+/* ---- Flashcards (boîtes de Leitner) ---- */
+function Flash({cards,st,up,showCh}){
+ const order=()=>shuffle(cards).sort((a,b)=>(st.box[a.id]||1)-(st.box[b.id]||1));
+ const [deck,setDeck]=useState(order);const [i,setI]=useState(0);const [flip,setFlip]=useState(false);
+ useEffect(()=>{setDeck(order());setI(0);setFlip(false)},[cards]);
+ const cnt=[1,2,3].map(b=>cards.filter(c=>(st.box[c.id]||1)===b).length);
+ const c=deck[i];
+ const grade=ok=>{up(s=>({...s,box:{...s.box,[c.id]:ok?Math.min(3,(s.box[c.id]||1)+1):1}}));setFlip(false);setI(i+1)};
+ const boxes=html`<div className="boxes"><span>Boîte 1 · à revoir : <b>${cnt[0]}</b></span><span>Boîte 2 · en cours : <b>${cnt[1]}</b></span><span>Boîte 3 · maîtrisées : <b>${cnt[2]}</b></span></div>`;
+ if(!c)return html`<div className="card"><h3>Paquet terminé</h3><p>Les cartes « à revoir » reviennent en premier au prochain tour : c'est la répétition espacée.</p>${boxes}<button className="btn pri" onClick=${()=>{setDeck(order());setI(0)}}>Nouveau tour</button></div>`;
+ return html`<div style=${{maxWidth:'680px'}}>
+  <div className="prog"><span style=${{width:(i/deck.length*100)+'%'}}></span></div>
+  <p className="mut small">Carte ${i+1} / ${deck.length} · boîte ${st.box[c.id]||1}${showCh?' · '+CHN[c.ch]:''}</p>
+  <button className=${'fc'+(flip?' back':'')} onClick=${()=>setFlip(!flip)} aria-live="polite">
+   <div><small>${flip?'Réponse':'Question — réponds dans ta tête, puis retourne'}</small><div ...${H(flip?c.a:c.q)}></div></div></button>
+  <div className="row" style=${{marginTop:'12px'}}>${flip?html`<button className="btn" onClick=${()=>grade(false)}>✗ À revoir</button><button className="btn pri" onClick=${()=>grade(true)}>✓ Je savais</button>`:html`<button className="btn pri" onClick=${()=>setFlip(true)}>Retourner la carte</button>`}</div>
+  ${boxes}</div>`}
+
+/* ---- Quiz ---- */
+function Quiz({qs,n,k,st,up,showCh}){
+ const mk=()=>shuffle(qs).slice(0,n||qs.length).map(q=>({...q,ord:shuffle(q.o.map((_,j)=>j))}));
+ const [list,setList]=useState(mk);const [i,setI]=useState(0);const [pick,setPick]=useState(null);const [score,setScore]=useState(0);
+ useEffect(()=>{setList(mk());setI(0);setPick(null);setScore(0)},[qs]);
+ useEffect(()=>{if(list.length&&i===list.length)up(s=>({...s,quiz:{...s.quiz,[k]:Math.max(s.quiz[k]||0,Math.round(score/list.length*100))}}))},[i]);
+ const restart=()=>{setList(mk());setI(0);setPick(null);setScore(0)};
+ if(i>=list.length)return html`<div className="card" style=${{maxWidth:'680px'}}><p className="mut">Résultat</p><p className="big">${score} / ${list.length}</p>
+  <p>${score===list.length?'Parfait ! Passe aux exercices.':score>=list.length*.6?'Bien. Relis les explications des erreurs, puis recommence plus tard.':'Reprends « Comprendre » et « À retenir », puis refais le quiz.'}</p>
+  <p className="mut small">Meilleur score enregistré : ${st.quiz[k]||0} %</p><button className="btn pri" onClick=${restart}>Recommencer</button></div>`;
+ const q=list[i];
+ const choose=j=>{if(pick!==null)return;setPick(j);if(j===q.c)setScore(s=>s+1)};
+ return html`<div style=${{maxWidth:'720px'}}>
+  <div className="prog"><span style=${{width:(i/list.length*100)+'%'}}></span></div>
+  <p className="mut small">Question ${i+1} / ${list.length}${showCh?' · '+CHN[q.ch]:''}</p>
+  <h3 ...${H(q.q)}></h3>
+  <div className="opts">${q.ord.map(j=>html`<button key=${j} className=${'opt'+(pick!==null&&j===q.c?' good':'')+(pick===j&&j!==q.c?' badc':'')} disabled=${pick!==null} onClick=${()=>choose(j)}><span ...${H(q.o[j])}></span></button>`)}</div>
+  ${pick!==null&&html`<div className=${'fbk '+(pick===q.c?'y':'n')}><b>${pick===q.c?'Juste !':'Pas tout à fait.'}</b> <span ...${H(q.e||'')}></span></div>
+   <div className="row" style=${{marginTop:'12px'}}><button className="btn pri" onClick=${()=>{setPick(null);setI(i+1)}}>${i+1<list.length?'Question suivante →':'Voir mon score'}</button></div>`}
+ </div>`}
+
+/* ---- Exemple résolu ---- */
+function Worked({w}){
+ const [n,setN]=useState(1);
+ return html`<div className="card we"><p><span className="badge l1">Exemple résolu</span><span className="mut small">Lis chaque étape et cherche pourquoi on la fait avant de lire la justification.</span></p>
+  <div className="st" ...${H('<b>Énoncé.</b> '+w.st)}></div>
+  <ol className="wsteps">${w.steps.slice(0,n).map((s,k)=>html`<li key=${k}><div ...${H(s[0])}></div>${s[1]&&html`<div className="why" ...${H(s[1])}></div>`}</li>`)}</ol>
+  ${n<w.steps.length?html`<div className="row"><button className="btn pri" onClick=${()=>setN(n+1)}>Étape suivante</button><button className="btn" onClick=${()=>setN(w.steps.length)}>Tout afficher</button></div>`:html`<p className="mut small">À toi : refais cet exemple sans regarder, puis passe aux exercices.</p>`}
+ </div>`}
+
+/* ---- Exercice ---- */
+function Exo({e,id,st,up,label}){
+ const [v,setV]=useState('');const [res,setRes]=useState(null);const [hint,setHint]=useState(false);const [sol,setSol]=useState(false);
+ const done=!!st.done[id];
+ const mark=b=>up(s=>{const d={...s.done};if(b)d[id]=1;else delete d[id];return {...s,done:d}});
+ const check=ev=>{ev.preventDefault();const x=num(v);if(isNaN(x)){setRes('nan');return}const ok=Math.abs(x-e.ans)<=tolOf(e);setRes(ok);if(ok)mark(true)};
+ const L=LV[e.lv];
+ return html`<div className="card ex">
+  <div>${label&&html`<b style=${{marginRight:'8px'}}>${label}</b>`}${L&&html`<span className=${'badge '+L[1]}>${L[0]}</span>`}${done&&html`<span className="badge done">✓ réussi</span>`}</div>
+  <div className="st" ...${H(e.st)}></div>
+  ${e.ans!=null&&html`<form className="inp" onSubmit=${check}><label htmlFor=${'i-'+id}>${e.ask||'Ta réponse'}${e.unit?' ('+e.unit+')':''}</label>
+   <input id=${'i-'+id} value=${v} onChange=${x=>{setV(x.target.value);setRes(null)}} placeholder="ex. 3/4 ou 0,75" autoComplete="off" inputMode="text"/>
+   <button className="btn" type="submit">Vérifier</button>
+   ${res===true&&html`<span className="fbk y">✓ Juste !</span>`}${res===false&&html`<span className="fbk n">Pas encore. Essaie un indice ou reprends l'exemple résolu.</span>`}${res==='nan'&&html`<span className="fbk n">Écris un nombre (ex. 12,5 ou 7/5).</span>`}</form>`}
+  <div className="row">${e.hint&&html`<button className="btn" onClick=${()=>setHint(!hint)}>${hint?'Masquer l\'indice':'Indice'}</button>`}
+   <button className="btn" onClick=${()=>setSol(!sol)}>${sol?'Masquer la correction':'Correction détaillée'}</button>
+   ${e.ans==null&&html`<button className="btn" onClick=${()=>mark(!done)}>${done?'Retirer « réussi »':'J\'ai réussi ✓'}</button>`}</div>
+  ${hint&&html`<div className="key hint" ...${H('💡 '+e.hint)}></div>`}
+  ${sol&&html`<ol className="sol">${e.sol.map((s,k)=>html`<li key=${k} ...${H(s)}></li>`)}</ol>`}
+ </div>`}
+
+function Exercises({ch,st,up}){
+ const [f,setF]=useState(0);const fam=ch.fam[f];
+ return html`<div>
+  <p className="mut small" style=${{marginTop:0}}>Choisis une famille d'exercices. Commence par l'exemple résolu, puis monte en difficulté : automatisme → application → problème type DNB.</p>
+  <div className="chips">${ch.fam.map((x,k)=>{const ids=x.ex.map((_,ei)=>`${ch.id}-${k}-${ei}`);const d=ids.filter(i=>st.done[i]).length;
+   return html`<button key=${k} className=${k===f?'on':''} onClick=${()=>setF(k)}>${x.n} · ${d}/${ids.length}</button>`})}</div>
+  <${Worked} key=${'w'+f} w=${fam.we}/>
+  <h3 style=${{margin:'24px 0 4px'}}>À toi de jouer</h3>
+  ${fam.ex.map((e,ei)=>html`<${Exo} key=${f+'-'+ei} e=${e} id=${`${ch.id}-${f}-${ei}`} st=${st} up=${up} label=${'Exercice '+(ei+1)}/>`)}
+ </div>`}
+
+/* ---- Chapitre ---- */
+const TABS=[['learn','Comprendre'],['keep','À retenir'],['flash','Flashcards'],['quiz','Quiz'],['ex','Exercices']];
+function Chapter({ch,st,up}){
+ const [tab,setTab]=useState('learn');
+ const d=ch.exIds.filter(i=>st.done[i]).length;
+ return html`<div>
+  <h1>${ch.t}</h1><p className="mut" style=${{margin:0}}>${ch.goal}</p>
+  <p className="small mut">Exercices réussis : ${d}/${ch.exIds.length}${st.quiz[ch.id]!=null?` · meilleur quiz : ${st.quiz[ch.id]} %`:''}</p>
+  <div className="tabs" role="tablist">${TABS.map(([k,l])=>html`<button key=${k} role="tab" aria-selected=${tab===k} className=${tab===k?'on':''} onClick=${()=>setTab(k)}>${l}</button>`)}</div>
+  ${tab==='learn'&&html`<${Learn} ch=${ch} onDone=${()=>{setTab('keep');scrollTo(0,0)}}/>`}
+  ${tab==='keep'&&html`<${Keep} ch=${ch}/>`}
+  ${tab==='flash'&&html`<${Flash} cards=${ch.cardList} st=${st} up=${up}/>`}
+  ${tab==='quiz'&&html`<${Quiz} qs=${ch.quiz} k=${ch.id} st=${st} up=${up}/>`}
+  ${tab==='ex'&&html`<${Exercises} ch=${ch} st=${st} up=${up}/>`}
+ </div>`}
+
+/* ---- Accueil ---- */
+function Home({st}){
+ const tot=CH.reduce((a,c)=>a+c.exIds.length,0)+DNB.reduce((a,p)=>a+p.parts.length,0);
+ const done=Object.keys(st.done).length;const mast=ALLCARDS.filter(c=>st.box[c.id]===3).length;
+ return html`<div>
+  <div className="hero"><div><h1>Maths 4e : comprendre, retenir, s'entraîner</h1>
+   <p>Neuf chapitres du programme de 4e, chacun découpé en petites notions illustrées, avec des flashcards, des quiz, des exemples résolus et des exercices de difficulté croissante jusqu'aux problèmes du brevet.</p>
+   <div className="row"><a className="btn pri" href="#ch-multiples">Commencer par le chapitre 1</a><a className="btn" href="#automatismes">Tester mes automatismes</a></div></div>
+   <div className="card"><p className="mut small" style=${{marginTop:0}}>Ma progression (sur cet appareil)</p>
+    <p><b className="big">${done}</b> <span className="mut">/ ${tot} exercices réussis</span></p>
+    <div className="bar"><span style=${{width:(done/tot*100)+'%'}}></span></div>
+    <p className="small" style=${{marginBottom:0}}><b>${mast}</b> flashcards maîtrisées sur ${ALLCARDS.length}</p></div></div>
+  <h2>Comment travailler</h2>
+  <div className="steps">
+   <div><i>1</i><b>Comprendre</b><span>Une notion à la fois, avec un schéma juste à côté du texte.</span></div>
+   <div><i>2</i><b>Retenir</b><span>Formules, pièges, puis flashcards : se tester fixe la mémoire.</span></div>
+   <div><i>3</i><b>S'entraîner</b><span>Exemple résolu d'abord, puis exercices de plus en plus autonomes.</span></div>
+   <div><i>4</i><b>Mélanger</b><span>Automatismes et problèmes DNB qui croisent les chapitres.</span></div></div>
+  <div className="legend"><span className="l1">Bleu : ce qu'on sait, ce qu'il faut retenir</span><span className="l2">Orange : ce qu'on cherche, la hauteur, le piège</span></div>
+  <h2>Les chapitres</h2>
+  <div className="grid">${CH.map((c,k)=>{const d=c.exIds.filter(i=>st.done[i]).length;
+   return html`<a key=${c.id} className="card chc" href=${'#ch-'+c.id}><span className="h"><span className="ic side-ic">${c.ic}</span>${k+1}. ${c.t}</span><span className="small mut">${c.goal}</span><div className="bar"><span style=${{width:(d/c.exIds.length*100)+'%'}}></span></div><span className="small mut">${d}/${c.exIds.length} exercices</span></a>`})}</div>
+  <footer>Programme de mathématiques de 4e (cycle 4). La progression est gardée dans ce navigateur uniquement.</footer>
+ </div>`}
+
+/* ---- Flashcards globales ---- */
+function FlashAll({st,up}){
+ const [f,setF]=useState('all');
+ const cards=useMemo(()=>f==='all'?ALLCARDS:ALLCARDS.filter(c=>c.ch===f),[f]);
+ return html`<div><h1>Flashcards</h1><p className="mut">Réponds dans ta tête avant de retourner la carte. « Je savais » fait monter la carte d'une boîte ; « À revoir » la renvoie en boîte 1, elle reviendra plus souvent.</p>
+  <div className="chips"><button className=${f==='all'?'on':''} onClick=${()=>setF('all')}>Tous les chapitres</button>${CH.map(c=>html`<button key=${c.id} className=${f===c.id?'on':''} onClick=${()=>setF(c.id)}>${c.t}</button>`)}</div>
+  <${Flash} cards=${cards} st=${st} up=${up} showCh=${f==='all'}/></div>`}
+
+function Auto({st,up}){
+ const [f,setF]=useState('mix');
+ const qs=useMemo(()=>f==='mix'?ALLQ:ALLQ.filter(q=>q.ch===f),[f]);
+ return html`<div><h1>Automatismes</h1><p className="mut">Questions rapides, sans calculatrice, comme dans la première partie de l'épreuve. Le mélange de chapitres oblige à reconnaître la bonne méthode : c'est ce qui prépare le mieux au brevet.</p>
+  <div className="chips"><button className=${f==='mix'?'on':''} onClick=${()=>setF('mix')}>Mélange (10 questions)</button>${CH.map(c=>html`<button key=${c.id} className=${f===c.id?'on':''} onClick=${()=>setF(c.id)}>${c.t}</button>`)}</div>
+  <${Quiz} qs=${qs} n=${f==='mix'?10:0} k=${f==='mix'?'mix':f} st=${st} up=${up} showCh=${f==='mix'}/></div>`}
+
+function Dnb({st,up}){
+ return html`<div><h1>Problèmes type DNB</h1><p className="mut">Chaque problème mobilise plusieurs chapitres et se résout en plusieurs étapes. Lis tout l'énoncé, repère les données, puis réponds question par question. La calculatrice est autorisée.</p>
+  ${DNB.map((p,pi)=>html`<section key=${pi} className="card prob" style=${{marginBottom:'18px'}}>
+   <h2>${pi+1}. ${p.t}</h2><div className="tags">${p.tags.map(t=>html`<span key=${t}>${CHN[t]}</span>`)}</div>
+   <div className="ctx" ...${H(p.ctx)}></div>
+   ${p.parts.map((q,qi)=>html`<div key=${qi} className="part"><${Exo} e=${q} id=${`dnb-${pi}-${qi}`} st=${st} up=${up} label=${'Question '+'abcde'[qi]+')'}/></div>`)}
+  </section>`)}</div>`}
+
+function Form(){return html`<div><h1>Formulaire</h1><p className="mut">Tout ce qu'il faut savoir par cœur, chapitre par chapitre.</p>
+ ${CH.map(c=>html`<section key=${c.id} className="formsec"><h2><a href=${'#ch-'+c.id} style=${{color:'inherit',textDecoration:'none'}}>${c.t}</a></h2>
+  <div className="kp">${c.keep.map(([n,f],k)=>html`<div key=${k} className="card"><div className="n">${n}</div><div className="f" ...${H(f)}></div></div>`)}</div></section>`)}</div>`}
+
+/* ---- Coque ---- */
+function App(){
+ const [st,up]=useStore();const [r,setR]=useState(()=>parse(location.hash));const [open,setOpen]=useState(false);
+ useEffect(()=>{const f=()=>{setR(parse(location.hash));setOpen(false);scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+ const ch=r.v==='ch'?CH.find(c=>c.id===r.id):null;
+ const crumb=ch?ch.t:ROUTES[r.v];
+ const done=Object.keys(st.done).length;
+ const L=(href,ic,t,on,small)=>html`<a key=${href} href=${href} className=${on?'on':''} aria-current=${on?'page':undefined}><span className="ic">${ic}</span><span>${t}</span>${small&&html`<small>${small}</small>`}</a>`;
+ return html`<div className="app">
+  <header className="tb"><button className="hb" aria-label="Menu" onClick=${()=>setOpen(!open)}><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2"/></svg></button>
+   <svg className="logo" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#3daee9"/><path d="M7 20L14 7L21 20Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 20h5v-5" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+   <b>Maths 4e</b><span className="crumb">› ${crumb}</span><span className="sp"></span><span className="stat">${done} exercice${done>1?'s':''} réussi${done>1?'s':''}</span></header>
+  <nav className=${'side'+(open?' open':'')} aria-label="Navigation">
+   ${L('#accueil','⌂','Accueil',r.v==='accueil')}
+   <h4>Chapitres</h4>
+   ${CH.map(c=>L('#ch-'+c.id,c.ic,c.t,ch===c,c.exIds.filter(i=>st.done[i]).length+'/'+c.exIds.length))}
+   <h4>Réviser et s'entraîner</h4>
+   ${L('#flashcards','⧉','Flashcards',r.v==='flashcards')}
+   ${L('#automatismes','⚡','Automatismes',r.v==='automatismes')}
+   ${L('#dnb','★','Problèmes type DNB',r.v==='dnb')}
+   ${L('#formulaire','∑','Formulaire',r.v==='formulaire')}
+  </nav>
+  <div className=${'veil'+(open?' open':'')} onClick=${()=>setOpen(false)}></div>
+  <main>
+   ${r.v==='accueil'&&html`<${Home} st=${st}/>`}
+   ${ch&&html`<${Chapter} key=${ch.id} ch=${ch} st=${st} up=${up}/>`}
+   ${r.v==='flashcards'&&html`<${FlashAll} st=${st} up=${up}/>`}
+   ${r.v==='automatismes'&&html`<${Auto} st=${st} up=${up}/>`}
+   ${r.v==='dnb'&&html`<${Dnb} st=${st} up=${up}/>`}
+   ${r.v==='formulaire'&&html`<${Form}/>`}
+  </main></div>`}
+
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>
