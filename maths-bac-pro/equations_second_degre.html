@@ -211,7 +211,18 @@ table.stab .sp{color:var(--ok);font-size:1.2em}table.stab .sn{color:var(--ko);fo
 .fca{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:1.1em}
 .fcn{font-size:14px;color:var(--muted);margin:0 0 6px}
 .fcstat{display:flex;flex-wrap:wrap;gap:16px;font-size:14.5px;color:var(--muted);margin:0 0 12px}.fcstat i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.fcstat .b1{background:var(--ko)}.fcstat .b2{background:var(--warn)}.fcstat .b3{background:var(--ok)}
-@media print{.tb,.side,.pnav,.zoom,.kb,.row2,#pop,#set{display:none!important}.app{display:block}main{padding:0}.card,.retenir,.meth{break-inside:avoid}}
+
+/* brouillon */
+#draft{position:fixed;right:12px;bottom:12px;width:min(410px,calc(100vw - 24px));height:min(56vh,480px);z-index:35;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--hl);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:6px;padding:8px 12px 6px}
+#draft.big{height:min(86vh,820px)}
+.dr-h{display:flex;align-items:center;gap:6px}.dr-h b{font-size:1.02em}.dr-p{flex:1;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr-kb{margin:0}.dr-kb button{min-width:38px;font-size:17px}.dr-kb button.w{font-family:var(--font);font-size:14px;padding:0 8px}
+#drTxt{flex:1;min-height:70px;width:100%;resize:none;border:1px solid var(--line);border-radius:6px;background:var(--view);padding:8px 10px;font:18px/1.6 "Cambria Math","STIX Two Math","Noto Sans",serif;tab-size:4}
+#drTxt:focus{outline:2px solid var(--hl);outline-offset:0}
+.dr-n{margin:0;font-size:12.5px}
+@media(min-width:1200px){body.dr-open main{padding-right:calc(max(4vw,16px) + 420px)}}
+@media(max-width:640px){#draft{right:0;left:0;bottom:0;width:100%;height:48vh;border-radius:10px 10px 0 0}#draft.big{height:88vh}.dr-kb button{min-width:34px}}
+@media print{#draft,.tb,.side,.pnav,.zoom,.kb,.row2,#pop,#set{display:none!important}.app{display:block}main{padding:0}.card,.retenir,.meth{break-inside:avoid}}
 
 </style>
 </head>
@@ -223,6 +234,7 @@ table.stab .sp{color:var(--ok);font-size:1.2em}table.stab .sn{color:var(--ko);fo
   <button class="tbtn" id="bPause" disabled title="Pause ou reprise"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span class="lbl" id="bPauseL">Pause</span></button>
   <button class="tbtn" id="bStop" disabled title="Arrêter la lecture"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="1"/></svg><span class="lbl">Arrêter</span></button>
   <button class="tbtn" id="bClick" aria-pressed="false" title="Cliquer sur un mot ou une formule pour l’écouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 12V5a1.5 1.5 0 0 1 3 0v6l4.5.8a2 2 0 0 1 1.6 2.3L17 20H10l-3.8-4.6a1.5 1.5 0 0 1 2.3-1.9L9 14"/></svg><span class="lbl">Cliquer pour écouter</span></button>
+  <button class="tbtn" id="bDraft" aria-pressed="false" title="Ouvrir le brouillon pour écrire tes calculs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span class="lbl">Brouillon</span></button>
   <button class="tbtn" id="bGloss" title="Ouvrir le glossaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span class="lbl">Glossaire</span></button>
   <button class="tbtn" id="bSet" title="Réglages de la voix et de l’affichage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="lbl">Réglages</span></button>
 </header>
@@ -231,6 +243,13 @@ table.stab .sp{color:var(--ok);font-size:1.2em}table.stab .sn{color:var(--ko);fo
 <main id="main" tabindex="-1"><div id="view"></div></main>
 </div>
 <div class="backdrop" id="bd" hidden></div>
+<aside id="draft" hidden aria-label="Brouillon">
+  <div class="dr-h"><b>Brouillon</b><span class="dr-p" id="drPage"></span><button class="btn sm" id="drSize" title="Agrandir ou réduire le brouillon">Agrandir</button><button class="btn sm" id="drClear">Effacer</button><button class="btn sm" id="drClose" aria-label="Fermer le brouillon">✕</button></div>
+  <div class="kb dr-kb" id="drKb" aria-label="Symboles"></div>
+  <textarea id="drTxt" spellcheck="false" autocomplete="off" aria-label="Brouillon : écris tes calculs ici" placeholder="Écris tes calculs ici. Exemple :&#10;a = 1 ; b = −3 ; c = 2&#10;Δ = (−3)² − 4 × 1 × 2 = 9 − 8 = 1"></textarea>
+  <p class="note dr-n">Un brouillon par page, enregistré sur cet appareil. Il n’est pas corrigé.</p>
+</aside>
+
 <div id="pop" role="dialog" aria-label="Définition" hidden></div>
 <aside id="set" hidden aria-label="Réglages">
   <h2>Réglages</h2>
@@ -803,6 +822,7 @@ ${card('Comment utiliser l’outil',ul([
 'Pour répondre : écris un nombre à virgule comme <b>−0,5</b> ou une fraction comme <b>1/3</b>. Pour deux solutions, sépare-les par un point-virgule : <b>−2 ; 4</b>. S’il n’y a pas de solution, écris <b>aucune</b>.',
 'Pour une expression, écris par exemple <b>3x^2 - 5x - 2</b> (le signe ^ veut dire « puissance »). Les boutons sous la case t’aident à écrire.',
 'Dans un tableau de signes, clique sur une case pour choisir + ou −.',
+'Le bouton « Brouillon » ouvre une zone pour écrire tes calculs, avec des touches pour les symboles (√, ², Δ, ×, x₁…). Chaque page a son propre brouillon.',
 'Tu peux utiliser ta calculatrice. Ta progression est enregistrée sur cet appareil.']))}
 ${card('Ma progression',`<div id="homeprog"></div>`)}
 ${card('Un conseil pour bien retenir',`<p>Travaille un peu chaque jour : quelques cartes, puis une ou deux familles d’exercices. Le lendemain, reprends les cartes « à revoir ». Essaie toujours de répondre seul avant de regarder la correction.</p>`)}`};
@@ -1003,9 +1023,28 @@ case 'reset':if(confirmReset()){RES={};store.set('res',RES);FCB={};store.set('fc
 function confirmReset(){const b=$('[data-act=reset]');if(b.dataset.sure){return true}b.dataset.sure=1;b.textContent='Clique encore pour confirmer';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Effacer ma progression'}},4000);return false}
 
 /* ================= démarrage ================= */
+/* ================= brouillon ================= */
+const DRK=[['√( )','√()',2],['²','²'],['³','³'],['^','^'],['Δ','Δ'],['×','×'],['÷','÷'],['−','−'],['+','+'],['±','±'],['( )','()',1],['fraction','()/()',1,'w'],['x₁','x₁'],['x₂','x₂'],['x₀','x₀'],['≈','≈'],['≠','≠'],['≤','≤'],['≥','≥'],['[ ; ]','[ ; ]',1],['] ; [','] ; [',1],['∪','∪'],['∅','∅'],['→','→'],['aucune solution','aucune solution',99,'w']];
+const drBox=$('#draft'),drTxt=$('#drTxt');
+$('#drKb').innerHTML=DRK.map(([l,ins,c,w],i)=>`<button type="button" data-k="${i}"${w?' class="w"':''} aria-label="insérer ${esc(l)}">${esc(l)}</button>`).join('');
+const drKey=()=>'draft:'+(cur||'accueil');
+function drLoad(){if(drBox.hidden)return;drTxt.value=store.get(drKey(),'');const p=S.find(s=>s.id===cur);$('#drPage').textContent=p?'· '+p.n:''}
+function drSave(){store.set(drKey(),drTxt.value)}
+function drOpen(o){drBox.hidden=!o;document.body.classList.toggle('dr-open',o);$('#bDraft').setAttribute('aria-pressed',String(o));store.set('drOpen',o);if(o){drLoad();drTxt.focus({preventScroll:true})}}
+function drIns(k){const [l,ins,c]=DRK[k];const s=drTxt.selectionStart??drTxt.value.length,e=drTxt.selectionEnd??s;drTxt.focus();let done=false;try{drTxt.setSelectionRange(s,e);done=document.execCommand('insertText',false,ins)}catch(er){}if(!done){drTxt.value=drTxt.value.slice(0,s)+ins+drTxt.value.slice(e)}const pos=s+Math.min(c==null?ins.length:c,ins.length);drTxt.setSelectionRange(pos,pos);drSave()}
+$('#drKb').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('#drKb').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)drIns(+b.dataset.k)});
+drTxt.addEventListener('input',drSave);
+$('#bDraft').addEventListener('click',()=>drOpen(drBox.hidden));
+$('#drClose').addEventListener('click',()=>{drOpen(false);$('#bDraft').focus()});
+$('#drSize').addEventListener('click',e=>{const b=drBox.classList.toggle('big');e.target.textContent=b?'Réduire':'Agrandir'});
+$('#drClear').addEventListener('click',e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmer';setTimeout(()=>{delete b.dataset.sure;b.textContent='Effacer'},3000);return}delete b.dataset.sure;b.textContent='Effacer';drTxt.value='';drSave();drTxt.focus()});
+window.addEventListener('hashchange',()=>setTimeout(drLoad,0));
+
 applyDisp();
 if(synth){TTS.load();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=TTS.load;setTimeout(TTS.load,700);setTimeout(TTS.load,2000)}else fillVoices();
 ui();go(location.hash.slice(1)||'accueil');
+if(store.get('drOpen',false)&&innerWidth>640)drOpen(true);
 window.addEventListener('load',()=>{if(window.katex)renderMath(document.body)});
 
 </script>
