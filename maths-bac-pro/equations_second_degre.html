@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les équations du second degré · Bac pro Cuisine</title>
+<meta name="claude:search" content="Application de révision de mathématiques pour le bac professionnel Cuisine (2e année) sur les équations du second degré : coefficients, discriminant, solutions, résolution graphique, factorisation, signe et inéquations, problèmes en contexte de restauration. Cours segmentés avec exemples, cartes à retourner, quiz, exemples résolus et exercices corrigés par famille, outil de vérification pas à pas. Interface sobre de type bureau KDE Breeze, avec synthèse vocale réglable.">
+<meta name="description" content="Comprendre, mémoriser et s’entraîner sur les équations du second degré en bac pro Cuisine : cours en langage simple, cartes à retourner, quiz, exercices corrigés de difficulté croissante et outil de vérification.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<style>
+/* VOICE : calme, clair, scolaire ; une idée par carte ; phrases courtes, sans expression imagée
+   IDEA : une fenêtre d'application KDE Breeze : barre d'outils, panneau latéral, vue centrale
+   COLOUR : gris Breeze, bleu de sélection ; parabole en bleu (trait plein), droites horizontales en orange (tirets), solutions en vert (points)
+   TYPE : Noto Sans (ou Atkinson Hyperlegible au choix) ; formules KaTeX */
+:root{color-scheme:light dark;--win:light-dark(#eff0f1,#202326);--view:light-dark(#fcfcfc,#17191b);--card:light-dark(#ffffff,#1f2225);--ink:light-dark(#232629,#eff0f1);--muted:light-dark(#555a60,#aab1b8);--line:light-dark(#d1d5d9,#3b4045);--hl:#3daee9;--hld:light-dark(#1d6fa5,#6cc4f0);--hls:light-dark(#dcf0fb,#173446);
+--cf:light-dark(#1561c2,#6bb6ff);--ct:light-dark(#b84f00,#ffa04d);--cs:light-dark(#7a3a96,#d49cf0);--cm:light-dark(#18794a,#55d08f);--ck:light-dark(#232629,#eff0f1);--grid:light-dark(#dde1e5,#30353a);
+--ok:light-dark(#1d7f47,#4cc986);--oks:light-dark(#e6f5ec,#122e1f);--ko:light-dark(#bf3528,#f08080);--kos:light-dark(#fbebea,#381d1d);--warn:light-dark(#9a4a00,#f9a04c);--warns:light-dark(#fdf1e3,#33240f);
+--rap:light-dark(#7a3a96,#c690dc);--cou:light-dark(#1b74c4,#55b4f5);--exo:light-dark(#1d7f47,#4cc986);--qz:light-dark(#a54d00,#f9a04c);
+--fs:17px;--lh:1.6;--font:"Noto Sans",system-ui,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html.big{--fs:19.5px}html.xbig{--fs:22px}html.airy{--lh:1.85}html.atk{--font:"Atkinson Hyperlegible","Noto Sans",system-ui,sans-serif}
+html.hc{--grid:light-dark(#b3bbc2,#4f575e)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--win);color:var(--ink);font:var(--fs)/var(--lh) var(--font);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+::highlight(tts-sent){background-color:light-dark(#fff0b3,#5b4b0e)}::highlight(tts-word){background-color:#3daee9;color:#fff}
+.reading{outline:3px solid #f2c94c;outline-offset:3px;border-radius:4px}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.katex{font-size:1.08em}.m.dm{display:block;text-align:center;margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.m:not(.ok){font-family:"Cambria Math","STIX Two Math",serif}
+
+/* barre d'outils */
+.tb{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 12px;background:var(--win);border-bottom:1px solid var(--line)}
+.tb .ttl{margin:0 auto 0 2px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;line-height:1.25}
+.tb .ttl small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.logo{width:32px;height:32px;border-radius:6px;background:var(--hl);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none;font-family:"Cambria Math",serif}
+.tbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:5px 11px;border:1px solid var(--line);border-radius:5px;background:var(--card);cursor:pointer;font-size:14.5px;white-space:nowrap}
+.tbtn:hover{border-color:var(--hl)}.tbtn[aria-pressed=true]{background:var(--hls);border-color:var(--hl)}
+.tbtn svg{width:17px;height:17px;flex:none}.tbtn:disabled{opacity:.45;cursor:default}
+#bMenu{display:none}
+@media(max-width:900px){.tbtn .lbl{display:none}.tbtn{padding:5px 10px}.tb .ttl small{display:none}#bMenu{display:inline-flex}}
+
+/* panneau latéral + vue */
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 53px)}
+.side{border-right:1px solid var(--line);background:var(--win);padding:10px 8px 30px;position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto}
+.side a{display:flex;align-items:center;gap:8px;padding:6px 10px;margin:1px 0;border-radius:5px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.3;border-left:4px solid transparent;min-height:38px}
+.side a:hover{background:light-dark(#e3e5e7,#2a2e32)}.side a.on{background:var(--hls);font-weight:600}
+.side a .n{flex:1}.side a .bd{font-size:12px;color:var(--muted);flex:none}
+.side a.k-rap{border-left-color:var(--rap)}.side a.k-cou{border-left-color:var(--cou)}.side a.k-exo{border-left-color:var(--exo)}.side a.k-qz{border-left-color:var(--qz)}
+.side h2{font-size:12.5px;color:var(--muted);margin:14px 10px 4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+main{background:var(--view);padding:clamp(18px,3vw,40px) max(4vw,16px) 70px}
+.wrap{max-width:800px;margin:0 auto}
+@media(max-width:900px){.app{display:block}.side{position:fixed;left:0;top:0;bottom:0;z-index:45!important;height:auto;width:min(300px,86vw);z-index:40;transform:translateX(-102%);transition:transform .2s;box-shadow:6px 0 24px rgba(0,0,0,.2)}.side.open{transform:none}}
+
+/* contenu */
+h2.pt{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 22px;font-size:1.02em}
+.pnum{display:inline-block;font-size:14px;font-weight:600;color:#fff;background:var(--muted);border-radius:4px;padding:1px 9px;margin-bottom:8px}
+.pnum.k-rap{background:var(--rap)}.pnum.k-cou{background:var(--cou)}.pnum.k-exo{background:var(--exo)}.pnum.k-qz{background:var(--qz)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:0 0 18px}
+.card>h3{margin:0 0 8px;font-size:1.13em;line-height:1.3}
+.card p{margin:.5em 0}.card ul,.card ol{margin:.4em 0;padding-left:1.4em}.card li{margin:.35em 0}
+h4{margin:14px 0 4px;font-size:1em}
+.obj{border-left:5px solid var(--cou)}
+.def{background:var(--hls);border-radius:6px;padding:10px 14px;margin:10px 0}
+.def p{margin:.2em 0}
+.retenir{border:2px solid var(--hl);border-radius:8px;padding:10px 16px;margin:0 0 18px;background:var(--card)}
+.retenir>h3{margin:0 0 4px;font-size:1.05em;color:var(--hld)}
+.retenir ul{margin:.3em 0;padding-left:1.3em}
+.meth{border:2px solid var(--cm);border-radius:8px;padding:10px 16px;margin:0 0 18px;background:var(--card)}
+.meth>h3{margin:0 0 4px;font-size:1.05em;color:var(--cm)}
+.meth ol{margin:.3em 0;padding-left:1.4em}.meth li{margin:.35em 0}
+.attn{border-left:5px solid var(--warn);background:var(--warns);border-radius:6px;padding:8px 14px;margin:10px 0}
+.attn p{margin:.25em 0}
+.expl{background:light-dark(#f4f5f6,#24282b);border-radius:6px;padding:10px 14px;margin:10px 0 4px}
+.expl p{margin:.35em 0}.expl ul{margin:.3em 0;padding-left:1.3em}
+.box{border:1px dashed var(--line);border-radius:6px;padding:8px 14px;margin:10px 0}
+.cu{color:var(--cf);font-weight:700}.ct{color:var(--ct);font-weight:700}.cs{color:var(--cs);font-weight:700}.cg{color:var(--cm);font-weight:700}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+.tile{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card)}
+.tile p{margin:.25em 0}.tile b{display:block}
+a.tile{color:inherit;text-decoration:none;display:block}a.tile:hover{outline:2px solid var(--hl)}
+.tile.k-rap{border-color:var(--rap)}.tile.k-cou{border-color:var(--cou)}.tile.k-exo{border-color:var(--exo)}.tile.k-qz{border-color:var(--qz)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.97em}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{background:light-dark(#f0f2f3,#262a2d);font-weight:600}
+.scroll{overflow-x:auto}
+table.form td:first-child,table.form th:first-child{width:45%}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:5px;border:1px solid var(--line);background:var(--win);cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--hl)}.btn.pri{background:var(--hl);border-color:var(--hl);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{min-height:36px;padding:4px 10px;font-size:.92em}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.gl{all:unset;cursor:pointer;border-bottom:2px dotted var(--hl);color:inherit}.gl:hover{background:var(--hls)}.gl:focus-visible{outline:2px solid var(--hl)}
+
+/* graphiques */
+figure.fig{margin:14px 0}
+.fwrap{position:relative;border:1px solid var(--line);border-radius:8px;background:light-dark(#fff,#15171a);padding:6px}
+.plot{display:block;width:100%;height:auto;max-width:600px;margin:0 auto;font-family:var(--font)}
+.plot .grid line{stroke:var(--grid);stroke-width:1}
+.plot .axes line{stroke:var(--ck);stroke-width:2}
+.plot .tick text{font-size:15px;fill:var(--muted);font-weight:600}
+.plot .fn{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.plot .ln{stroke-width:3;stroke-linecap:round}
+.plot .sg{stroke-width:2.6}
+.plot .cf{stroke:var(--cf)}.plot .ct{stroke:var(--ct)}.plot .cs{stroke:var(--cs)}.plot .cm{stroke:var(--cm)}.plot .ck{stroke:var(--ck)}
+.plot .ln.ct{stroke-dasharray:12 6}.plot .ln.cs{stroke-dasharray:5 5}.plot .ln.ck{stroke-dasharray:2 5;stroke-width:2}
+.plot .pt{stroke:light-dark(#fff,#15171a);stroke-width:2.5}
+.plot .pt.cp{fill:var(--ck)}.plot .pt.cf{fill:var(--cf)}.plot .pt.ct{fill:var(--ct)}.plot .pt.cm{fill:var(--cm)}.plot .pt.cs{fill:var(--cs)}
+.plot .lb{font-size:17px;font-weight:700;paint-order:stroke;stroke:light-dark(#fff,#15171a);stroke-width:5px;stroke-linejoin:round}
+.plot .lb-cf{fill:var(--cf)}.plot .lb-ct{fill:var(--ct)}.plot .lb-cs{fill:var(--cs)}.plot .lb-cm{fill:var(--cm)}.plot .lb-cp,.plot .lb-ck{fill:var(--ck)}
+.plot .mk-ax,.plot .mk-ck{fill:var(--ck)}.plot .mk-ct{fill:var(--ct)}.plot .mk-cs{fill:var(--cs)}.plot .mk-cm{fill:var(--cm)}.plot .mk-cf{fill:var(--cf)}
+html.hc .plot .fn{stroke-width:4.5}html.hc .plot .ln{stroke-width:4}html.hc .plot .tick text{fill:var(--ink)}
+.zoom{position:absolute;right:8px;top:8px;width:38px;height:38px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;display:grid;place-items:center}
+.zoom:hover{border-color:var(--hl)}
+.stepper{margin-top:8px}.st-t{font-weight:600;min-height:1.6em}
+#zoomdlg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:12px}
+#zoomdlg .in{background:light-dark(#fff,#15171a);border-radius:10px;padding:12px;width:min(96vw,1100px);max-height:96vh;overflow:auto}
+#zoomdlg svg{width:100%;max-width:none;max-height:82vh}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin:6px 0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:28px;height:0;border-top:4px solid}
+.leg .lf{border-color:var(--cf)}.leg .lt{border-color:var(--ct);border-top-style:dashed}.leg .ls{border-color:var(--cs);border-top-style:dotted}.leg .lm{border-color:var(--cm)}
+
+/* outils interactifs */
+.widget{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card);margin:14px 0}
+.widget h4{margin:0 0 6px}
+.slid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0}
+.slid input[type=range]{width:100%;height:32px}
+.slid output{font-weight:700;min-width:4.5em;text-align:right}
+.live{background:var(--hls);border-radius:6px;padding:8px 12px;margin-top:8px}
+.live p{margin:.2em 0}
+.seg-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+
+/* exercices */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 16px}
+.ex.done{border-left:5px solid var(--ok)}
+.ex-h{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);margin-bottom:4px;align-items:center}
+.ex-h .stt{margin-left:auto;font-weight:600}.ex-h .stt.ok{color:var(--ok)}
+.lvl{color:#d99a00;letter-spacing:1px}.lvl .d{color:var(--line)}
+.ex-q{margin:.2em 0 .5em}.ex-q p{margin:.4em 0}
+.part{border-top:1px solid var(--line);padding:10px 0 6px}
+.pq{font-weight:600;margin:0 0 4px}.pq p{margin:.2em 0}
+.ansrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.ansrow .pre{font-weight:600}
+.ans{flex:1 1 14em;max-width:24em;min-height:44px;font-size:17px;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--view);font-family:"Cambria Math","Noto Sans",serif}
+.ans.short{flex:0 1 9em}
+.kb{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.kb button{min-width:40px;min-height:36px;border:1px solid var(--line);border-radius:5px;background:var(--win);cursor:pointer;font-family:"Cambria Math",serif;font-size:16px}
+.kb button:hover{border-color:var(--hl)}
+.preview{font-size:.95em;color:var(--muted);min-height:1.4em}
+.pfb{margin:6px 0 0;padding:8px 12px;border-radius:6px;border-left:4px solid var(--hl);background:var(--hls)}
+.pfb.good{border-left-color:var(--ok);background:var(--oks)}.pfb.bad{border-left-color:var(--ko);background:var(--kos)}.pfb p{margin:.2em 0}
+.opt{display:block;width:100%;text-align:left;padding:9px 14px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--view);cursor:pointer;min-height:44px;line-height:1.45}
+.opt:hover{border-color:var(--hl)}.opt.good{border:2px solid var(--ok);background:var(--oks)}.opt.bad{border:2px solid var(--ko);background:var(--kos)}
+.opt:disabled{cursor:default}
+.cor{margin-top:10px;border:1px solid var(--cm);border-left:5px solid var(--cm);border-radius:8px;padding:10px 16px;background:light-dark(#f5fbf7,#16241c)}
+.cor>h4:first-child{margin-top:0;color:var(--cm)}
+.cor p{margin:.45em 0}.cor ol,.cor ul{padding-left:1.4em}
+.hint{border-left:4px solid var(--warn);background:var(--warns);border-radius:6px;padding:8px 12px;margin-top:8px}
+.worked{background:light-dark(#f2f8fd,#18252f);border:1px solid var(--hl);border-radius:8px;padding:12px 18px;margin:0 0 20px}
+.worked>h3{margin:0 0 6px;font-size:1.12em}
+.wstep{border-top:1px solid var(--line);padding:10px 0 4px}
+.wstep h4{margin:0 0 4px;color:var(--hld)}
+.wstep p{margin:.35em 0}
+.lv-h{margin:26px 0 10px;padding-top:8px;border-top:2px solid var(--line)}
+.lv-h h3{font-size:1.2em;margin:0}.lv-h p{margin:.2em 0;color:var(--muted)}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--ok)}
+.score{font-weight:700;font-size:1.1em}
+
+/* glossaire, fenêtres */
+#pop{position:fixed;z-index:50;width:min(400px,92vw);background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:12px 16px}
+#pop h4{margin:0 0 4px;font-size:1.05em}#pop p{margin:.35em 0;font-size:.96em}
+#set{position:fixed;right:0;top:0;bottom:0;width:min(420px,100vw);background:var(--card);border-left:1px solid var(--line);z-index:60;padding:16px 18px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.18)}
+#set h2{font-size:1.2em;margin:0 0 8px}#set h3{font-size:1em;margin:18px 0 4px;color:var(--hld)}
+.srow{display:grid;gap:4px;margin:12px 0}.srow select{min-height:44px;font-size:16px;padding:6px;border:1px solid var(--line);border-radius:5px;background:var(--view)}
+.srow input[type=range]{width:100%}
+.note{font-size:14px;color:var(--muted);margin:4px 0}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:5px 0;min-height:38px;cursor:pointer}
+.ck input{width:22px;height:22px;margin-top:3px;flex:none}
+.gitem{border-bottom:1px solid var(--line);padding:10px 0}.gitem h4{margin:0}.gitem p{margin:.25em 0}
+.gsearch{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-bottom:10px}
+.alpha{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}.alpha a{min-width:34px;min-height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:5px;text-decoration:none;color:var(--ink);font-size:14px}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:42}
+
+/* ajouts : groupes, tableaux de signes, cartes */
+[hidden]{display:none!important}
+@media(max-width:640px){table.stab{min-width:0}table.stab th{white-space:normal;font-size:.92em}table.stab td{padding:6px 3px}table.stab td.iv{min-width:2.8em}table.stab td.v{min-width:1.8em}.sgb{min-width:38px;min-height:40px}}
+.side a.k-mem{border-left-color:var(--rap)}.side a.k-out{border-left-color:var(--muted)}
+.pnum.k-mem{background:var(--rap)}.pnum.k-out{background:var(--muted)}
+.tile.k-mem{border-color:var(--rap)}.tile.k-out{border-color:var(--muted)}
+table.stab{width:auto;min-width:min(100%,460px);margin:12px auto}
+table.stab th{white-space:nowrap}
+table.stab td{text-align:center;padding:8px 10px}
+table.stab td.v{font-weight:600;min-width:2.6em;background:light-dark(#f7f8f9,#1c1f22)}
+table.stab td.iv{min-width:4.6em}
+table.stab .sp{color:var(--ok);font-size:1.2em}table.stab .sn{color:var(--ko);font-size:1.2em}
+.sgb{min-width:52px;min-height:42px;font-size:20px;font-weight:700;border:1.5px dashed var(--hl);border-radius:6px;background:var(--view);cursor:pointer;color:var(--muted)}
+.sgb:hover{background:var(--hls)}.sgb.sp{border-style:solid}.sgb.sn{border-style:solid}
+.post{font-weight:600}
+.vrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.vrow label{display:flex;align-items:center;gap:6px;font-weight:600}
+.g3 figure.fig{margin:6px 0}.g3 p{margin:.2em 0;font-size:.95em}
+.fc{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rap);border-radius:8px;padding:18px 22px;min-height:210px;margin:0 0 12px;display:flex;flex-direction:column;justify-content:center}
+.fcq{font-size:1.15em;font-weight:600}.fcq p,.fca p{margin:.2em 0}
+.fca{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:1.1em}
+.fcn{font-size:14px;color:var(--muted);margin:0 0 6px}
+.fcstat{display:flex;flex-wrap:wrap;gap:16px;font-size:14.5px;color:var(--muted);margin:0 0 12px}.fcstat i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.fcstat .b1{background:var(--ko)}.fcstat .b2{background:var(--warn)}.fcstat .b3{background:var(--ok)}
+@media print{.tb,.side,.pnav,.zoom,.kb,.row2,#pop,#set{display:none!important}.app{display:block}main{padding:0}.card,.retenir,.meth{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<header class="tb">
+  <button class="tbtn" id="bMenu" aria-label="Ouvrir le menu des parties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="ttl"><span class="logo" aria-hidden="true">Δ</span><span>Les équations du second degré<small>Bac pro Cuisine · 2e année</small></span></div>
+  <button class="tbtn" id="bRead" title="Lire la page à voix haute"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><span class="lbl">Lire la page</span></button>
+  <button class="tbtn" id="bPause" disabled title="Pause ou reprise"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span class="lbl" id="bPauseL">Pause</span></button>
+  <button class="tbtn" id="bStop" disabled title="Arrêter la lecture"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="1"/></svg><span class="lbl">Arrêter</span></button>
+  <button class="tbtn" id="bClick" aria-pressed="false" title="Cliquer sur un mot ou une formule pour l’écouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 12V5a1.5 1.5 0 0 1 3 0v6l4.5.8a2 2 0 0 1 1.6 2.3L17 20H10l-3.8-4.6a1.5 1.5 0 0 1 2.3-1.9L9 14"/></svg><span class="lbl">Cliquer pour écouter</span></button>
+  <button class="tbtn" id="bGloss" title="Ouvrir le glossaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span class="lbl">Glossaire</span></button>
+  <button class="tbtn" id="bSet" title="Réglages de la voix et de l’affichage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="lbl">Réglages</span></button>
+</header>
+<div class="app">
+<nav class="side" id="nav" aria-label="Parties du chapitre"></nav>
+<main id="main" tabindex="-1"><div id="view"></div></main>
+</div>
+<div class="backdrop" id="bd" hidden></div>
+<div id="pop" role="dialog" aria-label="Définition" hidden></div>
+<aside id="set" hidden aria-label="Réglages">
+  <h2>Réglages</h2>
+  <p class="note" id="ttsmsg" hidden style="color:var(--ko);font-weight:600"></p>
+  <h3>La voix</h3>
+  <p class="note" id="noSynth" hidden>La synthèse vocale n’est pas disponible dans ce navigateur. Essaie avec Edge, Chrome ou Safari.</p>
+  <p class="note" id="noVoice" hidden>Aucune voix française n’est installée sur cet appareil. Ajoute une voix française dans les réglages du système (langue et voix), puis recharge la page.</p>
+  <div class="srow"><label for="sVoice">Voix française (les meilleures voix sont en premier, avec une étoile)</label><select id="sVoice"></select></div>
+  <p class="note">Les voix les plus naturelles sont souvent les voix « Natural » ou « Online » du navigateur Edge, et les voix « Google » de Chrome.</p>
+  <div class="srow"><label for="sRate">Vitesse : <output id="oRate"></output></label><input type="range" id="sRate" min="0.5" max="1.5" step="0.05"></div>
+  <div class="srow"><label for="sPitch">Hauteur : <output id="oPitch"></output></label><input type="range" id="sPitch" min="0.5" max="1.5" step="0.05"></div>
+  <div class="srow"><label for="sVol">Volume : <output id="oVol"></output></label><input type="range" id="sVol" min="0" max="1" step="0.05"></div>
+  <div class="row2"><button class="btn" id="sTest">Tester la voix</button></div>
+  <label class="ck"><input type="checkbox" id="sHs"><span>Surligner la phrase lue</span></label>
+  <label class="ck"><input type="checkbox" id="sHw"><span>Surligner le mot lu (avec les voix qui le permettent)</span></label>
+  <div class="srow"><label for="sClick">Quand je clique sur le texte (bouton « Cliquer pour écouter »), lire :</label><select id="sClick"><option value="mot">le mot</option><option value="phrase">la phrase</option></select></div>
+  <label class="ck"><input type="checkbox" id="sAuto"><span>Passer seul à la page suivante à la fin de la lecture</span></label>
+  <h3>L’affichage</h3>
+  <div class="srow"><label for="dSize">Taille du texte</label><select id="dSize"><option value="n">normale</option><option value="b">grande</option><option value="x">très grande</option></select></div>
+  <label class="ck"><input type="checkbox" id="dAiry"><span>Augmenter l’espace entre les lignes</span></label>
+  <div class="srow"><label for="dFont">Police</label><select id="dFont"><option value="noto">Noto Sans</option><option value="atk">Atkinson Hyperlegible (lettres très distinctes)</option></select></div>
+  <div class="srow"><label for="dTheme">Couleurs</label><select id="dTheme"><option value="auto">comme le système</option><option value="light">claires</option><option value="dark">sombres</option></select></div>
+  <label class="ck"><input type="checkbox" id="dHc"><span>Graphiques renforcés (traits plus épais, quadrillage plus foncé)</span></label>
+  <div class="row2"><button class="btn pri" id="sClose">Fermer</button></div>
+</aside>
+<script>
+/* ================= outils de base ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('eq2bp:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('eq2bp:'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fr=n=>{if(typeof n!=='number')return String(n);const r=Math.round(n*1e6)/1e6;return String(r).replace('-','−').replace('.',',')};
+
+/* ================= lecture des formules (TeX -> français parlé) ================= */
+const FN=new Set(['f','g','k','m','u','v','C','P','R','p','q','w']);
+function texTokens(s){const t=[];let i=0;while(i<s.length){const c=s[i];if(c==='\\'){let j=i+1;if(/[a-zA-Z]/.test(s[j])){while(j<s.length&&/[a-zA-Z]/.test(s[j]))j++}else j++;t.push(s.slice(i,j));i=j}else if(c==='{'){let d=1,j=i+1;while(j<s.length&&d){if(s[j]==='{')d++;else if(s[j]==='}')d--;j++}t.push({g:s.slice(i+1,j-1)});i=j}else if(/\s/.test(c)){i++}else if(/[0-9]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;if(s.slice(j,j+3)==='{,}'){j+=3;while(j<s.length&&/[0-9]/.test(s[j]))j++}t.push(s.slice(i,j));i=j}else{t.push(c);i++}}return t}
+const gtxt=x=>typeof x==='object'?x.g:x;
+function complexTex(s){return /[+\-=]|\\frac|\\times/.test(s.replace(/^-/,''))}
+function tex2say(tex){
+  let s=tex.replace(/\\left|\\right|\\,|\\;|\\!|\\displaystyle|\\quad|\\qquad/g,' ').replace(/\\text\{([^}]*)\}/g,' $1 ').replace(/\\mathbb\{R\}/g,' R ').replace(/\\mathcal\{C\}/g,'C').replace(/\\mathscr\{C\}/g,'C').replace(/\\operatorname\{([^}]*)\}/g,'$1');
+  return sayT(texTokens(s)).replace(/\s+/g,' ').replace(/\s+([,.])/g,'$1').replace(/,(\s*,)+/g,',').replace(/^[ ,]+|[ ,]+$/g,'').trim();
+}
+function sayT(T){
+  let out='';
+  for(let i=0;i<T.length;i++){
+    const t=T[i],nx=T[i+1];
+    if(typeof t==='object'){out+=' '+sayT(texTokens(t.g))+' ';continue}
+    if(t==='\\frac'||t==='\\dfrac'||t==='\\tfrac'){const A=gtxt(T[i+1]),B=gtxt(T[i+2]);i+=2;const a=tex2say(A),b=tex2say(B);out+=(complexTex(A)||complexTex(B))?` la fraction : ${a}, sur ${b}, `:` ${a} sur ${b} `;continue}
+    if(t==='\\sqrt'){const A=gtxt(T[i+1]);i++;out+=complexTex(A)?` racine carrée de : ${tex2say(A)}, `:` racine carrée de ${tex2say(A)} `;continue}
+    if(t==='\\lim'){let sub='';if(T[i+1]==='_'){sub=tex2say(gtxt(T[i+2]));i+=2}out+=` limite quand ${sub}, de `;continue}
+    if(t==='^'){const e=gtxt(T[i+1]);i++;const prevParen=/\)\s*$/.test(out)||/fin\s*$/.test(out);const tout=out.trim().endsWith(',')?' le tout':'';if(e==='2')out+=tout+' au carré ';else if(e==='3')out+=tout+' au cube ';else out+=tout+' puissance '+tex2say(e)+' ';continue}
+    if(t==='_'){out+=' '+tex2say(gtxt(T[i+1]))+' ';i++;continue}
+    if(t==="'"){out+=' prime ';if(nx==='('){out+=' de ';i++}continue}
+    if(t==='('){const prev=T[i-1];if(typeof prev==='string'&&FN.has(prev)&&!(T[i-2]==='\\'))out+=' de ';else out+=', ';continue}
+    if(t===')'){out+=' , ';continue}
+    if(t==='['||t===']'){out+=' ';continue}
+    if(t==='|'){let j=i+1,inner=[];while(j<T.length&&T[j]!=='|'){inner.push(T[j]);j++}out+=` valeur absolue de ${sayT(inner)}, `;i=j;continue}
+    const W={'=':' égale ','+':' plus ','-':' moins ','<':' inférieur à ','>':' supérieur à ',';':' ; ',',':' , ','\\times':' fois ','\\cdot':' fois ','\\div':' divisé par ','\\le':' inférieur ou égal à ','\\leq':' inférieur ou égal à ','\\ge':' supérieur ou égal à ','\\geq':' supérieur ou égal à ','\\neq':' différent de ','\\to':' tend vers ','\\rightarrow':' tend vers ','\\longrightarrow':' donne ','\\infty':" l'infini ",'\\in':' appartient à ','\\Rightarrow':' donc ','\\Leftrightarrow':' équivaut à ','\\approx':' environ égal à ','\\mapsto':' associe ','\\pm':' plus ou moins ','\\Delta':' delta ','\\ldots':' … ','\\dots':' … ','\\cup':' union ','\\varnothing':' ensemble vide ','\\mathbb':'','\\ne':' différent de ','\\checkmark':' ','\\%':' pour cent ','\\{':' ','\\}':' ','.':' ','!':' ','\\circ':' ','\\backslash':' privé de ','\\setminus':' privé de ','\\colon':' ','\\geqslant':' supérieur ou égal à ','\\leqslant':' inférieur ou égal à ','\\Big':'','\\big':''};
+    if(t in W){out+=W[t];continue}
+    if(/^\d/.test(t)){out+=' '+t.replace('{,}',',').replace('.',',')+' ';continue}
+    if(t.startsWith('\\'))continue;
+    if(t==='y'){out+=' y ';continue}
+    out+=' '+t+' ';
+  }
+  return out;
+}
+/* $...$ dans le texte -> élément formule ; $$...$$ -> formule centrée. Syntaxe facultative : $tex@@lecture$ */
+function MX(h){
+  if(typeof h!=='string')return h;
+  return h.replace(/\$\$([\s\S]+?)\$\$/g,(_,b)=>mspan(b,true)).replace(/\$([^$]+?)\$/g,(_,b)=>mspan(b,false));
+}
+function texPlain(t){let s=t,prev;do{prev=s;s=s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g,'√($1)')}while(s!==prev);return s.replace(/\^\{([^{}]*)\}/g,'^$1').replace(/\\times/g,'×').replace(/\\cdot/g,'·').replace(/\\leqslant|\\leq|\\le/g,'≤').replace(/\\geqslant|\\geq|\\ge/g,'≥').replace(/\\neq|\\ne/g,'≠').replace(/\\infty/g,'∞').replace(/\\to/g,'→').replace(/\\Rightarrow/g,'⇒').replace(/\\Leftrightarrow/g,'⇔').replace(/\\mathbb\{R\}/g,'ℝ').replace(/\\in/g,'∈').replace(/\\Delta/g,'Δ').replace(/\\lim(\\limits)?_\{([^{}]*)\}/g,'lim[$2] ').replace(/\\[a-zA-Z]+/g,' ').replace(/[{}]/g,'').replace(/\\[,;!]/g,' ')}
+function mspan(b,disp){const [tex,say]=b.split('@@');return `<span class="m${disp?' dm':''}" data-tex="${esc(tex)}" data-say="${esc(say||tex2say(tex))}">${esc(texPlain(tex))}</span>`}
+function renderMath(root){if(!window.katex)return;$$('.m:not(.ok)',root).forEach(el=>{try{katex.render(el.dataset.tex,el,{displayMode:el.classList.contains('dm'),throwOnError:false,strict:false});el.classList.add('ok');el.setAttribute('role','math');el.setAttribute('aria-label',el.dataset.say)}catch(e){}})}
+
+/* ================= lecture des réponses tapées ================= */
+function normIn(s){return String(s).replace(/[−–—]/g,'-').replace(/[×·∙]/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/√/g,'sqrt').replace(/racine(carrée|carree)?/gi,'sqrt').replace(/\s+/g,'').replace(/X/g,'x').replace(/\*\*/g,'^')}
+function lex(s,vars){const T=[];let i=0;while(i<s.length){const c=s[i];if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const v=parseFloat(s.slice(i,j));if(isNaN(v))throw Error('nombre');T.push({k:'n',v});i=j}else if(s.startsWith('sqrt',i)){T.push({k:'f',v:'sqrt'});i+=4}else if(/[a-z]/i.test(c)){if(!vars.includes(c))throw Error('lettre');T.push({k:'v',v:c});i++}else if('+-*/^()'.includes(c)){T.push({k:c});i++}else throw Error('signe')}return T}
+function parseExpr(src,vars=['x'],tight=false){
+  const T=lex(normIn(src),vars);let p=0;const pk=()=>T[p],nx=()=>T[p++];
+  const startsPrim=t=>t&&(t.k==='n'||t.k==='v'||t.k==='f'||t.k==='(');
+  function expr(){let a=term();while(pk()&&(pk().k==='+'||pk().k==='-')){const o=nx().k,b=term(),A=a;a=o==='+'?e=>A(e)+b(e):e=>A(e)-b(e)}return a}
+  function term(){let a=tight?imp():unary();while(pk()&&(pk().k==='*'||pk().k==='/'||(!tight&&startsPrim(pk())))){let o='*';if(pk().k==='*'||pk().k==='/')o=nx().k;const b=tight?imp():unary(),A=a;a=o==='*'?e=>A(e)*b(e):e=>A(e)/b(e)}return a}
+  function imp(){let a=unary();while(startsPrim(pk())){const b=unary(),A=a;a=e=>A(e)*b(e)}return a}
+  function unary(){if(pk()&&pk().k==='-'){nx();const a=unary();return e=>-a(e)}if(pk()&&pk().k==='+'){nx();return unary()}return power()}
+  function power(){const a=prim();if(pk()&&pk().k==='^'){nx();const b=unary();return e=>Math.pow(a(e),b(e))}return a}
+  function prim(){const t=nx();if(!t)throw Error('fin');if(t.k==='n')return()=>t.v;if(t.k==='v')return e=>e[t.v];if(t.k==='f'){const a=pk()&&pk().k==='('?prim():power();return e=>Math.sqrt(a(e))}if(t.k==='('){const a=expr();if(!pk()||pk().k!==')')throw Error('parenthèse');nx();return a}throw Error('forme')}
+  const f=expr();if(p<T.length)throw Error('forme');return f}
+const PTS=[0.37,0.81,1.23,1.71,2.29,2.83,3.41,4.13,5.27];
+const PTSN=[-0.63,-1.37,-2.21,-3.09];
+function sameExpr(user,expected,v='x',neg=true){
+  const fu=[],fe=parseExpr(expected,[v]);
+  try{fu.push(parseExpr(user,[v]))}catch(e){}
+  try{fu.push(parseExpr(user,[v],true))}catch(e){}
+  if(!fu.length)return null;
+  const pts=neg?PTS.concat(PTSN):PTS;
+  return fu.some(f=>{let n=0;for(const x of pts){const a=fe({[v]:x});if(!isFinite(a))continue;const b=f({[v]:x});if(!isFinite(b)||Math.abs(a-b)>1e-6*Math.max(1,Math.abs(a)))return false;n++}return n>=4});
+}
+function numOf(s){try{const f=parseExpr(s,[]);const v=f({});return isFinite(v)?v:null}catch(e){return null}}
+
+/* ================= graphiques accessibles (SVG) ================= */
+let PLOTN=0;
+function plot(o){
+  const id='p'+(++PLOTN);const [x0,x1]=o.xr,[y0,y1]=o.yr;
+  const W=o.W||560,pad={l:o.padl||36,r:18,t:16,b:32};
+  const ux=(W-pad.l-pad.r)/(x1-x0);let uy=ux;const Hmax=o.Hmax||640;
+  if((y1-y0)*uy>Hmax-pad.t-pad.b)uy=(Hmax-pad.t-pad.b)/(y1-y0);
+  if(o.uy)uy=o.uy*ux;
+  const H=pad.t+pad.b+(y1-y0)*uy;
+  const X=x=>pad.l+(x-x0)*ux,Y=y=>pad.t+(y1-y)*uy;
+  const gs=o.gs||1,ls=o.ls||(x1-x0>14?2:1),lsy=o.lsy||((y1-y0)>14?2:1);
+  const k=(x)=>Math.round(x*100)/100;
+  let s=`<svg viewBox="0 0 ${W} ${k(H)}" role="img" aria-label="${esc(o.aria||'Graphique')}" class="plot" id="${id}"><defs><clipPath id="${id}c"><rect x="${pad.l}" y="${pad.t}" width="${k((x1-x0)*ux)}" height="${k((y1-y0)*uy)}"/></clipPath>`;
+  ['ax','ct','cs','cm','cf','ck'].forEach(c=>{s+=`<marker id="${id}${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-${c}"/></marker>`});
+  s+='</defs>';
+  if(o.grid!==false){s+='<g class="grid">';for(let x=Math.ceil(x0/gs)*gs;x<=x1+1e-9;x+=gs)s+=`<line x1="${k(X(x))}" y1="${pad.t}" x2="${k(X(x))}" y2="${k(Y(y0))}"/>`;for(let y=Math.ceil(y0/(o.gsy||gs))*(o.gsy||gs);y<=y1+1e-9;y+=(o.gsy||gs))s+=`<line x1="${pad.l}" y1="${k(Y(y))}" x2="${k(X(x1))}" y2="${k(Y(y))}"/>`;s+='</g>'}
+  const ax=Y(Math.min(Math.max(0,y0),y1)),ay=X(Math.min(Math.max(0,x0),x1));
+  s+=`<g class="axes"><line x1="${pad.l}" y1="${k(ax)}" x2="${k(X(x1)+8)}" y2="${k(ax)}" marker-end="url(#${id}ax)"/><line x1="${k(ay)}" y1="${k(Y(y0))}" x2="${k(ay)}" y2="${k(pad.t-8)}" marker-end="url(#${id}ax)"/></g><g class="tick">`;
+  for(let x=Math.ceil(x0/ls)*ls;x<=x1+1e-9;x+=ls){if(Math.abs(x)<1e-9)continue;s+=`<text x="${k(X(x))}" y="${k(ax+20)}" text-anchor="middle">${fr(x)}</text>`}
+  for(let y=Math.ceil(y0/lsy)*lsy;y<=y1+1e-9;y+=lsy){if(Math.abs(y)<1e-9)continue;s+=`<text x="${k(ay-7)}" y="${k(Y(y)+5)}" text-anchor="end">${fr(y)}</text>`}
+  if(x0<=0&&y0<=0)s+=`<text x="${k(ay-7)}" y="${k(ax+20)}" text-anchor="end">O</text>`;
+  s+='</g>';
+  const G=(st,inner)=>st?`<g data-st="${st}">${inner}</g>`:inner;
+  (o.lines||[]).forEach(l=>{let inner;const cls=l.c||'ct';if(l.vx!=null)inner=`<line x1="${k(X(l.vx))}" y1="${pad.t}" x2="${k(X(l.vx))}" y2="${k(Y(y0))}" class="ln ${cls}"${l.dash?` stroke-dasharray="${l.dash}"`:''}/>`;else{const [la,lb]=l.dom||[x0-1,x1+1];inner=`<line x1="${k(X(la))}" y1="${k(Y(l.m*la+l.p))}" x2="${k(X(lb))}" y2="${k(Y(l.m*lb+l.p))}" class="ln ${cls}"${l.dash?` stroke-dasharray="${l.dash}"`:''} clip-path="url(#${id}c)"/>`}if(l.t)inner+=lab(l.tx,l.ty,l.t,cls,l.anchor);s+=G(l.st,inner)});
+  (o.fns||[]).forEach(f=>{const [a,b]=f.dom||[x0,x1];const N=f.n||500;let d='',pen=false;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N;const y=f.f(x);if(!isFinite(y)||y>y1+(y1-y0)*2||y<y0-(y1-y0)*2){pen=false;continue}d+=(pen?'L':'M')+k(X(x))+' '+k(Y(y));pen=true}let inner=`<path d="${d}" class="fn ${f.c||'cf'}" clip-path="url(#${id}c)"${f.dash?` stroke-dasharray="${f.dash}"`:''}/>`;if(f.t)inner+=lab(f.tx,f.ty,f.t,f.c||'cf');s+=G(f.st,inner)});
+  (o.segs||[]).forEach(g=>{const cls=g.c||'cm';let inner=`<line x1="${k(X(g.x1))}" y1="${k(Y(g.y1))}" x2="${k(X(g.x2))}" y2="${k(Y(g.y2))}" class="sg ${cls}"${g.dash?` stroke-dasharray="${g.dash}"`:''}${g.arrow?` marker-end="url(#${id}${cls})"`:''}/>`;if(g.t)inner+=lab(g.tx!=null?g.tx:(g.x1+g.x2)/2,g.ty!=null?g.ty:(g.y1+g.y2)/2,g.t,cls,g.anchor,g.dy);s+=G(g.st,inner)});
+  (o.pts||[]).forEach(p=>{let inner=`<circle cx="${k(X(p.x))}" cy="${k(Y(p.y))}" r="6" class="pt ${p.c||'cp'}"/>`;if(p.t){const dx={ne:12,nw:-12,se:12,sw:-12,n:0,s:0,e:13,w:-13}[p.pos||'nw'],dy={ne:-10,nw:-10,se:22,sw:22,n:-13,s:25,e:6,w:6}[p.pos||'nw'];inner+=`<text x="${k(X(p.x)+dx)}" y="${k(Y(p.y)+dy)}" class="lb lb-${p.c||'cp'}" text-anchor="${dx>0?'start':dx<0?'end':'middle'}">${esc(p.t)}</text>`}s+=G(p.st,inner)});
+  function lab(x,y,t,cls,anchor,dy=0){return `<text x="${k(X(x)+(anchor==='start'?9:anchor==='end'?-9:0))}" y="${k(Y(y)+dy)}" class="lb lb-${cls}" text-anchor="${anchor||'middle'}">${esc(t)}</text>`}
+  return s+'</svg>';
+}
+/* triangle de lecture de pente : on avance de dx, on monte de m*dx */
+function tri(x,y,m,dx=1,st,lh,lv){return [{x1:x,y1:y,x2:x+dx,y2:y,arrow:true,t:lh||fr(dx),ty:y,dy:m>=0?22:-9,st,c:'cm'},{x1:x+dx,y1:y,x2:x+dx,y2:y+m*dx,arrow:true,t:lv||fr(m*dx),tx:x+dx,ty:y+m*dx/2,dy:6,st,c:'cm',anchor:'start',dx:9}]}
+/* figure : graphique + texte qui explique le graphique + étapes facultatives */
+function fig(o){
+  const steps=o.steps?`<div class="stepper" data-n="${o.steps.length}"><div class="st-t" aria-live="polite"></div><div class="row2"><button class="btn" data-act="st-prev">Étape précédente</button><button class="btn pri" data-act="st-next">Étape suivante</button><button class="btn" data-act="st-all">Tout voir</button></div><ol class="st-list" hidden>${o.steps.map(t=>`<li>${MX(t)}</li>`).join('')}</ol></div>`:'';
+  return `<figure class="fig"${o.steps?' data-k="1"':''}><div class="fwrap">${plot(o)}<button class="zoom" data-act="zoom" title="Agrandir le graphique" aria-label="Agrandir le graphique"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>${steps}${o.expl?`<div class="expl"><p class="ex-ttl"><b>Ce que montre le graphique</b></p>${MX(o.expl)}</div>`:''}</figure>`;
+}
+
+/* ================= petits blocs de mise en page ================= */
+const card=(t,h,c='')=>`<section class="card ${c}">${t?`<h3>${t}</h3>`:''}${h}</section>`;
+const ret=(h,t='À retenir')=>`<section class="retenir"><h3>${t}</h3>${h}</section>`;
+const meth=(t,steps)=>`<section class="meth"><h3>${t}</h3><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol></section>`;
+const attn=h=>`<div class="attn"><p><b>Attention.</b> ${h}</p></div>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const leg=(items)=>`<p class="leg notts">${items.map(([c,t])=>`<span><i class="${c}"></i>${t}</span>`).join('')}</p>`;
+/* ================= tableaux de signes, écriture des nombres ================= */
+/* xs : valeurs de la ligne x (bornes et racines) ; sg : signes sur chaque intervalle ('+', '-' ou du HTML) ; 0 sous les valeurs intérieures */
+function stab(xs,sg,lab='P(x)'){const n=xs.length;const sym=s=>s==='+'?'<b class="sp">+</b>':s==='-'?'<b class="sn">−</b>':s;let r1='<th scope="row">$x$</th>',r2=`<th scope="row">Signe de $${lab}$</th>`;for(let i=0;i<n;i++){r1+=`<td class="v">${xs[i]}</td>`;r2+=`<td class="v">${i>0&&i<n-1?'0':''}</td>`;if(i<n-1){r1+='<td class="iv"></td>';r2+=`<td class="iv">${sym(sg[i])}</td>`}}return `<div class="scroll"><table class="stab"><tbody><tr>${r1}</tr><tr>${r2}</tr></tbody></table></div>`}
+const tn=v=>{const r=Math.round(v*1e6)/1e6;return String(r).replace('.','{,}')};
+const tp=v=>v<0?`(${tn(v)})`:tn(v);
+const ap=v=>{const r=Math.round(v*100)/100;return Math.abs(r-v)<1e-9?`=${tn(r)}`:`\\approx${tn(r)}`};
+function eqTex(a,b,c,v='x'){let s='';const t=(k,p)=>{if(Math.abs(k)<1e-12)return;const neg=k<0,ab=Math.abs(k);const co=(Math.abs(ab-1)<1e-12&&p)?'':tn(ab);s+=(s?(neg?'-':'+'):(neg?'-':''))+co+p};t(a,v+'^2');t(b,v);t(c,'');return s||'0'}
+function niceStep(r){if(!(r>0))return 1;const p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
+/* cadre automatique pour tracer une parabole et ses racines */
+function autoPlot(a,b,c,roots){const f=x=>a*x*x+b*x+c,xv=-b/(2*a);const xs=[xv,...roots];let lo=Math.min(...xs),hi=Math.max(...xs);const pad=Math.max(2,(hi-lo)*0.4);let x0=lo-pad,x1=hi+pad;const gs=niceStep((x1-x0)/10);x0=Math.floor(x0/gs)*gs;x1=Math.ceil(x1/gs)*gs;let ymin=0,ymax=0;for(let i=0;i<=80;i++){const y=f(x0+(x1-x0)*i/80);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y)}const yp=(ymax-ymin)*0.08||1;let y0=ymin-yp,y1=ymax+yp;const gsy=niceStep((y1-y0)/10);y0=Math.floor(y0/gsy)*gsy;y1=Math.ceil(y1/gsy)*gsy;const padl=Math.max(36,14+9*Math.max(fr(y0).length,fr(y1).length));const ux=(542-padl)/(x1-x0);return {xr:[x0,x1],yr:[y0,y1],padl,gs,gsy,ls:niceStep((x1-x0)/8),lsy:niceStep((y1-y0)/8),uy:(380/(y1-y0))/ux,fns:[{f}],pts:roots.map(r=>({x:r,y:0,c:'cm'}))}}
+
+/* ================= réponses : solutions, équation ramenée à 0, forme factorisée ================= */
+function propExpr(user,expected,v='x'){const fe=parseExpr(expected,[v]);const fu=[];try{fu.push(parseExpr(user,[v]))}catch(e){}try{fu.push(parseExpr(user,[v],true))}catch(e){}if(!fu.length)return null;const pts=PTS.concat(PTSN);return fu.some(f=>{let r=null,n=0;for(const x of pts){const e=fe({[v]:x}),u=f({[v]:x});if(!isFinite(e)||!isFinite(u))continue;if(Math.abs(e)<1e-9){if(Math.abs(u)>1e-7)return false;continue}const q=u/e;if(r===null){if(Math.abs(q)<1e-9)return false;r=q}else if(Math.abs(q-r)>1e-6*Math.max(1,Math.abs(r)))return false;n++}return n>=4})}
+function checkSpecial(part,pt,raw){
+  if(pt.t==='sol'){let s=raw.toLowerCase().replace(/[−–—]/g,'-');let vs;
+    if(/aucun|pas de|vide|∅|impossible|rien/.test(s))vs=[];
+    else{s=s.replace(/[a-z]\s*_?\s*[0-9]?\s*=/g,'').replace(/s\s*=|[{}]/g,'');let ps=s.split(/;|\bet\b|\bou\b/);if(ps.length===1&&/\d,\s+-?\d/.test(s))ps=s.split(/,\s+/);ps=ps.map(t=>t.trim()).filter(Boolean);vs=ps.map(numOf);
+      if(!vs.length||vs.some(v=>v==null))return{bad:'<p>Écris les solutions séparées par un point-virgule. Exemple : −2 ; 4. S’il n’y a pas de solution, écris « aucune ».</p>'}}
+    const tol=pt.tol||1e-6;const u=[];vs.sort((p,q)=>p-q).forEach(v=>{if(!u.length||Math.abs(v-u[u.length-1])>tol)u.push(v)});const A=pt.a.slice().sort((p,q)=>p-q);
+    const ok=u.length===A.length&&A.every((x,j)=>Math.abs(x-u[j])<=tol);let msg='';
+    if(!ok){if(!A.length)msg='Regarde le signe de $\\Delta$.';else if(!u.length)msg='Il y a des solutions : regarde le signe de $\\Delta$.';else if(u.length!==A.length)msg=A.length===1?'Il y a une seule solution.':`Il y a ${A.length} solutions.`;else if(A.every((x,j)=>Math.abs(x+u[u.length-1-j])<=tol))msg='Tes solutions ont le mauvais signe. Vérifie $-b$ et le signe de $2a$.'}
+    return{ok,msg}}
+  if(pt.t==='poly0'){let s=raw;if(s.includes('=')){const sd=s.split('=');if(sd.length!==2)return{bad:'<p>Écris une seule expression, par exemple : 3x^2 - 5x - 2</p>'};const L=sd[0].trim(),R=sd[1].trim();if(numOf(R)===0)s=L;else if(numOf(L)===0)s=R;else return{bad:'<p>Tout doit être dans le même membre, avec 0 dans l’autre. Écris seulement la partie avant « = 0 ».</p>'}}
+    const r=propExpr(s,pt.a,pt.v||'x');if(r===null)return{bad:'<p>Je ne comprends pas ce que tu as écrit. Exemple d’écriture : 3x^2 - 5x - 2</p>'};return{ok:r,msg:r?'':'Vérifie les signes : un terme qui change de membre change de signe. Pense aussi à réduire.'}}
+  if(pt.t==='fact'){const s=raw.replace(/^\s*[a-zA-Z]\s*\(\s*x\s*\)\s*=\s*/,'');const r=sameExpr(s,pt.a,'x');if(r===null)return{bad:'<p>Je ne comprends pas ce que tu as écrit. Exemple d’écriture : 2(x+1)(x-3) ou (x+4)^2</p>'};const prod=/\(/.test(s);return{ok:r&&prod,msg:r&&prod?'':r?'Ton expression est égale au polynôme, mais ce n’est pas une forme factorisée. Écris un produit avec des parenthèses.':'Développe ta réponse : tu dois retrouver le polynôme. Pense au coefficient $a$ devant les parenthèses et aux signes.'}}
+  return null}
+
+/* ================= cartes à retourner (flashcards) ================= */
+let FCB=store.get('fc',{}),FS=null;
+const fcBox=id=>FCB[id]||1;
+function fcStart(only){let deck=FC.filter(c=>!only||fcBox(c.id)<3);if(!deck.length)deck=FC.slice();deck=shuffle(deck).sort((p,q)=>fcBox(p.id)-fcBox(q.id));FS={deck,i:0,ok:0,again:new Set()};fcShow()}
+function fcShow(){const box=$('#fcbox');if(!box)return;const n=[0,0,0,0];FC.forEach(c=>n[fcBox(c.id)]++);
+  const head=`<div class="fcstat notts"><span><i class="b1"></i>À apprendre : ${n[1]}</span><span><i class="b2"></i>En cours : ${n[2]}</span><span><i class="b3"></i>Sues : ${n[3]}</span></div>`;
+  if(FS.i>=FS.deck.length){box.innerHTML=MX(head+card('Série terminée',`<p class="score">Tu as répondu « Je savais » ${FS.ok} fois sur ${FS.deck.length} cartes.</p><p>Une carte passe dans « Sues » après deux bonnes réponses. Une carte « À revoir » revient dans la série.</p><div class="row2"><button class="btn pri" data-act="fc-new" data-only="1">Revoir les cartes pas encore sues</button><button class="btn" data-act="fc-new">Toutes les cartes</button><button class="btn" data-act="fc-reset">Remettre les cartes à zéro</button></div>`));renderMath(box);return}
+  const c=FS.deck[FS.i];
+  box.innerHTML=MX(head+`<div class="fc" data-fc="${c.id}"><p class="fcn notts">Carte ${FS.i+1} sur ${FS.deck.length}</p><div class="fcq"><p>${c.f}</p></div><div class="fca" hidden><p>${c.b}</p></div></div><div class="row2"><button class="btn pri" data-act="fc-flip">Retourner la carte</button><button class="btn" data-act="fc-ok" hidden>Je savais ✓</button><button class="btn" data-act="fc-ko" hidden>À revoir</button></div>`);renderMath(box)}
+function fcAct(act){if(!FS)return;const c=FS.deck[FS.i];if(act==='fc-flip'){$('.fca').hidden=false;$('[data-act=fc-flip]').hidden=true;$('[data-act=fc-ok]').hidden=false;$('[data-act=fc-ko]').hidden=false;$('[data-act=fc-ok]').focus();return}
+  if(act==='fc-ok'){FCB[c.id]=Math.min(3,fcBox(c.id)+1);FS.ok++}else{FCB[c.id]=1;if(!FS.again.has(c.id)){FS.again.add(c.id);FS.deck.push(c)}}store.set('fc',FCB);FS.i++;fcShow()}
+
+/* ================= outil : vérifier mes calculs ================= */
+function verif(){const out=$('#vfout');if(!out)return;const val=id=>{const s=$(id).value.trim();return s===''?0:numOf(s)};const a=$('#va').value.trim()===''?null:val('#va'),b=val('#vb'),c=val('#vc');
+  const say=h=>{out.innerHTML=MX(h);renderMath(out);linkGloss(out);initFigs(out)};
+  if(a==null||b==null||c==null){say(card('',`<p>Écris un nombre dans chaque case. Si un terme manque, son coefficient vaut 0.</p>`));return}
+  if(Math.abs(a)<1e-12){say(card('',`<p>$a$ ne peut pas être égal à 0 : sinon, ce n’est pas une équation du second degré.</p>`));return}
+  const d=Math.round((b*b-4*a*c)*1e9)/1e9,sa=a>0?'+':'-',co=Math.abs(a-1)<1e-12?'':Math.abs(a+1)<1e-12?'-':tn(a);
+  const fac=r=>{const k=Math.round(-r*100)/100;return Math.abs(k)<1e-12?'x':`x${k>0?'+':'-'}${tn(Math.abs(k))}`};
+  let h=card('1. L’équation',`<p>$${eqTex(a,b,c)}=0$</p><p>$a=${tn(a)}$ ; $b=${tn(b)}$ ; $c=${tn(c)}$.</p>`);
+  h+=card('2. Le discriminant',`<p>$\\Delta=b^2-4ac$</p><p>$\\Delta=${tp(b)}^2-4\\times${tp(a)}\\times${tp(c)}$</p><p>$\\Delta=${tn(b*b)}-${tp(4*a*c)}=${tn(d)}$</p>`);
+  let roots=[],s3,s4,s5;
+  if(d<0){s3=`<p>$\\Delta<0$ : l’équation n’a <b>pas de solution</b>.</p>`;s4='<p>On ne peut pas factoriser.</p>';s5=`<p>$\\Delta<0$ : $P(x)$ a toujours le signe de $a$.</p>`+stab(['$-\\infty$','$+\\infty$'],[sa],'P(x)')}
+  else if(d===0){const x0=-b/(2*a);roots=[x0];s3=`<p>$\\Delta=0$ : une seule solution.</p><p>$x_0=\\frac{-b}{2a}=\\frac{${tn(-b)}}{${tn(2*a)}}${ap(x0)}$</p>`;s4=`<p>$P(x)=a(x-x_0)^2$</p><p>$P(x)=${co}(${fac(x0)})^2$</p>`;const L=`$${tn(Math.round(x0*100)/100)}$`;s5=`<p>$\\Delta=0$ : $P(x)$ a le signe de $a$ et vaut 0 en $x_0$.</p>`+stab(['$-\\infty$',L,'$+\\infty$'],[sa,sa],'P(x)')}
+  else{const s=Math.sqrt(d),ex=Math.abs(s-Math.round(s))<1e-9;const sT=ex?tn(Math.round(s)):`\\sqrt{${tn(d)}}`;const x1=(-b-s)/(2*a),x2=(-b+s)/(2*a);roots=[x1,x2].sort((p,q)=>p-q);
+    s3=`<p>$\\Delta>0$ : deux solutions.</p><p>$\\sqrt{\\Delta}=\\sqrt{${tn(d)}}${ex?'=':'\\approx'}${tn(ex?Math.round(s):Math.round(s*1000)/1000)}$</p><p>$x_1=\\frac{-b-\\sqrt{\\Delta}}{2a}=\\frac{${tn(-b)}-${sT}}{${tn(2*a)}}${ap(x1)}$</p><p>$x_2=\\frac{-b+\\sqrt{\\Delta}}{2a}=\\frac{${tn(-b)}+${sT}}{${tn(2*a)}}${ap(x2)}$</p>`;
+    s4=`<p>$P(x)=a(x-x_1)(x-x_2)$</p><p>$P(x)${ex&&[x1,x2].every(r=>Math.abs(r*100-Math.round(r*100))<1e-9)?'=':'\\approx'}${co}(${fac(x1)})(${fac(x2)})$</p>`;
+    const L=r=>`$${tn(Math.round(r*100)/100)}$`;s5=`<p>$\\Delta>0$ : signe de $a$ à l’extérieur des racines, signe contraire entre.</p>`+stab(['$-\\infty$',L(roots[0]),L(roots[1]),'$+\\infty$'],[sa,sa==='+'?'-':'+',sa],'P(x)')}
+  h+=card('3. Les solutions',s3)+card('4. La forme factorisée',s4)+card('5. Le signe de $P(x)$',s5);
+  const g=autoPlot(a,b,c,roots);g.aria='Parabole de l’équation, avec ses points d’intersection avec l’axe horizontal.';g.expl=roots.length?`<p>Les points verts sont sur l’axe horizontal : leurs abscisses sont les solutions.</p>`:'<p>La parabole ne coupe pas l’axe horizontal : il n’y a pas de solution.</p>';
+  h+=card('6. La courbe',fig(g));say(h)}
+
+const EX={};
+const X=o=>{EX[o.id]=o;return exHTML(o)};
+const XS=(t,arr)=>`<section class="card"><h3>${t}</h3><p class="note">Réponds, puis clique sur « Vérifier ».</p></section>`+arr.map(X).join('');
+
+/* ================= glossaire ================= */
+/* t : terme ; d : définition en une phrase simple ; ex : exemple ; v : formes du mot qui deviennent cliquables dans les textes */
+const GL=[
+{id:'equation',t:'Équation',d:'Une équation est une égalité qui contient un nombre inconnu, souvent noté $x$.',ex:'$x^2-4=0$ est une équation.',v:['équation','équations']},
+{id:'inconnue',t:'Inconnue',d:'L’inconnue est la lettre qui remplace le nombre que l’on cherche.',ex:'Dans $x^2-4=0$, l’inconnue est $x$.',v:['inconnue']},
+{id:'solution',t:'Solution',d:'Une solution d’une équation est une valeur de $x$ qui rend l’égalité vraie.',ex:'2 est une solution de $x^2-4=0$, car $2^2-4=4-4=0$.',v:['solution','solutions']},
+{id:'soldouble',t:'Solution double',d:'Quand $\\Delta=0$, l’équation a une seule solution : $x_0=\\frac{-b}{2a}$. On dit que cette solution est double.',ex:'$x^2-4x+4=0$ a une seule solution : 2.',v:['solution double']},
+{id:'seconddegre',t:'Second degré',d:'Une expression est du second degré quand la plus grande puissance de $x$ est $x^2$.',ex:'$3x^2-5x+1$ est du second degré. $4x+3$ est du premier degré.',v:['second degré','2nd degré']},
+{id:'coefficient',t:'Coefficient',d:'Un coefficient est le nombre écrit devant une lettre. Son signe fait partie du coefficient.',ex:'Dans $-3x^2+5x$, le coefficient de $x^2$ est $-3$.',v:['coefficient','coefficients']},
+{id:'discriminant',t:'Discriminant',d:'Le discriminant est le nombre $\\Delta=b^2-4ac$. Son signe donne le nombre de solutions.',ex:'Pour $x^2-3x+2=0$ : $\\Delta=(-3)^2-4\\times1\\times2=9-8=1$.',v:['discriminant']},
+{id:'racinecarree',t:'Racine carrée',d:'La racine carrée d’un nombre positif $d$, notée $\\sqrt{d}$, est le nombre positif dont le carré vaut $d$. Un nombre négatif n’a pas de racine carrée.',ex:'$\\sqrt{49}=7$, car $7^2=49$.',v:['racine carrée','racines carrées']},
+{id:'racine',t:'Racine d’un polynôme',d:'Une racine du polynôme $P(x)$ est une solution de l’équation $P(x)=0$.',ex:'1 et 2 sont les racines de $x^2-3x+2$.',v:['racine','racines']},
+{id:'polynome',t:'Polynôme du second degré',d:'C’est une expression de la forme $ax^2+bx+c$, avec $a\\neq0$.',ex:'$P(x)=2x^2-5x-3$.',v:['polynôme','polynômes']},
+{id:'parabole',t:'Parabole',d:'La parabole est la courbe d’une fonction du second degré. Elle a la forme d’un U si $a>0$, et d’un U à l’envers si $a<0$.',ex:'La courbe de $f(x)=x^2$ est une parabole.',v:['parabole','paraboles']},
+{id:'sommet',t:'Sommet',d:'Le sommet est le point le plus bas (si $a>0$) ou le plus haut (si $a<0$) de la parabole. Son abscisse est $\\frac{-b}{2a}$.',ex:'Pour $f(x)=x^2-4x+3$, le sommet a pour abscisse $\\frac{4}{2}=2$.',v:['sommet']},
+{id:'axeabs',t:'Axe des abscisses',d:'C’est l’axe horizontal du repère. Sur cet axe, l’ordonnée des points vaut 0.',ex:'La parabole coupe l’axe des abscisses aux points où $f(x)=0$.',v:['axe des abscisses']},
+{id:'abscisse',t:'Abscisse',d:'L’abscisse d’un point est sa première coordonnée. On la lit sur l’axe horizontal.',ex:'Le point (3 ; 0) a pour abscisse 3.',v:['abscisse','abscisses']},
+{id:'ordonnee',t:'Ordonnée',d:'L’ordonnée d’un point est sa deuxième coordonnée. On la lit sur l’axe vertical.',ex:'Le point (3 ; 5) a pour ordonnée 5.',v:['ordonnée','ordonnées']},
+{id:'factoriser',t:'Factoriser',d:'Factoriser, c’est écrire une expression sous la forme d’un produit (une multiplication).',ex:'$x^2-3x+2=(x-1)(x-2)$.',v:['factoriser','factorisation','forme factorisée','factorisée']},
+{id:'developper',t:'Développer',d:'Développer, c’est transformer un produit en somme : on multiplie chaque terme de la première parenthèse par chaque terme de la seconde.',ex:'$(x-1)(x-2)=x^2-2x-x+2=x^2-3x+2$.',v:['développer','développe','développant']},
+{id:'tabsignes',t:'Tableau de signes',d:'Un tableau de signes montre sur chaque intervalle si l’expression est positive (+) ou négative (−), et où elle vaut 0.',ex:'Pour $x^2-1$ : + avant −1, − entre −1 et 1, + après 1.',v:['tableau de signes','tableaux de signes']},
+{id:'inequation',t:'Inéquation',d:'Une inéquation est une inégalité ($<$, $>$, $\\leq$ ou $\\geq$) avec une inconnue. Ses solutions forment souvent un ou plusieurs intervalles.',ex:'$x^2-1\\geq0$ est une inéquation.',v:['inéquation','inéquations']},
+{id:'intervalle',t:'Intervalle',d:'Un intervalle est un ensemble de nombres compris entre deux bornes. Un crochet tourné vers le nombre l’inclut ; tourné vers l’extérieur, il l’exclut.',ex:'$[1\\,;3]$ contient 1 et 3. $\\mathopen{]}1\\,;3\\mathclose{[}$ ne contient ni 1 ni 3.',v:['intervalle','intervalles']},
+{id:'union',t:'Union (∪)',d:'Le symbole ∪ veut dire « ou ». Il réunit deux intervalles.',ex:'$[-3\\,;-2]\\cup[-1\\,;3]$ : les nombres de $[-3\\,;-2]$ et ceux de $[-1\\,;3]$.',v:['union']},
+{id:'membre',t:'Membre d’une équation',d:'Le membre de gauche est ce qui est écrit avant le signe =. Le membre de droite est ce qui est écrit après.',ex:'Dans $3x^2=5x+2$, le membre de droite est $5x+2$.',v:['membre','membres']},
+{id:'arrondi',t:'Arrondir',d:'Arrondir, c’est remplacer un nombre par une valeur proche, avec le nombre de chiffres demandé.',ex:'25,106 arrondi au dixième donne 25,1.',v:['arrondir','arrondi','arrondis']},
+{id:'benefice',t:'Bénéfice',d:'En gestion, le bénéfice est ce qui reste quand on enlève les coûts au chiffre d’affaires.',ex:'Ventes 1 000 €, coûts 800 € : bénéfice 200 €.',v:['bénéfice']},
+{id:'chiffre',t:'Chiffre d’affaires',d:'Le chiffre d’affaires (ou recette) est l’argent encaissé par les ventes : prix de vente × quantité vendue.',ex:'40 plateaux vendus 12 € : chiffre d’affaires de 480 €.',v:['chiffre d’affaires']}
+];
+
+/* ================= COURS ================= */
+const SOLP='Donne la ou les solutions. Sépare deux solutions par un point-virgule, ou écris « aucune ».';
+const P_COU=[
+{id:'c-reconnaitre',g:'cou',n:'C1 · Reconnaître l’équation',t:'Reconnaître une équation du second degré',lead:'Avant de résoudre, je lis l’équation et je trouve les trois nombres $a$, $b$ et $c$.',h:()=>`
+${card('La forme générale',`<p>Une <b>équation du second degré</b> peut s’écrire :</p>$$ax^2+bx+c=0$$<p>avec $a\\neq0$.</p>
+${ul(['$x$ est l’<b>inconnue</b> : c’est le nombre que l’on cherche.','$a$, $b$ et $c$ sont des nombres connus : ce sont les <b>coefficients</b>.','$a$ est le nombre devant $x^2$. $b$ est le nombre devant $x$. $c$ est le nombre seul.'])}
+<div class="def"><p><b>Pourquoi $a\\neq0$ ?</b> Si $a=0$, il n’y a plus de $x^2$. L’équation devient du premier degré, comme $3x-5=0$.</p></div>`)}
+${card('Trouver $a$, $b$ et $c$',`<div class="scroll"><table><thead><tr><th>Équation</th><th>$a$</th><th>$b$</th><th>$c$</th></tr></thead><tbody>
+<tr><td>$-3x^2-2x+5=0$</td><td>$-3$</td><td>$-2$</td><td>$5$</td></tr>
+<tr><td>$5x^2+3x-2=0$</td><td>$5$</td><td>$3$</td><td>$-2$</td></tr>
+<tr><td>$x^2-25=0$</td><td>$1$</td><td>$0$</td><td>$-25$</td></tr>
+<tr><td>$3x^2-5x=0$</td><td>$3$</td><td>$-5$</td><td>$0$</td></tr>
+<tr><td>$4+3x-x^2=0$</td><td>$-1$</td><td>$3$</td><td>$4$</td></tr></tbody></table></div>
+<p class="note">Dernière ligne : l’équation est dans le désordre. Je la range : $-x^2+3x+4=0$.</p>`)}
+${attn('Le signe fait partie du coefficient. Dans $5x^2-2x+1$, on a $b=-2$ et pas $b=2$.')}
+${ret(ul(['$x^2$ tout seul veut dire $1\\times x^2$ : $a=1$. Et $-x^2$ donne $a=-1$.','Un terme qui manque a un coefficient égal à 0.','Si l’équation est dans le désordre, je la range : d’abord $x^2$, puis $x$, puis le nombre seul.']))}
+${XS('Je vérifie',[{id:'k1a',lvl:1,q:'Voici l’équation $-x^2+6x-9=0$.',parts:[{p:'Quelle est la valeur de $a$ ?',t:'num',a:-1},{p:'Quelle est la valeur de $b$ ?',t:'num',a:6},{p:'Quelle est la valeur de $c$ ?',t:'num',a:-9}],hint:'<p>$-x^2$ veut dire $-1\\times x^2$.</p>',c:'<p>$-x^2=-1\\times x^2$, donc $a=-1$.</p><p>Le nombre devant $x$ est $6$, donc $b=6$.</p><p>Le nombre seul est $-9$ (avec son signe), donc $c=-9$.</p>'},
+{id:'k1b',lvl:1,q:'Voici l’équation $2x^2-8=0$.',parts:[{p:'Quelle est la valeur de $b$ ?',t:'num',a:0}],c:'<p>Il n’y a pas de terme en $x$. On peut écrire $2x^2+0x-8=0$. Donc $b=0$.</p>'}])}`},
+
+{id:'c-delta',g:'cou',n:'C2 · Le discriminant Δ',t:'Calculer le discriminant $\\Delta$',lead:'Un seul calcul suffit pour savoir combien l’équation a de solutions.',h:()=>`
+${card('La formule à connaître',`<p>Pour l’équation $ax^2+bx+c=0$, le <b>discriminant</b> est le nombre :</p>$$\\Delta=b^2-4ac$$<p>$\\Delta$ est une lettre grecque. Elle se lit « delta ».</p><p>$4ac$ veut dire $4\\times a\\times c$.</p>`)}
+${meth('Calculer $\\Delta$ sans erreur',['J’écris $a$, $b$ et $c$, avec leur signe.','Je remplace dans $b^2-4\\times a\\times c$. Je mets <b>les nombres négatifs entre parenthèses</b>.','Je calcule dans l’ordre : le carré, puis les multiplications, puis la soustraction.'])}
+${card('Exemple 1',`<p>Équation : $5x^2+3x-2=0$. Donc $a=5$, $b=3$ et $c=-2$.</p>$$\\Delta=3^2-4\\times5\\times(-2)$$$$\\Delta=9-(-40)=9+40=49$$`)}
+${card('Exemple 2 : avec $b$ négatif',`<p>Équation : $0{,}5x^2-3x-8=0$. Donc $a=0{,}5$, $b=-3$ et $c=-8$.</p>$$\\Delta=(-3)^2-4\\times0{,}5\\times(-8)$$$$\\Delta=9-(-16)=9+16=25$$`)}
+${attn('À la calculatrice, tape $(-3)^2$ avec les parenthèses. Sans parenthèses, la calculatrice calcule $-3^2=-9$ : c’est faux, car $(-3)^2=(-3)\\times(-3)=9$.')}
+${ret(ul(['$b^2$ est toujours positif ou nul.','« Moins par moins donne plus » : si $a$ et $c$ ont des signes contraires, $-4ac$ est positif, et $\\Delta$ est positif.']))}
+${XS('Je vérifie',[{id:'k2a',lvl:1,q:'Équation : $x^2-3x+2=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:1}],hint:'<p>$a=1$, $b=-3$, $c=2$. Attention à $(-3)^2$.</p>',c:'<p>$a=1$, $b=-3$, $c=2$.</p><p>$\\Delta=(-3)^2-4\\times1\\times2=9-8=1$.</p>'},
+{id:'k2b',lvl:2,q:'Équation : $-2x^2+5x+3=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:49}],hint:'<p>$a=-2$ et $c=3$ : $-4\\times(-2)\\times3$ est positif.</p>',c:'<p>$a=-2$, $b=5$, $c=3$.</p><p>$\\Delta=5^2-4\\times(-2)\\times3=25-(-24)=25+24=49$.</p>'}])}`},
+
+{id:'c-solutions',g:'cou',n:'C3 · Combien de solutions ?',t:'Le signe de $\\Delta$ et les solutions',lead:'Le signe de $\\Delta$ dit combien il y a de solutions. Puis les formules donnent ces solutions.',h:()=>`
+${card('Les trois cas',`<div class="scroll"><table><thead><tr><th>Signe de $\\Delta$</th><th>Nombre de solutions</th><th>Solutions</th></tr></thead><tbody>
+<tr><td>$\\Delta<0$</td><td>aucune solution</td><td>—</td></tr>
+<tr><td>$\\Delta=0$</td><td>une seule solution</td><td>$x_0=\\frac{-b}{2a}$</td></tr>
+<tr><td>$\\Delta>0$</td><td>deux solutions</td><td>$x_1=\\frac{-b-\\sqrt{\\Delta}}{2a}@@x 1 égale la fraction : moins b moins racine carrée de delta, sur 2 a$<br>$x_2=\\frac{-b+\\sqrt{\\Delta}}{2a}@@x 2 égale la fraction : moins b plus racine carrée de delta, sur 2 a$</td></tr></tbody></table></div>`)}
+${card('Pourquoi ces trois cas ?',ul(['Les formules contiennent $\\sqrt{\\Delta}$. La racine carrée d’un nombre négatif n’existe pas. Donc si $\\Delta<0$, il n’y a pas de solution.','Si $\\Delta=0$, alors $\\sqrt{\\Delta}=0$. Les deux formules donnent le même nombre : il y a une seule solution.','Si $\\Delta>0$, on enlève ou on ajoute $\\sqrt{\\Delta}$ : on trouve deux nombres différents.']))}
+${card('Exemple : $\\Delta<0$',`<p>$x^2+2x+5=0$ : $a=1$, $b=2$, $c=5$.</p><p>$\\Delta=2^2-4\\times1\\times5=4-20=-16$.</p><p>$\\Delta<0$ : l’équation n’a <b>pas de solution</b>.</p>`)}
+${card('Exemple : $\\Delta=0$',`<p>$9x^2+6x+1=0$ : $a=9$, $b=6$, $c=1$.</p><p>$\\Delta=6^2-4\\times9\\times1=36-36=0$.</p><p>$\\Delta=0$ : une seule solution.</p>$$x_0=\\frac{-6}{2\\times9}=\\frac{-6}{18}=-\\frac{1}{3}$$`)}
+${card('Exemple : $\\Delta>0$',`<p>$0{,}5x^2-3x-8=0$ : $a=0{,}5$, $b=-3$, $c=-8$. On a déjà calculé $\\Delta=25$, donc $\\sqrt{\\Delta}=5$.</p>$$x_1=\\frac{-(-3)-5}{2\\times0{,}5}=\\frac{3-5}{1}=-2$$$$x_2=\\frac{-(-3)+5}{2\\times0{,}5}=\\frac{3+5}{1}=8$$<p>L’équation a <b>deux solutions</b> : $-2$ et $8$.</p>`)}
+${attn('$-b$ est l’opposé de $b$. Si $b=-3$, alors $-b=-(-3)=3$.')}
+${meth('Vérifier une solution',['Je remplace $x$ par la solution trouvée dans l’équation.','Je calcule. Si je trouve 0, la solution est juste.','Exemple avec 8 : $0{,}5\\times8^2-3\\times8-8=32-24-8=0$. C’est juste.'])}
+${XS('Je vérifie',[{id:'k3a',lvl:1,q:'Équation : $x^2-2x-3=0$. On a calculé $\\Delta=16$.',parts:[{p:SOLP,t:'sol',a:[-1,3]}],hint:'<p>$\\sqrt{16}=4$. $x_1=\\frac{2-4}{2}$ et $x_2=\\frac{2+4}{2}$.</p>',c:'<p>$a=1$, $b=-2$, $c=-3$ et $\\sqrt{16}=4$.</p><p>$x_1=\\frac{-(-2)-4}{2\\times1}=\\frac{2-4}{2}=-1$ et $x_2=\\frac{2+4}{2}=3$.</p><p>Les solutions sont $-1$ et $3$.</p>'},
+{id:'k3b',lvl:1,q:'Pour une équation du second degré, on trouve $\\Delta=-5$.',parts:[{p:'Combien de solutions a cette équation ?',t:'qcm',o:['Aucune solution','Une seule solution','Deux solutions']}],c:'<p>$\\Delta$ est négatif : l’équation n’a pas de solution.</p>'}])}`},
+
+{id:'c-graph',g:'cou',n:'C4 · Résoudre avec la courbe',t:'Résoudre graphiquement',lead:'La courbe d’une fonction du second degré est une parabole. On peut y lire les solutions.',h:()=>`
+${card('La parabole',`<p>La courbe de la fonction $f(x)=ax^2+bx+c$ s’appelle une <b>parabole</b>.</p>${ul(['Si $a>0$, la parabole a la forme d’un U : elle est « ouverte vers le haut ».','Si $a<0$, la parabole a la forme d’un U à l’envers.'])}
+${fig({xr:[-4,4],yr:[-3,4],fns:[{f:x=>x*x-2,t:'a > 0',tx:2.75,ty:3.2,c:'cf'},{f:x=>-x*x+3,t:'a < 0',tx:-2.95,ty:-2.4,c:'cs'}],aria:'Deux paraboles : une en forme de U, une en forme de U à l’envers.',expl:'<p>La courbe bleue est celle de $f(x)=x^2-2$. Ici $a=1$ : elle a la forme d’un U.</p><p>La courbe violette est celle de $g(x)=-x^2+3$. Ici $a=-1$ : elle a la forme d’un U à l’envers.</p>'})}`)}
+${card('Lire les solutions de $f(x)=0$',`<p>Les solutions de $f(x)=0$ sont les <b>abscisses</b> des points où la parabole coupe l’<b>axe des abscisses</b> (l’axe horizontal).</p>
+${fig({xr:[-1,5],yr:[-2,4],fns:[{f:x=>x*x-4*x+3,t:'𝒞f',tx:4.55,ty:3.4,st:1}],pts:[{x:1,y:0,t:'A',pos:'nw',c:'cm',st:2},{x:3,y:0,t:'B',pos:'ne',c:'cm',st:2}],steps:['Voici la courbe de $f(x)=x^2-4x+3$.','La parabole coupe l’axe horizontal en deux points : A et B.','Je lis leurs abscisses : 1 et 3. Ce sont les solutions de $x^2-4x+3=0$.'],aria:'Parabole de f(x)=x²−4x+3 qui coupe l’axe des abscisses en A(1 ; 0) et B(3 ; 0).',expl:'<p>La parabole bleue coupe l’axe horizontal aux points verts A(1 ; 0) et B(3 ; 0).</p><p>L’équation $x^2-4x+3=0$ a donc deux solutions : $x_1=1$ et $x_2=3$.</p>'})}`)}
+${card('Deux, une ou aucune solution',`<div class="g3">
+<div>${fig({xr:[-2.5,2.5],yr:[-1.5,3],fns:[{f:x=>x*x-1}],pts:[{x:-1,y:0,c:'cm'},{x:1,y:0,c:'cm'}],aria:'Parabole qui coupe l’axe deux fois.'})}<p><b>2 points</b> : 2 solutions ($\\Delta>0$).</p></div>
+<div>${fig({xr:[-2.5,2.5],yr:[-1.5,3],fns:[{f:x=>x*x}],pts:[{x:0,y:0,c:'cm'}],aria:'Parabole qui touche l’axe en un seul point.'})}<p><b>1 point</b> : 1 solution ($\\Delta=0$).</p></div>
+<div>${fig({xr:[-2.5,2.5],yr:[-1.5,3],fns:[{f:x=>x*x+0.8}],aria:'Parabole qui ne touche pas l’axe.'})}<p><b>0 point</b> : pas de solution ($\\Delta<0$).</p></div></div>`)}
+${card('Résoudre $f(x)=k$',`<p>Pour résoudre $f(x)=3$, je trace la droite horizontale d’équation $y=3$. Les solutions sont les abscisses des points d’intersection entre la parabole et cette droite.</p>
+${fig({xr:[-1,5],yr:[-2,5],fns:[{f:x=>x*x-4*x+3,t:'𝒞f',tx:4.75,ty:4.4}],lines:[{m:0,p:3,c:'ct',t:'y = 3',tx:2,ty:3.3}],pts:[{x:0,y:3,t:'C',pos:'nw',c:'cm'},{x:4,y:3,t:'D',pos:'ne',c:'cm'}],segs:[{x1:0,y1:3,x2:0,y2:0,dash:'4 4',arrow:true},{x1:4,y1:3,x2:4,y2:0,dash:'4 4',arrow:true}],aria:'Parabole de f et droite horizontale y = 3 qui se coupent en C(0 ; 3) et D(4 ; 3).',expl:'<p>La droite orange est la droite $y=3$. Elle coupe la parabole aux points C(0 ; 3) et D(4 ; 3).</p><p>Les flèches vertes descendent vers l’axe horizontal : les solutions de $f(x)=3$ sont $0$ et $4$.</p>'})}`)}
+${attn('On lit les solutions sur l’axe <b>horizontal</b>, pas sur l’axe vertical. Une lecture graphique donne souvent une valeur approchée : on vérifie par le calcul.')}
+<div class="widget" data-w="parabole"></div>
+${XS('Je vérifie',[{id:'k4a',lvl:1,q:'Voici la courbe de la fonction $f$.',g:{xr:[-4.5,2.5],yr:[-5,4],fns:[{f:x=>x*x+2*x-3,t:'𝒞f',tx:1.75,ty:3.4}],aria:'Parabole qui coupe l’axe des abscisses en −3 et en 1.',expl:'<p>La parabole bleue coupe l’axe horizontal en deux points.</p>'},parts:[{p:'Résous graphiquement $f(x)=0$. '+SOLP,t:'sol',a:[-3,1]}],hint:'<p>Repère les deux points où la courbe touche l’axe horizontal. Lis leur abscisse.</p>',c:'<p>La parabole coupe l’axe des abscisses aux points (−3 ; 0) et (1 ; 0).</p><p>Les solutions de $f(x)=0$ sont $-3$ et $1$.</p>'}])}`},
+
+{id:'c-fact',g:'cou',n:'C5 · Factoriser',t:'Factoriser un polynôme du second degré',lead:'Avec les solutions de $P(x)=0$, on écrit $P(x)$ sous la forme d’une multiplication.',h:()=>`
+${card('Factoriser, c’est écrire un produit',`<p>Soit $P(x)=ax^2+bx+c$. Pour le <b>factoriser</b>, je cherche d’abord les solutions de $P(x)=0$ avec $\\Delta$. Ces solutions s’appellent les <b>racines</b> du polynôme.</p>
+<div class="scroll"><table><thead><tr><th>Signe de $\\Delta$</th><th>Forme factorisée</th></tr></thead><tbody>
+<tr><td>$\\Delta>0$</td><td>$P(x)=a(x-x_1)(x-x_2)@@P de x égale a, fois, x moins x 1, fois, x moins x 2$</td></tr>
+<tr><td>$\\Delta=0$</td><td>$P(x)=a(x-x_0)^2@@P de x égale a, fois, x moins x 0, au carré$</td></tr>
+<tr><td>$\\Delta<0$</td><td>On ne peut pas factoriser.</td></tr></tbody></table></div>`)}
+${card('Exemple 1 : $\\Delta>0$',`<p>$P(x)=2x^2-5x-3$ : $a=2$, $b=-5$, $c=-3$.</p><p>$\\Delta=(-5)^2-4\\times2\\times(-3)=25+24=49$, donc $\\sqrt{\\Delta}=7$.</p><p>$x_1=\\frac{5-7}{4}=-0{,}5$ et $x_2=\\frac{5+7}{4}=3$.</p>$$P(x)=2\\big(x-(-0{,}5)\\big)(x-3)=2(x+0{,}5)(x-3)$$`)}
+${card('Exemple 2 : $\\Delta=0$',`<p>$P(x)=2x^2-12x+18$ : $a=2$, $b=-12$, $c=18$.</p><p>$\\Delta=(-12)^2-4\\times2\\times18=144-144=0$.</p><p>$x_0=\\frac{-(-12)}{2\\times2}=\\frac{12}{4}=3$.</p>$$P(x)=2(x-3)^2$$`)}
+${attn('N’oublie pas le nombre $a$ devant les parenthèses. Et fais attention aux signes : $x-(-0{,}5)=x+0{,}5$.')}
+${meth('Vérifier une factorisation',['Je développe la forme factorisée.','Je dois retrouver le polynôme de départ.','Exemple : $2(x+0{,}5)(x-3)=2(x^2-3x+0{,}5x-1{,}5)=2(x^2-2{,}5x-1{,}5)=2x^2-5x-3$. C’est juste.'])}
+${XS('Je vérifie',[{id:'k5a',lvl:1,q:'$P(x)=x^2-x-12$. On a trouvé les racines $x_1=-3$ et $x_2=4$.',parts:[{p:'Écris $P(x)$ sous forme factorisée.',t:'fact',a:'(x+3)(x-4)',pre:'P(x) ='}],hint:'<p>Ici $a=1$. Écris $(x-x_1)(x-x_2)$ et fais attention à $x-(-3)$.</p>',c:'<p>$a=1$, donc $P(x)=1\\times(x-(-3))(x-4)=(x+3)(x-4)$.</p><p>Vérification : $(x+3)(x-4)=x^2-4x+3x-12=x^2-x-12$.</p>'}])}`},
+
+{id:'c-signe',g:'cou',n:'C6 · Signe et inéquations',t:'Le signe d’un polynôme du second degré',lead:'Savoir quand $P(x)$ est positif ou négatif permet de résoudre des inéquations, par exemple « quand le bénéfice est-il positif ? ».',h:()=>`
+${card('Lire le signe sur la parabole',`<p>Quand la parabole est <b>au-dessus</b> de l’axe horizontal, $f(x)$ est positif. Quand elle est <b>en dessous</b>, $f(x)$ est négatif. Sur l’axe, $f(x)=0$.</p>
+${fig({xr:[-3,5],yr:[-5,6],fns:[{f:x=>x*x-2*x-3,t:'𝒞f',tx:4.6,ty:5.2}],pts:[{x:-1,y:0,t:'−1',pos:'nw',c:'cm'},{x:3,y:0,t:'3',pos:'ne',c:'cm'}],aria:'Parabole de x²−2x−3 : au-dessus de l’axe avant −1 et après 3, en dessous entre −1 et 3.',expl:'<p>La parabole de $f(x)=x^2-2x-3$ coupe l’axe en $-1$ et en $3$.</p><ul><li>Avant $-1$ et après $3$, elle est au-dessus de l’axe : $f(x)$ est positif.</li><li>Entre $-1$ et $3$, elle est en dessous : $f(x)$ est négatif.</li></ul>'})}
+${stab(['$-3$','$-1$','$3$','$5$'],['+','-','+'],'f(x)')}`)}
+${card('La règle',`<p><b>Si $\\Delta<0$ ou $\\Delta=0$</b> : $P(x)$ a toujours le signe de $a$ (et vaut 0 en $x_0$ quand $\\Delta=0$).</p><p><b>Si $\\Delta>0$</b> : $P(x)$ a le signe de $a$ à l’extérieur des racines, et le signe contraire entre les racines.</p>${stab(['','$x_1$','$x_2$',''],['signe de $a$','signe de $-a$','signe de $a$'],'P(x)')}<p class="note">Pour s’en souvenir : « signe de $a$ à l’extérieur des racines ».</p>`)}
+${card('Exemple 1 : $\\Delta<0$',`<p>$P(x)=-2x^2+x-3$ sur $[-3\\,;4]$.</p><p>$\\Delta=1^2-4\\times(-2)\\times(-3)=1-24=-23$. $\\Delta<0$ et $a=-2$ est négatif : $P(x)$ est toujours négatif.</p>${stab(['$-3$','$4$'],['-'],'P(x)')}`)}
+${card('Exemple 2 : $\\Delta=0$',`<p>$P(x)=4x^2-4x+1$ sur $[-3\\,;4]$.</p><p>$\\Delta=(-4)^2-4\\times4\\times1=0$ et $x_0=\\frac{4}{8}=0{,}5$. $a=4$ est positif.</p>${stab(['$-3$','$0{,}5$','$4$'],['+','+'],'P(x)')}`)}
+${card('Exemple 3 : $\\Delta>0$',`<p>$P(x)=5x^2-12x+4$ sur $[-3\\,;4]$.</p><p>$\\Delta=(-12)^2-4\\times5\\times4=144-80=64$, $\\sqrt{\\Delta}=8$.</p><p>$x_1=\\frac{12-8}{10}=0{,}4$ et $x_2=\\frac{12+8}{10}=2$. $a=5$ est positif.</p>${stab(['$-3$','$0{,}4$','$2$','$4$'],['+','-','+'],'P(x)')}`)}
+${card('Résoudre une inéquation',`<p>Avec l’exemple 3 :</p>${ul(['$P(x)\\geq0$ : je prends les intervalles avec le signe + et j’inclus les racines. Solutions : $[-3\\,;0{,}4]\\cup[2\\,;4]$.','$P(x)<0$ : je prends l’intervalle avec le signe −, sans les racines. Solutions : $\\mathopen{]}0{,}4\\,;2\\mathclose{[}$.'])}`)}
+${ret(ul(['Avec $\\geq$ ou $\\leq$, les racines sont des solutions : crochets tournés vers le nombre, $[\\;]$.','Avec $>$ ou $<$, les racines ne sont pas des solutions : crochets tournés vers l’extérieur, $]\\;[$.','Le symbole $\\cup$ réunit deux intervalles.']))}
+${XS('Je vérifie',[{id:'k6a',lvl:1,q:'$f(x)=x^2-1$ sur $[-3\\,;3]$. Les racines sont $-1$ et $1$.',parts:[{p:'Complète le tableau de signes. Clique sur chaque case pour choisir + ou −.',t:'signs',x:['$-3$','$-1$','$1$','$3$'],lab:'f(x)',a:['+','-','+']}],hint:'<p>$a=1$ est positif : signe de $a$ à l’extérieur des racines.</p>',c:'<p>$a=1>0$. $f(x)$ est positif à l’extérieur des racines, négatif entre les racines.</p>'+stab(['$-3$','$-1$','$1$','$3$'],['+','-','+'],'f(x)')}])}`},
+
+{id:'c-probleme',g:'cou',n:'C7 · Résoudre un problème',t:'Résoudre un problème avec une équation du second degré',lead:'En cuisine et en gestion, certaines questions se résolvent avec une équation du second degré.',h:()=>`
+${meth('La méthode en 6 étapes',['Je choisis l’inconnue $x$ et je dis ce qu’elle représente (avec l’unité).','J’écris l’équation avec les informations de l’énoncé.','Je passe tout dans le même membre pour obtenir $ax^2+bx+c=0$.','Je résous : $\\Delta$, puis les solutions.','Je garde seulement les solutions qui ont un sens (une longueur positive, une valeur dans l’intervalle donné…). J’arrondis si l’énoncé le demande.','Je réponds par une phrase.'])}
+<section class="worked" data-wk="cp"><h3>Exemple : l’abaisse de pâte feuilletée</h3><div class="ex-q"><p>Un pâtissier étale une abaisse de pâte feuilletée rectangulaire. Sa longueur mesure 10 cm de plus que sa largeur. Son aire doit être égale à 1 200 cm². Quelles sont ses dimensions ?</p></div><div class="wsteps">
+<div class="wstep"><h4>1. L’inconnue</h4><p>$x$ est la largeur en cm. La longueur est $x+10$.</p></div>
+<div class="wstep" hidden><h4>2. L’équation</h4><p>Aire du rectangle = longueur × largeur : $x(x+10)=1\\,200$.</p></div>
+<div class="wstep" hidden><h4>3. La forme $ax^2+bx+c=0$</h4><p>Je développe : $x^2+10x=1\\,200$. Je passe 1 200 à gauche : $x^2+10x-1\\,200=0$.</p><p>$a=1$, $b=10$, $c=-1\\,200$.</p></div>
+<div class="wstep" hidden><h4>4. La résolution</h4><p>$\\Delta=10^2-4\\times1\\times(-1\\,200)=100+4\\,800=4\\,900$ et $\\sqrt{4\\,900}=70$.</p><p>$x_1=\\frac{-10-70}{2}=-40$ et $x_2=\\frac{-10+70}{2}=30$.</p></div>
+<div class="wstep" hidden><h4>5. Le sens</h4><p>Une largeur ne peut pas être négative : je rejette $-40$. Je garde $x=30$. La longueur vaut $30+10=40$.</p><p>Vérification : $30\\times40=1\\,200$.</p></div>
+<div class="wstep" hidden><h4>6. La phrase réponse</h4><p>L’abaisse mesure 30 cm de large et 40 cm de long. C’est le format d’une plaque à pâtisserie 40 × 30.</p></div></div><div class="row2"><button class="btn pri" data-act="w-next">Étape suivante</button><button class="btn" data-act="w-all">Tout afficher</button></div></section>
+${attn('Une solution peut être juste en mathématiques mais impossible dans la réalité : une longueur négative, un prix négatif, une valeur en dehors de l’intervalle étudié.')}
+${XS('Je vérifie',[{id:'k7a',lvl:1,q:'Un carré de pâte d’amande a une aire de 196 cm². On appelle $x$ la longueur de son côté, en cm. On a donc $x^2=196$, c’est-à-dire $x^2-196=0$.',parts:[{p:'Résous $x^2-196=0$. '+SOLP,t:'sol',a:[-14,14]},{p:'Quelle est la longueur du côté, en cm ?',t:'num',a:14}],hint:'<p>$a=1$, $b=0$, $c=-196$. $\\Delta=0-4\\times1\\times(-196)$.</p>',c:'<p>$\\Delta=0^2-4\\times1\\times(-196)=784$ et $\\sqrt{784}=28$.</p><p>$x_1=\\frac{0-28}{2}=-14$ et $x_2=\\frac{0+28}{2}=14$.</p><p>Une longueur est positive : le côté mesure 14 cm.</p>'}])}`}
+];
+
+/* ================= FICHE MÉMO ================= */
+const P_MEMO={id:'memo',g:'mem',n:'Fiche mémo',t:'Fiche mémo : tout le chapitre sur une page',lead:'À relire avant une évaluation. Tu peux l’imprimer.',h:()=>`
+<div class="row2" style="margin:0 0 14px"><button class="btn" data-act="print">Imprimer la fiche</button></div>
+${card('1. L’équation',`<p>Forme : $ax^2+bx+c=0$ avec $a\\neq0$. $a$ devant $x^2$, $b$ devant $x$, $c$ le nombre seul, avec leur signe.</p><p>Si l’équation n’est pas égale à 0 : je passe tout dans le même membre.</p>`)}
+${card('2. Discriminant et solutions',`<p>$\\Delta=b^2-4ac$ (nombres négatifs entre parenthèses).</p><div class="scroll"><table class="form"><tbody>
+<tr><td>$\\Delta<0$</td><td>aucune solution ; pas de factorisation ; $P(x)$ du signe de $a$</td></tr>
+<tr><td>$\\Delta=0$</td><td>une solution $x_0=\\frac{-b}{2a}$ ; $P(x)=a(x-x_0)^2$ ; $P(x)$ du signe de $a$</td></tr>
+<tr><td>$\\Delta>0$</td><td>$x_1=\\frac{-b-\\sqrt{\\Delta}}{2a}@@x 1 égale la fraction : moins b moins racine carrée de delta, sur 2 a$ et $x_2=\\frac{-b+\\sqrt{\\Delta}}{2a}@@x 2 égale la fraction : moins b plus racine carrée de delta, sur 2 a$ ; $P(x)=a(x-x_1)(x-x_2)$ ; signe de $a$ à l’extérieur des racines</td></tr></tbody></table></div>`)}
+${card('3. Graphiquement',ul(['Solutions de $f(x)=0$ : abscisses des points où la parabole coupe l’axe horizontal.','Solutions de $f(x)=k$ : abscisses des points où la parabole coupe la droite $y=k$.','$a>0$ : U ; $a<0$ : U à l’envers.']))}
+${card('4. Inéquations',ul(['$\\geq$ ou $\\leq$ : racines incluses, crochets $[\\;]$.','$>$ ou $<$ : racines exclues, crochets $]\\;[$.','$\\cup$ réunit deux intervalles.']))}
+${card('5. Problèmes',ul(['Inconnue avec son unité → équation → $ax^2+bx+c=0$ → $\\Delta$ → solutions.','Je garde les solutions qui ont un sens. J’arrondis comme demandé. Je réponds par une phrase.']))}
+${card('6. Calculatrice',ul(['Tape $(-3)^2$ avec les parenthèses.','Pour $x_1$, mets des parenthèses : $(-b-\\sqrt{\\Delta})\\div(2\\times a)$.']))}`};
+
+/* ================= FLASHCARDS ================= */
+/* f : recto (question) ; b : verso (réponse) */
+const FC=[
+{id:'f1',f:'Quelle est la forme générale d’une équation du second degré ?',b:'$ax^2+bx+c=0$, avec $a\\neq0$.'},
+{id:'f2',f:'Pourquoi faut-il $a\\neq0$ ?',b:'Si $a=0$, il n’y a plus de $x^2$ : l’équation est du premier degré.'},
+{id:'f3',f:'Dans $-x^2+4=0$, que valent $a$, $b$ et $c$ ?',b:'$a=-1$, $b=0$, $c=4$.'},
+{id:'f4',f:'Quelle est la formule du discriminant ?',b:'$\\Delta=b^2-4ac$'},
+{id:'f5',f:'Si $\\Delta<0$, combien de solutions ?',b:'Aucune solution.'},
+{id:'f6',f:'Si $\\Delta=0$, quelle est la solution ?',b:'Une seule solution : $x_0=\\frac{-b}{2a}$.'},
+{id:'f7',f:'Si $\\Delta>0$, quelles sont les solutions ?',b:'$x_1=\\frac{-b-\\sqrt{\\Delta}}{2a}@@x 1 égale la fraction : moins b moins racine carrée de delta, sur 2 a$ et $x_2=\\frac{-b+\\sqrt{\\Delta}}{2a}@@x 2 égale la fraction : moins b plus racine carrée de delta, sur 2 a$'},
+{id:'f8',f:'Qu’est-ce qu’une solution d’une équation ?',b:'Une valeur de $x$ qui rend l’égalité vraie.'},
+{id:'f9',f:'Comment vérifier qu’un nombre est solution de $ax^2+bx+c=0$ ?',b:'Je remplace $x$ par ce nombre. Je dois trouver 0.'},
+{id:'f10',f:'Comment calculer $(-3)^2$ à la calculatrice ?',b:'Avec les parenthèses : $(-3)^2=9$. Sans parenthèses, on obtient $-9$ : c’est faux.'},
+{id:'f11',f:'Que vaut $-b$ si $b=-5$ ?',b:'$-b=-(-5)=5$.'},
+{id:'f12',f:'Graphiquement, où lit-on les solutions de $f(x)=0$ ?',b:'Ce sont les abscisses des points où la parabole coupe l’axe horizontal.'},
+{id:'f13',f:'Graphiquement, comment résoudre $f(x)=4$ ?',b:'Je trace la droite horizontale $y=4$. Je lis les abscisses des points d’intersection avec la parabole.'},
+{id:'f14',f:'La parabole ne touche pas l’axe des abscisses. Que vaut le signe de $\\Delta$ ?',b:'$\\Delta<0$ : pas de solution.'},
+{id:'f15',f:'Quelle est la forme de la parabole si $a<0$ ?',b:'Un U à l’envers (ouverte vers le bas).'},
+{id:'f16',f:'Forme factorisée quand $\\Delta>0$ ?',b:'$P(x)=a(x-x_1)(x-x_2)@@P de x égale a, fois, x moins x 1, fois, x moins x 2$'},
+{id:'f17',f:'Forme factorisée quand $\\Delta=0$ ?',b:'$P(x)=a(x-x_0)^2@@P de x égale a, fois, x moins x 0, au carré$'},
+{id:'f18',f:'Peut-on factoriser quand $\\Delta<0$ ?',b:'Non, la factorisation est impossible.'},
+{id:'f19',f:'Comment écrire $x-(-2)$ plus simplement ?',b:'$x+2$'},
+{id:'f20',f:'Signe de $P(x)$ quand $\\Delta>0$ ?',b:'Signe de $a$ à l’extérieur des racines, signe contraire entre les racines.'},
+{id:'f21',f:'Signe de $P(x)$ quand $\\Delta<0$ ?',b:'Toujours le signe de $a$.'},
+{id:'f22',f:'Que veut dire « racine d’un polynôme » ?',b:'Une solution de l’équation $P(x)=0$.'},
+{id:'f23',f:'Inéquation avec $\\geq$ : les racines sont-elles solutions ?',b:'Oui. On les inclut avec des crochets tournés vers le nombre : $[\\;]$.'},
+{id:'f24',f:'Comment obtenir la forme $ax^2+bx+c=0$ à partir de $3x^2=5x+2$ ?',b:'Je passe tout à gauche en changeant les signes : $3x^2-5x-2=0$.'},
+{id:'f25',f:'Dans un problème, on trouve une longueur égale à $-40$. Que faire ?',b:'Je la rejette : une longueur ne peut pas être négative.'}
+];
+
+/* ================= QUIZ FLASH ================= */
+/* o[0] est la bonne réponse (les choix sont mélangés à l’affichage) ; to : partie du cours à revoir */
+const QZ=[
+{q:'Laquelle est une équation du second degré ?',o:['$2x^2-x+1=0$','$3x-7=0$','$x^3+x=0$','$5=0$'],to:'c-reconnaitre'},
+{q:'Dans $4x^2-7=0$, que vaut $b$ ?',o:['$0$','$4$','$-7$','$7$'],to:'c-reconnaitre'},
+{q:'Dans $-x^2+3x-2=0$, que vaut $a$ ?',o:['$-1$','$1$','$0$','$3$'],to:'c-reconnaitre'},
+{q:'Dans $6-2x+x^2=0$, que vaut $c$ ?',o:['$6$','$1$','$-2$','$0$'],to:'c-reconnaitre'},
+{q:'La formule du discriminant est :',o:['$\\Delta=b^2-4ac$','$\\Delta=b^2+4ac$','$\\Delta=a^2-4bc$','$\\Delta=b-4ac$'],to:'c-delta'},
+{q:'Pour $x^2+3x+2=0$, $\\Delta$ vaut :',o:['$1$','$17$','$-1$','$9$'],to:'c-delta'},
+{q:'Pour $x^2-4x+4=0$, $\\Delta$ vaut :',o:['$0$','$32$','$-32$','$8$'],to:'c-delta'},
+{q:'$(-5)^2$ vaut :',o:['$25$','$-25$','$-10$','$10$'],to:'c-delta'},
+{q:'Si $\\Delta=-9$, l’équation a :',o:['aucune solution','une seule solution','deux solutions','trois solutions'],to:'c-solutions'},
+{q:'Si $\\Delta=0$, la solution est :',o:['$\\frac{-b}{2a}$','$\\frac{b}{2a}$','$\\frac{-b}{a}$','$\\frac{-2a}{b}$'],to:'c-solutions'},
+{q:'Si $\\Delta>0$, $x_1$ vaut :',o:['$\\frac{-b-\\sqrt{\\Delta}}{2a}@@la fraction : moins b moins racine carrée de delta, sur 2 a$','$\\frac{b-\\sqrt{\\Delta}}{2a}@@la fraction : b moins racine carrée de delta, sur 2 a$','$\\frac{-b-\\Delta}{2a}@@la fraction : moins b moins delta, sur 2 a$','$-b-\\frac{\\sqrt{\\Delta}}{2a}@@moins b moins la fraction racine carrée de delta sur 2 a$'],to:'c-solutions'},
+{q:'Les solutions de $x^2-5x+6=0$ sont :',o:['$2$ et $3$','$-2$ et $-3$','$1$ et $6$','aucune solution'],to:'c-solutions'},
+{q:'Le nombre 3 est-il solution de $x^2-2x-3=0$ ?',o:['Oui, car $9-6-3=0$','Non, car $9-6-3=6$','Non, car $\\Delta<0$','On ne peut pas savoir'],to:'c-solutions'},
+{q:'Si $b=-6$, alors $-b$ vaut :',o:['$6$','$-6$','$36$','$0$'],to:'c-solutions'},
+{q:'La parabole coupe l’axe des abscisses en deux points. Alors :',o:['$\\Delta>0$','$\\Delta=0$','$\\Delta<0$','$a=0$'],to:'c-graph'},
+{q:'Pour lire les solutions de $f(x)=0$ sur la courbe, je regarde :',o:['les abscisses des points sur l’axe horizontal','les ordonnées des points sur l’axe vertical','le point le plus bas','le point où la courbe coupe l’axe vertical'],to:'c-graph'},
+{q:'Pour résoudre graphiquement $f(x)=4$, je trace :',o:['la droite horizontale $y=4$','la droite verticale $x=4$','la droite $y=4x$','rien de plus'],to:'c-graph'},
+{q:'Si $a<0$, la parabole :',o:['a la forme d’un U à l’envers','a la forme d’un U','est une droite','passe toujours par l’origine'],to:'c-graph'},
+{q:'Les racines de $P(x)$ sont 1 et 4, et $a=2$. La forme factorisée est :',o:['$2(x-1)(x-4)$','$2(x+1)(x+4)$','$(x-1)(x-4)$','$2(x-1)^2$'],to:'c-fact'},
+{q:'Les racines de $P(x)$ sont $-2$ et 5, et $a=1$. La forme factorisée est :',o:['$(x+2)(x-5)$','$(x-2)(x+5)$','$(x-2)(x-5)$','$(x+2)(x+5)$'],to:'c-fact'},
+{q:'Si $\\Delta<0$, le polynôme :',o:['ne se factorise pas','s’écrit $a(x-x_0)^2$','s’écrit $a(x-x_1)(x-x_2)$','vaut toujours 0'],to:'c-fact'},
+{q:'$\\Delta<0$ et $a=3$. Le signe de $P(x)$ est :',o:['toujours positif','toujours négatif','positif puis négatif','négatif puis positif'],to:'c-signe'},
+{q:'$\\Delta>0$ et $a=-1$. Entre les racines, $P(x)$ est :',o:['positif','négatif','nul','on ne peut pas savoir'],to:'c-signe'},
+{q:'$P(x)\\geq0$ sur $[-3\\,;-2]$ et sur $[-1\\,;3]$. On écrit les solutions :',o:['$[-3\\,;-2]\\cup[-1\\,;3]$','$\\mathopen{]}-3\\,;-2\\mathclose{[}\\cup\\mathopen{]}-1\\,;3\\mathclose{[}$','$[-2\\,;-1]$','$[-3\\,;3]$'],to:'c-signe'},
+{q:'Pour une inéquation avec $<$, les racines sont :',o:['exclues : crochets $]\\;[$','incluses : crochets $[\\;]$','toujours solutions','sans importance'],to:'c-signe'},
+{q:'Pour se ramener à $ax^2+bx+c=0$ avec $x^2=4x-3$, on écrit :',o:['$x^2-4x+3=0$','$x^2+4x-3=0$','$x^2-4x-3=0$','$-x^2-4x+3=0$'],to:'c-probleme'},
+{q:'Dans un problème, l’équation donne $-12$ et $8$ pour une longueur. On garde :',o:['$8$','$-12$','les deux','aucune'],to:'c-probleme'},
+{q:'25,1066 arrondi au dixième donne :',o:['$25{,}1$','$25{,}11$','$25$','$25{,}2$'],to:'c-probleme'}
+];
+
+/* ================= EXERCICES PAR FAMILLE ================= */
+/* chaque famille : la méthode, un exemple résolu (étape par étape), puis des exercices de niveau 1, 2 et 3 */
+const FAM=[
+{id:'ex-abc',n:'E1 · Trouver a, b et c',t:'Famille 1 · Trouver $a$, $b$ et $c$',lead:'Lire correctement l’équation avant de calculer.',
+meth:['Je range l’équation : d’abord $x^2$, puis $x$, puis le nombre seul. Elle doit être égale à 0.','$a$ est le nombre devant $x^2$, $b$ le nombre devant $x$, $c$ le nombre seul.','Je garde le signe. Un terme absent vaut 0. $x^2$ seul donne 1.'],
+w:[{t:'Exemple résolu',q:'Trouve $a$, $b$ et $c$ dans l’équation $4+3x-x^2=0$.',steps:[
+{t:'Étape 1 · Ranger l’équation',h:'<p>Je mets d’abord le terme en $x^2$, puis le terme en $x$, puis le nombre : $-x^2+3x+4=0$.</p>'},
+{t:'Étape 2 · Le coefficient $a$',h:'<p>$-x^2=-1\\times x^2$. Donc $a=-1$.</p>'},
+{t:'Étape 3 · Les coefficients $b$ et $c$',h:'<p>Le nombre devant $x$ est $3$ : $b=3$. Le nombre seul est $4$ : $c=4$.</p>'},
+{t:'Conclusion',h:'<p>$a=-1$, $b=3$ et $c=4$.</p>'}]}],
+ex:[
+{id:'e1a',lvl:1,q:'Équation : $2x^2+5x-3=0$.',parts:[{p:'$a$ = ?',t:'num',a:2},{p:'$b$ = ?',t:'num',a:5},{p:'$c$ = ?',t:'num',a:-3}],c:'<p>$a=2$ (devant $x^2$), $b=5$ (devant $x$), $c=-3$ (le nombre seul, avec son signe).</p>'},
+{id:'e1b',lvl:1,q:'Équation : $x^2+2x+1=0$.',parts:[{p:'$a$ = ?',t:'num',a:1},{p:'$b$ = ?',t:'num',a:2},{p:'$c$ = ?',t:'num',a:1}],hint:'<p>Quel nombre est caché devant $x^2$ ?</p>',c:'<p>$x^2=1\\times x^2$, donc $a=1$. Puis $b=2$ et $c=1$.</p>'},
+{id:'e1c',lvl:2,q:'Équation : $5x^2+4=0$.',parts:[{p:'$a$ = ?',t:'num',a:5},{p:'$b$ = ?',t:'num',a:0},{p:'$c$ = ?',t:'num',a:4}],hint:'<p>Il n’y a pas de terme en $x$.</p>',c:'<p>On peut écrire $5x^2+0x+4=0$. Donc $a=5$, $b=0$ et $c=4$.</p>'},
+{id:'e1d',lvl:2,q:'Équation : $-0{,}7x^2+21x-86=0$.',parts:[{p:'$a$ = ?',t:'num',a:-0.7},{p:'$b$ = ?',t:'num',a:21},{p:'$c$ = ?',t:'num',a:-86}],hint:'<p>Tu peux écrire un nombre à virgule, par exemple −0,7.</p>',c:'<p>$a=-0{,}7$, $b=21$ et $c=-86$.</p>'},
+{id:'e1e',lvl:2,q:'Équation : $3x^2-5x=0$.',parts:[{p:'$b$ = ?',t:'num',a:-5},{p:'$c$ = ?',t:'num',a:0}],c:'<p>$b=-5$ (avec le signe moins). Il n’y a pas de nombre seul : $c=0$.</p>'},
+{id:'e1f',lvl:3,q:'Équation : $7-2x+x^2=0$.',parts:[{p:'$a$ = ?',t:'num',a:1},{p:'$b$ = ?',t:'num',a:-2},{p:'$c$ = ?',t:'num',a:7}],hint:'<p>Range d’abord l’équation : $x^2$, puis $x$, puis le nombre.</p>',c:'<p>Je range : $x^2-2x+7=0$.</p><p>$a=1$, $b=-2$ et $c=7$.</p>'},
+{id:'e1g',lvl:3,q:'Une seule de ces équations n’est pas du second degré.',parts:[{p:'Laquelle ?',t:'qcm',o:['$4x+3=0$','$x^2=9$','$-x^2+x=0$','$0{,}5x^2-1=0$']}],c:'<p>$4x+3=0$ ne contient pas de $x^2$ : c’est une équation du premier degré.</p><p>Les autres contiennent un terme en $x^2$. Par exemple, $x^2=9$ s’écrit $x^2-9=0$.</p>'}
+]},
+
+{id:'ex-delta',n:'E2 · Δ et nombre de solutions',t:'Famille 2 · Calculer $\\Delta$ et trouver le nombre de solutions',lead:'Le tableau de l’exercice 1 de ta fiche, ligne par ligne, puis d’autres équations.',
+meth:['J’écris $a$, $b$ et $c$.','Je calcule $\\Delta=b^2-4ac$, avec les nombres négatifs entre parenthèses.','Je regarde le signe : $\\Delta<0$, aucune solution ; $\\Delta=0$, une solution ; $\\Delta>0$, deux solutions.'],
+w:[{t:'Exemple résolu',q:'Combien de solutions a l’équation $2x^2-7x+3=0$ ?',steps:[
+{t:'Étape 1 · Les coefficients',h:'<p>$a=2$, $b=-7$ et $c=3$.</p>'},
+{t:'Étape 2 · Le discriminant',h:'<p>$\\Delta=(-7)^2-4\\times2\\times3=49-24=25$.</p><p>Attention : $(-7)^2=49$, pas $-49$.</p>'},
+{t:'Étape 3 · Le signe de $\\Delta$',h:'<p>$\\Delta=25$ est positif.</p>'},
+{t:'Conclusion',h:'<p>$\\Delta>0$ : l’équation a deux solutions.</p>'}]}],
+ex:[
+{id:'e2a',lvl:1,q:'Équation : $2x^2+5x-3=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:49},{p:'Nombre de solutions :',t:'qcm',o:['Deux solutions','Une solution','Aucune solution']}],hint:'<p>$c=-3$ : $-4\\times2\\times(-3)$ est positif.</p>',c:'<p>$\\Delta=5^2-4\\times2\\times(-3)=25+24=49$.</p><p>$\\Delta>0$ : deux solutions.</p>'},
+{id:'e2b',lvl:1,q:'Équation : $x^2+2x+1=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:0},{p:'Nombre de solutions :',t:'qcm',o:['Une solution','Deux solutions','Aucune solution']}],c:'<p>$\\Delta=2^2-4\\times1\\times1=4-4=0$.</p><p>$\\Delta=0$ : une seule solution.</p>'},
+{id:'e2c',lvl:2,q:'Équation : $2x^2-3x+1=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:1},{p:'Nombre de solutions :',t:'qcm',o:['Deux solutions','Une solution','Aucune solution']}],hint:'<p>$(-3)^2=9$.</p>',c:'<p>$\\Delta=(-3)^2-4\\times2\\times1=9-8=1$.</p><p>$\\Delta>0$ : deux solutions.</p>'},
+{id:'e2d',lvl:2,q:'Équation : $5x^2+4=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:-80},{p:'Nombre de solutions :',t:'qcm',o:['Aucune solution','Une solution','Deux solutions']}],hint:'<p>$b=0$, donc $b^2=0$.</p>',c:'<p>$\\Delta=0^2-4\\times5\\times4=0-80=-80$.</p><p>$\\Delta<0$ : aucune solution.</p>'},
+{id:'e2e',lvl:2,q:'Équation : $x^2+x+5=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:-19},{p:'Nombre de solutions :',t:'qcm',o:['Aucune solution','Une solution','Deux solutions']}],c:'<p>$\\Delta=1^2-4\\times1\\times5=1-20=-19$.</p><p>$\\Delta<0$ : aucune solution.</p>'},
+{id:'e2f',lvl:3,q:'Équation : $-0{,}7x^2+21x-86=0$. Utilise ta calculatrice.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:200.2,tol:0.001},{p:'Nombre de solutions :',t:'qcm',o:['Deux solutions','Une solution','Aucune solution']}],hint:'<p>$-4\\times(-0{,}7)\\times(-86)$ : il y a trois signes moins, le résultat est négatif.</p>',c:'<p>$a=-0{,}7$, $b=21$, $c=-86$.</p><p>$\\Delta=21^2-4\\times(-0{,}7)\\times(-86)=441-240{,}8=200{,}2$.</p><p>$\\Delta>0$ : deux solutions.</p>'},
+{id:'e2g',lvl:3,q:'Sans chercher les solutions, trouve le nombre de solutions de chaque équation.',parts:[{p:'$-x^2+6x-9=0$',t:'qcm',o:['Une solution','Deux solutions','Aucune solution']},{p:'$2x^2-x+3=0$',t:'qcm',o:['Aucune solution','Une solution','Deux solutions']},{p:'$-2x^2+4x+6=0$',t:'qcm',o:['Deux solutions','Une solution','Aucune solution']}],c:'<p>$-x^2+6x-9=0$ : $\\Delta=6^2-4\\times(-1)\\times(-9)=36-36=0$. Une solution.</p><p>$2x^2-x+3=0$ : $\\Delta=(-1)^2-4\\times2\\times3=1-24=-23$. Aucune solution.</p><p>$-2x^2+4x+6=0$ : $\\Delta=4^2-4\\times(-2)\\times6=16+48=64$. Deux solutions.</p>'}
+]},
+
+{id:'ex-resoudre',n:'E3 · Résoudre par le calcul',t:'Famille 3 · Résoudre une équation par le calcul',lead:'Trouver les solutions avec $\\Delta$ et les formules.',
+meth:['J’écris $a$, $b$ et $c$.','Je calcule $\\Delta$.','Je regarde le signe de $\\Delta$.','J’applique la bonne formule.','Je vérifie une solution en la remplaçant dans l’équation.','J’écris les solutions.'],
+w:[{t:'Exemple résolu',q:'Résous l’équation $x^2-2x-8=0$.',steps:[
+{t:'Étape 1 · Les coefficients',h:'<p>$a=1$, $b=-2$ et $c=-8$.</p>'},
+{t:'Étape 2 · Le discriminant',h:'<p>$\\Delta=(-2)^2-4\\times1\\times(-8)=4+32=36$.</p>'},
+{t:'Étape 3 · Le signe',h:'<p>$\\Delta>0$ : deux solutions. $\\sqrt{36}=6$.</p>'},
+{t:'Étape 4 · Les formules',h:'<p>$x_1=\\frac{-(-2)-6}{2\\times1}=\\frac{2-6}{2}=\\frac{-4}{2}=-2$.</p><p>$x_2=\\frac{-(-2)+6}{2\\times1}=\\frac{2+6}{2}=\\frac{8}{2}=4$.</p>'},
+{t:'Étape 5 · Vérification',h:'<p>Avec 4 : $4^2-2\\times4-8=16-8-8=0$. C’est juste.</p>'},
+{t:'Conclusion',h:'<p>L’équation a deux solutions : $-2$ et $4$.</p>'}]}],
+ex:[
+{id:'e3a',lvl:1,q:'Résous $x^2-3x+2=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:1},{p:SOLP,t:'sol',a:[1,2]}],hint:'<p>$\\sqrt{1}=1$. Puis $x_1=\\frac{3-1}{2}$ et $x_2=\\frac{3+1}{2}$.</p>',c:'<p>$a=1$, $b=-3$, $c=2$.</p><p>$\\Delta=(-3)^2-4\\times1\\times2=9-8=1$ et $\\sqrt{1}=1$.</p><p>$x_1=\\frac{3-1}{2}=1$ et $x_2=\\frac{3+1}{2}=2$.</p><p>Les solutions sont 1 et 2.</p>'},
+{id:'e3b',lvl:1,q:'Résous $x^2-6x+5=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:16},{p:SOLP,t:'sol',a:[1,5]}],c:'<p>$a=1$, $b=-6$, $c=5$.</p><p>$\\Delta=(-6)^2-4\\times1\\times5=36-20=16$ et $\\sqrt{16}=4$.</p><p>$x_1=\\frac{6-4}{2}=1$ et $x_2=\\frac{6+4}{2}=5$.</p>'},
+{id:'e3c',lvl:2,q:'Résous $-2x^2+5x+3=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:49},{p:SOLP,t:'sol',a:[-0.5,3]}],hint:'<p>$2a=2\\times(-2)=-4$. Le dénominateur est négatif.</p>',c:'<p>$a=-2$, $b=5$, $c=3$.</p><p>$\\Delta=5^2-4\\times(-2)\\times3=25+24=49$ et $\\sqrt{49}=7$.</p><p>$x_1=\\frac{-5-7}{2\\times(-2)}=\\frac{-12}{-4}=3$ et $x_2=\\frac{-5+7}{-4}=\\frac{2}{-4}=-0{,}5$.</p><p>Les solutions sont $-0{,}5$ et $3$.</p>'},
+{id:'e3d',lvl:2,q:'Résous $x^2-25=0$.',parts:[{p:SOLP,t:'sol',a:[-5,5]}],hint:'<p>$b=0$. $\\Delta=0^2-4\\times1\\times(-25)$.</p>',c:'<p>$a=1$, $b=0$, $c=-25$.</p><p>$\\Delta=0-4\\times1\\times(-25)=100$ et $\\sqrt{100}=10$.</p><p>$x_1=\\frac{0-10}{2}=-5$ et $x_2=\\frac{0+10}{2}=5$.</p><p class="note">Autre méthode : $x^2=25$, donc $x=5$ ou $x=-5$.</p>'},
+{id:'e3e',lvl:2,q:'Résous $2x^2-8x+8=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:0},{p:SOLP,t:'sol',a:[2]}],c:'<p>$\\Delta=(-8)^2-4\\times2\\times8=64-64=0$.</p><p>Une seule solution : $x_0=\\frac{-(-8)}{2\\times2}=\\frac{8}{4}=2$.</p>'},
+{id:'e3f',lvl:2,q:'Résous $x^2+3x+5=0$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:-11},{p:SOLP,t:'sol',a:[]}],c:'<p>$\\Delta=3^2-4\\times1\\times5=9-20=-11$.</p><p>$\\Delta<0$ : l’équation n’a pas de solution.</p>'},
+{id:'e3g',lvl:3,q:'Résous $3x^2+2x-1=0$.',parts:[{p:SOLP+' Tu peux écrire une fraction (1/3) ou une valeur arrondie au centième.',t:'sol',a:[-1,1/3],tol:0.006}],hint:'<p>$\\Delta=16$ et $2a=6$.</p>',c:'<p>$\\Delta=2^2-4\\times3\\times(-1)=4+12=16$ et $\\sqrt{16}=4$.</p><p>$x_1=\\frac{-2-4}{6}=\\frac{-6}{6}=-1$ et $x_2=\\frac{-2+4}{6}=\\frac{2}{6}=\\frac{1}{3}\\approx0{,}33$.</p>'},
+{id:'e3h',lvl:3,q:'Résous $x^2-5x=0$.',parts:[{p:SOLP,t:'sol',a:[0,5]}],c:'<p>$a=1$, $b=-5$, $c=0$.</p><p>$\\Delta=(-5)^2-0=25$ et $\\sqrt{25}=5$.</p><p>$x_1=\\frac{5-5}{2}=0$ et $x_2=\\frac{5+5}{2}=5$.</p><p class="note">Autre méthode : $x^2-5x=x(x-5)$. Un produit est nul si un des facteurs est nul : $x=0$ ou $x=5$.</p>'},
+{id:'e3i',lvl:3,q:'Résous $0{,}5x^2-x-4=0$.',parts:[{p:SOLP,t:'sol',a:[-2,4]}],hint:'<p>$2a=2\\times0{,}5=1$.</p>',c:'<p>$\\Delta=(-1)^2-4\\times0{,}5\\times(-4)=1+8=9$ et $\\sqrt{9}=3$.</p><p>$x_1=\\frac{1-3}{1}=-2$ et $x_2=\\frac{1+3}{1}=4$.</p>'}
+]},
+
+{id:'ex-forme',n:'E4 · Se ramener à … = 0',t:'Famille 4 · Écrire l’équation sous la forme $ax^2+bx+c=0$, puis résoudre',lead:'Quand l’équation n’est pas égale à 0, je la transforme d’abord.',
+meth:['Je développe s’il y a des parenthèses.','Je passe tous les termes dans le membre de gauche : un terme qui change de membre change de signe.','Je réduis et je range : $x^2$, puis $x$, puis le nombre.','Je résous avec $\\Delta$.'],
+w:[{t:'Exemple résolu',q:'Résous $2x^2+3=x^2+4x$.',steps:[
+{t:'Étape 1 · Tout passer à gauche',h:'<p>$x^2$ et $4x$ passent à gauche en changeant de signe : $2x^2+3-x^2-4x=0$.</p>'},
+{t:'Étape 2 · Réduire et ranger',h:'<p>$2x^2-x^2=x^2$. J’obtiens $x^2-4x+3=0$. Donc $a=1$, $b=-4$, $c=3$.</p>'},
+{t:'Étape 3 · Le discriminant',h:'<p>$\\Delta=(-4)^2-4\\times1\\times3=16-12=4$ et $\\sqrt{4}=2$.</p>'},
+{t:'Étape 4 · Les solutions',h:'<p>$x_1=\\frac{4-2}{2}=1$ et $x_2=\\frac{4+2}{2}=3$.</p>'},
+{t:'Conclusion',h:'<p>Les solutions sont 1 et 3. Vérification avec 1 : $2+3=5$ et $1+4=5$.</p>'}]}],
+ex:[
+{id:'e4a',lvl:1,q:'Équation : $3x^2-5x=2$.',parts:[{p:'Écris l’équation sous la forme $ax^2+bx+c=0$.',t:'poly0',a:'3x^2-5x-2'},{p:SOLP+' Tu peux écrire une fraction comme −1/3.',t:'sol',a:[-1/3,2],tol:0.006}],hint:'<p>2 passe à gauche : il devient $-2$.</p>',c:'<p>$3x^2-5x-2=0$ : $a=3$, $b=-5$, $c=-2$.</p><p>$\\Delta=(-5)^2-4\\times3\\times(-2)=25+24=49$ et $\\sqrt{49}=7$.</p><p>$x_1=\\frac{5-7}{6}=-\\frac{1}{3}\\approx-0{,}33$ et $x_2=\\frac{5+7}{6}=2$.</p>'},
+{id:'e4b',lvl:2,q:'Équation : $4x-5=-x^2$.',parts:[{p:'Écris l’équation sous la forme $ax^2+bx+c=0$.',t:'poly0',a:'x^2+4x-5'},{p:SOLP,t:'sol',a:[-5,1]}],hint:'<p>$-x^2$ passe à gauche : il devient $+x^2$.</p>',c:'<p>$x^2+4x-5=0$ : $a=1$, $b=4$, $c=-5$.</p><p>$\\Delta=4^2-4\\times1\\times(-5)=16+20=36$ et $\\sqrt{36}=6$.</p><p>$x_1=\\frac{-4-6}{2}=-5$ et $x_2=\\frac{-4+6}{2}=1$.</p>'},
+{id:'e4c',lvl:2,q:'Équation : $5x^2+1=3x^2-2x$.',parts:[{p:'Écris l’équation sous la forme $ax^2+bx+c=0$.',t:'poly0',a:'2x^2+2x+1'},{p:SOLP,t:'sol',a:[]}],hint:'<p>$5x^2-3x^2=2x^2$ et $-2x$ devient $+2x$.</p>',c:'<p>$5x^2+1-3x^2+2x=0$, soit $2x^2+2x+1=0$.</p><p>$\\Delta=2^2-4\\times2\\times1=4-8=-4$.</p><p>$\\Delta<0$ : pas de solution.</p>'},
+{id:'e4d',lvl:3,q:'Équation : $x^2=4x-4$.',parts:[{p:'Écris l’équation sous la forme $ax^2+bx+c=0$.',t:'poly0',a:'x^2-4x+4'},{p:SOLP,t:'sol',a:[2]}],c:'<p>$x^2-4x+4=0$.</p><p>$\\Delta=(-4)^2-4\\times1\\times4=16-16=0$.</p><p>Une seule solution : $x_0=\\frac{4}{2}=2$.</p>'},
+{id:'e4e',lvl:3,q:'Équation : $(x+1)^2=2x+5$.',parts:[{p:'Développe, puis écris l’équation sous la forme $ax^2+bx+c=0$.',t:'poly0',a:'x^2-4'},{p:SOLP,t:'sol',a:[-2,2]}],hint:'<p>$(x+1)^2=x^2+2x+1$.</p>',c:'<p>$(x+1)^2=x^2+2x+1$. L’équation devient $x^2+2x+1=2x+5$.</p><p>Je passe tout à gauche : $x^2+2x+1-2x-5=0$, soit $x^2-4=0$.</p><p>$\\Delta=0-4\\times1\\times(-4)=16$ et $\\sqrt{16}=4$. $x_1=\\frac{-4}{2}=-2$ et $x_2=\\frac{4}{2}=2$.</p>'}
+]},
+
+{id:'ex-graph',n:'E5 · Résoudre avec la courbe',t:'Famille 5 · Résoudre graphiquement, puis vérifier par le calcul',lead:'Lire des solutions sur une parabole.',
+meth:['Pour $f(x)=0$ : je repère les points où la parabole coupe l’axe horizontal.','Pour $f(x)=k$ : je trace la droite horizontale $y=k$ et je repère les points d’intersection.','Je lis les abscisses de ces points sur l’axe horizontal.','Je vérifie par le calcul : je résous $f(x)-k=0$ avec $\\Delta$.'],
+w:[{t:'Exemple résolu',q:'Voici la courbe de $f(x)=x^2-4x+3$. Résous graphiquement $f(x)=0$, puis $f(x)=3$.',
+g:{xr:[-1,5],yr:[-2,5],fns:[{f:x=>x*x-4*x+3,t:'𝒞f',tx:4.75,ty:4.4,st:1}],pts:[{x:1,y:0,t:'A',pos:'nw',c:'cm',st:2},{x:3,y:0,t:'B',pos:'ne',c:'cm',st:2},{x:0,y:3,t:'C',pos:'nw',c:'cm',st:3},{x:4,y:3,t:'D',pos:'ne',c:'cm',st:3}],lines:[{m:0,p:3,c:'ct',t:'y = 3',tx:2,ty:3.3,st:3}],steps:['Voici la parabole de $f(x)=x^2-4x+3$.','Elle coupe l’axe horizontal en A(1 ; 0) et B(3 ; 0).','La droite $y=3$ coupe la parabole en C(0 ; 3) et D(4 ; 3).'],aria:'Parabole de f(x)=x²−4x+3, points A(1 ; 0), B(3 ; 0), droite y=3 et points C(0 ; 3), D(4 ; 3).',expl:'<p>La parabole bleue coupe l’axe horizontal aux points A(1 ; 0) et B(3 ; 0).</p><p>La droite orange $y=3$ coupe la parabole aux points C(0 ; 3) et D(4 ; 3).</p>'},
+steps:[{t:'Résoudre $f(x)=0$',h:'<p>Je lis les abscisses de A et B : les solutions de $f(x)=0$ sont 1 et 3.</p>'},{t:'Résoudre $f(x)=3$',h:'<p>Je lis les abscisses de C et D : les solutions de $f(x)=3$ sont 0 et 4.</p>'},{t:'Vérifier par le calcul',h:'<p>$f(x)=3$ donne $x^2-4x+3=3$, soit $x^2-4x=0$. $\\Delta=16$, $\\sqrt{16}=4$ : $x_1=\\frac{4-4}{2}=0$ et $x_2=\\frac{4+4}{2}=4$. C’est bien 0 et 4.</p>'}]}],
+ex:[
+{id:'e5a',lvl:1,q:'Voici la courbe de $f(x)=x^2-2x-3$.',g:{xr:[-3,5],yr:[-5,6],fns:[{f:x=>x*x-2*x-3,t:'𝒞f',tx:4.6,ty:5.2}],aria:'Parabole de f(x)=x²−2x−3.',expl:'<p>La parabole bleue coupe l’axe horizontal en deux points.</p>'},parts:[{p:'Résous graphiquement $f(x)=0$. '+SOLP,t:'sol',a:[-1,3]}],hint:'<p>Cherche les points de la courbe qui sont sur l’axe horizontal.</p>',c:'<p>La parabole coupe l’axe horizontal aux points (−1 ; 0) et (3 ; 0).</p><p>Les solutions sont $-1$ et $3$.</p>'},
+{id:'e5b',lvl:1,q:'Voici la courbe de $g(x)=-x^2+2x-1$.',g:{xr:[-2,4],yr:[-5,2],fns:[{f:x=>-x*x+2*x-1,t:'𝒞g',tx:3.3,ty:-3.5}],aria:'Parabole en U à l’envers qui touche l’axe en un seul point.',expl:'<p>La parabole bleue est un U à l’envers. Son point le plus haut est sur l’axe horizontal.</p>'},parts:[{p:'Résous graphiquement $g(x)=0$. '+SOLP,t:'sol',a:[1]},{p:'Que peut-on dire de $\\Delta$ ?',t:'qcm',o:['$\\Delta=0$','$\\Delta>0$','$\\Delta<0$']}],c:'<p>La parabole touche l’axe en un seul point, (1 ; 0). Une seule solution : 1.</p><p>Une seule solution correspond à $\\Delta=0$. Vérification : $\\Delta=2^2-4\\times(-1)\\times(-1)=4-4=0$.</p>'},
+{id:'e5c',lvl:2,q:'La fonction $f$ définie par $f(x)=x^2+x-2$ est représentée ci-dessous.',g:{xr:[-4,3],yr:[-3,6],fns:[{f:x=>x*x+x-2,t:'𝒞f',tx:2.55,ty:5.4}],lines:[{m:0,p:4,c:'ct',t:'y = 4',tx:-0.5,ty:4.35}],aria:'Parabole de f(x)=x²+x−2 et droite y=4.',expl:'<p>La parabole bleue est celle de $f$. La droite orange est la droite horizontale $y=4$.</p>'},parts:[{p:'Résous graphiquement $f(x)=0$. '+SOLP,t:'sol',a:[-2,1]},{p:'Résous graphiquement $f(x)=4$. '+SOLP,t:'sol',a:[-3,2]}],hint:'<p>Pour $f(x)=4$, regarde où la parabole coupe la droite orange.</p>',c:'<p>$f(x)=0$ : la parabole coupe l’axe horizontal en $-2$ et $1$.</p><p>$f(x)=4$ : la parabole coupe la droite $y=4$ aux points (−3 ; 4) et (2 ; 4). Les solutions sont $-3$ et $2$.</p>'},
+{id:'e5d',lvl:2,q:'On reprend $f(x)=x^2+x-2$. On veut retrouver par le calcul les solutions de $f(x)=4$.',parts:[{p:'Écris $f(x)=4$ sous la forme $ax^2+bx+c=0$.',t:'poly0',a:'x^2+x-6'},{p:'Calcule $\\Delta$.',t:'num',a:25},{p:SOLP,t:'sol',a:[-3,2]}],hint:'<p>$x^2+x-2=4$ : 4 passe à gauche.</p>',c:'<p>$x^2+x-2=4$ donne $x^2+x-6=0$.</p><p>$\\Delta=1^2-4\\times1\\times(-6)=1+24=25$ et $\\sqrt{25}=5$.</p><p>$x_1=\\frac{-1-5}{2}=-3$ et $x_2=\\frac{-1+5}{2}=2$. On retrouve la lecture graphique.</p><p class="note">Pour $f(x)=0$ : $\\Delta=1+8=9$, $x_1=\\frac{-1-3}{2}=-2$ et $x_2=\\frac{-1+3}{2}=1$.</p>'},
+{id:'e5e',lvl:3,q:'Voici la courbe de $h(x)=-x^2+3x+10$.',g:{xr:[-3,6],yr:[-3,14],gs:1,lsy:2,fns:[{f:x=>-x*x+3*x+10,t:'𝒞h',tx:4.9,ty:5.5}],lines:[{m:0,p:10,c:'ct',t:'y = 10',tx:-2.2,ty:10.5}],aria:'Parabole de h(x)=−x²+3x+10 et droite y=10.',expl:'<p>La parabole bleue est un U à l’envers. Son point le plus haut est un peu au-dessus de 12. La droite orange est la droite $y=10$.</p>'},parts:[{p:'Résous graphiquement $h(x)=0$. '+SOLP,t:'sol',a:[-2,5]},{p:'Résous graphiquement $h(x)=10$. '+SOLP,t:'sol',a:[0,3]},{p:'Résous graphiquement $h(x)=14$. '+SOLP,t:'sol',a:[]}],hint:'<p>Pour $h(x)=14$, imagine la droite $y=14$ : coupe-t-elle la parabole ?</p>',c:'<p>$h(x)=0$ : la parabole coupe l’axe horizontal en $-2$ et $5$.</p><p>$h(x)=10$ : la droite $y=10$ coupe la parabole en (0 ; 10) et (3 ; 10). Solutions : 0 et 3.</p><p>$h(x)=14$ : le point le plus haut de la parabole est sous 14 (il vaut 12,25). La droite $y=14$ ne coupe pas la parabole : pas de solution.</p>'}
+]},
+
+{id:'ex-fact',n:'E6 · Factoriser',t:'Famille 6 · Factoriser un polynôme',lead:'Écrire $P(x)$ sous la forme d’un produit.',
+meth:['Je calcule $\\Delta$ et les racines.','Si $\\Delta>0$ : $P(x)=a(x-x_1)(x-x_2)$.','Si $\\Delta=0$ : $P(x)=a(x-x_0)^2$.','Si $\\Delta<0$ : pas de factorisation.','Je simplifie les signes : $x-(-2)=x+2$. Je vérifie en développant.'],
+w:[{t:'Exemple résolu',q:'Factorise $P(x)=2x^2-x-6$.',steps:[
+{t:'Étape 1 · Le discriminant',h:'<p>$a=2$, $b=-1$, $c=-6$.</p><p>$\\Delta=(-1)^2-4\\times2\\times(-6)=1+48=49$ et $\\sqrt{49}=7$.</p>'},
+{t:'Étape 2 · Les racines',h:'<p>$x_1=\\frac{1-7}{4}=\\frac{-6}{4}=-1{,}5$ et $x_2=\\frac{1+7}{4}=2$.</p>'},
+{t:'Étape 3 · La forme factorisée',h:'<p>$P(x)=2\\big(x-(-1{,}5)\\big)(x-2)=2(x+1{,}5)(x-2)$.</p>'},
+{t:'Étape 4 · Vérification',h:'<p>$2(x+1{,}5)(x-2)=2(x^2-2x+1{,}5x-3)=2(x^2-0{,}5x-3)=2x^2-x-6$. C’est juste.</p>'}]}],
+ex:[
+{id:'e6a',lvl:1,q:'$P(x)=x^2-3x+2$.',parts:[{p:'Trouve les racines de $P(x)$. '+SOLP,t:'sol',a:[1,2]},{p:'Écris la forme factorisée.',t:'fact',a:'(x-1)(x-2)',pre:'P(x) ='}],c:'<p>$\\Delta=(-3)^2-4\\times1\\times2=1$. Racines : $x_1=\\frac{3-1}{2}=1$ et $x_2=\\frac{3+1}{2}=2$.</p><p>$a=1$ : $P(x)=(x-1)(x-2)$.</p>'},
+{id:'e6b',lvl:1,q:'$P(x)=x^2+8x+16$.',parts:[{p:'Calcule $\\Delta$.',t:'num',a:0},{p:'Écris la forme factorisée.',t:'fact',a:'(x+4)^2',pre:'P(x) ='}],hint:'<p>$x_0=\\frac{-8}{2}=-4$. Puis $x-(-4)=x+4$.</p>',c:'<p>$\\Delta=8^2-4\\times1\\times16=64-64=0$.</p><p>$x_0=\\frac{-8}{2\\times1}=-4$.</p><p>$P(x)=1\\times(x-(-4))^2=(x+4)^2$.</p>'},
+{id:'e6c',lvl:2,q:'$P(x)=2x^2+x-1$.',parts:[{p:'Trouve les racines. '+SOLP,t:'sol',a:[-1,0.5]},{p:'Écris la forme factorisée.',t:'fact',a:'2(x-0.5)(x+1)',pre:'P(x) ='}],hint:'<p>N’oublie pas $a=2$ devant les parenthèses.</p>',c:'<p>$\\Delta=1^2-4\\times2\\times(-1)=1+8=9$ et $\\sqrt{9}=3$.</p><p>$x_1=\\frac{-1-3}{4}=-1$ et $x_2=\\frac{-1+3}{4}=0{,}5$.</p><p>$P(x)=2(x+1)(x-0{,}5)$.</p><p class="note">On peut aussi écrire $(x+1)(2x-1)$.</p>'},
+{id:'e6d',lvl:2,q:'$P(x)=x^2-7x+10$.',parts:[{p:'Écris la forme factorisée.',t:'fact',a:'(x-2)(x-5)',pre:'P(x) ='}],c:'<p>$\\Delta=(-7)^2-4\\times1\\times10=49-40=9$ et $\\sqrt{9}=3$.</p><p>$x_1=\\frac{7-3}{2}=2$ et $x_2=\\frac{7+3}{2}=5$.</p><p>$P(x)=(x-2)(x-5)$.</p>'},
+{id:'e6e',lvl:2,q:'$P(x)=x^2+x+5$.',parts:[{p:'Peut-on factoriser $P(x)$ ?',t:'qcm',o:['Non, car $\\Delta<0$','Oui : $(x+1)(x+5)$','Oui : $(x-1)(x-5)$','Oui : $(x+5)^2$']}],c:'<p>$\\Delta=1-20=-19$. $\\Delta<0$ : $P(x)$ n’a pas de racine, on ne peut pas le factoriser.</p>'},
+{id:'e6f',lvl:3,q:'$P(x)=-2x^2+4x+6$.',parts:[{p:'Écris la forme factorisée.',t:'fact',a:'-2(x+1)(x-3)',pre:'P(x) ='}],hint:'<p>Les racines sont $-1$ et $3$. Ici $a=-2$.</p>',c:'<p>$\\Delta=4^2-4\\times(-2)\\times6=16+48=64$ et $\\sqrt{64}=8$.</p><p>$x_1=\\frac{-4-8}{-4}=3$ et $x_2=\\frac{-4+8}{-4}=-1$.</p><p>$P(x)=-2(x-3)(x+1)$.</p>'},
+{id:'e6g',lvl:3,q:'$P(x)=4x^2-9$.',parts:[{p:'Écris la forme factorisée.',t:'fact',a:'4(x-1.5)(x+1.5)',pre:'P(x) ='}],hint:'<p>$b=0$. $\\Delta=0-4\\times4\\times(-9)=144$.</p>',c:'<p>$\\Delta=144$ et $\\sqrt{144}=12$.</p><p>$x_1=\\frac{0-12}{8}=-1{,}5$ et $x_2=\\frac{12}{8}=1{,}5$.</p><p>$P(x)=4(x+1{,}5)(x-1{,}5)$.</p><p class="note">On peut aussi écrire $(2x-3)(2x+3)$.</p>'}
+]},
+
+{id:'ex-signe',n:'E7 · Signe et inéquations',t:'Famille 7 · Tableau de signes et inéquations',lead:'Trouver où $P(x)$ est positif ou négatif.',
+meth:['Je calcule $\\Delta$ et les racines.','Je regarde le signe de $a$.','Si $\\Delta>0$ : signe de $a$ à l’extérieur des racines, signe contraire entre. Si $\\Delta\\leq0$ : signe de $a$ partout.','Pour une inéquation, je prends les intervalles qui ont le bon signe. Avec $\\geq$ ou $\\leq$, j’inclus les racines.'],
+w:[{t:'Exemple résolu',q:'Soit $f(x)=x^2-2x-3$ sur $[-3\\,;5]$. Fais le tableau de signes, puis résous $f(x)<0$.',steps:[
+{t:'Étape 1 · Les racines',h:'<p>$\\Delta=(-2)^2-4\\times1\\times(-3)=4+12=16$, $\\sqrt{16}=4$.</p><p>$x_1=\\frac{2-4}{2}=-1$ et $x_2=\\frac{2+4}{2}=3$.</p>'},
+{t:'Étape 2 · Le signe de $a$',h:'<p>$a=1$ est positif.</p>'},
+{t:'Étape 3 · Le tableau',h:'<p>Signe de $a$ (+) à l’extérieur des racines, signe contraire (−) entre les racines.</p>'+stab(['$-3$','$-1$','$3$','$5$'],['+','-','+'],'f(x)')},
+{t:'Étape 4 · L’inéquation',h:'<p>$f(x)<0$ entre les racines, sans les racines (inégalité stricte).</p><p>Solutions : $\\mathopen{]}-1\\,;3\\mathclose{[}$.</p>'}]}],
+ex:[
+{id:'e7a',lvl:1,q:'Soit $f(x)=3x^2+x+2$. On a calculé $\\Delta=-23$.',parts:[{p:'Quel est le signe de $f(x)$ ?',t:'qcm',o:['Toujours positif','Toujours négatif','Positif puis négatif','Négatif puis positif']}],c:'<p>$\\Delta<0$ : $f(x)$ a toujours le signe de $a$. Ici $a=3$ est positif, donc $f(x)$ est toujours positif.</p>'},
+{id:'e7b',lvl:1,q:'Soit $f(x)=x^2-4$ sur $[-5\\,;5]$. Ses racines sont $-2$ et $2$.',parts:[{p:'Complète le tableau de signes.',t:'signs',x:['$-5$','$-2$','$2$','$5$'],lab:'f(x)',a:['+','-','+']}],c:'<p>$a=1>0$ : + à l’extérieur des racines, − entre les racines.</p>'+stab(['$-5$','$-2$','$2$','$5$'],['+','-','+'],'f(x)')},
+{id:'e7c',lvl:2,q:'Soit la fonction $f$ définie sur $[-3\\,;3]$ par $f(x)=x^2+3x+2$.',parts:[{p:'Résous $f(x)=0$. '+SOLP,t:'sol',a:[-2,-1]},{p:'Complète le tableau de signes de $f$ sur $[-3\\,;3]$.',t:'signs',x:['$-3$','$-2$','$-1$','$3$'],lab:'f(x)',a:['+','-','+']},{p:'Résous l’inéquation $f(x)\\geq0$ sur $[-3\\,;3]$.',t:'qcm',o:['$[-3\\,;-2]\\cup[-1\\,;3]$','$[-2\\,;-1]$','$\\mathopen{]}-3\\,;-2\\mathclose{[}\\cup\\mathopen{]}-1\\,;3\\mathclose{[}$','$[-3\\,;3]$']}],c:'<p>$\\Delta=3^2-4\\times1\\times2=1$. $x_1=\\frac{-3-1}{2}=-2$ et $x_2=\\frac{-3+1}{2}=-1$.</p><p>$a=1>0$ :</p>'+stab(['$-3$','$-2$','$-1$','$3$'],['+','-','+'],'f(x)')+'<p>$f(x)\\geq0$ : intervalles avec +, racines incluses : $[-3\\,;-2]\\cup[-1\\,;3]$.</p>'},
+{id:'e7d',lvl:2,q:'Soit $f(x)=-x^2+3x+10$ sur $[-4\\,;6]$.',parts:[{p:'Trouve les racines. '+SOLP,t:'sol',a:[-2,5]},{p:'Complète le tableau de signes.',t:'signs',x:['$-4$','$-2$','$5$','$6$'],lab:'f(x)',a:['-','+','-']}],hint:'<p>$a=-1$ est négatif : le signe à l’extérieur des racines est −.</p>',c:'<p>$\\Delta=3^2-4\\times(-1)\\times10=9+40=49$, $\\sqrt{49}=7$.</p><p>$x_1=\\frac{-3-7}{-2}=5$ et $x_2=\\frac{-3+7}{-2}=-2$.</p><p>$a=-1<0$ : − à l’extérieur des racines, + entre.</p>'+stab(['$-4$','$-2$','$5$','$6$'],['-','+','-'],'f(x)')},
+{id:'e7e',lvl:3,q:'Soit $f(x)=2x^2-7x+3$ sur $[0\\,;4]$.',parts:[{p:'Complète le tableau de signes (les racines sont $0{,}5$ et $3$).',t:'signs',x:['$0$','$0{,}5$','$3$','$4$'],lab:'f(x)',a:['+','-','+']},{p:'Résous $f(x)<0$.',t:'qcm',o:['$\\mathopen{]}0{,}5\\,;3\\mathclose{[}$','$[0{,}5\\,;3]$','$[0\\,;0{,}5\\mathclose{[}\\cup\\mathopen{]}3\\,;4]$','$\\mathopen{]}0\\,;4\\mathclose{[}$']}],c:'<p>$\\Delta=49-24=25$. $x_1=\\frac{7-5}{4}=0{,}5$ et $x_2=\\frac{7+5}{4}=3$. $a=2>0$.</p>'+stab(['$0$','$0{,}5$','$3$','$4$'],['+','-','+'],'f(x)')+'<p>$f(x)<0$ entre les racines, sans les racines : $\\mathopen{]}0{,}5\\,;3\\mathclose{[}$.</p>'},
+{id:'e7f',lvl:3,q:'Soit $f(x)=-x^2+6x-9$ sur $[0\\,;6]$.',parts:[{p:'Complète le tableau de signes (la racine est 3).',t:'signs',x:['$0$','$3$','$6$'],lab:'f(x)',a:['-','-']},{p:'Résous $f(x)>0$.',t:'qcm',o:['Aucune solution','$\\mathopen{]}0\\,;3\\mathclose{[}$','$\\mathopen{]}3\\,;6]$','$[0\\,;6]$']}],c:'<p>$\\Delta=36-4\\times(-1)\\times(-9)=36-36=0$ : une racine double, 3.</p><p>$f(x)$ a le signe de $a=-1$ : négatif, sauf en 3 où il vaut 0.</p>'+stab(['$0$','$3$','$6$'],['-','-'],'f(x)')+'<p>$f(x)$ n’est jamais strictement positif : $f(x)>0$ n’a pas de solution.</p>'}
+]},
+
+{id:'ex-pb',n:'E8 · Problèmes en cuisine et en gestion',t:'Famille 8 · Problèmes en cuisine et en gestion',lead:'Des situations du restaurant ou du laboratoire, comme à l’examen.',
+meth:['Je repère l’inconnue et son unité.','J’écris l’équation, puis la forme $ax^2+bx+c=0$.','Je résous avec $\\Delta$.','Je garde les solutions qui ont un sens. J’arrondis si on me le demande.','Pour « positif » ou « moins cher », je fais un tableau de signes.','Je réponds par une phrase.'],
+w:[{t:'Exemple résolu : le bénéfice des banquets',q:'Un restaurant organise des banquets. Une étude estime son bénéfice, en euros, à $B(x)=-80x^2+2\\,400x-10\\,000$, où $x$ est le nombre de banquets sur la période ($x$ entre 0 et 30). Pour combien de banquets le bénéfice est-il nul ? Positif ?',
+g:{xr:[0,30],yr:[-11000,9000],padl:62,gs:5,gsy:1000,ls:5,lsy:2000,fns:[{f:x=>-80*x*x+2400*x-10000,t:'B',tx:21,ty:7600,st:1}],pts:[{x:5,y:0,t:'5',pos:'nw',c:'cm',st:2},{x:25,y:0,t:'25',pos:'ne',c:'cm',st:2}],steps:['Voici la courbe du bénéfice $B$.','Elle coupe l’axe horizontal pour 5 et 25 banquets. Entre les deux, la courbe est au-dessus de l’axe : le bénéfice est positif.'],aria:'Courbe du bénéfice B en U à l’envers, qui coupe l’axe horizontal en 5 et 25.',expl:'<p>La courbe du bénéfice est un U à l’envers. Elle est sous l’axe avant 5 banquets et après 25 banquets : le restaurant perd de l’argent. Entre 5 et 25, elle est au-dessus : il gagne de l’argent.</p>'},
+steps:[
+{t:'Étape 1 · Les coefficients',h:'<p>$a=-80$, $b=2\\,400$, $c=-10\\,000$.</p>'},
+{t:'Étape 2 · Le discriminant',h:'<p>$\\Delta=2\\,400^2-4\\times(-80)\\times(-10\\,000)=5\\,760\\,000-3\\,200\\,000=2\\,560\\,000$.</p><p>$\\sqrt{2\\,560\\,000}=1\\,600$.</p>'},
+{t:'Étape 3 · Les solutions de $B(x)=0$',h:'<p>$x_1=\\frac{-2\\,400-1\\,600}{2\\times(-80)}=\\frac{-4\\,000}{-160}=25$.</p><p>$x_2=\\frac{-2\\,400+1\\,600}{-160}=\\frac{-800}{-160}=5$.</p>'},
+{t:'Étape 4 · Le signe de $B(x)$',h:'<p>$a=-80$ est négatif : $B(x)$ est négatif à l’extérieur des racines, positif entre.</p>'+stab(['$0$','$5$','$25$','$30$'],['-','+','-'],'B(x)')},
+{t:'Conclusion',h:'<p>Le bénéfice est nul pour 5 et pour 25 banquets. Il est positif quand le restaurant organise entre 5 et 25 banquets.</p>'}]}],
+ex:[
+{id:'e8a',lvl:1,q:'Un cadre à entremets rectangulaire a une longueur égale au double de sa largeur. Son aire est 800 cm². On appelle $x$ la largeur, en cm. La longueur est donc $2x$.',parts:[{p:'L’aire donne $2x\\times x=800$. Écris cette équation sous la forme $ax^2+bx+c=0$.',t:'poly0',a:'2x^2-800'},{p:'Résous l’équation. '+SOLP,t:'sol',a:[-20,20]},{p:'Quelle est la largeur du cadre, en cm ?',t:'num',a:20},{p:'Quelle est sa longueur, en cm ?',t:'num',a:40}],hint:'<p>$2x\\times x=2x^2$. Puis $\\Delta=0-4\\times2\\times(-800)$.</p>',c:'<p>$2x^2=800$, donc $2x^2-800=0$ : $a=2$, $b=0$, $c=-800$.</p><p>$\\Delta=0-4\\times2\\times(-800)=6\\,400$ et $\\sqrt{6\\,400}=80$.</p><p>$x_1=\\frac{-80}{4}=-20$ et $x_2=\\frac{80}{4}=20$.</p><p>Une largeur est positive : la largeur vaut 20 cm et la longueur $2\\times20=40$ cm.</p>'},
+{id:'e8b',lvl:2,q:'Un traiteur vend des plateaux-repas. Si le prix d’un plateau est $p$ euros, il en vend $120-4p$ par jour. Son chiffre d’affaires journalier est donc $R(p)=p(120-4p)=-4p^2+120p$.',parts:[{p:'On veut un chiffre d’affaires de 800 €. Écris l’équation $R(p)=800$ sous la forme $ap^2+bp+c=0$.',t:'poly0',a:'-4p^2+120p-800',v:'p'},{p:'Résous cette équation. '+SOLP,t:'sol',a:[10,20]},{p:'Que peut-on conclure ?',t:'qcm',o:['Le traiteur fait 800 € de chiffre d’affaires s’il vend le plateau 10 € ou 20 €.','Le traiteur doit vendre le plateau 800 €.','Seul le prix de 10 € convient.','Aucun prix ne convient.']}],hint:'<p>Tu peux diviser l’équation par $-4$ : $p^2-30p+200=0$.</p>',c:'<p>$-4p^2+120p=800$ donne $-4p^2+120p-800=0$.</p><p>$\\Delta=120^2-4\\times(-4)\\times(-800)=14\\,400-12\\,800=1\\,600$ et $\\sqrt{1\\,600}=40$.</p><p>$p_1=\\frac{-120-40}{-8}=20$ et $p_2=\\frac{-120+40}{-8}=10$.</p><p>À 10 € : $10\\times80=800$. À 20 € : $20\\times40=800$. Les deux prix conviennent.</p>'},
+{id:'e8c',lvl:2,q:'Un atelier fabrique de la pâte à choux. Pour $x$ kilogrammes produits ($x$ entre 0 et 25), le bénéfice en euros est $B(x)=-0{,}5x^2+12x-30$.',parts:[{p:'Résous $B(x)=0$. Arrondis au dixième. '+SOLP,t:'sol',a:[2.8,21.2],tol:0.051},{p:'Complète le tableau de signes de $B(x)$ sur $[0\\,;25]$.',t:'signs',x:['$0$','$2{,}8$','$21{,}2$','$25$'],lab:'B(x)',a:['-','+','-']},{p:'Pour quelles quantités l’atelier fait-il un bénéfice ?',t:'qcm',o:['Entre 2,8 kg et 21,2 kg environ','Moins de 2,8 kg','Plus de 21,2 kg','Pour toutes les quantités']}],hint:'<p>$\\Delta=84$. À la calculatrice : $\\sqrt{84}\\approx9{,}165$.</p>',c:'<p>$\\Delta=12^2-4\\times(-0{,}5)\\times(-30)=144-60=84$ et $\\sqrt{84}\\approx9{,}165$.</p><p>$x_1=\\frac{-12-9{,}165}{-1}\\approx21{,}2$ et $x_2=\\frac{-12+9{,}165}{-1}\\approx2{,}8$.</p><p>$a=-0{,}5<0$ : $B(x)$ est négatif à l’extérieur des racines, positif entre.</p>'+stab(['$0$','$2{,}8$','$21{,}2$','$25$'],['-','+','-'],'B(x)')+'<p>L’atelier fait un bénéfice quand il produit entre 2,8 kg et 21,2 kg environ.</p>'},
+{id:'e8d',lvl:3,q:'<p>Une mairie choisit une entreprise pour nettoyer ses locaux. Le tarif $T$, en euros, dépend de l’aire $x$ (en m²) à nettoyer.</p><ul><li>Entreprise A : $T_A=1{,}2x+150$.</li><li>Entreprise B : $T_B=-0{,}008x^2+4x+50$.</li></ul>',parts:[{p:'Partie A. Calcule $T_A$ pour 200 m².',t:'num',a:390},{p:'Calcule $T_B$ pour 200 m².',t:'num',a:530},{p:'Calcule $T_A$ pour 400 m².',t:'num',a:630},{p:'Calcule $T_B$ pour 400 m².',t:'num',a:370},{p:'Transforme l’égalité $T_A=T_B$ en une équation du second degré de la forme $ax^2+bx+c=0$.',t:'poly0',a:'0.008x^2-2.8x+100'},{p:'Résous cette équation. Arrondis au dixième. '+SOLP,t:'sol',a:[40.4,309.6],tol:0.051},{p:'Partie B. La fonction $f(x)=0{,}008x^2-2{,}8x+100$ donne $T_A-T_B$. Complète son tableau de signes sur $[0\\,;600]$.',t:'signs',x:['$0$','$40{,}4$','$309{,}6$','$600$'],lab:'f(x)',a:['+','-','+']},{p:'Quelle entreprise est la moins chère ?',t:'qcm',o:['B en dessous de 40,4 m² et au-dessus de 309,6 m² ; A entre les deux.','A pour toutes les surfaces.','B pour toutes les surfaces.','A en dessous de 40,4 m² et au-dessus de 309,6 m² ; B entre les deux.']}],hint:'<p>$T_A=T_B$ : $1{,}2x+150=-0{,}008x^2+4x+50$. Passe tout à gauche. Si $f(x)>0$, alors $T_A>T_B$ : A est plus cher.</p>',c:'<p><b>Partie A.</b> $T_A(200)=1{,}2\\times200+150=390$ € ; $T_B(200)=-0{,}008\\times40\\,000+800+50=530$ €. A est moins cher.</p><p>$T_A(400)=630$ € ; $T_B(400)=-1\\,280+1\\,600+50=370$ €. B est moins cher.</p><p>$1{,}2x+150=-0{,}008x^2+4x+50$ donne $0{,}008x^2+1{,}2x-4x+150-50=0$, soit $0{,}008x^2-2{,}8x+100=0$.</p><p>$\\Delta=(-2{,}8)^2-4\\times0{,}008\\times100=7{,}84-3{,}2=4{,}64$ et $\\sqrt{4{,}64}\\approx2{,}154$.</p><p>$x_1=\\frac{2{,}8-2{,}154}{0{,}016}\\approx40{,}4$ et $x_2=\\frac{2{,}8+2{,}154}{0{,}016}\\approx309{,}6$.</p><p>Les deux entreprises ont le même tarif pour environ 40,4 m² et 309,6 m².</p><p><b>Partie B.</b> $a=0{,}008>0$ :</p>'+stab(['$0$','$40{,}4$','$309{,}6$','$600$'],['+','-','+'],'f(x)')+'<p>Quand $f(x)>0$, $T_A>T_B$ : B est moins cher. Quand $f(x)<0$, A est moins cher.</p><p>Conclusion : B est moins chère pour moins de 40,4 m² et pour plus de 309,6 m². A est moins chère entre 40,4 m² et 309,6 m².</p>'},
+{id:'e8e',lvl:3,q:'Un restaurant a une terrasse carrée de 6 m de côté. Le gérant veut l’agrandir de $x$ mètres en longueur et en largeur, pour obtenir une terrasse carrée de 64 m².',parts:[{p:'L’aire donne $(6+x)^2=64$. Développe et écris cette équation sous la forme $ax^2+bx+c=0$.',t:'poly0',a:'x^2+12x-28'},{p:'Résous l’équation. '+SOLP,t:'sol',a:[-14,2]},{p:'De combien de mètres faut-il agrandir chaque côté ?',t:'num',a:2}],hint:'<p>$(6+x)^2=36+12x+x^2$.</p>',c:'<p>$(6+x)^2=36+12x+x^2$. L’équation devient $x^2+12x+36=64$, soit $x^2+12x-28=0$.</p><p>$\\Delta=12^2-4\\times1\\times(-28)=144+112=256$ et $\\sqrt{256}=16$.</p><p>$x_1=\\frac{-12-16}{2}=-14$ et $x_2=\\frac{-12+16}{2}=2$.</p><p>On agrandit la terrasse : $x$ est positif. Il faut ajouter 2 m à chaque côté. Vérification : $8^2=64$.</p>'}
+]}
+];
+
+/* ================= assemblage des pages ================= */
+const LV={1:['Niveau 1 · Je commence','Des exercices courts, proches de l’exemple résolu.'],2:['Niveau 2 · Je m’entraîne','Des calculs un peu plus longs.'],3:['Niveau 3 · Je vais plus loin','Des exercices comme dans les évaluations.']};
+const stars=n=>`<span class="lvl" aria-label="niveau ${n} sur 3">${'★'.repeat(n)}<span class="d">${'★'.repeat(3-n)}</span></span>`;
+function workedHTML(w,k){return `<section class="worked" data-wk="${k}"><h3>${w.t}</h3><div class="ex-q"><p>${w.q}</p></div>${w.g?fig(w.g):''}<div class="wsteps">${w.steps.map((s,i)=>`<div class="wstep"${i?' hidden':''}><h4>${s.t}</h4>${s.h}</div>`).join('')}</div><div class="row2"><button class="btn pri" data-act="w-next">Étape suivante</button><button class="btn" data-act="w-all">Tout afficher</button></div></section>`}
+function famHTML(f){
+  let h=meth('La méthode',f.meth);
+  h+=f.w.map((w,i)=>workedHTML(w,f.id+i)).join('');
+  h+=`<div class="card notts"><p class="score" data-fprog="${f.id}"></p><div class="prog"><i data-fbar="${f.id}" style="width:0"></i></div></div>`;
+  [1,2,3].forEach(l=>{const xs=f.ex.filter(e=>e.lvl===l);if(!xs.length)return;h+=`<div class="lv-h"><h3>${LV[l][0]}</h3><p>${LV[l][1]}</p></div>`+xs.map(X).join('')});
+  return h;
+}
+const homeP={id:'accueil',g:'home',n:'Accueil',t:'Les équations du second degré',lead:'Bac pro Cuisine, 2e année. Cet outil t’aide à comprendre, à retenir et à utiliser tout le chapitre de ta fiche « Équations du second degré ».',h:()=>`
+${card('Le parcours conseillé',`<div class="g2">
+<a class="tile k-cou" href="#c-reconnaitre"><b>1. Comprendre</b><p>Sept parties courtes, avec des exemples et une petite vérification à la fin.</p></a>
+<a class="tile k-mem" href="#flash"><b>2. Mémoriser</b><p>Les cartes à retourner pour apprendre les formules, le quiz flash et la fiche mémo.</p></a>
+<a class="tile k-exo" href="#ex-abc"><b>3. S’entraîner</b><p>Huit familles d’exercices. Dans chaque famille : la méthode, un exemple résolu, puis des exercices de plus en plus difficiles.</p></a>
+<a class="tile k-out" href="#verif"><b>4. Vérifier</b><p>Un outil qui refait la résolution étape par étape, pour contrôler tes calculs.</p></a></div>`)}
+${card('Comment utiliser l’outil',ul([
+'Les mots <span class="gl" style="pointer-events:none">soulignés en pointillés</span> sont dans le glossaire. Clique dessus pour lire leur définition.',
+'Le bouton « Lire la page » lit le texte à voix haute. Le bouton « Cliquer pour écouter » lit un mot ou une phrase quand tu cliques dessus. Les réglages de la voix sont dans « Réglages ».',
+'Dans les graphiques : la parabole est en <span class="cu">bleu, trait plein</span> ; les droites horizontales sont en <span class="ct">orange, en tirets</span> ; les solutions sont des <span class="cg">points verts</span>. Le bouton en haut à droite agrandit le graphique.',
+'Pour répondre : écris un nombre à virgule comme <b>−0,5</b> ou une fraction comme <b>1/3</b>. Pour deux solutions, sépare-les par un point-virgule : <b>−2 ; 4</b>. S’il n’y a pas de solution, écris <b>aucune</b>.',
+'Pour une expression, écris par exemple <b>3x^2 - 5x - 2</b> (le signe ^ veut dire « puissance »). Les boutons sous la case t’aident à écrire.',
+'Dans un tableau de signes, clique sur une case pour choisir + ou −.',
+'Tu peux utiliser ta calculatrice. Ta progression est enregistrée sur cet appareil.']))}
+${card('Ma progression',`<div id="homeprog"></div>`)}
+${card('Un conseil pour bien retenir',`<p>Travaille un peu chaque jour : quelques cartes, puis une ou deux familles d’exercices. Le lendemain, reprends les cartes « à revoir ». Essaie toujours de répondre seul avant de regarder la correction.</p>`)}`};
+const flashP={id:'flash',g:'mem',n:'Cartes à retourner',t:'Cartes à retourner',lead:'Lis la question. Réponds dans ta tête, puis retourne la carte. Sois honnête : les cartes « à revoir » reviennent plus souvent.',h:()=>`<div id="fcbox"></div>`};
+const quizP={id:'quiz',g:'mem',n:'Quiz flash',t:'Quiz flash',lead:'Dix questions tirées au hasard dans tout le chapitre. Une question à la fois.',h:()=>`<div id="quizbox"></div>`};
+const verifP={id:'verif',g:'out',n:'Vérifier mes calculs',t:'Vérifier mes calculs',lead:'Écris les coefficients $a$, $b$ et $c$ de ton équation $ax^2+bx+c=0$. L’outil refait toute la résolution, étape par étape. Utilise-le après avoir cherché seul, pour contrôler ton travail.',h:()=>`<section class="card"><div class="vrow notts"><label>a = <input class="ans short vin" id="va" inputmode="decimal" autocomplete="off" spellcheck="false"></label><label>b = <input class="ans short vin" id="vb" inputmode="decimal" autocomplete="off" spellcheck="false"></label><label>c = <input class="ans short vin" id="vc" inputmode="decimal" autocomplete="off" spellcheck="false"></label></div><p class="note">Tu peux écrire des nombres à virgule (−0,7) ou des fractions (1/2). Une case vide compte pour 0.</p><div class="row2"><button class="btn pri" data-act="vf-go">Résoudre pas à pas</button></div></section><div id="vfout" aria-live="polite"></div>`};
+const glossP={id:'glossaire',g:'out',n:'Glossaire',t:'Glossaire',lead:'Tous les mots difficiles du chapitre, avec une phrase simple et un exemple.',h:()=>{const letters=[...new Set(GL.map(g=>g.t[0].toUpperCase().normalize('NFD')[0]))].sort();const sorted=GL.slice().sort((a,b)=>a.t.localeCompare(b.t,'fr'));return `<input class="gsearch notts" id="gsearch" type="search" placeholder="Chercher un mot…" aria-label="Chercher un mot dans le glossaire"><nav class="alpha notts" aria-label="Lettres">${letters.map(l=>`<a href="#glossaire" data-act="alpha" data-l="${l}">${l}</a>`).join('')}</nav><div class="card nogl" id="glist">${sorted.map(g=>`<div class="gitem" id="g-${g.id}" data-l="${g.t[0].toUpperCase().normalize('NFD')[0]}" data-s="${esc((g.t+' '+g.d).toLowerCase())}"><h4>${g.t}</h4><p>${g.d}</p><p><b>Exemple :</b> ${g.ex}</p><button class="btn sm" data-act="say-g" data-g="${g.id}">Écouter</button></div>`).join('')}</div>`}};
+const S=[homeP,...P_COU,flashP,quizP,P_MEMO,...FAM.map(f=>({id:f.id,g:'exo',n:f.n,t:f.t,lead:f.lead,fam:f,h:()=>famHTML(f)})),verifP,glossP];
+const GROUPS=[['home','Commencer'],['cou','Comprendre'],['mem','Mémoriser'],['exo','S’entraîner'],['out','Outils']];
+const KIND={cou:'Cours',mem:'Mémoriser',exo:'Exercices',out:'Outil',gl:'Glossaire',home:'Accueil'};
+/* repérer les exercices de chaque page */
+const PAGE_EX={};S.forEach(p=>{const before=new Set(Object.keys(EX));try{p.h()}catch(e){console.error(p.id,e)}PAGE_EX[p.id]=Object.keys(EX).filter(k=>!before.has(k))});
+let RES=store.get('res',{});
+const pageDone=id=>(PAGE_EX[id]||[]).filter(k=>RES[k]).length;
+
+/* ================= navigation ================= */
+const view=$('#view'),nav=$('#nav');let cur=null;
+function buildNav(){nav.innerHTML=GROUPS.map(([g,l])=>{const ps=S.filter(p=>p.g===g);return `<h2>${l}</h2>`+ps.map(p=>{const n=(PAGE_EX[p.id]||[]).length;return `<a href="#${p.id}" class="k-${p.g}${p.id===cur?' on':''}" data-id="${p.id}"${p.id===cur?' aria-current="page"':''}><span class="n">${p.n}</span>${n?`<span class="bd">${pageDone(p.id)}/${n}</span>`:''}</a>`}).join('')}).join('')}
+function go(id){
+  const i=S.findIndex(p=>p.id===id);if(i<0)return go('accueil');const p=S[i];cur=id;
+  if(TTS.state!=='idle'&&!TTS.autoNav)TTS.stop();
+  const prev=S[i-1],next=S[i+1];
+  view.innerHTML=`<div class="wrap"><span class="pnum k-${p.g}">${KIND[p.g]}</span><h2 class="pt">${MX(p.t)}</h2><p class="lead">${MX(p.lead)}</p>${MX(p.h())}<nav class="pnav notts">${prev?`<a class="btn" href="#${prev.id}">← ${prev.n}</a>`:'<span></span>'}${next?`<a class="btn pri" href="#${next.id}">${next.n} →</a>`:''}</nav></div>`;
+  document.title=p.n+' · Équations du second degré';
+  afterRender(view);
+  if(id==='quiz')quizStart();
+  if(id==='flash')fcStart();
+  if(id==='accueil')homeProg();
+  if(p.fam)famProg(p.fam.id);
+  buildNav();window.scrollTo(0,0);$('#main').focus({preventScroll:true});
+  nav.classList.remove('open');$('#bd').hidden=true;
+}
+function afterRender(root){renderMath(root);linkGloss(root);initFigs(root);initWidgets(root);$$('[data-ex]',root).forEach(b=>{if(RES[b.dataset.ex])markDone(b)});$$('.ans',root).forEach(updPreview)}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'accueil'));
+
+/* ================= glossaire cliquable ================= */
+const GBY=Object.fromEntries(GL.map(g=>[g.id,g]));
+const norm=s=>s.toLowerCase().replace(/’/g,"'");
+const VMAP=new Map();GL.forEach(g=>{if(!g.nolink)g.v.forEach(v=>VMAP.set(norm(v),g))});
+const ALTS=[...VMAP.keys()].sort((a,b)=>b.length-a.length).map(v=>v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]"));
+const GRX=new RegExp("(^|[^\\p{L}\\p{N}\\-])("+ALTS.join('|')+")(?![\\p{L}\\p{N}\\-])","giu");
+const SCOPE='.card,.ex,.worked,.retenir,.meth,.attn,.cor,.hint,.fig';
+function linkScope(sc){if(sc.closest('.nogl'))return;const used=new Set();const tw=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('button,.gl,h1,h2,h3,h4,input,select,label,.nogl,.notts,a,.m,svg,.lvl'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+for(const n of nodes){const t=n.nodeValue;GRX.lastIndex=0;let m,last=0,frag=null;while((m=GRX.exec(t))){const word=m[2],start=m.index+m[1].length;const g=VMAP.get(norm(word));if(!g||used.has(g.id))continue;used.add(g.id);frag=frag||document.createDocumentFragment();frag.append(t.slice(last,start));const b=document.createElement('button');b.type='button';b.className='gl';b.dataset.g=g.id;b.textContent=word;b.title='Voir la définition';frag.append(b);last=start+word.length}if(frag){frag.append(t.slice(last));n.replaceWith(frag)}}}
+function linkGloss(root){const all=$$(SCOPE,root);const tops=all.filter(el=>!el.parentElement.closest(SCOPE));if(root.matches&&root.matches(SCOPE))linkScope(root);else tops.forEach(linkScope)}
+const pop=$('#pop');
+function showPop(g,btn){pop.innerHTML=MX(`<h4>${g.t}</h4><p>${g.d}</p><p><b>Exemple :</b> ${g.ex}</p><div class="row2"><button class="btn sm" data-act="say-g" data-g="${g.id}">Écouter</button><button class="btn sm" data-act="go-g" data-g="${g.id}">Voir le glossaire</button><button class="btn sm" data-act="close-pop">Fermer</button></div>`);renderMath(pop);pop.hidden=false;const r=btn.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';pop.style.top=(r.bottom+h+8<innerHeight?r.bottom+6:Math.max(60,r.top-h-6))+'px';$('button',pop).focus({preventScroll:true})}
+function closePop(){pop.hidden=true}
+const sayOf=html=>{const d=document.createElement('div');d.innerHTML=MX(html);$$('.m',d).forEach(m=>m.replaceWith(' '+m.dataset.say+' '));return d.textContent.replace(/\s+/g,' ').trim()};
+
+/* ================= figures : étapes, agrandissement ================= */
+function initFigs(root){$$('figure.fig[data-k]',root).forEach(f=>stepFig(f,1))}
+function stepFig(f,k){const n=+$('.stepper',f).dataset.n;k=Math.max(1,Math.min(n,k));f.dataset.k=k;$$('[data-st]',f).forEach(g=>g.style.display=(+g.dataset.st<=k)?'':'none');const li=$$('.st-list li',f)[k-1];const t=$('.st-t',f);t.innerHTML=`Étape ${k} sur ${n} : `;if(li){const c=li.cloneNode(true);t.append(...c.childNodes)}const [bp,bn]=[$('[data-act=st-prev]',f),$('[data-act=st-next]',f)];bp.disabled=k<=1;bn.disabled=k>=n}
+function zoom(btn){const svg=btn.closest('.fwrap').querySelector('svg').cloneNode(true);svg.removeAttribute('id');$$('[data-st]',svg).forEach(g=>{});const d=document.createElement('div');d.id='zoomdlg';d.setAttribute('role','dialog');d.setAttribute('aria-label','Graphique agrandi');d.innerHTML=`<div class="in"><div class="row2" style="justify-content:flex-end;margin:0 0 6px"><button class="btn" data-act="zclose">Fermer</button></div></div>`;$('.in',d).append(svg);const ex=btn.closest('figure').querySelector('.expl');if(ex)$('.in',d).append(ex.cloneNode(true));document.body.append(d);$('[data-act=zclose]',d).focus()}
+
+/* ================= outils interactifs ================= */
+const f2=v=>fr(Math.round(v*100)/100);
+function initWidgets(root){$$('.widget[data-w]',root).forEach(w=>{if(w.dataset.on)return;w.dataset.on=1;(WIDGETS[w.dataset.w]||(()=>{}))(w)})}
+const WIDGETS={
+parabole(w){
+  w.innerHTML=`<h4 class="notts">Fais bouger la parabole</h4><p class="note notts">Change $a$, $b$ et $c$ avec les curseurs. Observe la forme de la parabole, le signe de $\\Delta$ et le nombre de points verts.</p>
+<div class="slid notts"><label for="pa">a</label><input type="range" id="pa" min="-3" max="3" step="0.5" value="1"><output id="pao"></output></div>
+<div class="slid notts"><label for="pb">b</label><input type="range" id="pb" min="-6" max="6" step="1" value="-2"><output id="pbo"></output></div>
+<div class="slid notts"><label for="pc">c</label><input type="range" id="pc" min="-6" max="6" step="1" value="-3"><output id="pco"></output></div>
+<div class="wplot"></div><div class="live" aria-live="polite"></div>`;
+  const ia=$('#pa',w),ib=$('#pb',w),ic=$('#pc',w);
+  function draw(){const a=+ia.value,b=+ib.value,c=+ic.value;$('#pao',w).textContent=fr(a);$('#pbo',w).textContent=fr(b);$('#pco',w).textContent=fr(c);
+    const f=x=>a*x*x+b*x+c;let roots=[],txt;
+    if(a===0){txt=`<p>$a=0$ : il n’y a plus de $x^2$. Ce n’est plus une équation du second degré : la courbe est une droite.</p>`}
+    else{const d=b*b-4*a*c;if(d>0){const s=Math.sqrt(d);roots=[(-b-s)/(2*a),(-b+s)/(2*a)].sort((p,q)=>p-q)}else if(d===0)roots=[-b/(2*a)];
+      const forme=a>0?'un U':'un U à l’envers';
+      txt=`<p>Équation : $${eqTex(a,b,c)}=0$. Ici $a$ est ${a>0?'positif':'négatif'} : la parabole a la forme d’${forme}.</p><p>$\\Delta=${tp(b)}^2-4\\times${tp(a)}\\times${tp(c)}=${tn(d)}$.</p><p>${d<0?'$\\Delta<0$ : la parabole ne coupe pas l’axe horizontal. Pas de solution.':d===0?`$\\Delta=0$ : la parabole touche l’axe en un seul point. Une solution : ${f2(roots[0])}.`:`$\\Delta>0$ : la parabole coupe l’axe en deux points. Deux solutions : ${f2(roots[0])} et ${f2(roots[1])}${roots.some(r=>Math.abs(r*100-Math.round(r*100))>1e-9)?' (valeurs arrondies)':''}.`}</p>`}
+    $('.wplot',w).innerHTML=`<div class="fwrap">${plot({xr:[-6,6],yr:[-7,7],ls:2,lsy:2,fns:[{f}],pts:roots.map(r=>({x:r,y:0,c:'cm'})),aria:`Parabole pour a = ${fr(a)}, b = ${fr(b)}, c = ${fr(c)}`})}</div>`;
+    const lv=$('.live',w);lv.innerHTML=MX(txt);renderMath(lv)}
+  [ia,ib,ic].forEach(i=>i.addEventListener('input',draw));draw();const nt=$('.note',w);nt.innerHTML=MX(nt.innerHTML);renderMath(w)}
+};
+
+/* ================= exercices ================= */
+function partHTML(pt,i){
+  const fb=`<div class="pfb" hidden aria-live="polite"></div>`;
+  if(pt.t==='signs'){return `<div class="part" data-p="${i}"><div class="pq">${pt.p}</div>${stab(pt.x,pt.a.map((x,k)=>`<button type="button" class="sgb" data-act="sg" data-k="${k}" data-s="" aria-label="Signe sur l’intervalle ${k+1} : pas encore choisi">?</button>`),pt.lab)}<div class="row2 notts"><button class="btn sm" data-act="chk">Vérifier</button></div>${fb}</div>`}
+  if(pt.t==='qcm'){const order=shuffle(pt.o.map((o,j)=>j));return `<div class="part" data-p="${i}"><div class="pq">${pt.p}</div>${order.map(j=>`<button class="opt" data-act="qcm" data-i="${j}">${pt.o[j]}</button>`).join('')}${fb}</div>`}
+  const isE=['expr','eq','poly0','fact'].includes(pt.t),v=pt.v||'x',post=pt.post||(pt.t==='poly0'?'= 0':'');
+  const kb=isE?`<div class="kb notts" aria-label="Aide à l’écriture">${[[v,v],['²','^2'],['³','^3'],['^','^'],['√( )','√()'],['/','/'],['( )','()'],['−','-'],['+','+']].map(([l,ins])=>`<button type="button" data-act="kb" data-ins="${esc(ins)}" aria-label="insérer ${esc(l)}">${esc(l)}</button>`).join('')}</div><div class="preview notts" aria-hidden="true"></div>`:'';
+  return `<div class="part" data-p="${i}"><div class="pq">${pt.p}</div><div class="ansrow">${pt.pre?`<span class="pre">${esc(pt.pre)}</span>`:''}<input class="ans${isE||pt.t==='sol'?'':' short'}" type="text" autocomplete="off" spellcheck="false" aria-label="Ta réponse" data-v="${v}"${pt.t==='sol'?' placeholder="ex. : −2 ; 4"':''}>${post?`<span class="post">${esc(post)}</span>`:''}<button class="btn sm" data-act="chk">Vérifier</button></div>${kb}${pt.t==='sol'?`<div class="kb notts" aria-label="Aide à l’écriture">${[['−','-'],[' ; ',' ; '],['/','/'],['aucune','aucune']].map(([l,ins])=>`<button type="button" data-act="kb" data-ins="${esc(ins)}" aria-label="insérer ${esc(l.trim())}">${esc(l)}</button>`).join('')}</div>`:''}${fb}</div>`;
+}
+function exHTML(ex){const n=ex.parts.length;return `<div class="ex" data-ex="${ex.id}"><div class="ex-h notts"><span>${ex.title||'Exercice'}</span>${stars(ex.lvl||1)}<span class="stt"></span></div><div class="ex-q">${/^\s*</.test(ex.q)?ex.q:`<p>${ex.q}</p>`}</div>${ex.g?fig(ex.g):''}${ex.parts.map(partHTML).join('')}<div class="row2 notts">${ex.hint?'<button class="btn" data-act="hint">Un indice</button>':''}<button class="btn" data-act="cor">Voir la correction détaillée</button><button class="btn" data-act="retry">Recommencer</button></div>${ex.hint?`<div class="hint" hidden><p><b>Indice.</b></p>${ex.hint}</div>`:''}<div class="cor" hidden><h4>Correction détaillée</h4>${ex.c}</div></div>`}
+function tex4(s){s=normIn(s);return s.replace(/sqrt\(([^()]*)\)/g,'\\sqrt{$1}').replace(/sqrt([a-z0-9])/g,'\\sqrt{$1}').replace(/\^\(([^()]*)\)/g,'^{$1}').replace(/\^(-?[0-9.]+)/g,'^{$1}').replace(/\*/g,'\\times ').replace(/\./g,'{,}')}
+function updPreview(inp){const pv=inp.closest('.part')&&$('.preview',inp.closest('.part'));if(!pv)return;const v=inp.value.trim();if(!v){pv.textContent='';return}pv.innerHTML='Tu as écrit : '+mspan(tex4(v.replace(/^\s*y\s*=\s*/i,'')),false);renderMath(pv)}
+function pfb(part,ok,html){const f=$('.pfb',part);f.hidden=false;f.className='pfb'+(ok===true?' good':ok===false?' bad':'');f.innerHTML=MX(html);renderMath(f)}
+function partState(box){return box._st||(box._st={})}
+function checkPart(box,ex,i){
+  const part=$(`.part[data-p="${i}"]`,box),pt=ex.parts[i];
+  if(pt.t==='signs'){const vs=$$('.sgb',part).map(b=>b.dataset.s);if(vs.some(v=>!v)){pfb(part,null,'<p>Choisis un signe dans chaque case. Clique sur la case pour changer le signe.</p>');return}const ok=vs.every((v,k)=>v===pt.a[k]);partState(box)[i]=ok;pfb(part,ok,ok?'<p><b>Juste !</b></p>':'<p><b>Pas encore.</b> Regarde le signe de $a$ : signe de $a$ à l’extérieur des racines, signe contraire entre les racines.</p>');afterCheck(box,ex);return}
+  const inp=$('.ans',part);let raw=inp.value.trim();
+  if(!raw){pfb(part,null,'<p>Écris ta réponse dans la case.</p>');return}
+  let ok=false,msg='';
+  const sp=checkSpecial(part,pt,raw);
+  if(sp){if(sp.bad){pfb(part,null,sp.bad);return}ok=sp.ok;msg=sp.msg}
+  else if(pt.t==='num'){const v=numOf(raw);if(v==null){pfb(part,null,'<p>Écris un nombre. Tu peux écrire une fraction comme 1/2 ou un nombre à virgule comme 0,5.</p>');return}ok=Math.abs(v-pt.a)<=(pt.tol||1e-6)}
+  else if(pt.t==='nums'){const vs=raw.split(/;|\bet\b/).map(s=>s.trim()).filter(Boolean).map(numOf);if(vs.some(v=>v==null)||!vs.length){pfb(part,null,'<p>Écris des nombres séparés par un point-virgule. Exemple : −3 ; 1</p>');return}const a=pt.a.slice().sort((p,q)=>p-q),b=vs.slice().sort((p,q)=>p-q);ok=a.length===b.length&&a.every((x,j)=>Math.abs(x-b[j])<1e-6);if(!ok&&b.length!==a.length)msg=`Il faut ${a.length} nombres.`}
+  else{let s=raw.replace(/^\s*y\s*=\s*/i,'').replace(/^\s*[a-zA-Z]\s*[′']?\s*\(\s*[a-z]\s*\)\s*=\s*/,'').replace(/^\s*[a-zA-Z]\s*\(\s*[a-z0-9+\-\s]*\)\s*[−-]\s*\(?[^=]*=\s*/,'');const r=sameExpr(s,pt.a,pt.v||'x');if(r===null){pfb(part,null,'<p>Je ne comprends pas ce que tu as écrit. Vérifie les parenthèses et les signes. Exemple d’écriture : 3x^2 - 4x + 1</p>');return}ok=r;if(!ok&&pt.err)for(const [e,m] of pt.err){try{if(sameExpr(s,e,pt.v||'x')){msg=m;break}}catch(er){}}}
+  partState(box)[i]=ok;
+  pfb(part,ok,ok?'<p><b>Juste !</b></p>':`<p><b>Pas encore.</b> ${msg||'Relis ton calcul. Tu peux demander un indice ou regarder la correction.'}</p>`);
+  afterCheck(box,ex);
+}
+function afterCheck(box,ex){const st=partState(box);if(ex.parts.every((p,i)=>st[i]===true)){RES[ex.id]=1;store.set('res',RES);markDone(box);buildNav();if(cur&&S.find(p=>p.id===cur&&p.fam))famProg(cur)}}
+function markDone(box){box.classList.add('done');const s=$('.stt',box);if(s){s.textContent='Réussi ✓';s.classList.add('ok')}}
+function famProg(id){const ids=PAGE_EX[id]||[],d=ids.filter(k=>RES[k]).length;const p=$(`[data-fprog="${id}"]`),b=$(`[data-fbar="${id}"]`);if(p)p.textContent=`Exercices réussis : ${d} sur ${ids.length}`;if(b)b.style.width=(ids.length?100*d/ids.length:0)+'%'}
+function homeProg(){const el=$('#homeprog');if(!el)return;const grp=[['cou','Vérifications du cours'],['exo','Exercices']];el.innerHTML=grp.map(([g,l])=>{const ids=S.filter(p=>p.g===g).flatMap(p=>PAGE_EX[p.id]||[]);const d=ids.filter(k=>RES[k]).length;return `<p><b>${l}</b> : ${d} sur ${ids.length} réussis</p><div class="prog"><i style="width:${ids.length?100*d/ids.length:0}%"></i></div>`}).join('')+`<div class="row2"><button class="btn sm" data-act="reset">Effacer ma progression</button></div>`}
+
+/* ================= quiz ================= */
+let QS=null;
+function quizStart(){QS={list:shuffle(QZ).slice(0,10),i:0,ok:0,miss:[]};quizShow()}
+function quizShow(){const box=$('#quizbox');if(!box)return;if(QS.i>=QS.list.length){const to=[...new Set(QS.miss.map(q=>q.to))];box.innerHTML=MX(`<div class="card"><h3>Résultat</h3><p class="score">${QS.ok} bonnes réponses sur ${QS.list.length}.</p>${to.length?`<p>Parties du cours à revoir :</p><ul>${to.map(t=>{const p=S.find(s=>s.id===t);return `<li><a href="#${t}">${p?p.n:t}</a></li>`}).join('')}</ul>`:'<p>Bravo, tout est juste.</p>'}<div class="row2"><button class="btn pri" data-act="qz-new">Nouvelle série de 10 questions</button></div></div>`);renderMath(box);return}
+  const q=QS.list[QS.i],order=shuffle(q.o.map((o,j)=>j));box.innerHTML=MX(`<div class="ex" data-qz="1"><div class="ex-h notts"><span>Question ${QS.i+1} sur ${QS.list.length}</span><span class="stt">${QS.ok} juste${QS.ok>1?'s':''}</span></div><div class="pq"><p>${q.q}</p></div>${order.map(j=>`<button class="opt" data-act="qz" data-i="${j}">${q.o[j]}</button>`).join('')}<div class="pfb" hidden></div><div class="row2"><button class="btn pri" data-act="qz-next" hidden>Question suivante</button></div></div>`);renderMath(box);linkGloss(box)}
+
+/* ================= synthèse vocale ================= */
+const synth=window.speechSynthesis;const HL=!!(window.CSS&&CSS.highlights&&window.Highlight);
+const TTS={s:Object.assign({voice:'',rate:0.9,pitch:1,vol:1,hs:true,hw:true,click:'mot',auto:false},store.get('tts',{})),voices:[],items:[],i:0,state:'idle',tok:0,single:false,clickOn:false,autoNav:false,
+score(v){let s=0;const n=v.name;if(/^fr[-_]FR/i.test(v.lang))s+=20;else if(/^fr/i.test(v.lang))s+=10;if(/natural|neural/i.test(n))s+=60;if(/online/i.test(n))s+=30;if(/google/i.test(n))s+=35;if(/premium|enhanced|améliorée|siri/i.test(n))s+=40;if(/denise|henri|vivienne|eloise|remy|rémy|amélie|amelie|thomas|audrey|aurélie|marie|daniel/i.test(n))s+=8;return s},
+load(){if(!synth)return;TTS.voices=synth.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>TTS.score(b)-TTS.score(a));fillVoices()},
+voice(){return TTS.voices.find(v=>v.voiceURI===TTS.s.voice)||TTS.voices[0]||null},
+utter(text){const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';const v=TTS.voice();if(v){u.voice=v;u.lang=v.lang}u.rate=TTS.s.rate;u.pitch=TTS.s.pitch;u.volume=TTS.s.vol;return u},
+blocks(){const SEL='h2,h3,h4,p,li,th,td,.opt,.pq,.st-t';return $$(SEL+',.m.dm',view).filter(el=>!el.closest('.notts,.st-list,svg')&&el.getClientRects().length&&(el.matches('.dm')?!el.parentElement.closest(SEL):!el.querySelector(SEL)))},
+build(){const items=[];for(const el of TTS.blocks()){const map=tmap(el);const re=/[^.!?…]*[.!?…]+[»")\]]*|[^.!?…]+$/g;let m;while((m=re.exec(map.t))){const raw=m[0];if(!/[\p{L}\p{N}]/u.test(raw))continue;const lead=raw.length-raw.trimStart().length;const s=m.index+lead,e=m.index+raw.trimEnd().length;items.push({el,map,s,e,text:map.t.slice(s,e)})}}return items},
+ok(){if(!synth){msgTTS('La synthèse vocale n’est pas disponible dans ce navigateur. Essaie avec Edge, Chrome ou Safari.');return false}if(synth.getVoices().length&&!TTS.voices.length){msgTTS('Aucune voix française n’est installée sur cet appareil. Ajoute une voix française dans les réglages du système (langue et voix), puis recharge la page.');return false}return true},
+read(){if(!TTS.ok())return;TTS.stop();TTS.items=TTS.build();TTS.i=0;TTS.single=false;TTS.state='play';TTS.next();ui()},
+next(){if(TTS.state!=='play')return;if(TTS.i>=TTS.items.length){TTS.finish();return}const it=TTS.items[TTS.i];const tok=++TTS.tok;hlSent(it);const u=TTS.utter(it.text);u.onboundary=e=>{if(tok!==TTS.tok)return;if(e.name&&e.name!=='word')return;hlWord(it,e.charIndex,e.charLength)};u.onend=()=>{if(tok!==TTS.tok)return;TTS.i++;TTS.next()};u.onerror=e=>{if(tok!==TTS.tok)return;if(e.error==='interrupted'||e.error==='canceled')return;TTS.i++;TTS.next()};synth.speak(u)},
+pause(){if(TTS.state==='play'){TTS.state='pause';TTS.tok++;synth.cancel()}else if(TTS.state==='pause'){TTS.state='play';TTS.next()}ui()},
+stop(){TTS.state='idle';TTS.tok++;if(synth)synth.cancel();clearHL();TTS.items=[];ui()},
+finish(){clearHL();TTS.state='idle';ui();if(TTS.s.auto&&!TTS.single){const i=S.findIndex(s=>s.id===cur);const nx=S[i+1];if(nx){TTS.autoNav=true;location.hash=nx.id;setTimeout(()=>{TTS.autoNav=false;TTS.read()},600)}}},
+say(text){if(!TTS.ok())return;TTS.stop();synth.speak(TTS.utter(text))}};
+function msgTTS(t){openSet();const m=$('#ttsmsg');m.hidden=false;m.textContent=t}
+function tmap(el){if(el.classList.contains('m')){const say=' '+(el.dataset.say||el.textContent)+' ';return{t:say,nodes:[{el,a:0,L:say.length}]}}const nodes=[];let t='';(function walk(n){for(const c of n.childNodes){if(c.nodeType===3){nodes.push({n:c,a:t.length,L:c.nodeValue.length});t+=c.nodeValue}else if(c.nodeType===1){if(c.classList.contains('m')){const say=' '+(c.dataset.say||c.textContent)+' ';nodes.push({el:c,a:t.length,L:say.length});t+=say}else if(c.matches('.notts,svg,script,style,.kb,.preview,input'))continue;else walk(c)}}})(el);return{t,nodes}}
+function mkRange(map,s,e){const r=document.createRange();let ok1=false,ok2=false;for(const x of map.nodes){if(!ok1&&s>=x.a&&s<x.a+x.L){if(x.n)r.setStart(x.n,s-x.a);else r.setStartBefore(x.el);ok1=true}if(!ok2&&e>x.a&&e<=x.a+x.L){if(x.n)r.setEnd(x.n,e-x.a);else r.setEndAfter(x.el);ok2=true}}return ok1&&ok2?r:null}
+function hlSent(it){clearHL();if(TTS.s.hs){let done=false;if(HL){try{const r=mkRange(it.map,it.s,it.e);if(r){CSS.highlights.set('tts-sent',new Highlight(r));done=true}}catch(e){}}if(!done)it.el.classList.add('reading')}const b=it.el.getBoundingClientRect();if(b.top<70||b.bottom>innerHeight-20)it.el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function hlWord(it,ci,cl){if(!TTS.s.hw||!HL||ci==null)return;let len=cl;if(!len){const mm=/^[\p{L}\p{N}'’-]+/u.exec(it.text.slice(ci));len=mm?mm[0].length:0}if(!len)return;try{const r=mkRange(it.map,it.s+ci,it.s+ci+len);if(r)CSS.highlights.set('tts-word',new Highlight(r))}catch(e){}}
+function clearHL(){if(HL){CSS.highlights.delete('tts-sent');CSS.highlights.delete('tts-word')}$$('.reading').forEach(e=>e.classList.remove('reading'))}
+const BLK='h2,h3,h4,p,li,th,td,.opt,.pq,.st-t';
+function readAt(x,y,target){const mel=target.closest('.m');if(mel){TTS.say(mel.dataset.say);return}let node=null,off=0;if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){node=p.offsetNode;off=p.offset}}else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){node=r.startContainer;off=r.startOffset}}if(!node||node.nodeType!==3)return;const blk=node.parentElement.closest(BLK)||node.parentElement;const map=tmap(blk);const base=map.nodes.find(z=>z.n===node);if(!base)return;const abs=base.a+off;let a=abs,b=abs;const W=/[\p{L}\p{N}'’-]/u;if(TTS.s.click==='mot'){while(a>0&&W.test(map.t[a-1]))a--;while(b<map.t.length&&W.test(map.t[b]))b++}else{while(a>0&&!/[.!?…]/.test(map.t[a-1]))a--;while(b<map.t.length&&!/[.!?…]/.test(map.t[b]))b++;if(b<map.t.length)b++;while(a<b&&/\s/.test(map.t[a]))a++}if(b<=a)return;TTS.stop();TTS.items=[{el:blk,map,s:a,e:b,text:map.t.slice(a,b)}];TTS.i=0;TTS.single=true;TTS.state='play';TTS.next();ui()}
+function ui(){$('#bRead').disabled=false;$('#bPause').disabled=TTS.state==='idle';$('#bStop').disabled=TTS.state==='idle';$('#bPauseL').textContent=TTS.state==='pause'?'Reprendre':'Pause';$('#bClick').setAttribute('aria-pressed',String(TTS.clickOn))}
+function fillVoices(){const sel=$('#sVoice');$('#noSynth').hidden=!!synth;$('#noVoice').hidden=!synth||TTS.voices.length>0;sel.innerHTML=TTS.voices.map((v,i)=>`<option value="${esc(v.voiceURI)}">${i<3&&TTS.score(v)>=40?'★ ':''}${esc(v.name)} (${esc(v.lang)})</option>`).join('');const cv=TTS.voice();if(cv)sel.value=cv.voiceURI}
+function saveTTS(){store.set('tts',TTS.s)}
+const DISP=Object.assign({size:'n',airy:false,font:'noto',theme:'auto',hc:false},store.get('disp',{}));
+function applyDisp(){const h=document.documentElement;h.classList.toggle('big',DISP.size==='b');h.classList.toggle('xbig',DISP.size==='x');h.classList.toggle('airy',!!DISP.airy);h.classList.toggle('atk',DISP.font==='atk');h.classList.toggle('hc',!!DISP.hc);if(DISP.theme==='auto')h.removeAttribute('data-theme');else h.dataset.theme=DISP.theme}
+function openSet(){const s=TTS.s;$('#sRate').value=s.rate;$('#sPitch').value=s.pitch;$('#sVol').value=s.vol;$('#sHs').checked=s.hs;$('#sHw').checked=s.hw;$('#sClick').value=s.click;$('#sAuto').checked=s.auto;$('#dSize').value=DISP.size;$('#dAiry').checked=DISP.airy;$('#dFont').value=DISP.font;$('#dTheme').value=DISP.theme;$('#dHc').checked=DISP.hc;outs();$('#set').hidden=false;$('#sVoice').focus()}
+function outs(){$('#oRate').textContent=String(TTS.s.rate).replace('.',',');$('#oPitch').textContent=String(TTS.s.pitch).replace('.',',');$('#oVol').textContent=Math.round(TTS.s.vol*100)+' %'}
+$('#sVoice').addEventListener('change',e=>{TTS.s.voice=e.target.value;saveTTS()});
+[['sRate','rate'],['sPitch','pitch'],['sVol','vol']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{TTS.s[k]=+e.target.value;outs();saveTTS()}));
+[['sHs','hs'],['sHw','hw'],['sAuto','auto']].forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{TTS.s[k]=e.target.checked;saveTTS()}));
+$('#sClick').addEventListener('change',e=>{TTS.s.click=e.target.value;saveTTS()});
+[['dSize','size','value'],['dAiry','airy','checked'],['dFont','font','value'],['dTheme','theme','value'],['dHc','hc','checked']].forEach(([id,k,p])=>$('#'+id).addEventListener('change',e=>{DISP[k]=e.target[p];store.set('disp',DISP);applyDisp()}));
+$('#sTest').addEventListener('click',()=>TTS.say('Bonjour. Voici la voix choisie. Delta égale b au carré moins 4 a c.'));
+$('#sClose').addEventListener('click',()=>{$('#set').hidden=true;$('#bSet').focus()});
+$('#bRead').addEventListener('click',()=>TTS.read());$('#bPause').addEventListener('click',()=>TTS.pause());$('#bStop').addEventListener('click',()=>TTS.stop());
+$('#bClick').addEventListener('click',()=>{TTS.clickOn=!TTS.clickOn;ui()});
+$('#bGloss').addEventListener('click',()=>{location.hash='glossaire'});$('#bSet').addEventListener('click',()=>{$('#set').hidden?openSet():($('#set').hidden=true)});
+$('#bMenu').addEventListener('click',()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);$('#bd').hidden=!o});
+$('#bd').addEventListener('click',()=>{nav.classList.remove('open');$('#bd').hidden=true});
+
+/* ================= interactions ================= */
+document.addEventListener('input',e=>{const t=e.target;if(t.matches('.ans'))updPreview(t);if(t.id==='gsearch'){const q=t.value.toLowerCase().trim();$$('#glist .gitem').forEach(g=>g.hidden=q&&!g.dataset.s.includes(q))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('#zoomdlg');if(z){z.remove();return}if(!pop.hidden)closePop();else if(!$('#set').hidden)$('#set').hidden=true}if(e.key==='Enter'&&e.target.matches('.ans')){e.preventDefault();const pp=e.target.closest('.part');if(pp)$('[data-act=chk]',pp).click();else if(e.target.matches('.vin'))verif()}});
+document.addEventListener('click',e=>{const t=e.target;
+if(t.id==='zoomdlg'){t.remove();return}
+if(!pop.hidden&&!t.closest('#pop')&&!t.closest('.gl'))closePop();
+const gl=t.closest('.gl');if(gl&&gl.dataset.g){e.preventDefault();showPop(GBY[gl.dataset.g],gl);return}
+const btn=t.closest('[data-act]');
+if(!btn){if(TTS.clickOn&&t.closest('#view')&&!t.closest('a,input,textarea,select,label,svg'))readAt(e.clientX,e.clientY,t);return}
+const act=btn.dataset.act,box=btn.closest('[data-ex]'),ex=box&&EX[box.dataset.ex];
+switch(act){
+case 'chk':checkPart(box,ex,+btn.closest('.part').dataset.p);break;
+case 'qcm':{const part=btn.closest('.part'),i=+part.dataset.p,pt=ex.parts[i];if(part.dataset.done)return;part.dataset.done=1;const j=+btn.dataset.i,ok=j===0;$$('.opt',part).forEach(o=>{o.disabled=true;if(+o.dataset.i===0)o.classList.add('good');else if(o===btn)o.classList.add('bad')});partState(box)[i]=ok;pfb(part,ok,ok?'<p><b>Juste !</b></p>':`<p><b>Pas encore.</b> La bonne réponse est encadrée en vert.</p>`);afterCheck(box,ex);break}
+case 'kb':{const inp=$('.ans',btn.closest('.part'));const ins=btn.dataset.ins;const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??inp.value.length;inp.value=inp.value.slice(0,s)+ins+inp.value.slice(en);const pos=s+(ins.endsWith('()')?ins.length-1:ins.length);inp.focus();inp.setSelectionRange(pos,pos);updPreview(inp);break}
+case 'hint':{const h=$('.hint',box);h.hidden=!h.hidden;if(!h.hidden&&!h.dataset.r){h.dataset.r=1;renderMath(h)}break}
+case 'cor':{const c=$('.cor',box);c.hidden=!c.hidden;btn.textContent=c.hidden?'Voir la correction détaillée':'Cacher la correction';if(!c.hidden&&!c.dataset.r){c.dataset.r=1;renderMath(c);linkScope(c)}break}
+case 'retry':{const d=document.createElement('div');d.innerHTML=MX(exHTML(ex));const nb=d.firstElementChild;box.replaceWith(nb);afterRender(nb);if(RES[ex.id])markDone(nb);break}
+case 'w-next':{const w=btn.closest('.worked');const h=$$('.wstep[hidden]',w)[0];if(h){h.hidden=false;h.scrollIntoView({block:'nearest'})}if(!$$('.wstep[hidden]',w).length)btn.disabled=true;break}
+case 'w-all':{const w=btn.closest('.worked');$$('.wstep',w).forEach(s=>s.hidden=false);$('[data-act=w-next]',w).disabled=true;break}
+case 'st-prev':case 'st-next':case 'st-all':{const f=btn.closest('figure');const n=+$('.stepper',f).dataset.n;stepFig(f,act==='st-all'?n:(+f.dataset.k+(act==='st-next'?1:-1)));break}
+case 'zoom':zoom(btn);break;
+case 'zclose':$('#zoomdlg').remove();break;
+case 'say-g':{const g=GBY[btn.dataset.g];TTS.say(sayOf(`${g.t}. ${g.d} Exemple : ${g.ex}`));break}
+case 'go-g':{closePop();const id=btn.dataset.g;location.hash='glossaire';setTimeout(()=>{const el=document.getElementById('g-'+id);if(el){el.scrollIntoView({block:'center'});el.style.background='var(--hls)'}},80);break}
+case 'close-pop':closePop();break;
+case 'alpha':{e.preventDefault();const el=$(`#glist .gitem[data-l="${btn.dataset.l}"]`);if(el)el.scrollIntoView({block:'start'});break}
+case 'qz':{const card=btn.closest('.ex');if(card.dataset.done)return;card.dataset.done=1;const q=QS.list[QS.i],ok=+btn.dataset.i===0;if(ok)QS.ok++;else QS.miss.push(q);$$('.opt',card).forEach(o=>{o.disabled=true;if(+o.dataset.i===0)o.classList.add('good');else if(o===btn)o.classList.add('bad')});const p=S.find(s=>s.id===q.to);const f=$('.pfb',card);f.hidden=false;f.className='pfb '+(ok?'good':'bad');f.innerHTML=ok?'<p><b>Juste !</b></p>':`<p><b>Pas encore.</b> La bonne réponse est encadrée en vert. Pour revoir : <a href="#${q.to}">${p?p.n:''}</a>.</p>`;const nb=$('[data-act=qz-next]',card);nb.hidden=false;nb.focus();break}
+case 'qz-next':QS.i++;quizShow();break;
+case 'sg':{const nx=btn.dataset.s==='+'?'-':'+';btn.dataset.s=nx;btn.textContent=nx==='+'?'+':'−';btn.classList.toggle('sp',nx==='+');btn.classList.toggle('sn',nx==='-');btn.setAttribute('aria-label',`Signe sur l’intervalle ${+btn.dataset.k+1} : ${nx==='+'?'plus':'moins'}`);break}
+case 'fc-flip':case 'fc-ok':case 'fc-ko':fcAct(act);break;
+case 'fc-new':fcStart(!!btn.dataset.only);break;
+case 'fc-reset':FCB={};store.set('fc',FCB);fcStart();break;
+case 'vf-go':verif();break;
+case 'qz-new':quizStart();break;
+case 'print':try{window.print()}catch(er){}break;
+case 'reset':if(confirmReset()){RES={};store.set('res',RES);FCB={};store.set('fc',FCB);buildNav();homeProg()}break}});
+function confirmReset(){const b=$('[data-act=reset]');if(b.dataset.sure){return true}b.dataset.sure=1;b.textContent='Clique encore pour confirmer';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Effacer ma progression'}},4000);return false}
+
+/* ================= démarrage ================= */
+applyDisp();
+if(synth){TTS.load();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=TTS.load;setTimeout(TTS.load,700);setTimeout(TTS.load,2000)}else fillVoices();
+ui();go(location.hash.slice(1)||'accueil');
+window.addEventListener('load',()=>{if(window.katex)renderMath(document.body)});
+
+</script>
+</body>
+</html>
