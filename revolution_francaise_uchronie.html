@@ -147,6 +147,9 @@ h1.ptitle:focus{outline:none}
 .chars .ch-a{text-decoration:underline dashed var(--c-a);text-decoration-thickness:3px;text-underline-offset:.22em}
 .chars .ch-o{text-decoration:underline wavy var(--c-o);text-decoration-thickness:2px;text-underline-offset:.22em}
 
+.golink{margin:1.4em 0 0;font-family:var(--ui);font-size:16px}
+.golink a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--accent);color:var(--accent-fg);border-radius:3px;font-weight:700;text-decoration:none}
+.golink a:hover{filter:brightness(1.08)}
 .legend{font-family:var(--ui);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;list-style:none}
 .legend li{margin:0}
 .legend b{font-weight:700}
@@ -224,6 +227,7 @@ h1.ptitle:focus{outline:none}
       </ul>
       <div class="notice" id="notice" role="status" hidden></div>
       <div class="text" id="text"></div>
+      <p class="golink" id="golink" hidden><a href="revolution_uchronie_suite.html">Lire la suite : 1870-1945 et le monde en 2026 →</a></p>
     </article>
   </main>
 
@@ -426,6 +430,7 @@ function render(){
     fillBlock(p,b); textEl.append(p);
   });
   chapEl.textContent=pg.c;
+  $("golink").hidden = !(page===PAGES.length-1);
   root.dataset.part=pg.k; $("badge").textContent=PARTS[pg.k];
   document.querySelectorAll(".tab").forEach(t=>{ if(t.dataset.part===pg.k && (pg.k!=="cle" || page>0)) t.setAttribute("aria-current","true"); else t.removeAttribute("aria-current"); });
   pnumEl.textContent="Page "+(page+1)+" sur "+PAGES.length;
