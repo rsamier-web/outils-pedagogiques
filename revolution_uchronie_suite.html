@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Et si le roi avait dit oui ? La suite – De 1870 à 1945, et le monde en 2026</title>
+<meta name="description" content="Suite de l’uchronie : une monarchie constitutionnelle aurait-elle évité 1870, les deux guerres mondiales et le nazisme ? Faits, hypothèses d’historiens, récit et monde de 2026.">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:wght@400;700&family=Lexend:wght@400;600&display=swap">
+</head>
+<body>
+<style>
+/* Même liseuse que « Le Carnet des sept rivages » : une colonne de lecture (62 caractères max), barre de lecture fixée en bas, réglages à droite (ordinateur) ou en bas (téléphone). Couleurs : bleu = histoire vraie, vert = hypothèses des historiens, rouge = histoire imaginée, violet = le monde en 2026, gris ardoise = repères. */
+:root{
+  --bg:#F0F1F3; --surface:#FBFBFC; --fg:#1F262D; --muted:#58626C;
+  --line:#C8CDD3; --line-strong:#929BA4;
+  --a1:#1F5A96; --s1:#A3BFDA; --h1:#DDE8F4;
+  --a2:#A8323A; --s2:#DDB0B3; --h2:#F6E1E2;
+  --a3:#4A5560; --s3:#B4BCC4; --h3:#E4E7EA;
+  --a4:#2C7350; --s4:#A9CDB9; --h4:#DDEFE4;
+  --a5:#6A4C9C; --s5:#C3B4DC; --h5:#ECE6F5;
+  --accent-fg:#FFFFFF; --hl-w:#F2C14E; --hl-w-fg:#1F262D; --hover:#E5E8EB;
+  --c-h:#1F5A96; --c-a:#2F7D57; --c-o:#A8323A;
+  --warn-bg:#FBF0DA; --warn-line:#D9A441;
+  --display:"Libre Baskerville",Baskerville,Georgia,serif;
+  --read:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
+  --ui:"Atkinson Hyperlegible",system-ui,"Segoe UI",sans-serif;
+  --fs:20px; --lh:1.7; --barh:70px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15191D; --surface:#1C2227; --fg:#E3E7EA; --muted:#9FA9B2;
+    --line:#303940; --line-strong:#56626C;
+    --a1:#6FAAE0; --s1:#34557A; --h1:#21364A;
+    --a2:#EE8C90; --s2:#74393D; --h2:#42262A;
+    --a3:#A9B5BF; --s3:#47525B; --h3:#2C353C;
+    --a4:#6CC596; --s4:#2E5A43; --h4:#1E3A2B;
+    --a5:#B69BE6; --s5:#4A3C68; --h5:#2E2640;
+    --accent-fg:#15191D; --hl-w:#E6B44A; --hl-w-fg:#15191D; --hover:#272F35;
+    --c-h:#6FAAE0; --c-a:#69C595; --c-o:#EE8C90;
+    --warn-bg:#33291A; --warn-line:#A87D2E;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15191D; --surface:#1C2227; --fg:#E3E7EA; --muted:#9FA9B2;
+  --line:#303940; --line-strong:#56626C;
+  --a1:#6FAAE0; --s1:#34557A; --h1:#21364A;
+  --a2:#EE8C90; --s2:#74393D; --h2:#42262A;
+  --a3:#A9B5BF; --s3:#47525B; --h3:#2C353C;
+  --a4:#6CC596; --s4:#2E5A43; --h4:#1E3A2B;
+  --a5:#B69BE6; --s5:#4A3C68; --h5:#2E2640;
+  --accent-fg:#15191D; --hl-w:#E6B44A; --hl-w-fg:#15191D; --hover:#272F35;
+  --c-h:#6FAAE0; --c-a:#69C595; --c-o:#EE8C90;
+  --warn-bg:#33291A; --warn-line:#A87D2E;
+  color-scheme:dark;
+}
+/* Choix fait dans les réglages du lecteur : prioritaire */
+:root[data-reader-theme="light"]{
+  --bg:#F0F1F3; --surface:#FBFBFC; --fg:#1F262D; --muted:#58626C;
+  --line:#C8CDD3; --line-strong:#929BA4;
+  --a1:#1F5A96; --s1:#A3BFDA; --h1:#DDE8F4;
+  --a2:#A8323A; --s2:#DDB0B3; --h2:#F6E1E2;
+  --a3:#4A5560; --s3:#B4BCC4; --h3:#E4E7EA;
+  --a4:#2C7350; --s4:#A9CDB9; --h4:#DDEFE4;
+  --a5:#6A4C9C; --s5:#C3B4DC; --h5:#ECE6F5;
+  --accent-fg:#FFFFFF; --hl-w:#F2C14E; --hl-w-fg:#1F262D; --hover:#E5E8EB;
+  --c-h:#1F5A96; --c-a:#2F7D57; --c-o:#A8323A;
+  --warn-bg:#FBF0DA; --warn-line:#D9A441;
+  color-scheme:light;
+}
+:root[data-reader-theme="dark"]{
+  --bg:#15191D; --surface:#1C2227; --fg:#E3E7EA; --muted:#9FA9B2;
+  --line:#303940; --line-strong:#56626C;
+  --a1:#6FAAE0; --s1:#34557A; --h1:#21364A;
+  --a2:#EE8C90; --s2:#74393D; --h2:#42262A;
+  --a3:#A9B5BF; --s3:#47525B; --h3:#2C353C;
+  --a4:#6CC596; --s4:#2E5A43; --h4:#1E3A2B;
+  --a5:#B69BE6; --s5:#4A3C68; --h5:#2E2640;
+  --accent-fg:#15191D; --hl-w:#E6B44A; --hl-w-fg:#15191D; --hover:#272F35;
+  --c-h:#6FAAE0; --c-a:#69C595; --c-o:#EE8C90;
+  --warn-bg:#33291A; --warn-line:#A87D2E;
+  color-scheme:dark;
+}
+/* Couleur selon la partie lue */
+:root,[data-part="cle"]{ --accent:var(--a3); --accent-soft:var(--s3); --hl-s:var(--h3); }
+[data-part="vrai"]{ --accent:var(--a1); --accent-soft:var(--s1); --hl-s:var(--h1); }
+[data-part="imagine"]{ --accent:var(--a2); --accent-soft:var(--s2); --hl-s:var(--h2); }
+[data-part="hyp"]{ --accent:var(--a4); --accent-soft:var(--s4); --hl-s:var(--h4); }
+[data-part="monde"]{ --accent:var(--a5); --accent-soft:var(--s5); --hl-s:var(--h5); }
+:root[data-font="lexend"]{ --read:"Lexend",Verdana,"Segoe UI",sans-serif; }
+:root[data-font="andika"]{ --read:"Andika",Verdana,"Segoe UI",sans-serif; }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:16px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- En-tête ---------- */
+.top{background:var(--surface);border-bottom:1px solid var(--line);padding:10px clamp(16px,4vw,40px) 4px}
+.top-row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0}
+.book{font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.2}
+#btnSettings{flex:none}
+.act{color:var(--muted);font-size:.9rem}
+.tabs{display:flex;gap:2px;margin-top:10px;border-bottom:1px solid var(--line)}
+.tab{flex:0 1 auto;min-height:44px;padding:6px 16px;background:transparent;border:0;border-bottom:4px solid transparent;cursor:pointer;color:var(--muted);font-weight:700;font-size:.95rem;line-height:1.2}
+.tab:hover{background:var(--hover);color:var(--fg)}
+.tab[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .s{display:none}
+@media (max-width:760px){ .tab{flex:1 1 0;padding:6px 4px;font-size:.88rem} .tab .l{display:none} .tab .s{display:inline} }
+.progress{display:flex;gap:6px;margin-top:6px}
+.pgroup.newpart{margin-left:6px}
+.pgroup{display:flex;gap:2px;min-width:0}
+.blk{flex:1 1 0;min-width:0;height:26px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center}
+.blk::before{content:"";display:block;width:100%;height:8px;background:var(--line);border-radius:1px}
+.blk.done::before{background:var(--accent-soft)}
+.blk.cur::before{background:var(--accent);height:12px}
+.blk:hover::before{background:var(--line-strong)}
+.blk.cur:hover::before{background:var(--accent)}
+
+/* ---------- Boutons (style Breeze : aplats, bordure fine) ---------- */
+.btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:3px;cursor:pointer;font-weight:700;font-size:.95rem;white-space:nowrap}
+.btn:hover{background:var(--hover);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled:hover{background:var(--surface);border-color:var(--line-strong)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--accent)}
+.btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn[aria-expanded="true"]{background:var(--hl-s);border-color:var(--accent)}
+
+/* ---------- Mise en page ---------- */
+.layout{display:block}
+main{padding:20px clamp(16px,4vw,40px) calc(var(--barh) + 32px + env(safe-area-inset-bottom,0px));min-width:0}
+.page{width:min(100%,62ch);margin:0 auto;font-size:var(--fs);font-family:var(--read)}
+@media (min-width:700px){
+  .page{width:min(100%,calc(62ch + 2 * 40px));background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:28px 40px 36px}
+}
+.eyebrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ui);font-size:15px;color:var(--muted);margin:0 0 14px;letter-spacing:.02em}
+.badge{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:700;padding:2px 10px;border-radius:2px;margin-right:10px;white-space:nowrap}
+.eyebrow .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+h1.ptitle{font-family:var(--display);font-weight:700;font-size:clamp(25px,1.15rem + 1.6vw,34px);line-height:1.25;margin:0 0 18px;text-wrap:balance;color:var(--fg)}
+h1.ptitle:focus{outline:none}
+.text{line-height:var(--lh);display:flex;flex-direction:column;gap:.85em}
+.text p{margin:0}
+.text.wide,.ptitle.wide{letter-spacing:.12em;word-spacing:.16em}
+.text p.letter{padding-left:1em;border-left:2px solid var(--line-strong)}
+.text p.end{text-align:center;color:var(--muted);margin-top:.6em}
+.s{box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:2px}
+.w{cursor:pointer;border-radius:2px}
+.w:hover{background:var(--hover)}
+.s.s-on{background:var(--hl-s);box-shadow:0 0 0 2px var(--hl-s)}
+.w.on,.w.on:hover{background:var(--hl-w);color:var(--hl-w-fg);box-shadow:0 0 0 2px var(--hl-w)}
+.chars .ch-h{text-decoration:underline solid var(--c-h);text-decoration-thickness:3px;text-underline-offset:.22em}
+.chars .ch-a{text-decoration:underline dashed var(--c-a);text-decoration-thickness:3px;text-underline-offset:.22em}
+.chars .ch-o{text-decoration:underline wavy var(--c-o);text-decoration-thickness:2px;text-underline-offset:.22em}
+
+.legend{font-family:var(--ui);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;list-style:none}
+.legend li{margin:0}
+.legend b{font-weight:700}
+.notice{font-family:var(--ui);font-size:15px;margin:0 0 18px;padding:10px 12px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:3px}
+.notice button{margin-top:8px}
+
+/* ---------- Barre de lecture fixe ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar-inner{max-width:760px;margin:0 auto;display:flex;gap:8px}
+#btnPlay{flex:1 1 auto;font-size:1rem}
+@media (max-width:540px){ .bar .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)} .bar .btn{padding:0 10px} #btnPlay .lbl{position:static;width:auto;height:auto;clip:auto} }
+
+/* ---------- Panneau de réglages ---------- */
+.panel{background:var(--surface);font-family:var(--ui);font-size:15px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
+.panel-head h2{font-size:1rem;margin:0}
+.panel fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.panel legend{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:0;margin-bottom:4px;float:left;width:100%}
+.panel legend + *{clear:both}
+.field{display:flex;flex-direction:column;gap:4px}
+.field-top{display:flex;justify-content:space-between;gap:8px}
+.field-top output{font-variant-numeric:tabular-nums;color:var(--muted)}
+.panel select{min-height:44px;padding:0 8px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);width:100%}
+.panel input[type=range]{width:100%;min-height:32px;accent-color:var(--accent)}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.seg{display:flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden}
+.seg label{flex:1;position:relative;display:flex}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;text-align:center;border-left:1px solid var(--line-strong);cursor:pointer}
+.seg label:first-child span{border-left:0}
+.seg input:checked + span{background:var(--accent);color:var(--accent-fg);font-weight:700}
+.seg input:focus-visible + span{outline:2px solid var(--accent);outline-offset:-4px}
+.seg.fonts span{font-size:1rem}
+.status{padding:8px 10px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
+.status.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--fg)}
+.panel .foot{padding:12px 16px 20px}
+.kbd{font-size:.85rem;color:var(--muted);line-height:1.5}
+
+@media (min-width:960px){
+  .layout.open{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+  .panel{position:sticky;top:0;align-self:start;height:calc(100dvh - var(--barh));overflow:auto;border-left:1px solid var(--line)}
+}
+@media (max-width:959.98px){
+  .panel{position:fixed;left:0;right:0;bottom:calc(var(--barh) + env(safe-area-inset-bottom,0px));max-height:62dvh;overflow:auto;z-index:25;border-top:1px solid var(--line-strong)}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
+</style>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand"><span class="book">Et si le roi avait dit oui ? La suite</span><span class="act">De 1870 à 1945, et le monde en 2026</span></div>
+    <button class="btn" id="btnSettings" aria-expanded="false" aria-controls="panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <span>Réglages</span>
+    </button>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Choisir une partie">
+    <button class="tab" type="button" data-part="vrai"><span class="l">Histoire vraie</span><span class="s">Vrai</span></button>
+    <button class="tab" type="button" data-part="hyp"><span class="l">Les historiens</span><span class="s">Hypothèses</span></button>
+    <button class="tab" type="button" data-part="imagine"><span class="l">Histoire imaginée</span><span class="s">Imaginé</span></button>
+    <button class="tab" type="button" data-part="monde"><span class="l">Le monde en 2026</span><span class="s">2026</span></button>
+    <button class="tab" type="button" data-part="cle" data-to="end"><span class="l">Le vrai et l’inventé</span><span class="s">Repères</span></button>
+  </nav>
+  <nav class="progress" id="progress" aria-label="Aller à une page"></nav>
+</header>
+
+<div class="layout" id="layout">
+  <main id="main">
+    <article class="page" id="pageEl">
+      <p class="eyebrow"><span><span class="badge" id="badge"></span><span id="chap"></span></span><span class="num" id="pnum"></span></p>
+      <h1 class="ptitle" id="ptitle" tabindex="-1"></h1>
+      <ul class="legend" id="legend" hidden aria-label="Légende des personnages">
+        <li><b>Acteurs réels :</b> <span class="ch-h">Bismarck</span>, <span class="ch-h">Ollivier</span>, <span class="ch-h">Hitler</span>…</li>
+        <li><b>Historiens :</b> <span class="ch-a">Nipperdey</span>, <span class="ch-a">Kershaw</span>…</li>
+        <li><b>Personnages inventés :</b> <span class="ch-o">Marthe</span>, <span class="ch-o">Clara</span>, <span class="ch-o">Lotte</span>…</li>
+      </ul>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <div class="text" id="text"></div>
+    </article>
+  </main>
+
+  <aside class="panel" id="panel" hidden aria-labelledby="panelTitle">
+    <div class="panel-head">
+      <h2 id="panelTitle" tabindex="-1">Réglages</h2>
+      <button class="btn" id="btnClose">Fermer</button>
+    </div>
+
+    <fieldset>
+      <legend>Voix</legend>
+      <div class="status" id="voiceStatus">Recherche des voix françaises…</div>
+      <div class="field">
+        <label for="voice">Voix française</label>
+        <select id="voice"></select>
+        <p class="kbd" id="voiceHint" hidden>Avec une voix Google, seule la phrase lue est surlignée.</p>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="rate">Vitesse</label><output id="rateOut" for="rate"></output></div>
+        <input type="range" id="rate" min="0.5" max="1.5" step="0.1">
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="pitch">Hauteur</label><output id="pitchOut" for="pitch"></output></div>
+        <input type="range" id="pitch" min="0.5" max="1.5" step="0.1">
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="vol">Volume</label><output id="volOut" for="vol"></output></div>
+        <input type="range" id="vol" min="0" max="1" step="0.1">
+      </div>
+      <button class="btn" id="btnTest">Tester la voix</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Lecture</legend>
+      <label class="check"><input type="checkbox" id="hl"> Surligner la phrase et le mot lus</label>
+      <div class="field">
+        <span id="clickLbl">Un clic sur un mot lit…</span>
+        <div class="seg" role="radiogroup" aria-labelledby="clickLbl">
+          <label><input type="radio" name="click" id="clickWord" value="word"><span>le mot</span></label>
+          <label><input type="radio" name="click" id="clickSentence" value="sentence"><span>la phrase</span></label>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="auto"> Passer seul à la page suivante</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Affichage</legend>
+      <div class="field">
+        <span id="fontLbl">Police</span>
+        <div class="seg fonts" role="radiogroup" aria-labelledby="fontLbl">
+          <label><input type="radio" name="font" id="fontAtk" value="atkinson"><span style="font-family:'Atkinson Hyperlegible',sans-serif">Atkinson</span></label>
+          <label><input type="radio" name="font" id="fontLex" value="lexend"><span style="font-family:'Lexend',sans-serif">Lexend</span></label>
+          <label><input type="radio" name="font" id="fontAnd" value="andika"><span style="font-family:'Andika',sans-serif">Andika</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="size">Taille du texte</label><output id="sizeOut" for="size"></output></div>
+        <input type="range" id="size" min="16" max="30" step="1">
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="lh">Interligne</label><output id="lhOut" for="lh"></output></div>
+        <input type="range" id="lh" min="1.4" max="2.2" step="0.1">
+      </div>
+      <label class="check"><input type="checkbox" id="wide"> Espacer les lettres et les mots</label>
+      <label class="check"><input type="checkbox" id="chars"> Repérer les personnages</label>
+      <div class="field">
+        <span id="themeLbl">Thème</span>
+        <div class="seg" role="radiogroup" aria-labelledby="themeLbl">
+          <label><input type="radio" name="theme" id="thAuto" value="auto"><span>Auto</span></label>
+          <label><input type="radio" name="theme" id="thLight" value="light"><span>Clair</span></label>
+          <label><input type="radio" name="theme" id="thDark" value="dark"><span>Sombre</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="foot">
+      <p class="kbd">Clavier : flèches ← → pour changer de page, Espace pour lire ou mettre en pause.<br>Téléphone : glisser vers la gauche ou la droite.</p>
+      <button class="btn" id="btnReset">Rétablir les réglages d’origine</button>
+    </div>
+  </aside>
+</div>
+
+<div class="bar" id="bar">
+  <div class="bar-inner">
+    <button class="btn" id="btnPrev" aria-label="Page précédente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">Précédente</span>
+    </button>
+    <button class="btn primary" id="btnPlay">
+      <svg viewBox="0 0 24 24" aria-hidden="true" id="playIcon"><path d="M7 4.5v15l12-7.5z"/></svg><span class="lbl" id="playLbl">Lire la page</span>
+    </button>
+    <button class="btn" id="btnStop" aria-label="Arrêter la lecture" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg><span class="lbl">Arrêter</span>
+    </button>
+    <button class="btn" id="btnNext" aria-label="Page suivante">
+      <span class="lbl" id="nextLbl">Suivante</span><svg viewBox="0 0 24 24" aria-hidden="true" id="nextIcon"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+<div class="sr-only" aria-live="polite" id="live"></div>
+
+<script>
+(function(){
+"use strict";
+const PAGES = [{"k": "cle", "c": "Avant de lire", "t": "La suite d’une question", "p": ["Dans la première histoire, le roi Louis XVI disait <b>oui</b> le 23 juin 1789. La France devenait une monarchie constitutionnelle, sans Terreur et sans Napoléon empereur.", "Cette suite pose une nouvelle question : ce choix aurait-il pu éviter les grandes guerres entre la France et l’Allemagne ? Celle de <b>1870</b>, puis les deux guerres mondiales et le nazisme ?", "Tu vas lire cinq parties, chacune avec sa couleur.", "<b>Bleu</b> : ce qui s’est vraiment passé. <b>Vert</b> : ce qu’en disent les historiens. <b>Rouge</b> : l’histoire imaginée. <b>Violet</b> : le monde de 2026 dans cette autre histoire. <b>Gris</b> : le vrai et l’inventé."]}, {"k": "vrai", "c": "1. La guerre de 1870", "t": "Un neveu devenu empereur", "p": ["Dans la vraie histoire, la France change souvent de régime après 1789. Il y a la République, l’Empire de Napoléon, le retour des rois, puis une nouvelle république en 1848.", "En 1852, Louis-Napoléon Bonaparte, le neveu de Napoléon, devient empereur. Il prend le nom de <b>Napoléon III</b>. C’est le <b>Second Empire</b>.", "À partir de 1860, il donne plus de pouvoir aux députés. Au début de 1870, un ancien opposant, Émile Ollivier, dirige le gouvernement. Le <b>8 mai 1870</b>, les Français approuvent ces réformes par un vote, à une très large majorité.", "On parle d’« Empire libéral ». Il ressemble un peu à une monarchie constitutionnelle."]}, {"k": "vrai", "c": "1. La guerre de 1870", "t": "Le piège d’Ems", "p": ["Au même moment, l’Espagne cherche un roi. On propose un cousin du roi de Prusse. La France refuse : elle ne veut pas de la Prusse des deux côtés de ses frontières.", "Le <b>12 juillet 1870</b>, le candidat renonce. La France a gagné. Mais le gouvernement français en veut plus. Il exige que le roi de Prusse promette par écrit que cela ne recommencera jamais. Le roi refuse.", "Le chef du gouvernement prussien, <b>Bismarck</b>, publie un résumé de cette rencontre. Il le raccourcit pour qu’il paraisse insultant. C’est la <b>dépêche d’Ems</b>, publiée le 14 juillet. À Paris, la colère explose."]}, {"k": "vrai", "c": "1. La guerre de 1870", "t": "La guerre votée", "p": ["Le <b>15 juillet 1870</b>, les députés votent l’argent de la guerre. Presque tous sont d’accord. Adolphe Thiers est l’un des rares à protester : il trouve cette guerre mal justifiée.", "Ce jour-là, Émile Ollivier dit qu’il accepte la guerre « le cœur léger ». Il voulait dire : sans remords. Mais la phrase restera comme un symbole d’aveuglement.", "La guerre est déclarée le <b>19 juillet</b>. Les États allemands du Sud se rangent aux côtés de la Prusse.", "Retiens ceci : en 1870, ce n’est pas seulement l’empereur qui veut la guerre. Ce sont aussi les députés et une grande partie de l’opinion."]}, {"k": "vrai", "c": "1. La guerre de 1870", "t": "Sedan et la galerie des Glaces", "p": ["L’armée française est vite battue. Le <b>2 septembre 1870</b>, Napoléon III est fait prisonnier à Sedan. Deux jours plus tard, la République est proclamée à Paris.", "Le <b>18 janvier 1871</b>, dans la galerie des Glaces du château de Versailles, le roi de Prusse devient <b>empereur d’Allemagne</b>. L’Allemagne est unie, et elle naît d’une victoire sur la France.", "Par le traité de Francfort, en mai 1871, la France perd l’Alsace et une partie de la Lorraine. Des milliers d’Alsaciens et de Lorrains choisissent de partir.", "Entre les deux pays, la blessure va durer longtemps."]}, {"k": "vrai", "c": "2. De 1871 à 1945", "t": "Une Europe en deux camps", "p": ["Après 1871, Bismarck veut laisser la France seule, sans alliés. En 1882, l’Allemagne, l’Autriche-Hongrie et l’Italie forment la <b>Triple-Alliance</b>.", "Pour sortir de son isolement, la France se rapproche de la Russie. Une convention militaire est signée en 1892, puis confirmée en 1894. En 1904, la France se réconcilie aussi avec le Royaume-Uni : c’est l’<b>Entente cordiale</b>.", "L’Europe est désormais divisée en deux blocs. Une crise entre deux pays peut entraîner tous les autres.", "En même temps, les grandes puissances se disputent des colonies. En 1912, la France impose son protectorat au Maroc."]}, {"k": "vrai", "c": "2. De 1871 à 1945", "t": "L’été 1914", "p": ["Le <b>28 juin 1914</b>, à Sarajevo, un jeune nationaliste serbe tue l’héritier du trône d’Autriche-Hongrie. L’Autriche, soutenue par l’Allemagne, déclare la guerre à la Serbie. La Russie soutient la Serbie.", "En quelques jours, le jeu des alliances entraîne l’Europe. L’Allemagne déclare la guerre à la Russie, puis à la France. Elle attaque en passant par la Belgique. Le Royaume-Uni entre alors en guerre.", "La guerre devait être courte. Elle dure plus de quatre ans et s’arrête avec l’armistice du <b>11 novembre 1918</b>.", "Elle fait près de 10 millions de morts parmi les soldats, et des millions de victimes civiles."]}, {"k": "vrai", "c": "2. De 1871 à 1945", "t": "Une paix qui humilie", "p": ["En 1917, la révolution éclate en Russie. Le tsar tombe, puis les bolcheviks prennent le pouvoir.", "Le <b>28 juin 1919</b>, l’Allemagne vaincue signe le traité de Versailles. Elle perd des territoires, son armée est réduite et elle doit payer des réparations. Un article du traité la rend responsable de la guerre.", "L’Alsace et la Moselle redeviennent françaises.", "En Allemagne, l’empereur est parti. Une république démocratique est née : la <b>république de Weimar</b>. Mais beaucoup d’Allemands la rejettent. Ils l’accusent d’avoir accepté une paix humiliante."]}, {"k": "vrai", "c": "2. De 1871 à 1945", "t": "Hitler au pouvoir", "p": ["En 1929, une grave crise économique part des États-Unis. En Allemagne, des millions de personnes perdent leur travail.", "Le parti nazi d’Adolf Hitler profite de la colère et de la peur. Il accuse les Juifs, les communistes et la république de tous les malheurs.", "Le <b>30 janvier 1933</b>, Hitler devient chancelier, c’est-à-dire chef du gouvernement. En quelques mois, il installe une dictature. Les opposants sont arrêtés. Les Juifs sont chassés de leur travail, puis privés de leurs droits.", "Hitler veut aussi conquérir de nouveaux territoires à l’Est."]}, {"k": "vrai", "c": "2. De 1871 à 1945", "t": "La Seconde Guerre mondiale", "p": ["Le <b>1er septembre 1939</b>, l’Allemagne envahit la Pologne. Le Royaume-Uni et la France lui déclarent la guerre. En 1940, la France est battue et occupée.", "La guerre devient mondiale. Le Japon, allié de l’Allemagne, attaque les États-Unis en 1941.", "Les nazis organisent le meurtre des Juifs d’Europe : c’est la <b>Shoah</b>. Environ 6 millions de Juifs sont tués, soit plus de la moitié des Juifs qui vivaient en Europe. Les Tsiganes sont aussi victimes d’un génocide.", "La guerre se termine en 1945. Elle a fait plus de 60 millions de morts, en majorité des civils."]}, {"k": "vrai", "c": "2. De 1871 à 1945", "t": "Après 1945", "p": ["Pour éviter une nouvelle catastrophe, les pays vainqueurs créent l’<b>ONU</b> en 1945. En 1948, elle adopte la <b>Déclaration universelle des droits de l’homme</b>.", "Le <b>9 mai 1950</b>, le ministre français Robert Schuman propose de mettre en commun le charbon et l’acier de la France et de l’Allemagne. C’est le début de la construction européenne.", "Mais l’Europe est coupée en deux par la <b>guerre froide</b>, entre les États-Unis et l’URSS.", "Affaiblis par la guerre, les empires coloniaux reculent. Le Maroc retrouve son indépendance en 1956."]}, {"k": "hyp", "c": "1. Monarchie et guerre", "t": "Peut-on étudier ce qui n’a pas eu lieu ?", "p": ["Une histoire en « et si » s’appelle aussi une <b>histoire contrefactuelle</b>. Les historiens ne sont pas d’accord sur son intérêt.", "En 1997, l’historien britannique Niall Ferguson publie un livre de scénarios de ce type. Pour lui, ils rappellent que l’histoire n’était pas écrite d’avance.", "Son collègue Richard Evans le critique en 2014. Selon lui, ces scénarios servent souvent à réécrire le passé selon ses propres idées.", "En France, Quentin Deluermoz et Pierre Singaravélou proposent en 2016 une voie prudente. Il faut partir des possibles que les gens de l’époque imaginaient ou craignaient. Et il faut toujours séparer le probable de l’inventé."]}, {"k": "hyp", "c": "1. Monarchie et guerre", "t": "Un roi empêche-t-il la guerre ?", "p": ["Première question : une monarchie constitutionnelle protège-t-elle de la guerre ?", "En 1914, presque tous les pays d’Europe ont un roi ou un empereur. Le Royaume-Uni est même une monarchie constitutionnelle très ancienne. Pourtant, ils entrent presque tous en guerre.", "Dans ces pays, ce sont surtout les gouvernements, les chefs militaires et l’opinion publique qui décident.", "Le régime compte donc moins que d’autres choses : la peur de l’autre, la fierté nationale, les alliances. Un roi qui veut la paix peut aider. Il ne suffit pas."]}, {"k": "hyp", "c": "1. Monarchie et guerre", "t": "Deux exemples français", "p": ["La France a connu une vraie monarchie constitutionnelle : celle du roi Louis-Philippe, de 1830 à 1848. En 1840, une crise éclate. Le chef du gouvernement, Adolphe Thiers, réclame la rive gauche du Rhin. Le roi refuse de le suivre. Thiers part, et un gouvernement plus prudent le remplace. La guerre est évitée.", "En 1870, c’est l’inverse. L’Empire libéral a un Parlement élu. Mais les députés votent la guerre presque tous ensemble.", "Conclusion : la paix dépend des personnes et du climat du moment, autant que des institutions."]}, {"k": "hyp", "c": "2. Et l’Allemagne ?", "t": "Au commencement était Napoléon", "p": ["L’historien allemand Thomas Nipperdey ouvre sa grande histoire de l’Allemagne par une phrase célèbre : « Au commencement était Napoléon ».", "Avant 1800, l’Allemagne n’est pas un pays. C’est une mosaïque de plusieurs centaines d’États. En conquérant l’Allemagne, Napoléon fait disparaître beaucoup de ces petits États. Il met fin au Saint-Empire en 1806.", "L’occupation française réveille aussi le sentiment national allemand. Beaucoup d’Allemands découvrent qu’ils veulent former une seule nation.", "Dans notre uchronie, il n’y a pas de conquêtes de Napoléon. L’Allemagne aurait donc pu rester divisée plus longtemps, ou s’unir autrement."]}, {"k": "hyp", "c": "2. Et l’Allemagne ?", "t": "L’unité allemande était-elle inévitable ?", "p": ["Pourtant, d’autres forces poussent à l’unité. À partir de 1834, une union douanière réunit la plupart des États allemands autour de la Prusse. Le commerce, les chemins de fer et les usines rapprochent les régions.", "Nipperdey refuse de croire que tout était joué d’avance. Pour lui, en 1866, l’avenir de l’Allemagne était encore ouvert.", "Voici donc une hypothèse prudente. L’unité allemande se serait sans doute faite. Mais elle aurait pu prendre plus de temps, être plus fédérale, et surtout ne pas naître d’une guerre contre la France."]}, {"k": "hyp", "c": "2. Et l’Allemagne ?", "t": "1870 était-elle évitable ?", "p": ["Le 12 juillet 1870, le candidat prussien au trône d’Espagne avait déjà renoncé. La guerre vient de ce qui suit : la France exige une promesse écrite, puis Bismarck exploite le refus.", "Les historiens discutent encore du rôle exact de Bismarck. A-t-il cherché la guerre, ou a-t-il seulement saisi l’occasion ? Mais beaucoup soulignent que le gouvernement français est tombé dans le piège.", "Un gouvernement plus calme, sans empereur pressé de montrer sa force, aurait pu se contenter de cette victoire.", "C’est l’hypothèse la plus solide de cette page : la guerre de 1870 n’était pas obligatoire."]}, {"k": "hyp", "c": "3. Les guerres mondiales", "t": "Sans 1871, pas de 1914 ?", "p": ["On croit souvent que la France voulait se venger et reprendre l’Alsace-Lorraine. L’historien Jean-Jacques Becker a montré que ce n’est pas la vraie cause de 1914. Après 1880, la plupart des Français ont fait leur deuil de ces provinces.", "Mais la défaite de 1871 a eu une autre conséquence : elle a isolé la France. C’est pour en sortir que la France s’est alliée à la Russie, en 1892.", "Sans 1871, cette alliance aurait peut-être été inutile. Et sans elle, une guerre dans les Balkans n’aurait pas forcément entraîné la France."]}, {"k": "hyp", "c": "3. Les guerres mondiales", "t": "Les autres causes restent", "p": ["Les causes de 1914 ne viennent pas seulement de la France. Il y a la rivalité entre l’Autriche-Hongrie et la Russie dans les Balkans. Il y a la course aux armements, la peur et la fierté des nations.", "Les historiens débattent toujours des responsabilités. Dans les années 1960, Fritz Fischer accuse surtout les dirigeants allemands. En 2012, Christopher Clark parle de dirigeants « somnambules » : aucun ne voulait vraiment une guerre générale, mais tous en ont pris le risque.", "Dans les deux cas, une guerre restait possible en Europe, même avec une France en paix."]}, {"k": "hyp", "c": "3. Les guerres mondiales", "t": "Sans la Grande Guerre, pas de Hitler ?", "p": ["Le grand biographe de Hitler, Ian Kershaw, est très clair : c’est la Première Guerre mondiale qui a rendu Hitler possible.", "Avant 1914, Hitler est un jeune homme sans métier, qui vend de petites peintures à Vienne puis à Munich. La guerre, la défaite de 1918 et la crise qui suit font de lui un chef politique. C’est aussi pendant la guerre que sa haine des Juifs devient extrême.", "Sans défaite allemande, l’arrivée des nazis au pouvoir aurait donc été beaucoup moins probable.", "Mais la haine des Juifs existait avant 1914, en Allemagne comme en France."]}, {"k": "hyp", "c": "3. Les guerres mondiales", "t": "Churchill et l’empereur", "p": ["Après 1945, Winston Churchill a regretté un choix des vainqueurs de 1918. Selon lui, il aurait fallu garder en Allemagne une monarchie constitutionnelle, avec un petit-fils de l’empereur. Elle aurait rassuré les Allemands et barré la route à Hitler.", "D’autres historiens montrent l’inverse. Au début des années 1930, une partie de l’ancienne famille impériale soutient Hitler. En 1932, le fils aîné de l’ancien empereur annonce même qu’il votera pour lui.", "Un roi n’est donc pas un bouclier contre la dictature. Tout dépend de ce qu’il fait."]}, {"k": "hyp", "c": "3. Les guerres mondiales", "t": "Ce que l’on peut retenir", "p": ["Plus on s’éloigne de 1789, plus les hypothèses sont fragiles.", "<b>Assez probable</b> : sans Napoléon III ni Ems, la guerre de 1870 aurait pu être évitée, et l’Alsace-Moselle serait restée française.", "<b>Possible</b> : la France aurait pu rester en dehors d’une guerre née dans les Balkans.", "<b>Très incertain</b> : sans défaite allemande en 1918, le nazisme n’aurait sans doute pas pris le pouvoir. Mais une autre crise aurait pu porter d’autres dictateurs, ailleurs.", "L’histoire imaginée qui suit choisit l’une de ces routes. Ce n’est pas la seule possible."]}, {"k": "imagine", "c": "1. Deux amies", "t": "La lettre de Mayence", "p": ["1868. Louise a trente-deux ans. Elle dirige l’école de filles qu’elle a ouverte à Versailles. Elle a une idée : chaque élève écrira à une élève d’une école allemande.", "Sa fille Marthe a douze ans. Sa correspondante s’appelle Clara Weil. Elle habite à Mayence, au bord du Rhin. Son père y vend des livres.", "Dans sa première lettre, Clara écrit en français, avec beaucoup de fautes et un grand sourire. Elle raconte les bateaux sur le Rhin, le marché, et la synagogue où sa famille va le samedi.", "Marthe colle la lettre dans le carnet de Jeanne."]}, {"k": "imagine", "c": "1. Deux amies", "t": "Juillet 1870", "p": ["Été 1870. Un cousin du roi de Prusse voulait devenir roi d’Espagne. Le 12 juillet, il renonce.", "À Paris, des journaux réclament plus : « Il faut une promesse écrite du roi de Prusse ! » Des députés s’échauffent.", "Le président du Conseil monte à la tribune.", "— Messieurs, nous avons obtenu ce que nous voulions. Je ne ferai pas tuer un seul Français pour une phrase de plus.", "Le roi des Français approuve en silence. Quelques jours plus tard, une dépêche venue d’Ems ne fait la une d’aucun journal.", "Marthe écrit à Clara : « Papa dit que nous l’avons échappé belle. »"]}, {"k": "imagine", "c": "1. Deux amies", "t": "Une Allemagne sans Sedan", "p": ["Les années passent. De l’autre côté du Rhin, les États allemands commerçaient déjà ensemble. Ils négocient maintenant leur union.", "Ce n’est pas simple. La Bavière hésite. L’Autriche ne veut pas être mise de côté. En 1879, après de longues discussions, la plupart des États allemands forment un empire fédéral, dirigé par le roi de Prusse.", "Il n’y a pas de cérémonie à Versailles. Il n’y a pas de province perdue.", "Clara écrit : « Nous avons un empereur. Mon père dit qu’il préférait avant. Mais personne n’a été tué pour cela. »"]}, {"k": "imagine", "c": "1. Deux amies", "t": "Le centenaire du oui", "p": ["En 1889, la France fête le centenaire du 23 juin 1789. Une grande Exposition universelle s’ouvre à Paris. Au bord de la Seine, l’ingénieur Gustave Eiffel a construit une tour de fer de trois cents mètres.", "Marthe a trente-trois ans. Elle enseigne dans l’école de sa mère. Clara vient de Mayence pour la voir, avec son mari et ses enfants.", "Les deux amies montent au sommet de la tour. Le vent est fort. Elles regardent vers l’est, vers le Rhin qu’on ne voit pas.", "— Un jour, nos enfants monteront ici ensemble, dit Clara."]}, {"k": "imagine", "c": "1. Deux amies", "t": "Les colonies", "p": ["Le carnet ne parle pas que de bonnes nouvelles.", "Comme le Royaume-Uni, l’Allemagne ou la Belgique, la France conquiert de vastes territoires en Afrique et en Asie. On y impose des lois que les habitants n’ont pas votées. Beaucoup sont forcés de travailler. Ceux qui résistent sont durement réprimés.", "En 1912, la France impose son protectorat au Maroc.", "Marthe y voit une contradiction. Elle écrit : « Nous fêtons le jour où le roi a écouté son peuple. Mais nous n’écoutons pas les peuples que nous gouvernons. »"]}, {"k": "imagine", "c": "1. Deux amies", "t": "Les mots qui blessent", "p": ["Vers 1895, Clara envoie une lettre triste. Dans une rue de Mayence, des jeunes ont crié des insultes contre les Juifs devant la librairie de son père.", "Marthe répond qu’à Paris aussi, certains journaux répandent la haine des Juifs. Ils les accusent de tous les malheurs du pays.", "Les deux amies sont inquiètes. La paix entre les pays n’a pas fait disparaître la haine entre les gens.", "Clara termine sa lettre ainsi : « Mon père dit qu’il faut écrire des livres plus vite que les autres n’écrivent des insultes. »"]}, {"k": "imagine", "c": "2. Une guerre à l’Est", "t": "Sarajevo", "p": ["Le 28 juin 1914, à Sarajevo, un jeune nationaliste serbe tue l’héritier du trône d’Autriche-Hongrie. Cette fois encore, l’Autriche déclare la guerre à la Serbie. La Russie la soutient. L’Allemagne soutient l’Autriche.", "Mais la France n’a jamais été isolée. Elle n’a pas eu besoin de s’allier à la Russie. Le gouvernement français annonce qu’il reste neutre. Le Royaume-Uni fait de même.", "Suzanne, la fille de Marthe, a dix-neuf ans. Elle lit le journal à voix haute. Sa grand-mère Louise, très âgée, l’écoute.", "— Une guerre, même loin, reste une guerre, murmure Louise."]}, {"k": "imagine", "c": "2. Une guerre à l’Est", "t": "Le fils de Clara", "p": ["Le fils de Clara, Paul, a vingt-deux ans. Il part se battre contre la Russie, dans les plaines de l’Est.", "Les combats sont terribles. On utilise des mitrailleuses, des canons géants, et bientôt des gaz. En deux ans, des millions d’hommes meurent, surtout des Russes, des Autrichiens et des Allemands.", "Paul revient en 1916, blessé. Il ne parle jamais de ce qu’il a vu.", "La paix est signée la même année : l’Allemagne et l’Autriche ont gagné. L’année suivante, en Russie, le tsar est renversé. Une longue guerre civile commence."]}, {"k": "imagine", "c": "2. Une guerre à l’Est", "t": "Suzanne vote", "p": ["Un dimanche de 1921, Suzanne entre dans une école transformée en bureau de vote. Les Françaises votent pour la première fois.", "Elle glisse son bulletin dans l’urne, sort, puis ouvre le carnet sur un banc. Elle écrit en grandes lettres : « Aujourd’hui, j’ai voté. »", "À Mayence, la petite-fille de Clara s’appelle Lotte. Elle a dix ans. Dans l’Empire allemand, les femmes ne votent pas encore.", "Lotte écrit à Suzanne : « Tu as de la chance. Moi, je ferai de la physique. Personne ne pourra m’empêcher de compter. »"]}, {"k": "imagine", "c": "3. Les années de crise", "t": "La crise de 1929", "p": ["En 1929, une grave crise économique part des États-Unis. Elle traverse l’océan. En France comme en Allemagne, des usines ferment et des millions de personnes perdent leur travail.", "Comme dans la vraie histoire, la colère cherche des coupables. Des partis promettent l’ordre par la force. Ils s’en prennent aux étrangers et aux Juifs.", "Mais en Allemagne, il n’y a ni défaite à venger, ni traité humiliant. Les partis de haine gagnent des voix sans obtenir la majorité. Les syndicats et les grands partis tiennent bon.", "Suzanne écrit dans le carnet : « Rien n’est jamais gagné pour toujours. »"]}, {"k": "imagine", "c": "3. Les années de crise", "t": "Un inconnu à Vienne", "p": ["Dans la vraie histoire, un jeune Autrichien vend de petites peintures à Vienne, puis à Munich. La Grande Guerre fait de lui un soldat, puis la défaite en fait un chef de parti. Il s’appelle Adolf Hitler.", "Dans cette autre histoire, l’Allemagne a gagné la guerre de 1914. Il n’y a ni défaite, ni traité de Versailles, ni république humiliée.", "Le jeune homme peint peut-être toujours des cartes postales. Il crie peut-être dans les cafés. Mais personne ne l’écoute vraiment.", "Son nom n’apparaît dans aucun livre d’histoire. Ni dans le carnet."]}, {"k": "imagine", "c": "3. Les années de crise", "t": "Lotte à Göttingen", "p": ["1933. Lotte a vingt-deux ans. Elle étudie la physique à l’université de Göttingen, l’une des meilleures du monde. On y parle des atomes en allemand, et des savants de tous les pays viennent y travailler.", "Dans la vraie histoire, cette même année, les nazis chassent les professeurs juifs des universités. Beaucoup de savants doivent fuir, souvent aux États-Unis.", "Ici, Lotte reste. Elle prépare sa thèse et publie ses premiers articles.", "Elle écrit à Suzanne : « Mon professeur dit que je suis têtue. Je crois que c’est un compliment. »"]}, {"k": "imagine", "c": "3. Les années de crise", "t": "D’autres guerres", "p": ["Le monde n’est pas en paix pour autant.", "En 1937, le Japon envahit la Chine. La guerre fait des millions de victimes en Asie. Dans les colonies d’Afrique et d’Asie, des révoltes éclatent et sont écrasées.", "En Russie, après des années de guerre civile, un pouvoir très dur s’est installé.", "Hélène, la fille de Suzanne, a douze ans. Elle découpe les articles des journaux et les colle dans le carnet. Sous l’un d’eux, elle écrit : « Pourquoi les adultes disent-ils que nous vivons en paix ? »"]}, {"k": "imagine", "c": "3. Les années de crise", "t": "L’année 1945", "p": ["En 1945, il ne se passe rien d’extraordinaire en Europe. Il n’y a pas de villes en ruines, pas de camps à libérer, pas de bombe atomique.", "Hélène a vingt ans. Elle étudie la médecine à Paris. Un jour, à un congrès, elle rencontre une physicienne allemande. C’est Lotte, la correspondante de sa mère.", "Elles passent la soirée à parler de Clara, de Marthe et du carnet.", "— Nous avons eu de la chance, dit Lotte.", "— Et nous ne saurons jamais à quel point, répond Hélène.", "Ce soir-là, elle écrit ces mots dans le carnet."]}, {"k": "monde", "c": "1. Des vies et des cartes", "t": "Des millions de vies", "p": ["Dans la vraie histoire, la Première Guerre mondiale a tué environ 20 millions de personnes. La Seconde en a tué plus de 60 millions.", "Dans l’histoire imaginée, il y a eu des guerres, mais beaucoup moins meurtrières en Europe. Des dizaines de millions de personnes auraient donc vécu, eu des enfants, puis des petits-enfants.", "Le monde de 2026 compterait des millions de personnes en plus. Des familles, des villages, des quartiers entiers existeraient encore.", "Mais on ne peut pas savoir qui. Chaque vie dépend de rencontres dues au hasard."]}, {"k": "monde", "c": "1. Des vies et des cartes", "t": "Un monde sans la Shoah", "p": ["Sans le nazisme, il n’y a pas de Shoah. Environ 6 millions de Juifs d’Europe n’auraient pas été assassinés, ni des centaines de milliers de Tsiganes.", "En 2026, de grandes communautés juives vivraient encore en Pologne, en Lituanie, en Ukraine ou en Allemagne. Leur langue, le yiddish, serait parlée par des millions de personnes. Des écrivains, des musiciens et des savants seraient nés dans ces familles.", "Le projet d’un État juif existait avant 1914. Mais la Shoah a beaucoup pesé dans la création d’Israël, en 1948. Sans elle, l’histoire du Proche-Orient aurait sans doute pris un autre chemin. Personne ne peut dire lequel."]}, {"k": "monde", "c": "1. Des vies et des cartes", "t": "Une autre carte de l’Europe", "p": ["L’Alsace et la Moselle seraient restées françaises sans interruption depuis plus de deux siècles. Il n’y aurait pas de monument aux morts dans chaque village de France.", "L’Allemagne victorieuse en 1916 serait sans doute la première puissance d’Europe. Des pays nés ou renés en 1918, comme la Pologne ou les pays baltes, n’existeraient peut-être pas sous leur forme actuelle.", "Il n’y aurait pas eu de rideau de fer pour couper l’Europe en deux pendant la guerre froide. Mais il y aurait peut-être d’autres frontières et d’autres tensions."]}, {"k": "monde", "c": "2. Une autre Europe", "t": "Pas d’Union européenne ?", "p": ["Dans la vraie histoire, l’Europe unie est née de la guerre. En 1950, la France et l’Allemagne mettent en commun leur charbon et leur acier pour rendre une nouvelle guerre impossible entre elles.", "Dans l’histoire imaginée, ce choc n’a pas eu lieu. Il n’y a peut-être ni Union européenne, ni euro, ni programme Erasmus.", "On peut imaginer une autre union, construite par le commerce autour de l’Allemagne. Elle serait sans doute plus inégale, et peut-être moins démocratique.", "La paix entre la France et l’Allemagne ne serait pas un symbole. Elle serait simplement normale."]}, {"k": "monde", "c": "2. Une autre Europe", "t": "Les États-Unis moins puissants ?", "p": ["Les États-Unis sont devenus la première puissance du monde en entrant dans les deux guerres mondiales. Après 1945, leur armée, leur monnaie et leur culture dominent.", "Sans ces guerres, ils resteraient peut-être plus tournés vers eux-mêmes. Le monde de 2026 aurait plusieurs grandes puissances, sans chef de file unique.", "Il y aurait aussi une conséquence inattendue : la langue des sciences. Vers 1900, l’allemand est une grande langue des savants. L’historien Michael Gordin montre qu’il s’est effondré à cause de la Grande Guerre, puis du nazisme.", "En 2026, Inès apprendrait peut-être l’allemand pour devenir chercheuse."]}, {"k": "monde", "c": "2. Une autre Europe", "t": "Des inventions à un autre rythme", "p": ["Les guerres ont accéléré beaucoup d’inventions : le radar, les avions à réaction, les premiers ordinateurs, les fusées, la fabrication de la pénicilline en grande quantité.", "La bombe atomique est née d’un immense projet de guerre. Dans l’histoire imaginée, la physique des atomes progresse aussi, mais sans urgence. La bombe n’est peut-être jamais construite. Hiroshima et Nagasaki ne sont pas détruites.", "Certaines inventions arriveraient donc plus tard : les fusées spatiales, l’ordinateur, peut-être Internet.", "Le téléphone dans la poche d’Inès serait-il le même ? Rien n’est moins sûr."]}, {"k": "monde", "c": "3. Les autres peuples", "t": "Des colonies plus longtemps ?", "p": ["Les deux guerres mondiales ont affaibli les empires coloniaux. Après 1945, l’Inde, l’Indonésie, puis la plupart des pays d’Afrique deviennent indépendants. Le Maroc retrouve sa souveraineté en 1956.", "Sans ces guerres, les empires européens seraient restés plus riches et plus forts. La colonisation aurait peut-être duré plus longtemps.", "Mais les peuples colonisés n’attendaient pas les guerres pour réclamer leur liberté. Leurs mouvements auraient grandi quand même, à leur rythme.", "C’est un côté sombre de cette uchronie : moins de guerres en Europe ne veut pas dire plus de liberté partout."]}, {"k": "monde", "c": "3. Les autres peuples", "t": "Des droits nés de l’horreur", "p": ["Après 1945, le monde invente de nouveaux mots et de nouvelles règles. Le mot <b>génocide</b> est créé en 1944 pour nommer la destruction d’un peuple. Des chefs nazis sont jugés à Nuremberg pour <b>crimes contre l’humanité</b>.", "En 1948, la Déclaration universelle des droits de l’homme affirme que ces droits appartiennent à tous les humains, partout.", "Sans la catastrophe, ces textes seraient peut-être venus plus tard, ou autrement. La Déclaration de 1789 resterait la grande référence, avec ses oublis.", "Parfois, les droits avancent parce que l’on a vu le pire."]}, {"k": "monde", "c": "3. Les autres peuples", "t": "Ce qui ne changerait pas", "p": ["Certaines choses arriveraient dans les deux histoires.", "Les usines, le charbon et le pétrole transforment le monde depuis le XIXe siècle. Dans l’histoire imaginée aussi, le climat se réchaufferait.", "Les villes grandiraient. La population mondiale augmenterait. Les femmes et les ouvriers continueraient de se battre pour leurs droits.", "Et il y aurait sans doute des guerres, des crises et des injustices. Simplement pas les mêmes.", "Une uchronie ne fabrique pas un monde parfait. Elle fabrique un monde différent."]}, {"k": "monde", "c": "3. Les autres peuples", "t": "Et toi, tu existerais ?", "p": ["Il reste une question troublante. Si un seul choix change en 1789, des milliers de rencontres changent aussi. Des couples ne se forment pas, d’autres se forment.", "Au bout de deux siècles, presque aucune des personnes vivant aujourd’hui ne serait née. Ni toi, ni tes parents, ni Inès.", "C’est pour cela que les auteurs d’uchronies trichent un peu. Ils laissent naître des personnes célèbres, comme Bismarck ou Hitler, qui auraient peut-être eu d’autres parents.", "Une uchronie n’est pas une prédiction. C’est une expérience de pensée."]}, {"k": "cle", "c": "Pour finir", "t": "Le vrai et l’inventé", "p": ["<b>Vrai</b> : la dépêche d’Ems, la phrase d’Ollivier, la crise de 1840, l’attentat de Sarajevo, la crise de 1929, l’université de Göttingen, l’invasion de la Chine par le Japon en 1937. Les historiens cités et leurs idées sont réels.", "<b>Inventé</b> : Louise, Marthe, Clara, Paul, Suzanne, Lotte, Hélène et leur carnet. La paix de 1870, l’union allemande de 1879, la neutralité française de 1914 et la paix de 1916.", "<b>À corriger</b> : les Françaises ont voté pour la première fois en 1945, pas en 1921. La tour Eiffel a bien été construite pour l’Exposition de 1889, qui fêtait le centenaire de la Révolution."]}, {"k": "cle", "c": "Pour finir", "t": "Pour aller plus loin", "p": ["Voici les livres d’historiens dont s’inspire cette page.", "Thomas Nipperdey, <i>Deutsche Geschichte 1800-1866</i>, 1983.", "Jean-Jacques Becker, <i>1914 : comment les Français sont entrés dans la guerre</i>, 1977.", "Christopher Clark, <i>Les Somnambules</i>, 2012.", "Ian Kershaw, <i>Hitler</i>, en deux tomes, à partir de 1998.", "Michael Gordin, <i>Scientific Babel</i>, 2015.", "Quentin Deluermoz et Pierre Singaravélou, <i>Pour une histoire des possibles</i>, 2016.", "Richard Evans, <i>Altered Pasts</i>, 2014, qui critique ces scénarios."]}, {"k": "cle", "c": "Pour finir", "t": "À toi de jouer", "p": ["Choisis un autre moment de cette histoire et change un seul choix. Par exemple : et si la France était entrée en guerre en 1914 aux côtés de la Russie ? Et si Lotte avait dû fuir Göttingen ?", "Pour écrire une bonne uchronie, suis trois règles.", "<b>Un seul changement au départ.</b> Tout le reste doit en découler.", "<b>Des conséquences possibles.</b> Appuie-toi sur ce que les gens de l’époque espéraient ou craignaient.", "<b>Une frontière claire.</b> Indique toujours ce qui est vrai et ce qui est inventé.", "<i>Fin</i>"]}];
+const NAMES = {"Bismarck":"h","Ollivier":"h","Thiers":"h","Louis-Philippe":"h","Napoléon":"h","Napoléon\u00a0III":"h","Hitler":"h","Churchill":"h","Schuman":"h","Eiffel":"h","Nipperdey":"a","Becker":"a","Fischer":"a","Clark":"a","Kershaw":"a","Gordin":"a","Ferguson":"a","Evans":"a","Deluermoz":"a","Singaravélou":"a","Louise":"o","Marthe":"o","Clara":"o","Paul":"o","Suzanne":"o","Lotte":"o","Hélène":"o","Inès":"o","Jeanne":"o","Weil":"o"};
+const PARTS = {vrai:"Histoire vraie", hyp:"Les historiens", imagine:"Histoire imaginée", monde:"Le monde en 2026", cle:"Repères"};
+const SAY = [[/\bXVII\b/g,"dix-sept"],[/\bXVI\b/g,"seize"],[/\bXIXe\b/g,"dix-neuvième"],[/\bXXe\b/g,"vingtième"],[/\bIII\b/g,"trois"]]; // chiffres romains lus en toutes lettres
+const DEFAULTS = {font:"atkinson",size:20,lh:1.7,wide:false,chars:false,hl:true,click:"word",voice:"",rate:0.9,pitch:1,vol:1,auto:false,theme:"auto"};
+const KEY = "revolution-uchronie-suite-v1";
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const textEl=$("text"), titleEl=$("ptitle"), chapEl=$("chap"), pnumEl=$("pnum"), noticeEl=$("notice"), legendEl=$("legend"), live=$("live");
+let S = Object.assign({}, DEFAULTS), page = 0, model = null;
+
+/* ---------- Mémoire du navigateur ---------- */
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY) || "null");
+    if(d && typeof d === "object"){
+      if(d.s) for(const k in DEFAULTS) if(k in d.s && typeof d.s[k] === typeof DEFAULTS[k]) S[k] = d.s[k];
+      if(Number.isInteger(d.p) && d.p >= 0 && d.p < PAGES.length) page = d.p;
+    }
+  }catch(e){}
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({s:S,p:page})); }catch(e){} }
+
+/* ---------- Découpage en phrases et en mots ---------- */
+const SENT_END = /[.!?…]( »)?$/;
+const STARTS = /^[«—\p{Lu}]/u;
+function segments(html){
+  const out=[]; let it=false, bo=false;
+  html.split(/(<\/?[ib]>)/).forEach(p=>{ if(p==="<i>") it=true; else if(p==="</i>") it=false; else if(p==="<b>") bo=true; else if(p==="</b>") bo=false; else if(p) out.push({t:p,i:it,b:bo}); });
+  return out;
+}
+function tokenize(html){
+  const words=[]; let cur=null;
+  segments(html).forEach(seg=>{
+    for(const ch of seg.t){
+      if(ch===" "){ if(cur){words.push(cur);cur=null;} continue; }
+      if(!cur) cur={pieces:[],text:""};
+      const last=cur.pieces[cur.pieces.length-1];
+      if(last && last.i===seg.i && last.b===seg.b) last.t+=ch; else cur.pieces.push({t:ch,i:seg.i,b:seg.b});
+      cur.text+=ch;
+    }
+  });
+  if(cur) words.push(cur);
+  return words;
+}
+const spoken = t => SAY.reduce((s,r)=>s.replace(r[0],r[1]), t.replace(/[ «»—–]/g," "));
+const bare = t => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
+const nameOf = t => NAMES[bare(t).replace(/^(?:[dlj]|qu)’/i,"")];
+
+function buildModel(pg){
+  const sentences=[], words=[], blocks=[];
+  const add = (html, kind) => {
+    const toks=tokenize(html), block={kind, sents:[]}; let sent=null;
+    toks.forEach((w,k)=>{
+      if(!sent){ sent={id:sentences.length,words:[]}; sentences.push(sent); block.sents.push(sent); }
+      w.id=words.length; w.s=sent.id; words.push(w); sent.words.push(w);
+      const nx=toks[k+1];
+      if(!nx || (SENT_END.test(w.text) && STARTS.test(nx.text))) sent=null;
+    });
+    block.allItalic = toks.length>0 && toks.every(w=>w.pieces.every(p=>p.i));
+    blocks.push(block);
+  };
+  add(pg.t, "title");
+  pg.p.forEach(h=>add(h,"p"));
+  sentences.forEach(s=>{
+    let str="", offs=[];
+    s.words.forEach((w,j)=>{ if(j) str+=" "; offs.push(str.length); str+=spoken(w.text); });
+    s.spoken=str; s.offs=offs;
+  });
+  return {sentences, words, blocks};
+}
+
+function fillBlock(el, block){
+  block.sents.forEach((s,si)=>{
+    if(si) el.append(" ");
+    const ss=document.createElement("span"); ss.className="s"; ss.dataset.s=s.id;
+    s.words.forEach((w,j)=>{
+      if(j) ss.append(" ");
+      const sp=document.createElement("span"); sp.className="w"; sp.dataset.w=w.id;
+      const nm=nameOf(w.text); if(nm) sp.classList.add("ch-"+nm);
+      w.pieces.forEach(pc=>{ if(pc.i||pc.b){ const i=document.createElement(pc.b?"b":"i"); i.textContent=pc.t; sp.append(i);} else sp.append(pc.t); });
+      ss.append(sp); w.el=sp;
+    });
+    s.el=ss; el.append(ss);
+  });
+}
+
+function render(){
+  const pg=PAGES[page];
+  model=buildModel(pg);
+  titleEl.textContent=""; textEl.textContent="";
+  model.blocks.forEach((b,bi)=>{
+    if(b.kind==="title"){ fillBlock(titleEl,b); return; }
+    const p=document.createElement("p");
+    const isEnd = page===PAGES.length-1 && bi===model.blocks.length-1;
+    if(isEnd) p.className="end"; else if(b.allItalic) p.className="letter";
+    fillBlock(p,b); textEl.append(p);
+  });
+  chapEl.textContent=pg.c;
+  root.dataset.part=pg.k; $("badge").textContent=PARTS[pg.k];
+  document.querySelectorAll(".tab").forEach(t=>{ if(t.dataset.part===pg.k && (pg.k!=="cle" || page>0)) t.setAttribute("aria-current","true"); else t.removeAttribute("aria-current"); });
+  pnumEl.textContent="Page "+(page+1)+" sur "+PAGES.length;
+  const last = page===PAGES.length-1;
+  $("btnPrev").disabled = page===0;
+  $("nextLbl").textContent = last ? "Recommencer" : "Suivante";
+  $("btnNext").setAttribute("aria-label", last ? "Recommencer au début" : "Page suivante");
+  $("nextIcon").innerHTML = last ? '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>' : '<path d="M9 5l7 7-7 7"/>';
+  document.querySelectorAll(".blk").forEach((b,i)=>{
+    b.classList.toggle("cur",i===page); b.classList.toggle("done",i<page);
+    if(i===page) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+}
+
+/* ---------- Barre de progression ---------- */
+function buildProgress(){
+  const nav=$("progress"); let group=null, lastC=null, lastK=null;
+  PAGES.forEach((pg,i)=>{
+    if(pg.c!==lastC || pg.k!==lastK){ group=document.createElement("div"); group.className="pgroup"+(lastK && lastK!==pg.k ? " newpart" : ""); group.dataset.part=pg.k; nav.append(group); lastC=pg.c; lastK=pg.k; }
+    const b=document.createElement("button"); b.className="blk"; b.type="button";
+    const label="Page "+(i+1)+" : "+pg.t.replace(/ /g," ");
+    b.title=label; b.setAttribute("aria-label",PARTS[pg.k]+", "+label);
+    b.addEventListener("click",()=>goTo(i,{focus:true}));
+    group.append(b);
+  });
+  nav.querySelectorAll(".pgroup").forEach(g=>g.style.flex=g.children.length+" 1 0");
+}
+
+function goTo(n, opts){
+  opts=opts||{};
+  n=Math.max(0,Math.min(PAGES.length-1,n));
+  if(opts.keep){ gen++; cancelSpeech(); } else stopReading();
+  page=n; save(); render();
+  hideNotice();
+  window.scrollTo(0,0);
+  live.textContent="Page "+(n+1)+" sur "+PAGES.length+" : "+PAGES[n].t;
+  if(opts.focus) titleEl.focus({preventScroll:true});
+}
+const next = () => goTo(page===PAGES.length-1 ? 0 : page+1, {focus:true});
+const prev = () => { if(page>0) goTo(page-1,{focus:true}); };
+
+/* ---------- Synthèse vocale ---------- */
+const synth = window.speechSynthesis;
+const hasTTS = !!synth && typeof window.SpeechSynthesisUtterance !== "undefined";
+let frVoices=[], voicesChecked=false, state="idle", curS=0, gen=0, estTimer=null, curSentEl=null, curWordEl=null, keepUtt=null;
+
+function rankVoice(v){
+  let r = /natural|neural|online|premium|enhanced/i.test(v.name) ? 0 : /google/i.test(v.name) ? 1 : 2;
+  if(!/^fr[-_]FR/i.test(v.lang)) r += 0.5;
+  return r;
+}
+function loadVoices(){
+  if(!hasTTS) return;
+  const all=synth.getVoices()||[];
+  if(all.length) voicesChecked=true;
+  frVoices=all.filter(v=>/^fr([-_]|$)/i.test(v.lang)).sort((a,b)=>rankVoice(a)-rankVoice(b));
+  const sel=$("voice"); sel.textContent="";
+  frVoices.forEach(v=>{ const o=document.createElement("option"); o.value=v.voiceURI; o.textContent=v.name.replace(/^Microsoft\s+/,"")+" ("+v.lang.replace("_","-")+")"; sel.append(o); });
+  if(!frVoices.length){ const o=document.createElement("option"); o.textContent="Aucune voix française"; o.value=""; sel.append(o); }
+  sel.disabled=!frVoices.length;
+  const v=getVoice(); if(v) sel.value=v.voiceURI;
+  updateVoiceStatus(); updateVoiceHint();
+}
+function getVoice(){ return frVoices.find(v=>v.voiceURI===S.voice) || frVoices[0] || null; }
+function isGoogleVoice(){ const v=getVoice(); return !!v && /google/i.test(v.name); }
+function updateVoiceHint(){ $("voiceHint").hidden=!isGoogleVoice(); }
+const HELP = "Pour en ajouter une : sous Windows, Paramètres › Heure et langue › Voix ; sur Mac, Réglages › Accessibilité › Contenu énoncé ; sur Android, Paramètres › Synthèse vocale ; sur iPhone, Réglages › Accessibilité › Contenu énoncé › Voix. Rechargez ensuite la page.";
+function voiceProblem(){
+  if(!hasTTS) return "Ce navigateur ne propose pas la lecture à voix haute. Essayez Chrome, Edge ou Safari à jour.";
+  if(voicesChecked && !frVoices.length) return "Aucune voix française n’est installée sur cet appareil. La lecture risque de se faire avec un accent étranger, ou pas du tout. "+HELP;
+  return "";
+}
+function updateVoiceStatus(){
+  const el=$("voiceStatus"), pb=voiceProblem();
+  if(pb){ el.textContent=pb; el.classList.add("warn"); }
+  else if(!voicesChecked){ el.textContent="Recherche des voix françaises…"; el.classList.remove("warn"); }
+  else { el.textContent=frVoices.length+(frVoices.length>1?" voix françaises disponibles.":" voix française disponible."); el.classList.remove("warn"); }
+}
+function showNotice(msg, withSettings){
+  noticeEl.textContent=msg;
+  if(withSettings){ const b=document.createElement("button"); b.className="btn"; b.textContent="Ouvrir les réglages de la voix"; b.addEventListener("click",()=>openPanel()); noticeEl.append(document.createElement("br"), b); }
+  noticeEl.hidden=false;
+}
+function hideNotice(){ noticeEl.hidden=true; noticeEl.textContent=""; }
+function checkVoiceNotice(){ const pb=voiceProblem(); if(pb){ showNotice(pb, hasTTS); return !hasTTS; } return false; }
+
+function makeUtt(text){
+  const u=new SpeechSynthesisUtterance(text), v=getVoice();
+  if(v){ u.voice=v; u.lang=v.lang; } else u.lang="fr-FR";
+  u.rate=S.rate; u.pitch=S.pitch; u.volume=S.vol;
+  keepUtt=u; // évite que Chrome « oublie » l'énoncé en cours
+  return u;
+}
+function clearEst(){ if(estTimer){ clearInterval(estTimer); estTimer=null; } }
+function cancelSpeech(){ clearEst(); if(hasTTS) synth.cancel(); }
+function startUtt(u, my){ setTimeout(()=>{ if(my!==gen) return; try{ synth.resume(); }catch(e){} synth.speak(u); }, 60); }
+
+function markSentence(i){
+  if(curSentEl){ curSentEl.classList.remove("s-on"); curSentEl=null; }
+  if(i==null || !S.hl || !model.sentences[i]) return;
+  curSentEl=model.sentences[i].el; curSentEl.classList.add("s-on");
+}
+function markWord(w){
+  if(curWordEl){ curWordEl.classList.remove("on"); curWordEl=null; }
+  if(!w || !S.hl) return;
+  curWordEl=w.el; curWordEl.classList.add("on");
+}
+function markWordAt(s, ci){
+  let j=0; for(let k=0;k<s.offs.length;k++){ if(s.offs[k]<=ci+0.5) j=k; else break; }
+  if(!curWordEl || curWordEl!==s.words[j].el) markWord(s.words[j]);
+}
+
+function speakSentence(i, mode){
+  const s=model.sentences[i]; if(!s) return;
+  const my=++gen; cancelSpeech();
+  curS=i; markSentence(i); markWord(null);
+  const u=makeUtt(s.spoken); let gotB=false, t0=0;
+  const noWord=isGoogleVoice(); // voix Google : seule la phrase est surlignée
+  u.onstart=()=>{
+    if(my!==gen || noWord) return; t0=performance.now();
+    // Si la voix ne signale pas les mots (voix Google de Chrome), on estime la position.
+    estTimer=setInterval(()=>{
+      if(gotB || my!==gen){ clearEst(); return; }
+      const el=(performance.now()-t0)/1000;
+      markWordAt(s, Math.min(s.spoken.length-1, el*13.5*S.rate));
+    },80);
+  };
+  u.onboundary=e=>{ if(my!==gen || noWord) return; if(e.name && e.name!=="word") return; gotB=true; clearEst(); markWordAt(s,e.charIndex); };
+  u.onend=()=>{
+    if(my!==gen) return; clearEst();
+    if(mode==="page"){
+      if(i+1<model.sentences.length) speakSentence(i+1,"page"); else endOfPage();
+    } else { markWord(null); markSentence(null); }
+  };
+  u.onerror=e=>{
+    if(my!==gen) return; clearEst();
+    if(e.error==="interrupted"||e.error==="canceled") return;
+    stopReading();
+    showNotice(e.error==="not-allowed" ? "Le navigateur a bloqué la lecture. Touchez « Lire la page » pour la lancer." : "La lecture s’est arrêtée ("+e.error+"). Touchez « Lire la page » pour réessayer.");
+  };
+  startUtt(u,my);
+}
+function speakText(text, onEnd){
+  const my=++gen; cancelSpeech();
+  const u=makeUtt(text);
+  u.onend=u.onerror=()=>{ if(my===gen && onEnd) onEnd(); };
+  startUtt(u,my);
+}
+function endOfPage(){
+  if(S.auto && page<PAGES.length-1){
+    goTo(page+1,{keep:true});
+    const my=gen;
+    setTimeout(()=>{ if(state==="playing" && my===gen) speakSentence(0,"page"); }, 700);
+  } else stopReading();
+}
+function togglePlay(){
+  if(state==="playing"){ pauseReading(); return; }
+  if(checkVoiceNotice()) return;
+  const from = state==="paused" ? curS : 0;
+  state="playing"; updateBar(); speakSentence(from,"page");
+}
+function pauseReading(){ gen++; cancelSpeech(); state="paused"; markWord(null); updateBar(); }
+function stopReading(){ gen++; cancelSpeech(); state="idle"; curS=0; markSentence(null); markWord(null); updateBar(); }
+function updateBar(){
+  const lbl={idle:"Lire la page",playing:"Pause",paused:"Reprendre"}[state];
+  $("playLbl").textContent=lbl;
+  $("playIcon").innerHTML = state==="playing" ? '<path d="M8 5v14M16 5v14"/>' : '<path d="M7 4.5v15l12-7.5z"/>';
+  $("btnStop").disabled = state==="idle";
+}
+
+/* ---------- Clic ou toucher sur un mot ---------- */
+let swiped=false;
+function onWordClick(e){
+  const sp=e.target.closest(".w"); if(!sp || swiped) return;
+  const w=model.words[+sp.dataset.w]; if(!w) return;
+  if(!hasTTS){ checkVoiceNotice(); return; }
+  if(voiceProblem()) checkVoiceNotice();
+  if(state==="playing") pauseReading();
+  if(S.click==="sentence"){ speakSentence(w.s,"single"); }
+  else {
+    const txt=spoken(bare(w.text)); if(!txt) return;
+    markSentence(null); markWord(w);
+    speakText(txt, ()=>markWord(null));
+  }
+}
+textEl.addEventListener("click", onWordClick);
+titleEl.addEventListener("click", onWordClick);
+
+/* ---------- Réglages ---------- */
+const fmt = (n,d) => n.toFixed(d).replace(".",",");
+function applySettings(){
+  root.style.setProperty("--fs", S.size+"px");
+  root.style.setProperty("--lh", String(S.lh));
+  if(S.font==="atkinson") root.removeAttribute("data-font"); else root.dataset.font=S.font;
+  if(S.theme==="auto") root.removeAttribute("data-reader-theme"); else root.dataset.readerTheme=S.theme;
+  textEl.classList.toggle("wide",S.wide); titleEl.classList.toggle("wide",S.wide);
+  $("pageEl").classList.toggle("chars",S.chars);
+  legendEl.hidden=!S.chars;
+  $("rateOut").textContent=fmt(S.rate,1); $("pitchOut").textContent=fmt(S.pitch,1);
+  $("volOut").textContent=Math.round(S.vol*100)+" %"; $("sizeOut").textContent=S.size+" px"; $("lhOut").textContent=fmt(S.lh,1);
+  if(!S.hl){ markWord(null); markSentence(null); }
+  else if(state!=="idle" && !curSentEl) markSentence(curS);
+  save();
+}
+function syncControls(){
+  ["rate","pitch","vol","size","lh"].forEach(k=>$(k).value=S[k]);
+  ["hl","auto","wide","chars"].forEach(k=>$(k).checked=S[k]);
+  document.querySelectorAll('input[name="click"]').forEach(r=>r.checked=r.value===S.click);
+  document.querySelectorAll('input[name="font"]').forEach(r=>r.checked=r.value===S.font);
+  document.querySelectorAll('input[name="theme"]').forEach(r=>r.checked=r.value===S.theme);
+  const v=getVoice(); if(v) $("voice").value=v.voiceURI;
+}
+["rate","pitch","vol","size","lh"].forEach(k=>$(k).addEventListener("input",e=>{ S[k]=parseFloat(e.target.value); applySettings(); }));
+["hl","auto","wide","chars"].forEach(k=>$(k).addEventListener("change",e=>{ S[k]=e.target.checked; applySettings(); }));
+["click","font","theme"].forEach(n=>document.querySelectorAll('input[name="'+n+'"]').forEach(r=>r.addEventListener("change",e=>{ if(e.target.checked){ S[n]=e.target.value; applySettings(); } })));
+$("voice").addEventListener("change",e=>{ S.voice=e.target.value; save(); updateVoiceHint(); if(state==="playing"){ markWord(null); speakSentence(curS,"page"); } });
+$("btnTest").addEventListener("click",()=>{
+  if(checkVoiceNotice()) return;
+  if(state==="playing") pauseReading();
+  speakText("Bonjour ! Je suis la voix qui va te lire la suite de l’uchronie.");
+});
+$("btnReset").addEventListener("click",()=>{ const v=S.voice; S=Object.assign({},DEFAULTS,{voice:v}); syncControls(); applySettings(); });
+
+let panelOpen=false;
+function openPanel(){ panelOpen=true; $("panel").hidden=false; $("layout").classList.add("open"); $("btnSettings").setAttribute("aria-expanded","true"); $("panelTitle").focus({preventScroll:true}); }
+function closePanel(){ panelOpen=false; $("panel").hidden=true; $("layout").classList.remove("open"); $("btnSettings").setAttribute("aria-expanded","false"); $("btnSettings").focus({preventScroll:true}); }
+$("btnSettings").addEventListener("click",()=>panelOpen?closePanel():openPanel());
+$("btnClose").addEventListener("click",closePanel);
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  const from = t.dataset.to==="end" ? 1 : 0;
+  goTo(PAGES.findIndex((p,i)=>i>=from && p.k===t.dataset.part),{focus:true});
+}));
+$("btnPrev").addEventListener("click",prev);
+$("btnNext").addEventListener("click",next);
+$("btnPlay").addEventListener("click",togglePlay);
+$("btnStop").addEventListener("click",stopReading);
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  const t=e.target, tag=t.tagName;
+  if(e.key==="Escape" && panelOpen){ closePanel(); return; }
+  if(/^(INPUT|SELECT|TEXTAREA)$/.test(tag) || t.isContentEditable) return;
+  if(e.key==="ArrowRight"){ e.preventDefault(); if(page<PAGES.length-1) next(); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); prev(); }
+  else if(e.key===" " || e.code==="Space"){ if(tag==="BUTTON"||tag==="A") return; e.preventDefault(); togglePlay(); }
+});
+let tx=0,ty=0,tt=0;
+const mainEl=$("main");
+mainEl.addEventListener("touchstart",e=>{ if(e.touches.length!==1) return; tx=e.touches[0].clientX; ty=e.touches[0].clientY; tt=Date.now(); },{passive:true});
+mainEl.addEventListener("touchend",e=>{
+  const t=e.changedTouches[0]; if(!t) return;
+  const dx=t.clientX-tx, dy=t.clientY-ty;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5 && Date.now()-tt<900){
+    swiped=true; setTimeout(()=>swiped=false,400);
+    if(dx<0){ if(page<PAGES.length-1) next(); } else prev();
+  }
+},{passive:true});
+
+/* Hauteur réelle de la barre du bas */
+function measureBar(){ root.style.setProperty("--barh", $("bar").offsetHeight+"px"); }
+if(window.ResizeObserver) new ResizeObserver(measureBar).observe($("bar")); else window.addEventListener("resize",measureBar);
+measureBar();
+
+window.addEventListener("pagehide",()=>{ if(hasTTS) synth.cancel(); });
+
+/* ---------- Démarrage ---------- */
+load();
+if(hasTTS){
+  try{ synth.cancel(); }catch(e){}
+  loadVoices();
+  if("onvoiceschanged" in synth) synth.addEventListener("voiceschanged",loadVoices);
+  setTimeout(loadVoices,700);
+  setTimeout(()=>{ voicesChecked=true; loadVoices(); },2500);
+} else { voicesChecked=true; updateVoiceStatus(); $("voice").disabled=true; }
+buildProgress();
+syncControls();
+applySettings();
+goTo(page);
+})();
+</script>
+</body>
+</html>
