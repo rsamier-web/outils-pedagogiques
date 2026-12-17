@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Et si le roi avait dit oui ? – La fin de la monarchie, histoire vraie et uchronie</title>
+<meta name="description" content="La chute de la monarchie française (1789-1793) racontée page par page, puis une uchronie : et si Louis XVI avait su négocier ?">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:wght@400;700&family=Lexend:wght@400;600&display=swap">
+</head>
+<body>
+<style>
+/* Même liseuse que « Le Carnet des sept rivages » : une colonne de lecture (62 caractères max), barre de lecture fixée en bas, réglages à droite (ordinateur) ou en bas (téléphone). Couleurs de la cocarde : bleu = histoire vraie, rouge = histoire imaginée, gris ardoise = repères de lecture. */
+:root{
+  --bg:#F0F1F3; --surface:#FBFBFC; --fg:#1F262D; --muted:#58626C;
+  --line:#C8CDD3; --line-strong:#929BA4;
+  --a1:#1F5A96; --s1:#A3BFDA; --h1:#DDE8F4;
+  --a2:#A8323A; --s2:#DDB0B3; --h2:#F6E1E2;
+  --a3:#4A5560; --s3:#B4BCC4; --h3:#E4E7EA;
+  --accent-fg:#FFFFFF; --hl-w:#F2C14E; --hl-w-fg:#1F262D; --hover:#E5E8EB;
+  --c-h:#1F5A96; --c-a:#2F7D57; --c-o:#A8323A;
+  --warn-bg:#FBF0DA; --warn-line:#D9A441;
+  --display:"Libre Baskerville",Baskerville,Georgia,serif;
+  --read:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
+  --ui:"Atkinson Hyperlegible",system-ui,"Segoe UI",sans-serif;
+  --fs:20px; --lh:1.7; --barh:70px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15191D; --surface:#1C2227; --fg:#E3E7EA; --muted:#9FA9B2;
+    --line:#303940; --line-strong:#56626C;
+    --a1:#6FAAE0; --s1:#34557A; --h1:#21364A;
+    --a2:#EE8C90; --s2:#74393D; --h2:#42262A;
+    --a3:#A9B5BF; --s3:#47525B; --h3:#2C353C;
+    --accent-fg:#15191D; --hl-w:#E6B44A; --hl-w-fg:#15191D; --hover:#272F35;
+    --c-h:#6FAAE0; --c-a:#69C595; --c-o:#EE8C90;
+    --warn-bg:#33291A; --warn-line:#A87D2E;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15191D; --surface:#1C2227; --fg:#E3E7EA; --muted:#9FA9B2;
+  --line:#303940; --line-strong:#56626C;
+  --a1:#6FAAE0; --s1:#34557A; --h1:#21364A;
+  --a2:#EE8C90; --s2:#74393D; --h2:#42262A;
+  --a3:#A9B5BF; --s3:#47525B; --h3:#2C353C;
+  --accent-fg:#15191D; --hl-w:#E6B44A; --hl-w-fg:#15191D; --hover:#272F35;
+  --c-h:#6FAAE0; --c-a:#69C595; --c-o:#EE8C90;
+  --warn-bg:#33291A; --warn-line:#A87D2E;
+  color-scheme:dark;
+}
+/* Choix fait dans les réglages du lecteur : prioritaire */
+:root[data-reader-theme="light"]{
+  --bg:#F0F1F3; --surface:#FBFBFC; --fg:#1F262D; --muted:#58626C;
+  --line:#C8CDD3; --line-strong:#929BA4;
+  --a1:#1F5A96; --s1:#A3BFDA; --h1:#DDE8F4;
+  --a2:#A8323A; --s2:#DDB0B3; --h2:#F6E1E2;
+  --a3:#4A5560; --s3:#B4BCC4; --h3:#E4E7EA;
+  --accent-fg:#FFFFFF; --hl-w:#F2C14E; --hl-w-fg:#1F262D; --hover:#E5E8EB;
+  --c-h:#1F5A96; --c-a:#2F7D57; --c-o:#A8323A;
+  --warn-bg:#FBF0DA; --warn-line:#D9A441;
+  color-scheme:light;
+}
+:root[data-reader-theme="dark"]{
+  --bg:#15191D; --surface:#1C2227; --fg:#E3E7EA; --muted:#9FA9B2;
+  --line:#303940; --line-strong:#56626C;
+  --a1:#6FAAE0; --s1:#34557A; --h1:#21364A;
+  --a2:#EE8C90; --s2:#74393D; --h2:#42262A;
+  --a3:#A9B5BF; --s3:#47525B; --h3:#2C353C;
+  --accent-fg:#15191D; --hl-w:#E6B44A; --hl-w-fg:#15191D; --hover:#272F35;
+  --c-h:#6FAAE0; --c-a:#69C595; --c-o:#EE8C90;
+  --warn-bg:#33291A; --warn-line:#A87D2E;
+  color-scheme:dark;
+}
+/* Couleur selon la partie lue */
+:root,[data-part="cle"]{ --accent:var(--a3); --accent-soft:var(--s3); --hl-s:var(--h3); }
+[data-part="vrai"]{ --accent:var(--a1); --accent-soft:var(--s1); --hl-s:var(--h1); }
+[data-part="imagine"]{ --accent:var(--a2); --accent-soft:var(--s2); --hl-s:var(--h2); }
+:root[data-font="lexend"]{ --read:"Lexend",Verdana,"Segoe UI",sans-serif; }
+:root[data-font="andika"]{ --read:"Andika",Verdana,"Segoe UI",sans-serif; }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:16px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- En-tête ---------- */
+.top{background:var(--surface);border-bottom:1px solid var(--line);padding:10px clamp(16px,4vw,40px) 4px}
+.top-row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0}
+.book{font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.2}
+#btnSettings{flex:none}
+.act{color:var(--muted);font-size:.9rem}
+.tabs{display:flex;gap:2px;margin-top:10px;border-bottom:1px solid var(--line)}
+.tab{flex:0 1 auto;min-height:44px;padding:6px 16px;background:transparent;border:0;border-bottom:4px solid transparent;cursor:pointer;color:var(--muted);font-weight:700;font-size:.95rem;line-height:1.2}
+.tab:hover{background:var(--hover);color:var(--fg)}
+.tab[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:540px){ .tab{flex:1 1 0;padding:6px 6px;font-size:.88rem} }
+.progress{display:flex;gap:6px;margin-top:6px}
+.pgroup.newpart{margin-left:6px}
+.pgroup{display:flex;gap:2px;min-width:0}
+.blk{flex:1 1 0;min-width:0;height:26px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center}
+.blk::before{content:"";display:block;width:100%;height:8px;background:var(--line);border-radius:1px}
+.blk.done::before{background:var(--accent-soft)}
+.blk.cur::before{background:var(--accent);height:12px}
+.blk:hover::before{background:var(--line-strong)}
+.blk.cur:hover::before{background:var(--accent)}
+
+/* ---------- Boutons (style Breeze : aplats, bordure fine) ---------- */
+.btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:3px;cursor:pointer;font-weight:700;font-size:.95rem;white-space:nowrap}
+.btn:hover{background:var(--hover);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled:hover{background:var(--surface);border-color:var(--line-strong)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--accent)}
+.btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn[aria-expanded="true"]{background:var(--hl-s);border-color:var(--accent)}
+
+/* ---------- Mise en page ---------- */
+.layout{display:block}
+main{padding:20px clamp(16px,4vw,40px) calc(var(--barh) + 32px + env(safe-area-inset-bottom,0px));min-width:0}
+.page{width:min(100%,62ch);margin:0 auto;font-size:var(--fs);font-family:var(--read)}
+@media (min-width:700px){
+  .page{width:min(100%,calc(62ch + 2 * 40px));background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:28px 40px 36px}
+}
+.eyebrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ui);font-size:15px;color:var(--muted);margin:0 0 14px;letter-spacing:.02em}
+.badge{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:700;padding:2px 10px;border-radius:2px;margin-right:10px;white-space:nowrap}
+.eyebrow .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+h1.ptitle{font-family:var(--display);font-weight:700;font-size:clamp(25px,1.15rem + 1.6vw,34px);line-height:1.25;margin:0 0 18px;text-wrap:balance;color:var(--fg)}
+h1.ptitle:focus{outline:none}
+.text{line-height:var(--lh);display:flex;flex-direction:column;gap:.85em}
+.text p{margin:0}
+.text.wide,.ptitle.wide{letter-spacing:.12em;word-spacing:.16em}
+.text p.letter{padding-left:1em;border-left:2px solid var(--line-strong)}
+.text p.end{text-align:center;color:var(--muted);margin-top:.6em}
+.s{box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:2px}
+.w{cursor:pointer;border-radius:2px}
+.w:hover{background:var(--hover)}
+.s.s-on{background:var(--hl-s);box-shadow:0 0 0 2px var(--hl-s)}
+.w.on,.w.on:hover{background:var(--hl-w);color:var(--hl-w-fg);box-shadow:0 0 0 2px var(--hl-w)}
+.chars .ch-h{text-decoration:underline solid var(--c-h);text-decoration-thickness:3px;text-underline-offset:.22em}
+.chars .ch-a{text-decoration:underline dashed var(--c-a);text-decoration-thickness:3px;text-underline-offset:.22em}
+.chars .ch-o{text-decoration:underline wavy var(--c-o);text-decoration-thickness:2px;text-underline-offset:.22em}
+
+.legend{font-family:var(--ui);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;list-style:none}
+.legend li{margin:0}
+.legend b{font-weight:700}
+.notice{font-family:var(--ui);font-size:15px;margin:0 0 18px;padding:10px 12px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:3px}
+.notice button{margin-top:8px}
+
+/* ---------- Barre de lecture fixe ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar-inner{max-width:760px;margin:0 auto;display:flex;gap:8px}
+#btnPlay{flex:1 1 auto;font-size:1rem}
+@media (max-width:540px){ .bar .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)} .bar .btn{padding:0 10px} #btnPlay .lbl{position:static;width:auto;height:auto;clip:auto} }
+
+/* ---------- Panneau de réglages ---------- */
+.panel{background:var(--surface);font-family:var(--ui);font-size:15px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
+.panel-head h2{font-size:1rem;margin:0}
+.panel fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.panel legend{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:0;margin-bottom:4px;float:left;width:100%}
+.panel legend + *{clear:both}
+.field{display:flex;flex-direction:column;gap:4px}
+.field-top{display:flex;justify-content:space-between;gap:8px}
+.field-top output{font-variant-numeric:tabular-nums;color:var(--muted)}
+.panel select{min-height:44px;padding:0 8px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);width:100%}
+.panel input[type=range]{width:100%;min-height:32px;accent-color:var(--accent)}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.seg{display:flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden}
+.seg label{flex:1;position:relative;display:flex}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;text-align:center;border-left:1px solid var(--line-strong);cursor:pointer}
+.seg label:first-child span{border-left:0}
+.seg input:checked + span{background:var(--accent);color:var(--accent-fg);font-weight:700}
+.seg input:focus-visible + span{outline:2px solid var(--accent);outline-offset:-4px}
+.seg.fonts span{font-size:1rem}
+.status{padding:8px 10px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
+.status.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--fg)}
+.panel .foot{padding:12px 16px 20px}
+.kbd{font-size:.85rem;color:var(--muted);line-height:1.5}
+
+@media (min-width:960px){
+  .layout.open{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+  .panel{position:sticky;top:0;align-self:start;height:calc(100dvh - var(--barh));overflow:auto;border-left:1px solid var(--line)}
+}
+@media (max-width:959.98px){
+  .panel{position:fixed;left:0;right:0;bottom:calc(var(--barh) + env(safe-area-inset-bottom,0px));max-height:62dvh;overflow:auto;z-index:25;border-top:1px solid var(--line-strong)}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
+</style>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand"><span class="book">Et si le roi avait dit oui ?</span><span class="act">La fin de la monarchie, 1789-1793</span></div>
+    <button class="btn" id="btnSettings" aria-expanded="false" aria-controls="panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <span>Réglages</span>
+    </button>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Choisir une partie">
+    <button class="tab" type="button" data-part="vrai">Histoire vraie</button>
+    <button class="tab" type="button" data-part="imagine">Histoire imaginée</button>
+    <button class="tab" type="button" data-part="cle" data-to="end">Le vrai et l’inventé</button>
+  </nav>
+  <nav class="progress" id="progress" aria-label="Aller à une page"></nav>
+</header>
+
+<div class="layout" id="layout">
+  <main id="main">
+    <article class="page" id="pageEl">
+      <p class="eyebrow"><span><span class="badge" id="badge"></span><span id="chap"></span></span><span class="num" id="pnum"></span></p>
+      <h1 class="ptitle" id="ptitle" tabindex="-1"></h1>
+      <ul class="legend" id="legend" hidden aria-label="Légende des personnages">
+        <li><b>Le roi et ses proches :</b> <span class="ch-h">Louis XVI</span>, <span class="ch-h">Marie-Antoinette</span>…</li>
+        <li><b>Autres personnes réelles :</b> <span class="ch-a">Necker</span>, <span class="ch-a">Mirabeau</span>…</li>
+        <li><b>Personnages inventés :</b> <span class="ch-o">Jeanne</span>, <span class="ch-o">Louise</span>, <span class="ch-o">Inès</span></li>
+      </ul>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <div class="text" id="text"></div>
+    </article>
+  </main>
+
+  <aside class="panel" id="panel" hidden aria-labelledby="panelTitle">
+    <div class="panel-head">
+      <h2 id="panelTitle" tabindex="-1">Réglages</h2>
+      <button class="btn" id="btnClose">Fermer</button>
+    </div>
+
+    <fieldset>
+      <legend>Voix</legend>
+      <div class="status" id="voiceStatus">Recherche des voix françaises…</div>
+      <div class="field">
+        <label for="voice">Voix française</label>
+        <select id="voice"></select>
+        <p class="kbd" id="voiceHint" hidden>Avec une voix Google, seule la phrase lue est surlignée.</p>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="rate">Vitesse</label><output id="rateOut" for="rate"></output></div>
+        <input type="range" id="rate" min="0.5" max="1.5" step="0.1">
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="pitch">Hauteur</label><output id="pitchOut" for="pitch"></output></div>
+        <input type="range" id="pitch" min="0.5" max="1.5" step="0.1">
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="vol">Volume</label><output id="volOut" for="vol"></output></div>
+        <input type="range" id="vol" min="0" max="1" step="0.1">
+      </div>
+      <button class="btn" id="btnTest">Tester la voix</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Lecture</legend>
+      <label class="check"><input type="checkbox" id="hl"> Surligner la phrase et le mot lus</label>
+      <div class="field">
+        <span id="clickLbl">Un clic sur un mot lit…</span>
+        <div class="seg" role="radiogroup" aria-labelledby="clickLbl">
+          <label><input type="radio" name="click" id="clickWord" value="word"><span>le mot</span></label>
+          <label><input type="radio" name="click" id="clickSentence" value="sentence"><span>la phrase</span></label>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="auto"> Passer seul à la page suivante</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Affichage</legend>
+      <div class="field">
+        <span id="fontLbl">Police</span>
+        <div class="seg fonts" role="radiogroup" aria-labelledby="fontLbl">
+          <label><input type="radio" name="font" id="fontAtk" value="atkinson"><span style="font-family:'Atkinson Hyperlegible',sans-serif">Atkinson</span></label>
+          <label><input type="radio" name="font" id="fontLex" value="lexend"><span style="font-family:'Lexend',sans-serif">Lexend</span></label>
+          <label><input type="radio" name="font" id="fontAnd" value="andika"><span style="font-family:'Andika',sans-serif">Andika</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="size">Taille du texte</label><output id="sizeOut" for="size"></output></div>
+        <input type="range" id="size" min="16" max="30" step="1">
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="lh">Interligne</label><output id="lhOut" for="lh"></output></div>
+        <input type="range" id="lh" min="1.4" max="2.2" step="0.1">
+      </div>
+      <label class="check"><input type="checkbox" id="wide"> Espacer les lettres et les mots</label>
+      <label class="check"><input type="checkbox" id="chars"> Repérer les personnages</label>
+      <div class="field">
+        <span id="themeLbl">Thème</span>
+        <div class="seg" role="radiogroup" aria-labelledby="themeLbl">
+          <label><input type="radio" name="theme" id="thAuto" value="auto"><span>Auto</span></label>
+          <label><input type="radio" name="theme" id="thLight" value="light"><span>Clair</span></label>
+          <label><input type="radio" name="theme" id="thDark" value="dark"><span>Sombre</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="foot">
+      <p class="kbd">Clavier : flèches ← → pour changer de page, Espace pour lire ou mettre en pause.<br>Téléphone : glisser vers la gauche ou la droite.</p>
+      <button class="btn" id="btnReset">Rétablir les réglages d’origine</button>
+    </div>
+  </aside>
+</div>
+
+<div class="bar" id="bar">
+  <div class="bar-inner">
+    <button class="btn" id="btnPrev" aria-label="Page précédente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">Précédente</span>
+    </button>
+    <button class="btn primary" id="btnPlay">
+      <svg viewBox="0 0 24 24" aria-hidden="true" id="playIcon"><path d="M7 4.5v15l12-7.5z"/></svg><span class="lbl" id="playLbl">Lire la page</span>
+    </button>
+    <button class="btn" id="btnStop" aria-label="Arrêter la lecture" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg><span class="lbl">Arrêter</span>
+    </button>
+    <button class="btn" id="btnNext" aria-label="Page suivante">
+      <span class="lbl" id="nextLbl">Suivante</span><svg viewBox="0 0 24 24" aria-hidden="true" id="nextIcon"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+<div class="sr-only" aria-live="polite" id="live"></div>
+
+<script>
+(function(){
+"use strict";
+const PAGES = [{"k": "cle", "c": "Avant de lire", "t": "Deux histoires", "p": ["Tu vas lire deux histoires.", "La première est <b>vraie</b>. Elle raconte comment la monarchie est tombée en France, entre 1789 et 1793. Sa couleur est le bleu.", "La seconde est <b>imaginée</b>. Elle part d’une question : et si le roi Louis XVI avait su négocier ? Sa couleur est le rouge.", "Une histoire imaginée à partir d’un vrai moment du passé s’appelle une <b>uchronie</b>. On change un seul choix, puis on cherche ce qui aurait pu suivre.", "En haut de chaque page, une étiquette te dit dans quelle histoire tu es."]}, {"k": "vrai", "c": "1. Un royaume en crise", "t": "Un roi, trois ordres", "p": ["En 1789, la France est une <b>monarchie absolue</b>. Louis XVI est roi depuis 1774. Il décide des lois, des impôts et de la guerre. On dit qu’il tient son pouvoir de Dieu.", "La société est divisée en trois ordres. Le <b>clergé</b> regroupe les gens d’Église. La <b>noblesse</b> regroupe les familles nobles. Tous les autres forment le <b>tiers état</b> : paysans, artisans, marchands, avocats, médecins. Cela fait plus de 95 Français sur 100.", "Le clergé et la noblesse ont des <b>privilèges</b>, c’est-à-dire des avantages réservés. Ils paient très peu d’impôts. Le tiers état en paie la plus grande partie, et il n’a presque rien à dire."]}, {"k": "vrai", "c": "1. Un royaume en crise", "t": "Trois crises à la fois", "p": ["À la fin des années 1780, trois problèmes arrivent en même temps.", "<b>L’argent manque.</b> L’État dépense plus qu’il ne gagne. Il a beaucoup emprunté, surtout pour aider les Américains dans leur guerre d’indépendance. La moitié de ses dépenses sert à rembourser ses dettes.", "<b>Le pain manque.</b> La récolte de 1788 est mauvaise. Le prix du pain grimpe, et beaucoup de familles ont faim.", "<b>Les idées changent.</b> Les philosophes des <b>Lumières</b> critiquent le pouvoir absolu. De plus en plus de Français veulent une société plus juste."]}, {"k": "vrai", "c": "1. Un royaume en crise", "t": "Le roi appelle à l’aide", "p": ["Le roi a besoin de nouveaux impôts. Il convoque donc les <b>états généraux</b> : une grande réunion des députés des trois ordres. La dernière date de 1614 !", "Dans tout le pays, les Français écrivent leurs plaintes et leurs souhaits dans des <b>cahiers de doléances</b>. L’espoir est immense.", "Les états généraux s’ouvrent à Versailles le <b>5 mai 1789</b>. Mais ils se bloquent tout de suite, à cause du vote.", "Avec une voix par ordre, le clergé et la noblesse peuvent toujours gagner, à deux contre un. Avec une voix par député, le tiers état peut enfin peser. C’est ce qu’il demande."]}, {"k": "vrai", "c": "2. L’année 1789", "t": "Le serment", "p": ["Les semaines passent et rien n’avance. Le <b>17 juin 1789</b>, les députés du tiers état prennent une décision très forte. Ils représentent presque toute la population. Ils se donnent donc un nouveau nom : l’<b>Assemblée nationale</b>.", "Le <b>20 juin</b>, ils trouvent la porte de leur salle fermée. Ils s’installent dans une salle de sport voisine, la salle du Jeu de paume. Là, ils font un serment : ne pas se séparer avant d’avoir donné une <b>Constitution</b> à la France.", "Une Constitution est un texte qui fixe les règles du pouvoir. Même le roi doit la respecter."]}, {"k": "vrai", "c": "2. L’année 1789", "t": "L’occasion manquée", "p": ["Le <b>23 juin 1789</b>, le roi vient parler aux députés. Son ministre Necker lui avait préparé un discours d’accord. Mais la cour l’a fait changer.", "Louis XVI propose quelques réformes. Puis il ordonne aux trois ordres de se réunir séparément, comme avant. Le tiers état refuse de quitter la salle.", "Quatre jours plus tard, le roi cède. Il demande au clergé et à la noblesse de rejoindre l’Assemblée. Il a dit oui, mais trop tard et sous la pression. La méfiance s’installe.", "Retiens bien cette date : c’est là que commencera l’histoire imaginée."]}, {"k": "vrai", "c": "2. L’année 1789", "t": "La Bastille", "p": ["Au début de juillet, des soldats arrivent autour de Paris, sur ordre du roi. Le <b>11 juillet</b>, le roi renvoie Necker, un ministre très aimé du peuple. Les Parisiens ont peur : l’armée va-t-elle attaquer ?", "Ils cherchent des armes et de la poudre pour se défendre. Le <b>14 juillet 1789</b>, ils prennent la Bastille. Cette forteresse sert de prison. Elle est le symbole du pouvoir absolu, car le roi pouvait y faire enfermer quelqu’un sans procès.", "Le roi retire ses troupes et rappelle Necker. Le peuple de Paris a fait reculer le roi."]}, {"k": "vrai", "c": "2. L’année 1789", "t": "La fin des privilèges", "p": ["Dans les campagnes, une rumeur circule : des brigands arriveraient, payés par les nobles. C’est la <b>Grande Peur</b>. Des paysans attaquent des châteaux. Ils brûlent les papiers qui disent ce qu’ils doivent à leur seigneur.", "Pour ramener le calme, les députés votent la fin des privilèges, dans la nuit du <b>4 août 1789</b>.", "Le <b>26 août</b>, ils adoptent la <b>Déclaration des droits de l’homme et du citoyen</b>. Elle affirme que les hommes sont libres et égaux en droits. Le pouvoir ne vient plus du roi. Il vient de la <b>nation</b>, c’est-à-dire de l’ensemble des citoyens."]}, {"k": "vrai", "c": "2. L’année 1789", "t": "Le roi quitte Versailles", "p": ["Louis XVI n’approuve pas clairement ces textes. Il hésite, il attend. À Paris, le pain est toujours trop cher.", "Le <b>5 octobre 1789</b>, des milliers de femmes marchent jusqu’à Versailles. Elles réclament du pain. Le roi accepte la Déclaration et promet du blé.", "Le lendemain, la foule entre dans le château. Des gardes sont tués. La famille royale doit partir vivre à Paris, au palais des Tuileries. Elle ne reviendra jamais habiter à Versailles.", "Le roi vit désormais sous le regard des Parisiens."]}, {"k": "vrai", "c": "3. Un accord fragile", "t": "Un été d’espoir", "p": ["En 1790, beaucoup de Français pensent que la Révolution est finie. Les privilèges ont disparu. Le pays est découpé en <b>départements</b>.", "Le <b>14 juillet 1790</b>, une immense fête a lieu à Paris, sur le Champ-de-Mars : la <b>fête de la Fédération</b>. On y célèbre l’unité du pays, un an après la prise de la Bastille.", "Devant la foule, le roi jure de respecter la Constitution que les députés sont en train d’écrire. Les gens crient : « Vive le roi ! »", "À ce moment-là, presque personne ne demande une république."]}, {"k": "vrai", "c": "3. Un accord fragile", "t": "L’Église divisée", "p": ["L’État manque toujours d’argent. Dès novembre 1789, l’Assemblée prend les terres de l’Église pour les vendre.", "Le <b>12 juillet 1790</b>, elle vote une loi qui réorganise l’Église : la <b>Constitution civile du clergé</b>. Les prêtres seront élus et payés par l’État. On leur demande ensuite de jurer fidélité à la nation, à la loi et au roi.", "Environ la moitié des prêtres refusent ce serment. On les appelle les prêtres <b>réfractaires</b>. Dans les villages, les familles se disputent.", "Le roi est très croyant. Il accepte cette loi, mais elle le blesse profondément. L’idée de fuir grandit en lui."]}, {"k": "vrai", "c": "3. Un accord fragile", "t": "La fuite", "p": ["Dans la nuit du <b>20 au 21 juin 1791</b>, la famille royale quitte Paris en secret. Le roi est déguisé en domestique. Il veut rejoindre des troupes fidèles, près de la frontière de l’Est.", "Il a laissé une lettre. Il y critique la Révolution. Il explique qu’il a accepté des lois contre sa volonté.", "En chemin, on le reconnaît. La famille est arrêtée à <b>Varennes</b>, puis ramenée à Paris. La foule la regarde passer dans un grand silence."]}, {"k": "vrai", "c": "3. Un accord fragile", "t": "La confiance brisée", "p": ["Après Varennes, beaucoup de Français se sentent trahis. Le roi avait juré, et il est parti.", "Des Parisiens ne veulent plus de lui. Le <b>17 juillet 1791</b>, ils se réunissent au Champ-de-Mars pour signer une pétition. La Garde nationale tire sur la foule. Il y a des morts.", "Les révolutionnaires sont maintenant divisés. Les uns veulent garder le roi et finir la Révolution dans le calme. Les autres commencent à parler de <b>république</b>, c’est-à-dire d’un pays sans roi."]}, {"k": "vrai", "c": "3. Un accord fragile", "t": "La Constitution de 1791", "p": ["La Constitution est votée le <b>3 septembre 1791</b>. Le roi jure de la respecter le 14. La France devient une <b>monarchie constitutionnelle</b> : il y a toujours un roi, mais il doit obéir à la loi.", "L’Assemblée vote les lois. Le roi choisit les ministres et commande l’armée. Il garde un <b>droit de veto</b> : il peut bloquer une loi pendant plusieurs années.", "Tout le monde n’a pas les mêmes droits. Un peu plus de 4 millions d’hommes peuvent voter, parce qu’ils paient assez d’impôts. Les hommes plus pauvres et toutes les femmes ne votent pas."]}, {"k": "vrai", "c": "4. La chute du roi", "t": "Le roi dit non", "p": ["À la fin de 1791, l’Assemblée vote deux lois sévères. La première vise les <b>émigrés</b> : ces nobles sont partis à l’étranger, et certains préparent une attaque. La seconde vise les prêtres réfractaires.", "Le roi met son veto aux deux lois. La Constitution lui en donne le droit. Mais beaucoup de Français se demandent de quel côté il est. On le surnomme « Monsieur Veto ».", "Chaque refus du roi augmente la méfiance."]}, {"k": "vrai", "c": "4. La chute du roi", "t": "La guerre", "p": ["Le <b>20 avril 1792</b>, la France déclare la guerre à l’Autriche. Presque tous les députés la veulent. Le roi aussi, mais sans doute pour une autre raison : une défaite de la France pourrait lui rendre son pouvoir.", "La reine Marie-Antoinette est née en Autriche. En secret, elle envoie là-bas des informations militaires.", "La guerre commence mal. Beaucoup d’officiers nobles ont quitté l’armée, et les soldats reculent. Le <b>20 juin</b>, des Parisiens en colère envahissent une première fois les Tuileries. Le <b>11 juillet</b>, l’Assemblée déclare « la patrie en danger »."]}, {"k": "vrai", "c": "4. La chute du roi", "t": "La menace", "p": ["Le duc de Brunswick commande l’armée ennemie. Fin juillet 1792, il signe un texte terrible : si l’on touche à la famille royale, Paris sera détruit.", "Ce texte devait protéger le roi. Il produit l’effet contraire. Pour beaucoup de Parisiens, c’est la preuve que le roi est l’ami des ennemis de la France.", "Dans la ville, les <b>sans-culottes</b> s’organisent. Ce sont surtout des artisans, des commerçants et des ouvriers, très engagés dans la Révolution. Ils veulent que le roi parte. Des volontaires venus d’autres villes les rejoignent."]}, {"k": "vrai", "c": "4. La chute du roi", "t": "Le 10 août 1792", "p": ["Au matin du <b>10 août 1792</b>, les sans-culottes et les volontaires attaquent le palais des Tuileries. Le roi et sa famille se réfugient tout près, à l’Assemblée.", "Autour du palais, le combat est très violent. Les gardes suisses du roi se battent, puis beaucoup sont massacrés. Il y a des centaines de morts.", "L’Assemblée retire ses pouvoirs au roi. La famille royale est enfermée dans la prison du Temple.", "La monarchie constitutionnelle a duré moins d’un an."]}, {"k": "vrai", "c": "4. La chute du roi", "t": "La République et le procès", "p": ["Une nouvelle assemblée est élue : la <b>Convention</b>. Cette fois, presque tous les hommes adultes ont pu voter. Le <b>21 septembre 1792</b>, elle met fin à la royauté. La <b>Première République</b> commence.", "En novembre, on découvre aux Tuileries une armoire secrète. Elle contient des papiers qui accusent le roi.", "Louis XVI est jugé par la Convention. Il est déclaré coupable de trahison. Les députés sont très partagés sur la peine, mais une majorité vote la mort. Il est guillotiné à Paris le <b>21 janvier 1793</b>."]}, {"k": "vrai", "c": "4. La chute du roi", "t": "Pourquoi la monarchie est tombée", "p": ["Aucune cause ne suffit à elle seule. C’est leur addition qui compte.", "<b>Une crise profonde.</b> L’État n’a plus d’argent et le peuple a faim.", "<b>Des idées nouvelles.</b> Le pouvoir appartient à la nation.", "<b>Un roi qui hésite.</b> Il accepte des réformes, puis il les regrette ou les bloque.", "<b>Une confiance perdue.</b> Après Varennes, beaucoup ne croient plus à sa parole.", "<b>La guerre.</b> Elle transforme la méfiance en accusation de trahison.", "Et si la confiance ne s’était jamais brisée ? C’est la question de l’histoire qui suit."]}, {"k": "imagine", "c": "1. La nuit du choix", "t": "Le roi ne dort pas", "p": ["Versailles, nuit du <b>22 juin 1789</b>. Le roi Louis XVI marche dans son bureau. Demain, il doit parler aux députés.", "Il est triste et fatigué. Son fils aîné, âgé de sept ans, est mort il y a moins de trois semaines. Personne ne lui a laissé le temps de pleurer.", "Sur la table, il y a deux discours. Le premier vient de Necker. Il tend la main au tiers état. Le second vient de la cour. Il donne des ordres.", "Le comte d’Artois, frère du roi, insiste :", "— Un roi ne négocie pas. Si vous cédez demain, vous céderez toujours.", "Louis ne répond pas. D’habitude, il laisse les autres décider."]}, {"k": "imagine", "c": "1. La nuit du choix", "t": "La caisse de cahiers", "p": ["Dans un coin du bureau, une caisse est pleine de cahiers de doléances. Le roi en prend un au hasard. Il vient d’un village qu’il ne connaît pas.", "Il lit lentement : « Nous aimons notre roi. Nous pensons qu’il ne sait pas comment nous vivons. »", "Louis relit la phrase trois fois.", "— Ils ne me détestent pas, murmure-t-il. Ils m’attendent.", "Il pense au roi d’Angleterre. Là-bas, un Parlement vote les lois et les impôts. Pourtant, le roi est toujours sur son trône.", "Au matin, il prend le discours de Necker. Il range l’autre dans un tiroir."]}, {"k": "imagine", "c": "1. La nuit du choix", "t": "Le 23 juin", "p": ["La grande salle est pleine. Les députés du tiers état sont habillés de noir. Ils s’attendent à une dispute.", "Le roi se lève. Sa voix tremble un peu.", "— Messieurs, vous avez juré d’écrire une Constitution. Écrivez-la. Restez ensemble, et que chaque député ait une voix.", "Personne ne bouge. Le roi continue :", "— Je vous demande une seule chose : parlons-nous. Je vous dirai quand je ne suis pas d’accord. Mais quand la loi sera votée, j’y obéirai comme vous.", "Le silence dure longtemps. Puis un premier chapeau vole en l’air."]}, {"k": "imagine", "c": "1. La nuit du choix", "t": "Le carnet de Jeanne", "p": ["À Versailles, l’imprimeur Lenoir travaille toute la nuit. Le discours du roi doit être affiché partout.", "Sa fille Jeanne a douze ans. Elle étend les feuilles encore humides sur des fils, comme du linge.", "— Papa, qu’est-ce que ça change ?", "— Avant, le roi disait : « Je veux. » Aujourd’hui, il a dit : « Parlons-nous. »", "Jeanne a un petit carnet où elle note les choses importantes. Ce soir-là, elle écrit une seule ligne : « Le roi a dit oui. »", "Elle ne sait pas que ce carnet voyagera plus de deux cents ans."]}, {"k": "imagine", "c": "1. La nuit du choix", "t": "Un mardi ordinaire", "p": ["Le roi garde Necker près de lui. Il ne fait venir aucun soldat autour de Paris. La ville n’a donc pas de raison d’avoir peur.", "Le <b>14 juillet 1789</b> est un mardi ordinaire. Devant la Bastille, un marchand vend des cerises. Un gardien s’ennuie.", "Le soir, le roi ouvre le carnet où il note ses chasses. Il n’a pas chassé ce jour-là. Il écrit un seul mot : « Rien. »", "La vieille prison sera détruite trois ans plus tard, par un vote de l’Assemblée. À la place, on installera un marché."]}, {"k": "imagine", "c": "2. Apprendre à négocier", "t": "Le pain d’abord", "p": ["Tout n’est pas réglé pour autant. Le pain est cher. Dans les campagnes, la colère monte contre les seigneurs.", "Le <b>4 août</b>, l’Assemblée vote la fin des privilèges. Des nobles courent chez le roi pour qu’il refuse.", "— Les paysans ne veulent pas mon trône, répond Louis. Ils veulent manger.", "Il signe. Trois semaines plus tard, il signe aussi la Déclaration des droits de l’homme et du citoyen.", "En octobre, des femmes de Paris viennent réclamer du pain. Le roi les écoute, puis il décide lui-même d’aller vivre à Paris. À son arrivée, on accroche à son chapeau une cocarde : bleu et rouge pour la ville, blanc pour le roi."]}, {"k": "imagine", "c": "2. Apprendre à négocier", "t": "La dispute du veto", "p": ["Négocier ne veut pas dire être toujours d’accord. La première grande dispute porte sur le veto.", "Le roi veut pouvoir refuser une loi pour toujours. Des députés veulent qu’il ne puisse rien refuser du tout.", "On discute pendant trois semaines. À la fin, chacun lâche quelque chose. Le roi pourra retarder une loi de deux ans, pas plus. Et il devra venir expliquer son refus devant l’Assemblée.", "Dans son carnet, Jeanne note : « On a le droit de dire non. Mais il faut dire pourquoi. »"]}, {"k": "imagine", "c": "2. Apprendre à négocier", "t": "Le ministre à la grosse voix", "p": ["Il faut quelqu’un pour faire le lien entre le roi et l’Assemblée. Louis choisit Mirabeau. C’est un noble élu par le tiers état. Sa voix est énorme, et ses dettes aussi.", "La reine se méfie de lui. Les députés aussi. Mais il sait parler aux deux camps.", "Au roi, il dit :", "— Ne cachez rien. Un secret découvert coûte plus cher qu’une mauvaise nouvelle.", "Aux députés, il dit :", "— Ne cherchez pas à humilier le roi. Demandez-lui de tenir sa parole.", "Mirabeau meurt de maladie au printemps 1791. Mais l’habitude de se parler est prise."]}, {"k": "imagine", "c": "2. Apprendre à négocier", "t": "La question de l’Église", "p": ["L’État manque toujours d’argent. L’Assemblée veut vendre les terres de l’Église et faire jurer les prêtres. Le roi est très croyant. Cette fois, il bloque.", "— Vendez les terres, dit-il. Mais n’obligez pas un prêtre à choisir entre son pays et sa foi.", "Il faut un an de réunions et de lettres au pape. L’accord ne plaît vraiment à personne. Les terres sont vendues. L’État paie les prêtres. Aucun serment ne leur est imposé.", "Dans les villages, on râle un peu. Mais on ne se bat pas."]}, {"k": "imagine", "c": "2. Apprendre à négocier", "t": "La voiture dans la cour", "p": ["Juin 1791. La cour pousse encore le roi à partir. Une nuit, une grosse voiture attend dans l’ombre.", "— Tout est prêt, dit la reine. À l’Est, des soldats nous protégeront.", "Louis regarde la voiture. Il imagine la route, la peur, un village où quelqu’un le reconnaît.", "— Si nous partons, dit-il, plus personne ne me croira. Et un roi qu’on ne croit plus n’est plus un roi.", "Il fait rentrer les chevaux. Le lendemain, il raconte tout lui-même à l’Assemblée. Des députés crient de colère. Puis ils comprennent l’essentiel : il est resté."]}, {"k": "imagine", "c": "2. Apprendre à négocier", "t": "Le serment du roi", "p": ["Le <b>14 septembre 1791</b>, le roi jure de respecter la Constitution. Jeanne a quatorze ans. Elle est montée sur une borne pour mieux voir.", "Au-dessus de la porte, on a peint une devise : « La Nation, la Loi, le Roi ».", "— Pourquoi le roi est-il en dernier ? demande Jeanne.", "— Parce que la nation décide, répond son père. La loi écrit ce qu’elle a décidé. Et le roi l’applique.", "Jeanne regarde autour d’elle. Elle voit des hommes riches, qui pourront voter. Elle voit aussi des hommes pauvres et des femmes, qui ne voteront pas. Elle note : « Il reste du travail. »"]}, {"k": "imagine", "c": "3. Une autre route", "t": "La guerre qui n’a pas lieu", "p": ["En 1792, des nobles partis à l’étranger veulent attaquer la France. Ils demandent l’aide de l’Autriche et de la Prusse.", "Mais Louis écrit aux autres rois : « J’ai accepté la loi de mon pays. Personne ne m’a forcé. » Comment délivrer un roi qui n’est pas prisonnier ?", "À Paris, des députés veulent quand même la guerre. Le roi vient leur expliquer pourquoi il dit non. Le vote est très serré. La paix gagne de onze voix.", "La monarchie ne tombe pas en 1792. La France ne connaît pas la <b>Terreur</b>, cette période où des milliers de personnes ont été guillotinées."]}, {"k": "imagine", "c": "3. Une autre route", "t": "Ceux que le oui a oubliés", "p": ["À Paris, on parle de liberté. Mais dans les colonies des Antilles, des centaines de milliers de personnes sont toujours <b>esclaves</b>. La Constitution les a laissées de côté.", "En <b>août 1791</b>, elles se soulèvent à Saint-Domingue, la plus riche de ces colonies. Toussaint Louverture devient l’un de leurs chefs.", "Cette fois, le roi et l’Assemblée n’écoutent pas. Ils parlent surtout avec les riches propriétaires. Les combats durent dix ans.", "En 1801, l’Assemblée vote enfin l’abolition de l’esclavage. Ce droit n’a pas été offert. Il a été gagné. L’île devient ensuite un pays libre : Haïti."]}, {"k": "imagine", "c": "3. Une autre route", "t": "L’officier qui aimait les cartes", "p": ["Un jeune officier corse attend une grande guerre pour se faire remarquer. Elle ne vient pas. Il s’appelle Napoléon Bonaparte.", "Il devient un bon général, un peu impatient. Il dessine des routes et des canaux. Il écrit aussi un roman que personne ne finit.", "Il n’y a pas d’empereur, ni de grandes batailles à travers l’Europe. Des centaines de milliers de soldats vieillissent chez eux.", "Mais il y a un prix à payer. Sans la Révolution et ses armées, les idées de 1789 voyagent plus lentement. Dans les pays voisins, beaucoup de rois gardent longtemps tout leur pouvoir."]}, {"k": "imagine", "c": "3. Une autre route", "t": "Jeanne et Olympe", "p": ["Jeanne a repris l’imprimerie de son père. Un jour, une femme de lettres pousse la porte. C’est Olympe de Gouges. Elle réclame les mêmes droits pour les femmes et pour les hommes.", "Dans cette histoire, elle n’est pas guillotinée. Elle vieillit, elle écrit, elle agace beaucoup de monde.", "Chaque année, Jeanne imprime sa pétition. Chaque année, l’Assemblée répond : « Plus tard. »", "— Ils ont appris à négocier avec le roi, dit Olympe. Il leur reste à apprendre à négocier avec nous."]}, {"k": "imagine", "c": "3. Une autre route", "t": "Un roi meurt dans son lit", "p": ["Louis XVI meurt en 1824, dans son lit. Il a soixante-neuf ans. Il a passé ses dernières années à fabriquer des serrures, sa passion.", "Son fils devient Louis XVII. Mais il doit d’abord jurer de respecter la Constitution, devant les députés. Le roi ne tient plus son pouvoir de Dieu. Il le tient de la loi.", "Jeanne a quarante-sept ans. Elle se souvient du roi à la voix tremblante. Elle écrit : « Ce n’était pas un grand roi. C’était un roi qui a su écouter, au bon moment. »"]}, {"k": "imagine", "c": "3. Une autre route", "t": "Le printemps 1848", "p": ["Les villes ont grandi. Les ouvriers travaillent souvent plus de douze heures par jour. Ils ne votent toujours pas, car ils sont trop pauvres.", "En <b>1848</b>, la foule remplit les rues de Paris. Les ministres de Louis XVII lui conseillent d’envoyer l’armée. Il demande alors un vieux papier : le discours de son père, le 23 juin 1789. Il le lit, puis il renvoie ses ministres.", "Un mois plus tard, tous les hommes adultes ont le droit de vote.", "Jeanne est une vieille dame. Elle donne son carnet à sa petite-fille, Louise.", "— Et les femmes ? demande Louise.", "— Ça, dit Jeanne, ce sera ton chapitre."]}, {"k": "imagine", "c": "4. Et aujourd’hui ?", "t": "Le chapitre de Louise", "p": ["Louise ouvre une école pour les filles. Plus tard, sa fille et sa petite-fille écrivent à leur tour dans le carnet.", "On y lit un siècle agité : des trains, des usines, des grèves, des écoles gratuites. On y lit aussi des choses terribles : des peuples colonisés, de grandes guerres au XXe siècle. Le oui de 1789 n’a pas tout empêché.", "En <b>1921</b>, une page est écrite en grandes lettres : « Aujourd’hui, j’ai voté. » C’est la petite-fille de Louise.", "Depuis le serment du roi, il a fallu attendre cent trente ans."]}, {"k": "imagine", "c": "4. Et aujourd’hui ?", "t": "La reine qui ne gouverne pas", "p": ["Nous sommes en 2026. La France a une reine. Elle a le même titre que ses ancêtres, mais pas le même pouvoir.", "Les Français élisent les députés. Les députés votent les lois. Un Premier ministre ou une Première ministre dirige le pays.", "La reine signe les lois, reçoit des chefs d’État et fait des discours. C’est un peu comme en Espagne, en Suède ou au Royaume-Uni, où il y a encore un roi.", "Tout le monde n’est pas d’accord. Les uns disent : « Elle unit le pays. » Les autres répondent : « Pourquoi cette place serait-elle réservée à une famille ? » Le débat continue."]}, {"k": "imagine", "c": "4. Et aujourd’hui ?", "t": "Pareil, pas pareil", "p": ["Dans cette France, certaines choses nous surprendraient.", "La fête nationale est le <b>23 juin</b>. Personne ne connaît <i>La Marseillaise</i>, car elle est née pendant la guerre de 1792. Il n’y a pas d’Arc de triomphe en haut des Champs-Élysées, car c’est Napoléon qui l’a voulu. Sur les mairies, on lit : « La Nation, la Loi, la Reine ».", "D’autres choses ne changent pas : le drapeau bleu, blanc, rouge, les départements, le mètre, la Déclaration des droits de l’homme et du citoyen. Dans la vraie histoire aussi, elles sont nées avant la chute du roi."]}, {"k": "imagine", "c": "4. Et aujourd’hui ?", "t": "Inès et le carnet", "p": ["Inès a treize ans. Elle habite à Versailles. Un samedi, elle aide sa grand-mère à vider le grenier. Au fond d’une boîte, elle trouve un carnet usé.", "La première ligne est presque effacée : « Le roi a dit oui. »", "De page en page, les écritures changent. Il y a Jeanne, il y a Louise, il y a toutes les autres. La dernière page est blanche.", "— Elle est pour toi, dit sa grand-mère.", "Inès hésite. Que peut-on écrire après tout cela ?"]}, {"k": "imagine", "c": "4. Et aujourd’hui ?", "t": "Le devoir d’histoire", "p": ["Le lundi suivant, le professeur d’histoire donne un devoir bizarre.", "— Vous allez écrire une uchronie. Un seul choix change. Et si, le 23 juin 1789, Louis XVI avait dit non ?", "Le soir, Inès ouvre le carnet à la page blanche. Elle écrit longtemps.", "Elle invente une prison attaquée un 14 juillet. Elle invente une fuite dans la nuit, et un roi reconnu en chemin. Elle invente une guerre, une guillotine, une république. À la fin, un général devient empereur."]}, {"k": "imagine", "c": "4. Et aujourd’hui ?", "t": "Personne n’y croira", "p": ["Inès lit son histoire devant la classe. Au dernier mot, il y a un silence.", "— C’est trop, dit un élève. Tout ça parce que des gens ne se font plus confiance ? Personne n’y croira !", "Le professeur sourit.", "— On pense souvent que l’histoire ne pouvait pas se passer autrement. Mais ceux qui l’ont vécue ne connaissaient pas la fin. Ils faisaient des choix, un jour après l’autre.", "Inès regarde sa page. Elle a oublié le titre. Elle prend son stylo et elle écrit : « Le roi qui a dit non. »"]}, {"k": "cle", "c": "Pour finir", "t": "Ce qui était vrai", "p": ["Dans l’histoire imaginée, des détails sont pourtant <b>vrais</b>.", "Le fils aîné du roi est mort le 4 juin 1789.", "Necker avait bien préparé un discours plus ouvert pour le 23 juin.", "Le roi a vraiment écrit « Rien » dans son carnet le 14 juillet 1789, parce qu’il n’avait pas chassé.", "Mirabeau a vraiment conseillé le roi, mais en secret.", "La devise « La Nation, la Loi, le Roi » a vraiment existé.", "Olympe de Gouges a vraiment réclamé les droits des femmes, en 1791.", "La révolte des esclaves de Saint-Domingue a vraiment commencé en août 1791."]}, {"k": "cle", "c": "Pour finir", "t": "Ce qui était inventé", "p": ["Jeanne, Louise, Inès et leur carnet n’ont jamais existé. Le roi n’a pas dit ces phrases le 23 juin 1789. Voici ce qui s’est passé <b>en réalité</b>.", "Louis XVI a été guillotiné en 1793. Son fils est mort en prison en 1795, à dix ans.", "Olympe de Gouges a été guillotinée en 1793.", "L’esclavage a été aboli en 1794, rétabli par Bonaparte en 1802, puis aboli définitivement en 1848.", "Napoléon Bonaparte est devenu empereur en 1804.", "Les Françaises ont obtenu le droit de vote en 1944. Elles ont voté pour la première fois en 1945."]}, {"k": "cle", "c": "Pour finir", "t": "Était-ce possible ?", "p": ["Un roi plus souple aurait-il suffi ? Personne ne peut le savoir.", "Le roi croyait tenir son pouvoir de Dieu. Autour de lui, la cour refusait les réformes. Et la dette, le manque de pain ou la question de l’Église ne dépendaient pas seulement de lui.", "Plus on s’éloigne de 1789, plus l’histoire imaginée est fragile. Le début s’appuie sur des faits. La reine de 2026 est une pure invention.", "Une uchronie ne dit donc pas ce qui se serait passé. Elle aide à voir quels choix ont compté dans l’histoire vraie.", "<i>Fin</i>"]}];
+const NAMES = {"Louis":"h","Louis\u00a0XVI":"h","Louis\u00a0XVII":"h","Marie-Antoinette":"h","Artois":"h","Necker":"a","Mirabeau":"a","Brunswick":"a","Olympe":"a","Gouges":"a","Toussaint":"a","Louverture":"a","Napoléon":"a","Bonaparte":"a","Jeanne":"o","Louise":"o","Inès":"o","Lenoir":"o"};
+const PARTS = {vrai:"Histoire vraie", imagine:"Histoire imaginée", cle:"Repères"};
+const SAY = [[/\bXVII\b/g,"dix-sept"],[/\bXVI\b/g,"seize"],[/\bXXe\b/g,"vingtième"]]; // chiffres romains lus en toutes lettres
+const DEFAULTS = {font:"atkinson",size:20,lh:1.7,wide:false,chars:false,hl:true,click:"word",voice:"",rate:0.9,pitch:1,vol:1,auto:false,theme:"auto"};
+const KEY = "revolution-uchronie-v1";
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const textEl=$("text"), titleEl=$("ptitle"), chapEl=$("chap"), pnumEl=$("pnum"), noticeEl=$("notice"), legendEl=$("legend"), live=$("live");
+let S = Object.assign({}, DEFAULTS), page = 0, model = null;
+
+/* ---------- Mémoire du navigateur ---------- */
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY) || "null");
+    if(d && typeof d === "object"){
+      if(d.s) for(const k in DEFAULTS) if(k in d.s && typeof d.s[k] === typeof DEFAULTS[k]) S[k] = d.s[k];
+      if(Number.isInteger(d.p) && d.p >= 0 && d.p < PAGES.length) page = d.p;
+    }
+  }catch(e){}
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({s:S,p:page})); }catch(e){} }
+
+/* ---------- Découpage en phrases et en mots ---------- */
+const SENT_END = /[.!?…]( »)?$/;
+const STARTS = /^[«—\p{Lu}]/u;
+function segments(html){
+  const out=[]; let it=false, bo=false;
+  html.split(/(<\/?[ib]>)/).forEach(p=>{ if(p==="<i>") it=true; else if(p==="</i>") it=false; else if(p==="<b>") bo=true; else if(p==="</b>") bo=false; else if(p) out.push({t:p,i:it,b:bo}); });
+  return out;
+}
+function tokenize(html){
+  const words=[]; let cur=null;
+  segments(html).forEach(seg=>{
+    for(const ch of seg.t){
+      if(ch===" "){ if(cur){words.push(cur);cur=null;} continue; }
+      if(!cur) cur={pieces:[],text:""};
+      const last=cur.pieces[cur.pieces.length-1];
+      if(last && last.i===seg.i && last.b===seg.b) last.t+=ch; else cur.pieces.push({t:ch,i:seg.i,b:seg.b});
+      cur.text+=ch;
+    }
+  });
+  if(cur) words.push(cur);
+  return words;
+}
+const spoken = t => SAY.reduce((s,r)=>s.replace(r[0],r[1]), t.replace(/[ «»—–]/g," "));
+const bare = t => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
+const nameOf = t => NAMES[bare(t).replace(/^(?:[dlj]|qu)’/i,"")];
+
+function buildModel(pg){
+  const sentences=[], words=[], blocks=[];
+  const add = (html, kind) => {
+    const toks=tokenize(html), block={kind, sents:[]}; let sent=null;
+    toks.forEach((w,k)=>{
+      if(!sent){ sent={id:sentences.length,words:[]}; sentences.push(sent); block.sents.push(sent); }
+      w.id=words.length; w.s=sent.id; words.push(w); sent.words.push(w);
+      const nx=toks[k+1];
+      if(!nx || (SENT_END.test(w.text) && STARTS.test(nx.text))) sent=null;
+    });
+    block.allItalic = toks.length>0 && toks.every(w=>w.pieces.every(p=>p.i));
+    blocks.push(block);
+  };
+  add(pg.t, "title");
+  pg.p.forEach(h=>add(h,"p"));
+  sentences.forEach(s=>{
+    let str="", offs=[];
+    s.words.forEach((w,j)=>{ if(j) str+=" "; offs.push(str.length); str+=spoken(w.text); });
+    s.spoken=str; s.offs=offs;
+  });
+  return {sentences, words, blocks};
+}
+
+function fillBlock(el, block){
+  block.sents.forEach((s,si)=>{
+    if(si) el.append(" ");
+    const ss=document.createElement("span"); ss.className="s"; ss.dataset.s=s.id;
+    s.words.forEach((w,j)=>{
+      if(j) ss.append(" ");
+      const sp=document.createElement("span"); sp.className="w"; sp.dataset.w=w.id;
+      const nm=nameOf(w.text); if(nm) sp.classList.add("ch-"+nm);
+      w.pieces.forEach(pc=>{ if(pc.i||pc.b){ const i=document.createElement(pc.b?"b":"i"); i.textContent=pc.t; sp.append(i);} else sp.append(pc.t); });
+      ss.append(sp); w.el=sp;
+    });
+    s.el=ss; el.append(ss);
+  });
+}
+
+function render(){
+  const pg=PAGES[page];
+  model=buildModel(pg);
+  titleEl.textContent=""; textEl.textContent="";
+  model.blocks.forEach((b,bi)=>{
+    if(b.kind==="title"){ fillBlock(titleEl,b); return; }
+    const p=document.createElement("p");
+    const isEnd = page===PAGES.length-1 && bi===model.blocks.length-1;
+    if(isEnd) p.className="end"; else if(b.allItalic) p.className="letter";
+    fillBlock(p,b); textEl.append(p);
+  });
+  chapEl.textContent=pg.c;
+  root.dataset.part=pg.k; $("badge").textContent=PARTS[pg.k];
+  document.querySelectorAll(".tab").forEach(t=>{ if(t.dataset.part===pg.k && (pg.k!=="cle" || page>0)) t.setAttribute("aria-current","true"); else t.removeAttribute("aria-current"); });
+  pnumEl.textContent="Page "+(page+1)+" sur "+PAGES.length;
+  const last = page===PAGES.length-1;
+  $("btnPrev").disabled = page===0;
+  $("nextLbl").textContent = last ? "Recommencer" : "Suivante";
+  $("btnNext").setAttribute("aria-label", last ? "Recommencer au début" : "Page suivante");
+  $("nextIcon").innerHTML = last ? '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>' : '<path d="M9 5l7 7-7 7"/>';
+  document.querySelectorAll(".blk").forEach((b,i)=>{
+    b.classList.toggle("cur",i===page); b.classList.toggle("done",i<page);
+    if(i===page) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+}
+
+/* ---------- Barre de progression ---------- */
+function buildProgress(){
+  const nav=$("progress"); let group=null, lastC=null, lastK=null;
+  PAGES.forEach((pg,i)=>{
+    if(pg.c!==lastC || pg.k!==lastK){ group=document.createElement("div"); group.className="pgroup"+(lastK && lastK!==pg.k ? " newpart" : ""); group.dataset.part=pg.k; nav.append(group); lastC=pg.c; lastK=pg.k; }
+    const b=document.createElement("button"); b.className="blk"; b.type="button";
+    const label="Page "+(i+1)+" : "+pg.t.replace(/ /g," ");
+    b.title=label; b.setAttribute("aria-label",PARTS[pg.k]+", "+label);
+    b.addEventListener("click",()=>goTo(i,{focus:true}));
+    group.append(b);
+  });
+  nav.querySelectorAll(".pgroup").forEach(g=>g.style.flex=g.children.length+" 1 0");
+}
+
+function goTo(n, opts){
+  opts=opts||{};
+  n=Math.max(0,Math.min(PAGES.length-1,n));
+  if(opts.keep){ gen++; cancelSpeech(); } else stopReading();
+  page=n; save(); render();
+  hideNotice();
+  window.scrollTo(0,0);
+  live.textContent="Page "+(n+1)+" sur "+PAGES.length+" : "+PAGES[n].t;
+  if(opts.focus) titleEl.focus({preventScroll:true});
+}
+const next = () => goTo(page===PAGES.length-1 ? 0 : page+1, {focus:true});
+const prev = () => { if(page>0) goTo(page-1,{focus:true}); };
+
+/* ---------- Synthèse vocale ---------- */
+const synth = window.speechSynthesis;
+const hasTTS = !!synth && typeof window.SpeechSynthesisUtterance !== "undefined";
+let frVoices=[], voicesChecked=false, state="idle", curS=0, gen=0, estTimer=null, curSentEl=null, curWordEl=null, keepUtt=null;
+
+function rankVoice(v){
+  let r = /natural|neural|online|premium|enhanced/i.test(v.name) ? 0 : /google/i.test(v.name) ? 1 : 2;
+  if(!/^fr[-_]FR/i.test(v.lang)) r += 0.5;
+  return r;
+}
+function loadVoices(){
+  if(!hasTTS) return;
+  const all=synth.getVoices()||[];
+  if(all.length) voicesChecked=true;
+  frVoices=all.filter(v=>/^fr([-_]|$)/i.test(v.lang)).sort((a,b)=>rankVoice(a)-rankVoice(b));
+  const sel=$("voice"); sel.textContent="";
+  frVoices.forEach(v=>{ const o=document.createElement("option"); o.value=v.voiceURI; o.textContent=v.name.replace(/^Microsoft\s+/,"")+" ("+v.lang.replace("_","-")+")"; sel.append(o); });
+  if(!frVoices.length){ const o=document.createElement("option"); o.textContent="Aucune voix française"; o.value=""; sel.append(o); }
+  sel.disabled=!frVoices.length;
+  const v=getVoice(); if(v) sel.value=v.voiceURI;
+  updateVoiceStatus(); updateVoiceHint();
+}
+function getVoice(){ return frVoices.find(v=>v.voiceURI===S.voice) || frVoices[0] || null; }
+function isGoogleVoice(){ const v=getVoice(); return !!v && /google/i.test(v.name); }
+function updateVoiceHint(){ $("voiceHint").hidden=!isGoogleVoice(); }
+const HELP = "Pour en ajouter une : sous Windows, Paramètres › Heure et langue › Voix ; sur Mac, Réglages › Accessibilité › Contenu énoncé ; sur Android, Paramètres › Synthèse vocale ; sur iPhone, Réglages › Accessibilité › Contenu énoncé › Voix. Rechargez ensuite la page.";
+function voiceProblem(){
+  if(!hasTTS) return "Ce navigateur ne propose pas la lecture à voix haute. Essayez Chrome, Edge ou Safari à jour.";
+  if(voicesChecked && !frVoices.length) return "Aucune voix française n’est installée sur cet appareil. La lecture risque de se faire avec un accent étranger, ou pas du tout. "+HELP;
+  return "";
+}
+function updateVoiceStatus(){
+  const el=$("voiceStatus"), pb=voiceProblem();
+  if(pb){ el.textContent=pb; el.classList.add("warn"); }
+  else if(!voicesChecked){ el.textContent="Recherche des voix françaises…"; el.classList.remove("warn"); }
+  else { el.textContent=frVoices.length+(frVoices.length>1?" voix françaises disponibles.":" voix française disponible."); el.classList.remove("warn"); }
+}
+function showNotice(msg, withSettings){
+  noticeEl.textContent=msg;
+  if(withSettings){ const b=document.createElement("button"); b.className="btn"; b.textContent="Ouvrir les réglages de la voix"; b.addEventListener("click",()=>openPanel()); noticeEl.append(document.createElement("br"), b); }
+  noticeEl.hidden=false;
+}
+function hideNotice(){ noticeEl.hidden=true; noticeEl.textContent=""; }
+function checkVoiceNotice(){ const pb=voiceProblem(); if(pb){ showNotice(pb, hasTTS); return !hasTTS; } return false; }
+
+function makeUtt(text){
+  const u=new SpeechSynthesisUtterance(text), v=getVoice();
+  if(v){ u.voice=v; u.lang=v.lang; } else u.lang="fr-FR";
+  u.rate=S.rate; u.pitch=S.pitch; u.volume=S.vol;
+  keepUtt=u; // évite que Chrome « oublie » l'énoncé en cours
+  return u;
+}
+function clearEst(){ if(estTimer){ clearInterval(estTimer); estTimer=null; } }
+function cancelSpeech(){ clearEst(); if(hasTTS) synth.cancel(); }
+function startUtt(u, my){ setTimeout(()=>{ if(my!==gen) return; try{ synth.resume(); }catch(e){} synth.speak(u); }, 60); }
+
+function markSentence(i){
+  if(curSentEl){ curSentEl.classList.remove("s-on"); curSentEl=null; }
+  if(i==null || !S.hl || !model.sentences[i]) return;
+  curSentEl=model.sentences[i].el; curSentEl.classList.add("s-on");
+}
+function markWord(w){
+  if(curWordEl){ curWordEl.classList.remove("on"); curWordEl=null; }
+  if(!w || !S.hl) return;
+  curWordEl=w.el; curWordEl.classList.add("on");
+}
+function markWordAt(s, ci){
+  let j=0; for(let k=0;k<s.offs.length;k++){ if(s.offs[k]<=ci+0.5) j=k; else break; }
+  if(!curWordEl || curWordEl!==s.words[j].el) markWord(s.words[j]);
+}
+
+function speakSentence(i, mode){
+  const s=model.sentences[i]; if(!s) return;
+  const my=++gen; cancelSpeech();
+  curS=i; markSentence(i); markWord(null);
+  const u=makeUtt(s.spoken); let gotB=false, t0=0;
+  const noWord=isGoogleVoice(); // voix Google : seule la phrase est surlignée
+  u.onstart=()=>{
+    if(my!==gen || noWord) return; t0=performance.now();
+    // Si la voix ne signale pas les mots (voix Google de Chrome), on estime la position.
+    estTimer=setInterval(()=>{
+      if(gotB || my!==gen){ clearEst(); return; }
+      const el=(performance.now()-t0)/1000;
+      markWordAt(s, Math.min(s.spoken.length-1, el*13.5*S.rate));
+    },80);
+  };
+  u.onboundary=e=>{ if(my!==gen || noWord) return; if(e.name && e.name!=="word") return; gotB=true; clearEst(); markWordAt(s,e.charIndex); };
+  u.onend=()=>{
+    if(my!==gen) return; clearEst();
+    if(mode==="page"){
+      if(i+1<model.sentences.length) speakSentence(i+1,"page"); else endOfPage();
+    } else { markWord(null); markSentence(null); }
+  };
+  u.onerror=e=>{
+    if(my!==gen) return; clearEst();
+    if(e.error==="interrupted"||e.error==="canceled") return;
+    stopReading();
+    showNotice(e.error==="not-allowed" ? "Le navigateur a bloqué la lecture. Touchez « Lire la page » pour la lancer." : "La lecture s’est arrêtée ("+e.error+"). Touchez « Lire la page » pour réessayer.");
+  };
+  startUtt(u,my);
+}
+function speakText(text, onEnd){
+  const my=++gen; cancelSpeech();
+  const u=makeUtt(text);
+  u.onend=u.onerror=()=>{ if(my===gen && onEnd) onEnd(); };
+  startUtt(u,my);
+}
+function endOfPage(){
+  if(S.auto && page<PAGES.length-1){
+    goTo(page+1,{keep:true});
+    const my=gen;
+    setTimeout(()=>{ if(state==="playing" && my===gen) speakSentence(0,"page"); }, 700);
+  } else stopReading();
+}
+function togglePlay(){
+  if(state==="playing"){ pauseReading(); return; }
+  if(checkVoiceNotice()) return;
+  const from = state==="paused" ? curS : 0;
+  state="playing"; updateBar(); speakSentence(from,"page");
+}
+function pauseReading(){ gen++; cancelSpeech(); state="paused"; markWord(null); updateBar(); }
+function stopReading(){ gen++; cancelSpeech(); state="idle"; curS=0; markSentence(null); markWord(null); updateBar(); }
+function updateBar(){
+  const lbl={idle:"Lire la page",playing:"Pause",paused:"Reprendre"}[state];
+  $("playLbl").textContent=lbl;
+  $("playIcon").innerHTML = state==="playing" ? '<path d="M8 5v14M16 5v14"/>' : '<path d="M7 4.5v15l12-7.5z"/>';
+  $("btnStop").disabled = state==="idle";
+}
+
+/* ---------- Clic ou toucher sur un mot ---------- */
+let swiped=false;
+function onWordClick(e){
+  const sp=e.target.closest(".w"); if(!sp || swiped) return;
+  const w=model.words[+sp.dataset.w]; if(!w) return;
+  if(!hasTTS){ checkVoiceNotice(); return; }
+  if(voiceProblem()) checkVoiceNotice();
+  if(state==="playing") pauseReading();
+  if(S.click==="sentence"){ speakSentence(w.s,"single"); }
+  else {
+    const txt=spoken(bare(w.text)); if(!txt) return;
+    markSentence(null); markWord(w);
+    speakText(txt, ()=>markWord(null));
+  }
+}
+textEl.addEventListener("click", onWordClick);
+titleEl.addEventListener("click", onWordClick);
+
+/* ---------- Réglages ---------- */
+const fmt = (n,d) => n.toFixed(d).replace(".",",");
+function applySettings(){
+  root.style.setProperty("--fs", S.size+"px");
+  root.style.setProperty("--lh", String(S.lh));
+  if(S.font==="atkinson") root.removeAttribute("data-font"); else root.dataset.font=S.font;
+  if(S.theme==="auto") root.removeAttribute("data-reader-theme"); else root.dataset.readerTheme=S.theme;
+  textEl.classList.toggle("wide",S.wide); titleEl.classList.toggle("wide",S.wide);
+  $("pageEl").classList.toggle("chars",S.chars);
+  legendEl.hidden=!S.chars;
+  $("rateOut").textContent=fmt(S.rate,1); $("pitchOut").textContent=fmt(S.pitch,1);
+  $("volOut").textContent=Math.round(S.vol*100)+" %"; $("sizeOut").textContent=S.size+" px"; $("lhOut").textContent=fmt(S.lh,1);
+  if(!S.hl){ markWord(null); markSentence(null); }
+  else if(state!=="idle" && !curSentEl) markSentence(curS);
+  save();
+}
+function syncControls(){
+  ["rate","pitch","vol","size","lh"].forEach(k=>$(k).value=S[k]);
+  ["hl","auto","wide","chars"].forEach(k=>$(k).checked=S[k]);
+  document.querySelectorAll('input[name="click"]').forEach(r=>r.checked=r.value===S.click);
+  document.querySelectorAll('input[name="font"]').forEach(r=>r.checked=r.value===S.font);
+  document.querySelectorAll('input[name="theme"]').forEach(r=>r.checked=r.value===S.theme);
+  const v=getVoice(); if(v) $("voice").value=v.voiceURI;
+}
+["rate","pitch","vol","size","lh"].forEach(k=>$(k).addEventListener("input",e=>{ S[k]=parseFloat(e.target.value); applySettings(); }));
+["hl","auto","wide","chars"].forEach(k=>$(k).addEventListener("change",e=>{ S[k]=e.target.checked; applySettings(); }));
+["click","font","theme"].forEach(n=>document.querySelectorAll('input[name="'+n+'"]').forEach(r=>r.addEventListener("change",e=>{ if(e.target.checked){ S[n]=e.target.value; applySettings(); } })));
+$("voice").addEventListener("change",e=>{ S.voice=e.target.value; save(); updateVoiceHint(); if(state==="playing"){ markWord(null); speakSentence(curS,"page"); } });
+$("btnTest").addEventListener("click",()=>{
+  if(checkVoiceNotice()) return;
+  if(state==="playing") pauseReading();
+  speakText("Bonjour ! Je suis la voix qui va te lire ces deux histoires.");
+});
+$("btnReset").addEventListener("click",()=>{ const v=S.voice; S=Object.assign({},DEFAULTS,{voice:v}); syncControls(); applySettings(); });
+
+let panelOpen=false;
+function openPanel(){ panelOpen=true; $("panel").hidden=false; $("layout").classList.add("open"); $("btnSettings").setAttribute("aria-expanded","true"); $("panelTitle").focus({preventScroll:true}); }
+function closePanel(){ panelOpen=false; $("panel").hidden=true; $("layout").classList.remove("open"); $("btnSettings").setAttribute("aria-expanded","false"); $("btnSettings").focus({preventScroll:true}); }
+$("btnSettings").addEventListener("click",()=>panelOpen?closePanel():openPanel());
+$("btnClose").addEventListener("click",closePanel);
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  const from = t.dataset.to==="end" ? 1 : 0;
+  goTo(PAGES.findIndex((p,i)=>i>=from && p.k===t.dataset.part),{focus:true});
+}));
+$("btnPrev").addEventListener("click",prev);
+$("btnNext").addEventListener("click",next);
+$("btnPlay").addEventListener("click",togglePlay);
+$("btnStop").addEventListener("click",stopReading);
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  const t=e.target, tag=t.tagName;
+  if(e.key==="Escape" && panelOpen){ closePanel(); return; }
+  if(/^(INPUT|SELECT|TEXTAREA)$/.test(tag) || t.isContentEditable) return;
+  if(e.key==="ArrowRight"){ e.preventDefault(); if(page<PAGES.length-1) next(); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); prev(); }
+  else if(e.key===" " || e.code==="Space"){ if(tag==="BUTTON"||tag==="A") return; e.preventDefault(); togglePlay(); }
+});
+let tx=0,ty=0,tt=0;
+const mainEl=$("main");
+mainEl.addEventListener("touchstart",e=>{ if(e.touches.length!==1) return; tx=e.touches[0].clientX; ty=e.touches[0].clientY; tt=Date.now(); },{passive:true});
+mainEl.addEventListener("touchend",e=>{
+  const t=e.changedTouches[0]; if(!t) return;
+  const dx=t.clientX-tx, dy=t.clientY-ty;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5 && Date.now()-tt<900){
+    swiped=true; setTimeout(()=>swiped=false,400);
+    if(dx<0){ if(page<PAGES.length-1) next(); } else prev();
+  }
+},{passive:true});
+
+/* Hauteur réelle de la barre du bas */
+function measureBar(){ root.style.setProperty("--barh", $("bar").offsetHeight+"px"); }
+if(window.ResizeObserver) new ResizeObserver(measureBar).observe($("bar")); else window.addEventListener("resize",measureBar);
+measureBar();
+
+window.addEventListener("pagehide",()=>{ if(hasTTS) synth.cancel(); });
+
+/* ---------- Démarrage ---------- */
+load();
+if(hasTTS){
+  try{ synth.cancel(); }catch(e){}
+  loadVoices();
+  if("onvoiceschanged" in synth) synth.addEventListener("voiceschanged",loadVoices);
+  setTimeout(loadVoices,700);
+  setTimeout(()=>{ voicesChecked=true; loadVoices(); },2500);
+} else { voicesChecked=true; updateVoiceStatus(); $("voice").disabled=true; }
+buildProgress();
+syncControls();
+applySettings();
+goTo(page);
+})();
+</script>
+</body>
+</html>
