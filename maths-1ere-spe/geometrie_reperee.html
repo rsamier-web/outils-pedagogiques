@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La géométrie repérée · Première spécialité mathématiques</title>
+<meta name="claude:search" content="Application de révision de mathématiques pour la classe de première, spécialité, sur la géométrie repérée : équation cartésienne de droite, vecteur directeur, vecteur normal, droites parallèles et perpendiculaires, projeté orthogonal, équation de cercle, intersections et disques. Rappels, cours en langage simple avec graphiques expliqués, glossaire cliquable, exercices corrigés par famille avec exemples résolus, problèmes de bac et quiz. Interface sobre de type KDE Breeze, avec synthèse vocale réglable.">
+<meta name="description" content="Application pour comprendre, mémoriser et utiliser le chapitre sur la géométrie repérée en première générale (spécialité mathématiques) : rappels de 3e et de seconde, cours en langage simple avec graphiques expliqués, glossaire cliquable, exercices corrigés par famille, problèmes de bac, quiz et synthèse vocale.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<style>
+/* VOICE : calme, clair, scolaire ; une idée par carte ; phrases courtes, sans expression imagée
+   IDEA : une fenêtre d'application KDE Breeze : barre d'outils, panneau latéral, vue centrale
+   COLOUR : gris Breeze, bleu de sélection ; courbe en bleu (trait plein), tangente en orange (tirets longs), sécante en violet (tirets courts), mesures en vert (flèches)
+   TYPE : Noto Sans (ou Atkinson Hyperlegible au choix) ; formules KaTeX */
+:root{color-scheme:light dark;--win:light-dark(#eff0f1,#202326);--view:light-dark(#fcfcfc,#17191b);--card:light-dark(#ffffff,#1f2225);--ink:light-dark(#232629,#eff0f1);--muted:light-dark(#555a60,#aab1b8);--line:light-dark(#d1d5d9,#3b4045);--hl:#3daee9;--hld:light-dark(#1d6fa5,#6cc4f0);--hls:light-dark(#dcf0fb,#173446);
+--cf:light-dark(#1561c2,#6bb6ff);--ct:light-dark(#b84f00,#ffa04d);--cs:light-dark(#7a3a96,#d49cf0);--cm:light-dark(#18794a,#55d08f);--ck:light-dark(#232629,#eff0f1);--grid:light-dark(#dde1e5,#30353a);
+--ok:light-dark(#1d7f47,#4cc986);--oks:light-dark(#e6f5ec,#122e1f);--ko:light-dark(#bf3528,#f08080);--kos:light-dark(#fbebea,#381d1d);--warn:light-dark(#9a4a00,#f9a04c);--warns:light-dark(#fdf1e3,#33240f);
+--rap:light-dark(#7a3a96,#c690dc);--cou:light-dark(#1b74c4,#55b4f5);--exo:light-dark(#1d7f47,#4cc986);--qz:light-dark(#a54d00,#f9a04c);
+--fs:17px;--lh:1.6;--font:"Noto Sans",system-ui,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html.big{--fs:19.5px}html.xbig{--fs:22px}html.airy{--lh:1.85}html.atk{--font:"Atkinson Hyperlegible","Noto Sans",system-ui,sans-serif}
+html.hc{--grid:light-dark(#b3bbc2,#4f575e)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--win);color:var(--ink);font:var(--fs)/var(--lh) var(--font);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+::highlight(tts-sent){background-color:light-dark(#fff0b3,#5b4b0e)}::highlight(tts-word){background-color:#3daee9;color:#fff}
+.reading{outline:3px solid #f2c94c;outline-offset:3px;border-radius:4px}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.katex{font-size:1.08em}.m.dm{display:block;text-align:center;margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.m:not(.ok){font-family:"Cambria Math","STIX Two Math",serif}
+
+/* barre d'outils */
+.tb{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 12px;background:var(--win);border-bottom:1px solid var(--line)}
+.tb .ttl{margin:0 auto 0 2px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;line-height:1.25}
+.tb .ttl small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.logo{width:32px;height:32px;border-radius:6px;background:var(--hl);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none;font-family:"Cambria Math",serif}
+.tbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:5px 11px;border:1px solid var(--line);border-radius:5px;background:var(--card);cursor:pointer;font-size:14.5px;white-space:nowrap}
+.tbtn:hover{border-color:var(--hl)}.tbtn[aria-pressed=true]{background:var(--hls);border-color:var(--hl)}
+.tbtn svg{width:17px;height:17px;flex:none}.tbtn:disabled{opacity:.45;cursor:default}
+#bMenu{display:none}
+@media(max-width:900px){.tbtn .lbl{display:none}.tbtn{padding:5px 10px}.tb .ttl small{display:none}#bMenu{display:inline-flex}}
+
+/* panneau latéral + vue */
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 53px)}
+.side{border-right:1px solid var(--line);background:var(--win);padding:10px 8px 30px;position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto}
+.side a{display:flex;align-items:center;gap:8px;padding:6px 10px;margin:1px 0;border-radius:5px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.3;border-left:4px solid transparent;min-height:38px}
+.side a:hover{background:light-dark(#e3e5e7,#2a2e32)}.side a.on{background:var(--hls);font-weight:600}
+.side a .n{flex:1}.side a .bd{font-size:12px;color:var(--muted);flex:none}
+.side a.k-rap{border-left-color:var(--rap)}.side a.k-cou{border-left-color:var(--cou)}.side a.k-exo{border-left-color:var(--exo)}.side a.k-qz{border-left-color:var(--qz)}
+.side h2{font-size:12.5px;color:var(--muted);margin:14px 10px 4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+main{background:var(--view);padding:clamp(18px,3vw,40px) max(4vw,16px) 70px}
+.wrap{max-width:800px;margin:0 auto}
+@media(max-width:900px){.app{display:block}.side{position:fixed;left:0;top:0;bottom:0;z-index:45!important;height:auto;width:min(300px,86vw);z-index:40;transform:translateX(-102%);transition:transform .2s;box-shadow:6px 0 24px rgba(0,0,0,.2)}.side.open{transform:none}}
+
+/* contenu */
+h2.pt{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 22px;font-size:1.02em}
+.pnum{display:inline-block;font-size:14px;font-weight:600;color:#fff;background:var(--muted);border-radius:4px;padding:1px 9px;margin-bottom:8px}
+.pnum.k-rap{background:var(--rap)}.pnum.k-cou{background:var(--cou)}.pnum.k-exo{background:var(--exo)}.pnum.k-qz{background:var(--qz)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:0 0 18px}
+.card>h3{margin:0 0 8px;font-size:1.13em;line-height:1.3}
+.card p{margin:.5em 0}.card ul,.card ol{margin:.4em 0;padding-left:1.4em}.card li{margin:.35em 0}
+h4{margin:14px 0 4px;font-size:1em}
+.obj{border-left:5px solid var(--cou)}
+.def{background:var(--hls);border-radius:6px;padding:10px 14px;margin:10px 0}
+.def p{margin:.2em 0}
+.retenir{border:2px solid var(--hl);border-radius:8px;padding:10px 16px;margin:0 0 18px;background:var(--card)}
+.retenir>h3{margin:0 0 4px;font-size:1.05em;color:var(--hld)}
+.retenir ul{margin:.3em 0;padding-left:1.3em}
+.meth{border:2px solid var(--cm);border-radius:8px;padding:10px 16px;margin:0 0 18px;background:var(--card)}
+.meth>h3{margin:0 0 4px;font-size:1.05em;color:var(--cm)}
+.meth ol{margin:.3em 0;padding-left:1.4em}.meth li{margin:.35em 0}
+.attn{border-left:5px solid var(--warn);background:var(--warns);border-radius:6px;padding:8px 14px;margin:10px 0}
+.attn p{margin:.25em 0}
+.expl{background:light-dark(#f4f5f6,#24282b);border-radius:6px;padding:10px 14px;margin:10px 0 4px}
+.expl p{margin:.35em 0}.expl ul{margin:.3em 0;padding-left:1.3em}
+.box{border:1px dashed var(--line);border-radius:6px;padding:8px 14px;margin:10px 0}
+.cu{color:var(--cf);font-weight:700}.ct{color:var(--ct);font-weight:700}.cs{color:var(--cs);font-weight:700}.cg{color:var(--cm);font-weight:700}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+.tile{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card)}
+.tile p{margin:.25em 0}.tile b{display:block}
+a.tile{color:inherit;text-decoration:none;display:block}a.tile:hover{outline:2px solid var(--hl)}
+.tile.k-rap{border-color:var(--rap)}.tile.k-cou{border-color:var(--cou)}.tile.k-exo{border-color:var(--exo)}.tile.k-qz{border-color:var(--qz)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.97em}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{background:light-dark(#f0f2f3,#262a2d);font-weight:600}
+.scroll{overflow-x:auto}
+table.form td:first-child,table.form th:first-child{width:45%}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:5px;border:1px solid var(--line);background:var(--win);cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--hl)}.btn.pri{background:var(--hl);border-color:var(--hl);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{min-height:36px;padding:4px 10px;font-size:.92em}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.gl{all:unset;cursor:pointer;border-bottom:2px dotted var(--hl);color:inherit}.gl:hover{background:var(--hls)}.gl:focus-visible{outline:2px solid var(--hl)}
+
+/* graphiques */
+figure.fig{margin:14px 0}
+.fwrap{position:relative;border:1px solid var(--line);border-radius:8px;background:light-dark(#fff,#15171a);padding:6px}
+.plot{display:block;width:100%;height:auto;max-width:600px;margin:0 auto;font-family:var(--font)}
+.plot .grid line{stroke:var(--grid);stroke-width:1}
+.plot .axes line{stroke:var(--ck);stroke-width:2}
+.plot .tick text{font-size:15px;fill:var(--muted);font-weight:600}
+.plot .fn{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.plot .ln{stroke-width:3;stroke-linecap:round}
+.plot .sg{stroke-width:2.6}
+.plot .cf{stroke:var(--cf)}.plot .ct{stroke:var(--ct)}.plot .cs{stroke:var(--cs)}.plot .cm{stroke:var(--cm)}.plot .ck{stroke:var(--ck)}
+.plot .ln.ct{stroke-dasharray:12 6}.plot .ln.cs{stroke-dasharray:5 5}.plot .ln.ck{stroke-dasharray:2 5;stroke-width:2}
+.plot .pt{stroke:light-dark(#fff,#15171a);stroke-width:2.5}
+.plot .pt.cp{fill:var(--ck)}.plot .pt.cf{fill:var(--cf)}.plot .pt.ct{fill:var(--ct)}.plot .pt.cm{fill:var(--cm)}.plot .pt.cs{fill:var(--cs)}
+.plot .lb{font-size:17px;font-weight:700;paint-order:stroke;stroke:light-dark(#fff,#15171a);stroke-width:5px;stroke-linejoin:round}
+.plot .lb-cf{fill:var(--cf)}.plot .lb-ct{fill:var(--ct)}.plot .lb-cs{fill:var(--cs)}.plot .lb-cm{fill:var(--cm)}.plot .lb-cp,.plot .lb-ck{fill:var(--ck)}
+.plot .mk-ax,.plot .mk-ck{fill:var(--ck)}.plot .mk-ct{fill:var(--ct)}.plot .mk-cs{fill:var(--cs)}.plot .mk-cm{fill:var(--cm)}.plot .mk-cf{fill:var(--cf)}
+html.hc .plot .fn{stroke-width:4.5}html.hc .plot .ln{stroke-width:4}html.hc .plot .tick text{fill:var(--ink)}
+.zoom{position:absolute;right:8px;top:8px;width:38px;height:38px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;display:grid;place-items:center}
+.zoom:hover{border-color:var(--hl)}
+.stepper{margin-top:8px}.st-t{font-weight:600;min-height:1.6em}
+#zoomdlg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:12px}
+#zoomdlg .in{background:light-dark(#fff,#15171a);border-radius:10px;padding:12px;width:min(96vw,1100px);max-height:96vh;overflow:auto}
+#zoomdlg svg{width:100%;max-width:none;max-height:82vh}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin:6px 0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:28px;height:0;border-top:4px solid}
+.leg .lf{border-color:var(--cf)}.leg .lt{border-color:var(--ct);border-top-style:dashed}.leg .ls{border-color:var(--cs);border-top-style:dotted}.leg .lm{border-color:var(--cm)}
+
+/* outils interactifs */
+.widget{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card);margin:14px 0}
+.widget h4{margin:0 0 6px}
+.slid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0}
+.slid input[type=range]{width:100%;height:32px}
+.slid output{font-weight:700;min-width:4.5em;text-align:right}
+.live{background:var(--hls);border-radius:6px;padding:8px 12px;margin-top:8px}
+.live p{margin:.2em 0}
+.seg-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+
+/* exercices */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 16px}
+.ex.done{border-left:5px solid var(--ok)}
+.ex-h{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);margin-bottom:4px;align-items:center}
+.ex-h .stt{margin-left:auto;font-weight:600}.ex-h .stt.ok{color:var(--ok)}
+.lvl{color:#d99a00;letter-spacing:1px}.lvl .d{color:var(--line)}
+.ex-q{margin:.2em 0 .5em}.ex-q p{margin:.4em 0}
+.part{border-top:1px solid var(--line);padding:10px 0 6px}
+.pq{font-weight:600;margin:0 0 4px}.pq p{margin:.2em 0}
+.ansrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.ansrow .pre{font-weight:600}
+.ans{flex:1 1 14em;max-width:24em;min-height:44px;font-size:17px;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--view);font-family:"Cambria Math","Noto Sans",serif}
+.ans.short{flex:0 1 9em}
+.kb{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.kb button{min-width:40px;min-height:36px;border:1px solid var(--line);border-radius:5px;background:var(--win);cursor:pointer;font-family:"Cambria Math",serif;font-size:16px}
+.kb button:hover{border-color:var(--hl)}
+.preview{font-size:.95em;color:var(--muted);min-height:1.4em}
+.pfb{margin:6px 0 0;padding:8px 12px;border-radius:6px;border-left:4px solid var(--hl);background:var(--hls)}
+.pfb.good{border-left-color:var(--ok);background:var(--oks)}.pfb.bad{border-left-color:var(--ko);background:var(--kos)}.pfb p{margin:.2em 0}
+.opt{display:block;width:100%;text-align:left;padding:9px 14px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--view);cursor:pointer;min-height:44px;line-height:1.45}
+.opt:hover{border-color:var(--hl)}.opt.good{border:2px solid var(--ok);background:var(--oks)}.opt.bad{border:2px solid var(--ko);background:var(--kos)}
+.opt:disabled{cursor:default}
+.cor{margin-top:10px;border:1px solid var(--cm);border-left:5px solid var(--cm);border-radius:8px;padding:10px 16px;background:light-dark(#f5fbf7,#16241c)}
+.cor>h4:first-child{margin-top:0;color:var(--cm)}
+.cor p{margin:.45em 0}.cor ol,.cor ul{padding-left:1.4em}
+.hint{border-left:4px solid var(--warn);background:var(--warns);border-radius:6px;padding:8px 12px;margin-top:8px}
+.worked{background:light-dark(#f2f8fd,#18252f);border:1px solid var(--hl);border-radius:8px;padding:12px 18px;margin:0 0 20px}
+.worked>h3{margin:0 0 6px;font-size:1.12em}
+.wstep{border-top:1px solid var(--line);padding:10px 0 4px}
+.wstep h4{margin:0 0 4px;color:var(--hld)}
+.wstep p{margin:.35em 0}
+.lv-h{margin:26px 0 10px;padding-top:8px;border-top:2px solid var(--line)}
+.lv-h h3{font-size:1.2em;margin:0}.lv-h p{margin:.2em 0;color:var(--muted)}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--ok)}
+.score{font-weight:700;font-size:1.1em}
+
+
+/* tableaux de signes et de variations */
+table.tsig{width:auto;min-width:min(100%,380px);margin:10px 0}
+table.tsig th{white-space:nowrap}
+table.tsig td{text-align:center;min-width:46px;font-weight:600;font-size:1.05em}
+table.tsig td.xv,table.tsig tr:first-child td.sp{background:light-dark(#f0f2f3,#262a2d)}
+table.tsig .pl{color:var(--ok);font-size:1.2em}table.tsig .mi{color:var(--ko);font-size:1.2em}
+table.tvar tr+tr td{height:86px;padding:4px 6px}
+table.tvar td.vh{vertical-align:top}table.tvar td.vb{vertical-align:bottom}table.tvar td.vm{vertical-align:middle}
+svg.arr{width:64px;height:48px;display:block;margin:auto;color:var(--ink)}svg.arr line{stroke:currentColor;stroke-width:3.5;stroke-linecap:round}svg.arr polygon{fill:currentColor}
+.srh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cyc{min-width:54px;min-height:46px;border:2px dashed var(--hl);border-radius:6px;background:var(--card);font-size:1.25em;font-weight:700;cursor:pointer;color:var(--ink)}
+.cyc[data-v]{border-style:solid}.cyc:hover{background:var(--hls)}
+.ex-q table.tsig{margin:8px 0}
+@media(max-width:520px){table.tsig td{min-width:34px;padding:6px 4px}table.tsig th{white-space:normal;padding:6px;font-size:.95em}.cyc{min-width:42px}}
+.esvg{padding:6px}.esvg .mur{fill:light-dark(#b9bec3,#4b5157)}.esvg .lbm{font-size:13px;fill:var(--ink)}
+.esvg .encl{fill:light-dark(#e6f5ec,#122e1f)}.esvg .gril{stroke:var(--ck);stroke-width:3;stroke-dasharray:6 3}
+/* glossaire, fenêtres */
+#pop{position:fixed;z-index:50;width:min(400px,92vw);background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:12px 16px}
+#pop h4{margin:0 0 4px;font-size:1.05em}#pop p{margin:.35em 0;font-size:.96em}
+#set{position:fixed;right:0;top:0;bottom:0;width:min(420px,100vw);background:var(--card);border-left:1px solid var(--line);z-index:60;padding:16px 18px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.18)}
+#set h2{font-size:1.2em;margin:0 0 8px}#set h3{font-size:1em;margin:18px 0 4px;color:var(--hld)}
+.srow{display:grid;gap:4px;margin:12px 0}.srow select{min-height:44px;font-size:16px;padding:6px;border:1px solid var(--line);border-radius:5px;background:var(--view)}
+.srow input[type=range]{width:100%}
+.note{font-size:14px;color:var(--muted);margin:4px 0}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:5px 0;min-height:38px;cursor:pointer}
+.ck input{width:22px;height:22px;margin-top:3px;flex:none}
+.gitem{border-bottom:1px solid var(--line);padding:10px 0}.gitem h4{margin:0}.gitem p{margin:.25em 0}
+.gsearch{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);margin-bottom:10px}
+.alpha{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}.alpha a{min-width:34px;min-height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:5px;text-decoration:none;color:var(--ink);font-size:14px}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:42}
+@media print{.tb,.side,.pnav,.zoom,.kb,.row2,#pop,#set{display:none!important}.app{display:block}main{padding:0}.card,.retenir,.meth{break-inside:avoid}}
+
+
+/* géométrie : vecteur normal (rouge), cercles, disques, angles droits */
+.plot .cr{stroke:light-dark(#c62828,#ff7b72)}.plot .mk-cr{fill:light-dark(#c62828,#ff7b72)}.plot .lb-cr{fill:light-dark(#c62828,#ff7b72)}.plot .pt.cr{fill:light-dark(#c62828,#ff7b72)}
+.plot .sg.vec{stroke-width:3.6}
+.plot .cc{fill:none;stroke-width:3.4}.plot .cc.fill{fill-opacity:.2}
+.plot .cc.fill.cf{fill:var(--cf)}.plot .cc.fill.cs{fill:var(--cs)}.plot .cc.fill.cm{fill:var(--cm)}.plot .cc.fill.ct{fill:var(--ct)}
+.plot .ra{fill:none;stroke:var(--ck);stroke-width:2.2}
+html.hc .plot .cc{stroke-width:4.6}html.hc .plot .sg.vec{stroke-width:4.6}
+.cr{color:light-dark(#c62828,#ff7b72);font-weight:700}
+.leg .lr{border-color:light-dark(#c62828,#ff7b72)}
+input.ans::placeholder{color:var(--muted);opacity:.8}
+</style>
+</head>
+<body>
+<header class="tb">
+  <button class="tbtn" id="bMenu" aria-label="Ouvrir le menu des parties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="ttl"><span class="logo" aria-hidden="true">xy</span><span>La géométrie repérée<small>Première · spécialité mathématiques · pour Noor</small></span></div>
+  <button class="tbtn" id="bRead" title="Lire la page à voix haute"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><span class="lbl">Lire la page</span></button>
+  <button class="tbtn" id="bPause" disabled title="Pause ou reprise"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span class="lbl" id="bPauseL">Pause</span></button>
+  <button class="tbtn" id="bStop" disabled title="Arrêter la lecture"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="1"/></svg><span class="lbl">Arrêter</span></button>
+  <button class="tbtn" id="bClick" aria-pressed="false" title="Cliquer sur un mot ou une formule pour l’écouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 12V5a1.5 1.5 0 0 1 3 0v6l4.5.8a2 2 0 0 1 1.6 2.3L17 20H10l-3.8-4.6a1.5 1.5 0 0 1 2.3-1.9L9 14"/></svg><span class="lbl">Cliquer pour écouter</span></button>
+  <button class="tbtn" id="bGloss" title="Ouvrir le glossaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span class="lbl">Glossaire</span></button>
+  <button class="tbtn" id="bSet" title="Réglages de la voix et de l’affichage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="lbl">Réglages</span></button>
+</header>
+<div class="app">
+<nav class="side" id="nav" aria-label="Parties du chapitre"></nav>
+<main id="main" tabindex="-1"><div id="view"></div></main>
+</div>
+<div class="backdrop" id="bd" hidden></div>
+<div id="pop" role="dialog" aria-label="Définition" hidden></div>
+<aside id="set" hidden aria-label="Réglages">
+  <h2>Réglages</h2>
+  <p class="note" id="ttsmsg" hidden style="color:var(--ko);font-weight:600"></p>
+  <h3>La voix</h3>
+  <p class="note" id="noSynth" hidden>La synthèse vocale n’est pas disponible dans ce navigateur. Essaie avec Edge, Chrome ou Safari.</p>
+  <p class="note" id="noVoice" hidden>Aucune voix française n’est installée sur cet appareil. Ajoute une voix française dans les réglages du système (langue et voix), puis recharge la page.</p>
+  <div class="srow"><label for="sVoice">Voix française (les meilleures voix sont en premier, avec une étoile)</label><select id="sVoice"></select></div>
+  <p class="note">Les voix les plus naturelles sont souvent les voix « Natural » ou « Online » du navigateur Edge, et les voix « Google » de Chrome.</p>
+  <div class="srow"><label for="sRate">Vitesse : <output id="oRate"></output></label><input type="range" id="sRate" min="0.5" max="1.5" step="0.05"></div>
+  <div class="srow"><label for="sPitch">Hauteur : <output id="oPitch"></output></label><input type="range" id="sPitch" min="0.5" max="1.5" step="0.05"></div>
+  <div class="srow"><label for="sVol">Volume : <output id="oVol"></output></label><input type="range" id="sVol" min="0" max="1" step="0.05"></div>
+  <div class="row2"><button class="btn" id="sTest">Tester la voix</button></div>
+  <label class="ck"><input type="checkbox" id="sHs"><span>Surligner la phrase lue</span></label>
+  <label class="ck"><input type="checkbox" id="sHw"><span>Surligner le mot lu (avec les voix qui le permettent)</span></label>
+  <div class="srow"><label for="sClick">Quand je clique sur le texte (bouton « Cliquer pour écouter »), lire :</label><select id="sClick"><option value="mot">le mot</option><option value="phrase">la phrase</option></select></div>
+  <label class="ck"><input type="checkbox" id="sAuto"><span>Passer seul à la page suivante à la fin de la lecture</span></label>
+  <h3>L’affichage</h3>
+  <div class="srow"><label for="dSize">Taille du texte</label><select id="dSize"><option value="n">normale</option><option value="b">grande</option><option value="x">très grande</option></select></div>
+  <label class="ck"><input type="checkbox" id="dAiry"><span>Augmenter l’espace entre les lignes</span></label>
+  <div class="srow"><label for="dFont">Police</label><select id="dFont"><option value="noto">Noto Sans</option><option value="atk">Atkinson Hyperlegible (lettres très distinctes)</option></select></div>
+  <div class="srow"><label for="dTheme">Couleurs</label><select id="dTheme"><option value="auto">comme le système</option><option value="light">claires</option><option value="dark">sombres</option></select></div>
+  <label class="ck"><input type="checkbox" id="dHc"><span>Graphiques renforcés (traits plus épais, quadrillage plus foncé)</span></label>
+  <div class="row2"><button class="btn pri" id="sClose">Fermer</button></div>
+</aside>
+<script>
+/* ================= outils de base ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('gr1:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gr1:'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fr=n=>{if(typeof n!=='number')return String(n);const r=Math.round(n*1e6)/1e6;return String(r).replace('-','−').replace('.',',')};
+
+/* ================= lecture des formules (TeX -> français parlé) ================= */
+const FN=new Set(['f','g','h']);
+function texTokens(s){const t=[];let i=0;while(i<s.length){const c=s[i];if(c==='\\'){let j=i+1;if(/[a-zA-Z]/.test(s[j])){while(j<s.length&&/[a-zA-Z]/.test(s[j]))j++}else j++;t.push(s.slice(i,j));i=j}else if(c==='{'){let d=1,j=i+1;while(j<s.length&&d){if(s[j]==='{')d++;else if(s[j]==='}')d--;j++}t.push({g:s.slice(i+1,j-1)});i=j}else if(/\s/.test(c)){i++}else if(/[0-9]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;if(s.slice(j,j+3)==='{,}'){j+=3;while(j<s.length&&/[0-9]/.test(s[j]))j++}t.push(s.slice(i,j));i=j}else{t.push(c);i++}}return t}
+const gtxt=x=>typeof x==='object'?x.g:x;
+function complexTex(s){return /[+\-=]|\\frac|\\times/.test(s.replace(/^-/,''))}
+function tex2say(tex){
+  tex=tex.replace(/\\begin\{pmatrix\}([^&\\]*)\\\\([^\\]*)\\end\{pmatrix\}/g,' ( $1 ; $2 ) ').replace(/\\begin\{cases\}|\\end\{cases\}/g,' ').replace(/\\\\/g,' et ').replace(/&/g,' ');
+  let s=tex.replace(/\\left|\\right|\\,|\\;|\\!|\\displaystyle|\\quad|\\qquad/g,' ').replace(/\\text\{([^}]*)\}/g,' $1 ').replace(/\\mathbb\{R\}/g,' R ').replace(/\\mathcal\{C\}/g,'C').replace(/\\mathscr\{C\}/g,'C').replace(/\\operatorname\{([^}]*)\}/g,'$1');
+  return sayT(texTokens(s)).replace(/\s+/g,' ').replace(/\s+([,.])/g,'$1').replace(/,(\s*,)+/g,',').replace(/^[ ,]+|[ ,]+$/g,'').trim();
+}
+function sayT(T){
+  let out='';
+  for(let i=0;i<T.length;i++){
+    const t=T[i],nx=T[i+1];
+    if(typeof t==='object'){out+=' '+sayT(texTokens(t.g))+' ';continue}
+    if(t==='\\frac'||t==='\\dfrac'||t==='\\tfrac'){const A=gtxt(T[i+1]),B=gtxt(T[i+2]);i+=2;const a=tex2say(A),b=tex2say(B);out+=(complexTex(A)||complexTex(B))?` la fraction : ${a}, sur ${b}, `:` ${a} sur ${b} `;continue}
+    if(t==='\\sqrt'){const A=gtxt(T[i+1]);i++;out+=complexTex(A)?` racine carrée de : ${tex2say(A)}, `:` racine carrée de ${tex2say(A)} `;continue}
+    if(t==='\\lim'){let sub='';if(T[i+1]==='_'){sub=tex2say(gtxt(T[i+2]));i+=2}out+=` limite quand ${sub}, de `;continue}
+    if(t==='^'){const e=gtxt(T[i+1]);i++;const prevParen=/\)\s*$/.test(out)||/fin\s*$/.test(out);const tout=out.trim().endsWith(',')?' le tout':'';if(e==='2')out+=tout+' au carré ';else if(e==='3')out+=tout+' au cube ';else out+=tout+' puissance '+tex2say(e)+' ';continue}
+    if(t==='_'){out+=' '+tex2say(gtxt(T[i+1]))+' ';i++;continue}
+    if(t==="'"){out+=' prime ';if(nx==='('){out+=' de ';i++}continue}
+    if(t==='('){const prev=T[i-1];if(typeof prev==='string'&&FN.has(prev)&&!(T[i-2]==='\\'))out+=' de ';else if((typeof prev==='string'&&(/^[A-Z]$/.test(prev)||prev==='\\Omega'))||(typeof prev==='object'&&(T[i-2]==='\\vec'||T[i-2]==='\\overrightarrow')))out+=' de coordonnées ';else out+=', ';continue}
+    if(t===')'){out+=' , ';continue}
+    if(t==='['||t===']'){out+=' ';continue}
+    if(t==='|'){let j=i+1,inner=[];while(j<T.length&&T[j]!=='|'){inner.push(T[j]);j++}out+=` valeur absolue de ${sayT(inner)}, `;i=j;continue}
+    const W={'=':' égale ','+':' plus ','-':' moins ','<':' inférieur à ','>':' supérieur à ',';':' ; ',',':' , ','\\times':' fois ','\\cdot':' fois ','\\div':' divisé par ','\\le':' inférieur ou égal à ','\\leq':' inférieur ou égal à ','\\ge':' supérieur ou égal à ','\\geq':' supérieur ou égal à ','\\neq':' différent de ','\\to':' tend vers ','\\rightarrow':' tend vers ','\\longrightarrow':' donne ','\\infty':" l'infini ",'\\in':' appartient à ','\\Rightarrow':' donc ','\\Leftrightarrow':' équivaut à ','\\approx':' environ égal à ','\\mapsto':' associe ','\\pm':' plus ou moins ','\\Delta':' delta ','\\alpha':' alpha ','\\beta':' bêta ','\\mathscr':' ','\\ldots':' … ','\\dots':' … ','\\cup':' union ','\\varnothing':' ensemble vide ','\\mathbb':'','\\ne':' différent de ','\\checkmark':' ','\\%':' pour cent ','\\{':' ','\\}':' ','.':' ','!':' ','\\circ':' ','\\backslash':' privé de ','\\setminus':' privé de ','\\colon':' ','\\geqslant':' supérieur ou égal à ','\\leqslant':' inférieur ou égal à ','\\Big':'','\\big':'','\\vec':' vecteur ','\\overrightarrow':' vecteur ','\\|':' norme ','\\Omega':' oméga ','\\imath':' i ','\\jmath':' j ','\\widehat':' angle ','\\pi':' pi ','\\iff':' équivaut à ','\\perp':' perpendiculaire à ','\\cos':' cosinus ','\\leqslant':' inférieur ou égal à '};
+    if(t in W){out+=W[t];continue}
+    if(/^\d/.test(t)){out+=' '+t.replace('{,}',',').replace('.',',')+' ';continue}
+    if(t.startsWith('\\'))continue;
+    if(t==='y'){out+=' y ';continue}
+    out+=' '+t+' ';
+  }
+  return out;
+}
+/* $...$ dans le texte -> élément formule ; $$...$$ -> formule centrée. Syntaxe facultative : $tex@@lecture$ */
+function MX(h){
+  if(typeof h!=='string')return h;
+  return h.replace(/\$\$([\s\S]+?)\$\$/g,(_,b)=>mspan(b,true)).replace(/\$([^$]+?)\$/g,(_,b)=>mspan(b,false));
+}
+function texPlain(t){let s=t,prev;do{prev=s;s=s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g,'√($1)')}while(s!==prev);return s.replace(/\^\{([^{}]*)\}/g,'^$1').replace(/\\times/g,'×').replace(/\\cdot/g,'·').replace(/\\leqslant|\\leq|\\le/g,'≤').replace(/\\geqslant|\\geq|\\ge/g,'≥').replace(/\\neq|\\ne/g,'≠').replace(/\\infty/g,'∞').replace(/\\to/g,'→').replace(/\\Rightarrow/g,'⇒').replace(/\\Leftrightarrow/g,'⇔').replace(/\\mathbb\{R\}/g,'ℝ').replace(/\\in/g,'∈').replace(/\\Delta/g,'Δ').replace(/\\lim(\\limits)?_\{([^{}]*)\}/g,'lim[$2] ').replace(/\\[a-zA-Z]+/g,' ').replace(/[{}]/g,'').replace(/\\[,;!]/g,' ')}
+function mspan(b,disp){const [tex,say]=b.split('@@');return `<span class="m${disp?' dm':''}" data-tex="${esc(tex)}" data-say="${esc(say||tex2say(tex))}">${esc(texPlain(tex))}</span>`}
+function renderMath(root){if(!window.katex)return;$$('.m:not(.ok)',root).forEach(el=>{try{katex.render(el.dataset.tex,el,{displayMode:el.classList.contains('dm'),throwOnError:false,strict:false});el.classList.add('ok');el.setAttribute('role','math');el.setAttribute('aria-label',el.dataset.say)}catch(e){}})}
+
+/* ================= lecture des réponses tapées ================= */
+function normIn(s){return String(s).replace(/[−–—]/g,'-').replace(/[×·∙]/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/√/g,'sqrt').replace(/racine(carrée|carree)?/gi,'sqrt').replace(/\s+/g,'').replace(/X/g,'x').replace(/\*\*/g,'^')}
+function lex(s,vars){const T=[];let i=0;while(i<s.length){const c=s[i];if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const v=parseFloat(s.slice(i,j));if(isNaN(v))throw Error('nombre');T.push({k:'n',v});i=j}else if(s.startsWith('sqrt',i)){T.push({k:'f',v:'sqrt'});i+=4}else if(/[a-z]/i.test(c)){if(!vars.includes(c))throw Error('lettre');T.push({k:'v',v:c});i++}else if('+-*/^()'.includes(c)){T.push({k:c});i++}else throw Error('signe')}return T}
+function parseExpr(src,vars=['x'],tight=false){
+  const T=lex(normIn(src),vars);let p=0;const pk=()=>T[p],nx=()=>T[p++];
+  const startsPrim=t=>t&&(t.k==='n'||t.k==='v'||t.k==='f'||t.k==='(');
+  function expr(){let a=term();while(pk()&&(pk().k==='+'||pk().k==='-')){const o=nx().k,b=term(),A=a;a=o==='+'?e=>A(e)+b(e):e=>A(e)-b(e)}return a}
+  function term(){let a=tight?imp():unary();while(pk()&&(pk().k==='*'||pk().k==='/'||(!tight&&startsPrim(pk())))){let o='*';if(pk().k==='*'||pk().k==='/')o=nx().k;const b=tight?imp():unary(),A=a;a=o==='*'?e=>A(e)*b(e):e=>A(e)/b(e)}return a}
+  function imp(){let a=unary();while(startsPrim(pk())){const b=unary(),A=a;a=e=>A(e)*b(e)}return a}
+  function unary(){if(pk()&&pk().k==='-'){nx();const a=unary();return e=>-a(e)}if(pk()&&pk().k==='+'){nx();return unary()}return power()}
+  function power(){const a=prim();if(pk()&&pk().k==='^'){nx();const b=unary();return e=>Math.pow(a(e),b(e))}return a}
+  function prim(){const t=nx();if(!t)throw Error('fin');if(t.k==='n')return()=>t.v;if(t.k==='v')return e=>e[t.v];if(t.k==='f'){const a=pk()&&pk().k==='('?prim():power();return e=>Math.sqrt(a(e))}if(t.k==='('){const a=expr();if(!pk()||pk().k!==')')throw Error('parenthèse');nx();return a}throw Error('forme')}
+  const f=expr();if(p<T.length)throw Error('forme');return f}
+const PTS=[0.37,0.81,1.23,1.71,2.29,2.83,3.41,4.13,5.27];
+const PTSN=[-0.63,-1.37,-2.21,-3.09];
+function sameExpr(user,expected,v='x',neg=true){
+  const fu=[],fe=parseExpr(expected,[v]);
+  try{fu.push(parseExpr(user,[v]))}catch(e){}
+  try{fu.push(parseExpr(user,[v],true))}catch(e){}
+  if(!fu.length)return null;
+  const pts=neg?PTS.concat(PTSN):PTS;
+  return fu.some(f=>{let n=0;for(const x of pts){const a=fe({[v]:x});if(!isFinite(a))continue;const b=f({[v]:x});if(!isFinite(b)||Math.abs(a-b)>1e-6*Math.max(1,Math.abs(a)))return false;n++}return n>=4});
+}
+function numOf(s){try{const f=parseExpr(s,[]);const v=f({});return isFinite(v)?v:null}catch(e){return null}}
+
+/* ================= graphiques accessibles (SVG) ================= */
+let PLOTN=0;
+function plot(o){
+  const id='p'+(++PLOTN);const [x0,x1]=o.xr,[y0,y1]=o.yr;
+  let W=o.W||560;const pad={l:36,r:18,t:16,b:32};
+  let ux=(W-pad.l-pad.r)/(x1-x0),uy=ux;const Hmax=o.Hmax||640;
+  if((y1-y0)*uy>Hmax-pad.t-pad.b)uy=(Hmax-pad.t-pad.b)/(y1-y0);
+  if(o.uy)uy=o.uy*ux;
+  if(!o.uy&&uy<ux){ux=uy;W=pad.l+pad.r+(x1-x0)*ux}
+  const H=pad.t+pad.b+(y1-y0)*uy;
+  const X=x=>pad.l+(x-x0)*ux,Y=y=>pad.t+(y1-y)*uy;
+  const gs=o.gs||1,ls=o.ls||(x1-x0>14?2:1),lsy=o.lsy||((y1-y0)>14?2:1);
+  const k=(x)=>Math.round(x*100)/100;
+  let s=`<svg viewBox="0 0 ${W} ${k(H)}" role="img" aria-label="${esc(o.aria||'Graphique')}" class="plot" id="${id}"><defs><clipPath id="${id}c"><rect x="${pad.l}" y="${pad.t}" width="${k((x1-x0)*ux)}" height="${k((y1-y0)*uy)}"/></clipPath>`;
+  ['ax','ct','cs','cm','cf','ck','cr'].forEach(c=>{s+=`<marker id="${id}${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-${c}"/></marker>`});
+  s+='</defs>';
+  if(o.grid!==false){s+='<g class="grid">';for(let x=Math.ceil(x0/gs)*gs;x<=x1+1e-9;x+=gs)s+=`<line x1="${k(X(x))}" y1="${pad.t}" x2="${k(X(x))}" y2="${k(Y(y0))}"/>`;const gsy=o.gsy||gs;for(let y=Math.ceil(y0/gsy)*gsy;y<=y1+1e-9;y+=gsy)s+=`<line x1="${pad.l}" y1="${k(Y(y))}" x2="${k(X(x1))}" y2="${k(Y(y))}"/>`;s+='</g>'}
+  const ax=Y(Math.min(Math.max(0,y0),y1)),ay=X(Math.min(Math.max(0,x0),x1));
+  s+=`<g class="axes"><line x1="${pad.l}" y1="${k(ax)}" x2="${k(X(x1)+8)}" y2="${k(ax)}" marker-end="url(#${id}ax)"/><line x1="${k(ay)}" y1="${k(Y(y0))}" x2="${k(ay)}" y2="${k(pad.t-8)}" marker-end="url(#${id}ax)"/></g><g class="tick">`;
+  for(let x=Math.ceil(x0/ls)*ls;x<=x1+1e-9;x+=ls){if(Math.abs(x)<1e-9)continue;s+=`<text x="${k(X(x))}" y="${k(ax+20)}" text-anchor="middle">${fr(x)}</text>`}
+  for(let y=Math.ceil(y0/lsy)*lsy;y<=y1+1e-9;y+=lsy){if(Math.abs(y)<1e-9)continue;s+=`<text x="${k(ay-7)}" y="${k(Y(y)+5)}" text-anchor="end">${fr(y)}</text>`}
+  if(x0<=0&&y0<=0)s+=`<text x="${k(ay-7)}" y="${k(ax+20)}" text-anchor="end">O</text>`;
+  s+='</g>';
+  const G=(st,inner)=>st?`<g data-st="${st}">${inner}</g>`:inner;
+  (o.lines||[]).forEach(l=>{let inner;const cls=l.c||'ct';if(l.vx!=null)inner=`<line x1="${k(X(l.vx))}" y1="${pad.t}" x2="${k(X(l.vx))}" y2="${k(Y(y0))}" class="ln ${cls}"${l.dash?` stroke-dasharray="${l.dash}"`:''}/>`;else{const [la,lb]=l.dom||[x0-1,x1+1];inner=`<line x1="${k(X(la))}" y1="${k(Y(l.m*la+l.p))}" x2="${k(X(lb))}" y2="${k(Y(l.m*lb+l.p))}" class="ln ${cls}"${l.dash?` stroke-dasharray="${l.dash}"`:''} clip-path="url(#${id}c)"/>`}if(l.t)inner+=lab(l.tx,l.ty,l.t,cls,l.anchor);s+=G(l.st,inner)});
+  (o.fns||[]).forEach(f=>{const [a,b]=f.dom||[x0,x1];const N=f.n||500;let d='',pen=false;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N;const y=f.f(x);if(!isFinite(y)||y>y1+(y1-y0)*2||y<y0-(y1-y0)*2){pen=false;continue}d+=(pen?'L':'M')+k(X(x))+' '+k(Y(y));pen=true}let inner=`<path d="${d}" class="fn ${f.c||'cf'}" clip-path="url(#${id}c)"${f.dash?` stroke-dasharray="${f.dash}"`:''}/>`;if(f.t)inner+=lab(f.tx,f.ty,f.t,f.c||'cf');s+=G(f.st,inner)});
+  (o.segs||[]).forEach(g=>{const cls=g.c||'cm';let inner=`<line x1="${k(X(g.x1))}" y1="${k(Y(g.y1))}" x2="${k(X(g.x2))}" y2="${k(Y(g.y2))}" class="sg ${cls}${g.w?' vec':''}"${g.dash?` stroke-dasharray="${g.dash}"`:''}${g.arrow?` marker-end="url(#${id}${cls})"`:''}/>`;if(g.t)inner+=lab(g.tx!=null?g.tx:(g.x1+g.x2)/2,g.ty!=null?g.ty:(g.y1+g.y2)/2,g.t,cls,g.anchor,g.dy);s+=G(g.st,inner)});
+  (o.circs||[]).forEach(c=>{const cls=c.c||'cs';let inner=`<ellipse cx="${k(X(c.cx))}" cy="${k(Y(c.cy))}" rx="${k(c.r*ux)}" ry="${k(c.r*uy)}" class="cc ${cls}${c.fill?' fill':''}"${c.dash?` stroke-dasharray="${c.dash}"`:''} clip-path="url(#${id}c)"/>`;if(c.t)inner+=lab(c.tx,c.ty,c.t,cls,c.anchor);s+=G(c.st,inner)});
+  (o.ras||[]).forEach(r=>{const q=r.s||0.3,n1=Math.hypot(...r.d1),n2=Math.hypot(...r.d2);if(!n1||!n2)return;const a=[r.d1[0]/n1*q,r.d1[1]/n1*q],b=[r.d2[0]/n2*q,r.d2[1]/n2*q];const pt=(u,v)=>`${k(X(r.x+u))},${k(Y(r.y+v))}`;s+=G(r.st,`<polyline points="${pt(a[0],a[1])} ${pt(a[0]+b[0],a[1]+b[1])} ${pt(b[0],b[1])}" class="ra"/>`)});
+  (o.pts||[]).forEach(p=>{let inner=`<circle cx="${k(X(p.x))}" cy="${k(Y(p.y))}" r="6" class="pt ${p.c||'cp'}"/>`;if(p.t){const dx={ne:12,nw:-12,se:12,sw:-12,n:0,s:0,e:13,w:-13}[p.pos||'nw'],dy={ne:-10,nw:-10,se:22,sw:22,n:-13,s:25,e:6,w:6}[p.pos||'nw'];inner+=`<text x="${k(X(p.x)+dx)}" y="${k(Y(p.y)+dy)}" class="lb lb-${p.c||'cp'}" text-anchor="${dx>0?'start':dx<0?'end':'middle'}">${esc(p.t)}</text>`}s+=G(p.st,inner)});
+  function lab(x,y,t,cls,anchor,dy=0){return `<text x="${k(X(x)+(anchor==='start'?9:anchor==='end'?-9:0))}" y="${k(Y(y)+dy)}" class="lb lb-${cls}" text-anchor="${anchor||'middle'}">${esc(t)}</text>`}
+  return s+'</svg>';
+}
+/* triangle de lecture de pente : on avance de dx, on monte de m*dx */
+function tri(x,y,m,dx=1,st,lh,lv){return [{x1:x,y1:y,x2:x+dx,y2:y,arrow:true,t:lh||fr(dx),ty:y,dy:m>=0?22:-9,st,c:'cm'},{x1:x+dx,y1:y,x2:x+dx,y2:y+m*dx,arrow:true,t:lv||fr(m*dx),tx:x+dx,ty:y+m*dx/2,dy:6,st,c:'cm',anchor:'start',dx:9}]}
+/* figure : graphique + texte qui explique le graphique + étapes facultatives */
+function fig(o){
+  const steps=o.steps?`<div class="stepper" data-n="${o.steps.length}"><div class="st-t" aria-live="polite"></div><div class="row2"><button class="btn" data-act="st-prev">Étape précédente</button><button class="btn pri" data-act="st-next">Étape suivante</button><button class="btn" data-act="st-all">Tout voir</button></div><ol class="st-list" hidden>${o.steps.map(t=>`<li>${MX(t)}</li>`).join('')}</ol></div>`:'';
+  return `<figure class="fig"${o.steps?' data-k="1"':''}><div class="fwrap">${plot(o)}<button class="zoom" data-act="zoom" title="Agrandir le graphique" aria-label="Agrandir le graphique"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>${steps}${o.expl?`<div class="expl"><p class="ex-ttl"><b>Ce que montre le graphique</b></p>${MX(o.expl)}</div>`:''}</figure>`;
+}
+
+/* ================= petits blocs de mise en page ================= */
+const card=(t,h,c='')=>`<section class="card ${c}">${t?`<h3>${t}</h3>`:''}${h}</section>`;
+const ret=(h,t='À retenir')=>`<section class="retenir"><h3>${t}</h3>${h}</section>`;
+const meth=(t,steps)=>`<section class="meth"><h3>${t}</h3><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol></section>`;
+const attn=h=>`<div class="attn"><p><b>Attention.</b> ${h}</p></div>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const leg=(items)=>`<p class="leg notts">${items.map(([c,t])=>`<span><i class="${c}"></i>${t}</span>`).join('')}</p>`;
+const EX={};
+const X=o=>{EX[o.id]=o;return exHTML(o)};
+const XS=(t,arr)=>`<section class="card"><h3>${t}</h3><p class="note">Réponds, puis clique sur « Vérifier ».</p></section>`+arr.map(X).join('');
+
+/* ================= tableaux de signes et de variations ================= */
+const SG={'+':'<span class="pl">+</span>','-':'<span class="mi">−</span>','0':'<b>0</b>','':''};
+/* xs : valeurs de x (TeX) ; rows : [étiquette, cases] avec 2n−1 cases (valeur, intervalle, valeur, …) */
+const tsig=(xs,rows)=>`<div class="scroll"><table class="tsig"><tbody><tr><th>$x$</th>${xs.map((v,i)=>(i?'<td class="sp"></td>':'')+`<td class="xv">$${v}$</td>`).join('')}</tr>${rows.map(([l,c])=>`<tr><th>${l}</th>${c.map(s=>`<td>${SG[s]??s}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const ARR=d=>d==='u'?`<svg class="arr" viewBox="0 0 64 48" aria-hidden="true"><line x1="6" y1="42" x2="47" y2="12.5"/><polygon points="56,6 49.8,17.9 42.8,8.1"/></svg><span class="srh"> la fonction monte </span>`:`<svg class="arr" viewBox="0 0 64 48" aria-hidden="true"><line x1="6" y1="6" x2="47" y2="35.5"/><polygon points="56,42 42.8,39.9 49.8,30.1"/></svg><span class="srh"> la fonction descend </span>`;
+/* vals : pour chaque valeur de x, [texte, 'h' (en haut) ou 'b' (en bas)] ; ar : 'u' (monte) ou 'd' (descend) entre deux valeurs */
+const tvar=(xs,vals,ar,lab='$f$')=>`<div class="scroll"><table class="tsig tvar"><tbody><tr><th>$x$</th>${xs.map((v,i)=>(i?'<td class="sp"></td>':'')+`<td class="xv">$${v}$</td>`).join('')}</tr><tr><th>${lab}</th>${xs.map((v,i)=>(i?`<td class="vm">${ARR(ar[i-1])}</td>`:'')+`<td class="v${(vals[i]||[])[1]||'m'}">${(vals[i]||[])[0]||''}</td>`).join('')}</tr></tbody></table></div>`;
+const texn=n=>{const r=Math.round(n*1000)/1000;return String(r).replace('.','{,}')};
+/* écriture TeX de a x² + b x + c */
+function texPoly(a,b,c,v='x'){let s='';const t=(k,m)=>{if(k===0)return;const neg=k<0,ak=Math.abs(k);let co=(ak===1&&m)?'':texn(ak);s+=(s?(neg?'-':'+'):(neg?'-':''))+co+m};t(a,v+'^2');t(b,v);t(c,'');return s||'0'}
+/* écriture TeX de a(x−α)²+β */
+function texCan(a,al,be){const A=a===1?'':a===-1?'-':texn(a);const P=al===0?'x':al>0?`(x-${texn(al)})`:`(x+${texn(-al)})`;return `${A}${al===0?'x^2':P+'^2'}${be>0?'+'+texn(be):be<0?'-'+texn(-be):''}`}
+
+/* ================= glossaire ================= */
+/* t : terme ; d : définition en une phrase simple ; ex : exemple ; v : formes du mot qui deviennent cliquables */
+/* ================= aides pour les figures de géométrie ================= */
+/* droite d'équation ax+by+c=0 -> élément « lines » du traceur */
+const LN=(a,b,c,o={})=>b===0?Object.assign({vx:-c/a},o):Object.assign({m:-a/b,p:-c/b},o);
+/* vecteur dessiné comme une flèche à partir du point (x;y) */
+const VEC=(x,y,dx,dy,c,t,o={})=>Object.assign({x1:x,y1:y,x2:x+dx,y2:y+dy,arrow:true,c,t,w:1,tx:x+dx/2,ty:y+dy/2,dy:-8},o);
+/* légende des figures de géométrie */
+
+/* ================= GLOSSAIRE ================= */
+const GL=[
+{id:'repere',t:'Repère orthonormé',d:'Un repère est formé d’un point O (l’origine) et de deux axes gradués. Il est orthonormé quand les deux axes sont perpendiculaires et ont la même unité de longueur.',ex:'Dans tout le chapitre, on travaille dans un repère orthonormé $(O\\,;\\vec{\\imath},\\vec{\\jmath})$.',v:['repère orthonormé','repères orthonormés','repère']},
+{id:'origine',t:'Origine',d:'L’origine du repère est le point O, où les deux axes se coupent. Ses coordonnées sont $(0\\,;0)$.',ex:'La droite $5x+2y=0$ passe par l’origine, car $5\\times0+2\\times0=0$.',v:['origine']},
+{id:'abscisse',t:'Abscisse',d:'L’abscisse d’un point est sa première coordonnée. On la lit sur l’axe horizontal.',ex:'Le point $A(3\\,;1)$ a pour abscisse 3.',v:['abscisse','abscisses']},
+{id:'ordonnee',t:'Ordonnée',d:'L’ordonnée d’un point est sa deuxième coordonnée. On la lit sur l’axe vertical.',ex:'Le point $A(3\\,;1)$ a pour ordonnée 1.',v:['ordonnée','ordonnées']},
+{id:'coord',t:'Coordonnées',d:'Les coordonnées d’un point (ou d’un vecteur) sont deux nombres. Le premier se lit sur l’axe horizontal, le deuxième sur l’axe vertical.',ex:'$B(-2\\,;3)$ : on avance de 2 unités vers la gauche et on monte de 3 unités.',v:['coordonnées']},
+{id:'vecteur',t:'Vecteur',d:'Un vecteur représente un déplacement : une direction, un sens et une longueur. On le dessine avec une flèche.',ex:'$\\vec{u}(2\\,;-1)$ veut dire : on avance de 2 unités vers la droite et on descend de 1 unité.',v:['vecteur','vecteurs']},
+{id:'vdir',t:'Vecteur directeur',d:'Un vecteur directeur d’une droite est un vecteur non nul qui a la même direction que la droite. On le dessine sur la droite.',ex:'Pour la droite $ax+by+c=0$, un vecteur directeur est $\\vec{u}(-b\\,;a)$.',v:['vecteur directeur','vecteurs directeurs']},
+{id:'vnorm',t:'Vecteur normal',d:'Un vecteur normal à une droite est un vecteur non nul perpendiculaire à la droite (orthogonal à un vecteur directeur de la droite).',ex:'Pour la droite $ax+by+c=0$, un vecteur normal est $\\vec{n}(a\\,;b)$. Pour $2x-3y-6=0$ : $\\vec{n}(2\\,;-3)$.',v:['vecteur normal','vecteurs normaux']},
+{id:'colin',t:'Vecteurs colinéaires',d:'Deux vecteurs sont colinéaires quand ils ont la même direction. Leurs coordonnées sont proportionnelles. On le vérifie avec le calcul $xy\'-yx\'=0$.',ex:'$\\vec{u}(2\\,;3)$ et $\\vec{v}(4\\,;6)$ sont colinéaires, car $2\\times6-3\\times4=0$.',v:['colinéaires','colinéaire','colinéarité']},
+{id:'ortho',t:'Vecteurs orthogonaux',d:'Deux vecteurs sont orthogonaux quand leurs directions sont perpendiculaires. Dans un repère orthonormé, c’est le cas quand $xx\'+yy\'=0$.',ex:'$\\vec{n}(2\\,;-3)$ et $\\vec{u}(3\\,;2)$ sont orthogonaux, car $2\\times3+(-3)\\times2=0$.',v:['orthogonaux','orthogonal','orthogonale','orthogonales','orthogonalité']},
+{id:'perp',t:'Droites perpendiculaires',d:'Deux droites sont perpendiculaires quand elles se coupent en formant un angle droit.',ex:'Les droites $x+3y-4=0$ et $-3x+y+2=0$ sont perpendiculaires.',v:['perpendiculaires','perpendiculaire']},
+{id:'para',t:'Droites parallèles',d:'Deux droites sont parallèles quand elles ont la même direction. Leurs vecteurs directeurs sont colinéaires.',ex:'$4x-y-1=0$ et $4x-y-14=0$ sont parallèles : elles ont le même vecteur directeur $\\vec{u}(1\\,;4)$.',v:['parallèles','parallèle']},
+{id:'secantes',t:'Droites sécantes',d:'Deux droites sont sécantes quand elles se coupent en un seul point. Elles ne sont pas parallèles.',ex:'$x+3y-4=0$ et $-3x+y+2=0$ sont sécantes au point $H(1\\,;1)$.',v:['sécantes','sécante']},
+{id:'confondues',t:'Droites confondues',d:'Deux droites sont confondues quand elles sont exactement la même droite : tous leurs points sont communs.',ex:'$x+2y-10=0$ et $2x+4y-20=0$ sont confondues : la deuxième équation est la première multipliée par 2.',v:['confondues','confondue']},
+{id:'cart',t:'Équation cartésienne',d:'Une équation cartésienne d’une droite s’écrit $ax+by+c=0$, avec $a$ et $b$ qui ne sont pas tous les deux nuls. Un point est sur la droite quand ses coordonnées vérifient l’équation.',ex:'$5x+y-16=0$ est une équation cartésienne. Le point $(3\\,;1)$ est sur cette droite : $5\\times3+1-16=0$.',v:['équation cartésienne','équations cartésiennes']},
+{id:'reduite',t:'Équation réduite',d:'L’équation réduite d’une droite non verticale s’écrit $y=mx+p$. Le nombre $m$ est le coefficient directeur, le nombre $p$ est l’ordonnée à l’origine.',ex:'$5x+y-16=0$ donne l’équation réduite $y=-5x+16$.',v:['équation réduite','équations réduites']},
+{id:'coefdir',t:'Coefficient directeur',d:'Dans $y=mx+p$, le nombre $m$ est le coefficient directeur. Il indique de combien on monte (ou descend) quand on avance de 1 vers la droite.',ex:'Pour $y=-5x+16$, le coefficient directeur est $-5$ : la droite descend de 5 quand on avance de 1.',v:['coefficient directeur','coefficients directeurs']},
+{id:'ordorig',t:'Ordonnée à l’origine',d:'Dans $y=mx+p$, le nombre $p$ est l’ordonnée à l’origine. C’est l’ordonnée du point où la droite coupe l’axe vertical.',ex:'La droite $y=-5x+16$ coupe l’axe vertical au point $(0\\,;16)$.',v:['ordonnée à l’origine']},
+{id:'verticale',t:'Droite verticale',d:'Une droite verticale est parallèle à l’axe des ordonnées. Son équation s’écrit $x=k$. Elle n’a pas d’équation réduite de la forme $y=mx+p$.',ex:'La droite $x=8$ est verticale. Pour une équation $ax+by+c=0$, la droite est verticale quand $b=0$.',v:['droite verticale','droites verticales']},
+{id:'norme',t:'Norme',d:'La norme d’un vecteur est sa longueur. On la note $\\|\\vec{u}\\|$. La norme de $\\overrightarrow{AB}$ est la distance $AB$.',ex:'$\\vec{u}(3\\,;4)$ a pour norme $\\sqrt{3^2+4^2}=\\sqrt{25}=5$.',v:['norme']},
+{id:'distance',t:'Distance entre deux points',d:'La distance $AB$ est la longueur du segment $[AB]$. Dans un repère orthonormé : $AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.',ex:'Pour $A(4\\,;-1)$ et $B(3\\,;5)$ : $AB=\\sqrt{(-1)^2+6^2}=\\sqrt{37}$.',v:['distance']},
+{id:'milieu',t:'Milieu d’un segment',d:'Le milieu d’un segment $[AB]$ est le point situé au centre du segment. Ses coordonnées sont les moyennes des coordonnées de A et de B.',ex:'Le milieu de $[AB]$ avec $A(3\\,;1)$ et $B(-3\\,;3)$ est $M(0\\,;2)$.',v:['milieu']},
+{id:'pscal',t:'Produit scalaire',d:'Le produit scalaire de deux vecteurs est un nombre. Dans un repère orthonormé, pour $\\vec{u}(x\\,;y)$ et $\\vec{v}(x\'\\,;y\')$ : $\\vec{u}\\cdot\\vec{v}=xx\'+yy\'$.',ex:'$\\vec{u}(2\\,;-3)\\cdot\\vec{v}(3\\,;2)=2\\times3+(-3)\\times2=0$.',v:['produit scalaire','produits scalaires']},
+{id:'projete',t:'Projeté orthogonal',d:'Le projeté orthogonal d’un point A sur une droite $d$ est le point H de $d$ tel que la droite $(AH)$ est perpendiculaire à $d$. C’est le point de $d$ le plus proche de A.',ex:'Le projeté orthogonal de $A(2\\,;4)$ sur la droite $x+3y-4=0$ est $H(1\\,;1)$.',v:['projeté orthogonal','projetés orthogonaux','projeté']},
+{id:'distdroite',t:'Distance d’un point à une droite',d:'C’est la plus petite distance entre le point et un point de la droite. Elle est égale à $AH$, où H est le projeté orthogonal de A sur la droite.',ex:'La distance de $A(2\\,;4)$ à la droite $x+3y-4=0$ est $AH=\\sqrt{10}$.',v:['distance d’un point à une droite']},
+{id:'cercle',t:'Cercle',d:'Un cercle de centre A et de rayon $r$ est l’ensemble de tous les points situés à la distance $r$ du point A.',ex:'Le cercle de centre $A(1\\,;5)$ et de rayon 3 a pour équation $(x-1)^2+(y-5)^2=9$.',v:['cercle','cercles']},
+{id:'centre',t:'Centre d’un cercle',d:'Le centre d’un cercle est le point situé à la même distance de tous les points du cercle.',ex:'Dans $(x-4)^2+(y+1)^2=37$, le centre est le point $(4\\,;-1)$.',v:['centre']},
+{id:'rayon',t:'Rayon d’un cercle',d:'Le rayon d’un cercle est la distance entre le centre et n’importe quel point du cercle. Dans l’équation, le nombre à droite du signe égal est le rayon au carré.',ex:'Dans $(x-1)^2+(y-5)^2=9$, on a $r^2=9$, donc le rayon est $r=3$.',v:['rayon','rayons']},
+{id:'diametre',t:'Diamètre',d:'Un diamètre d’un cercle est un segment qui passe par le centre et dont les deux extrémités sont sur le cercle. Sa longueur est le double du rayon. Le centre est le milieu du diamètre.',ex:'Le cercle de diamètre $[AB]$ a pour centre le milieu de $[AB]$ et pour rayon $\\frac{AB}{2}$.',v:['diamètre','diamètres']},
+{id:'disque',t:'Disque',d:'Un disque est la surface à l’intérieur d’un cercle, avec le cercle lui-même. Le disque de centre A et de rayon $r$ est l’ensemble des points M tels que $(x-x_A)^2+(y-y_A)^2\\leqslant r^2$.',ex:'Le disque $(x-8)^2+(y-5)^2\\leqslant1$ a pour centre $(8\\,;5)$ et pour rayon 1.',v:['disque','disques']},
+{id:'systeme',t:'Système de deux équations',d:'Un système est formé de deux équations à deux inconnues $x$ et $y$. Une solution est un couple $(x\\,;y)$ qui vérifie les deux équations en même temps.',ex:'Le point d’intersection de deux droites est la solution du système formé par leurs deux équations.',v:['système','systèmes']},
+{id:'substitution',t:'Méthode par substitution',d:'Pour résoudre un système, on exprime une inconnue en fonction de l’autre dans une équation. Puis on remplace cette inconnue dans l’autre équation.',ex:'$x+3y-4=0$ donne $x=-3y+4$. On remplace $x$ par $-3y+4$ dans la deuxième équation.',v:['substitution']},
+{id:'idrem',t:'Identités remarquables',d:'Ce sont trois égalités à connaître : $(a+b)^2=a^2+2ab+b^2$ ; $(a-b)^2=a^2-2ab+b^2$ ; $(a+b)(a-b)=a^2-b^2$.',ex:'$(x-5)^2=x^2-10x+25$.',v:['identités remarquables','identité remarquable']},
+{id:'complcarre',t:'Compléter le carré',d:'C’est une technique pour écrire $x^2+kx$ avec un carré. On utilise $x^2+kx=\\left(x+\\frac{k}{2}\\right)^2-\\left(\\frac{k}{2}\\right)^2$.',ex:'$x^2-2x=(x-1)^2-1$ et $y^2-10y=(y-5)^2-25$.',v:['compléter le carré','complète le carré','complétant le carré']},
+{id:'intersection',t:'Point d’intersection',d:'Un point d’intersection est un point commun à deux figures (deux droites, une droite et un cercle…). Ses coordonnées vérifient les deux équations.',ex:'La droite $x+y-2=0$ et le cercle $(x+1)^2+(y+1)^2=16$ ont deux points d’intersection : $(3\\,;-1)$ et $(-1\\,;3)$.',v:['point d’intersection','points d’intersection','intersection']},
+{id:'alignes',t:'Points alignés',d:'Trois points sont alignés quand ils sont sur une même droite. A, B et C sont alignés quand les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires.',ex:'$A(0\\,;10)$, $B(19\\,;2)$ et $C(12\\,;5)$ semblent alignés, mais le calcul montre qu’ils ne le sont pas.',v:['alignés','aligné','alignement']},
+{id:'tangente',t:'Tangente à un cercle',d:'La tangente à un cercle en un point T du cercle est la droite qui touche le cercle seulement au point T. Elle est perpendiculaire au rayon $[\\Omega T]$.',ex:'Pour le cercle de centre $\\Omega(3\\,;4)$, la tangente au point $T(6\\,;8)$ a pour vecteur normal $\\overrightarrow{\\Omega T}(3\\,;4)$.',v:['tangente','tangentes']},
+{id:'mediatrice',t:'Médiatrice',d:'La médiatrice d’un segment $[AB]$ est la droite perpendiculaire à $[AB]$ qui passe par son milieu. Tous ses points sont à la même distance de A et de B.',ex:'La médiatrice de $[AB]$ a pour vecteur normal $\\overrightarrow{AB}$.',v:['médiatrice','médiatrices']},
+{id:'reciproque',t:'Réciproque',d:'La réciproque d’une propriété « si P, alors Q » est la propriété « si Q, alors P ». Elle n’est pas toujours vraie.',ex:'Ici, la réciproque est vraie : si $\\vec{n}(a\\,;b)$ est un vecteur normal à une droite, alors cette droite a une équation de la forme $ax+by+c=0$.',v:['réciproque']},
+{id:'inequation',t:'Inéquation',d:'Une inéquation est une comparaison avec les signes $<$, $>$, $\\leqslant$ ou $\\geqslant$. Ses solutions forment souvent une zone du plan.',ex:'$(x-6)^2+(y-6)^2\\leqslant4$ décrit le disque de centre $(6\\,;6)$ et de rayon 2.',v:['inéquation','inéquations']},
+{id:'appartient',t:'Appartenir à',d:'Un point appartient à une droite (ou à un cercle) quand il est sur cette droite (ou sur ce cercle). On le vérifie en remplaçant $x$ et $y$ par ses coordonnées dans l’équation.',ex:'$C(-2\\,;6)$ appartient à la droite $3x+y=0$, car $3\\times(-2)+6=0$.',v:['appartient','appartiennent','appartenir','appartenant']}
+];
+
+/* ================= RAPPELS (3e et seconde) ================= */
+const P_RAP=[
+{id:'r-repere',g:'rap',n:'R1 · Repère et coordonnées',t:'Le repère et les coordonnées d’un point',lead:'Vu au collège et en seconde. Tout le chapitre se passe dans un repère : chaque point est repéré par deux nombres.',h:()=>`
+${card('Le repère orthonormé',`<p>Un repère est formé d’un point O, appelé l’<b>origine</b>, et de deux axes gradués :</p>
+${ul(['l’axe horizontal, appelé axe des abscisses ;','l’axe vertical, appelé axe des ordonnées.'])}
+<p>Le repère est <b>orthonormé</b> quand les deux axes sont perpendiculaires et ont la même unité. Dans ce cas, on peut mesurer des longueurs et des angles droits sur le dessin. On note ce repère $(O\\,;\\vec{\\imath},\\vec{\\jmath})$.</p>`)}
+${card('Les coordonnées d’un point',`<p>Un point M a deux coordonnées. On écrit $M(x\\,;y)$.</p>
+${ul(['$x$ est l’<b>abscisse</b> : je la lis sur l’axe horizontal.','$y$ est l’<b>ordonnée</b> : je la lis sur l’axe vertical.'])}
+<p>Ton manuel écrit aussi les coordonnées en colonne : $A\\begin{pmatrix}3\\\\1\\end{pmatrix}$@@A de coordonnées 3 ; 1. C’est la même chose que $A(3\\,;1)$. Dans cette application, on écrit les coordonnées sur une ligne, avec un point-virgule.</p>
+${fig({xr:[-5,5],yr:[-4,4],segs:[{x1:3,y1:0,x2:3,y2:1,c:'ck',dash:'4 4'},{x1:0,y1:1,x2:3,y2:1,c:'ck',dash:'4 4'},{x1:-2,y1:0,x2:-2,y2:3,c:'ck',dash:'4 4',st:2},{x1:0,y1:3,x2:-2,y2:3,c:'ck',dash:'4 4',st:2},{x1:-3,y1:0,x2:-3,y2:-2,c:'ck',dash:'4 4',st:3},{x1:0,y1:-2,x2:-3,y2:-2,c:'ck',dash:'4 4',st:3}],pts:[{x:3,y:1,t:'A',pos:'ne'},{x:-2,y:3,t:'B',pos:'nw',st:2},{x:-3,y:-2,t:'C',pos:'sw',st:3}],aria:'Trois points A, B et C placés dans un repère',
+steps:['Le point $A(3\\,;1)$ : j’avance de 3 vers la droite, puis je monte de 1.','Le point $B(-2\\,;3)$ : l’abscisse est négative, je vais de 2 vers la gauche, puis je monte de 3.','Le point $C(-3\\,;-2)$ : je vais de 3 vers la gauche, puis je descends de 2.'],
+expl:'<p>Le repère a un axe horizontal et un axe vertical qui se coupent en O. Les points sont noirs. Les pointillés relient chaque point aux deux axes : on lit l’abscisse en bas, l’ordonnée à gauche.</p><p>Un nombre négatif sur l’axe horizontal veut dire « à gauche de O ». Un nombre négatif sur l’axe vertical veut dire « en dessous de O ».</p>'})}`)}
+${attn('L’ordre compte : on écrit toujours l’abscisse en premier. $(3\\,;1)$ et $(1\\,;3)$ sont deux points différents.')}
+${XS('Je vérifie que je sais',[
+{id:'r1a',lvl:1,q:'On regarde la figure ci-dessus.',parts:[{p:'Quelles sont les coordonnées de B ?',t:'qcm',o:['$(-2\\,;3)$','$(3\\,;-2)$','$(2\\,;3)$','$(-2\\,;-3)$']}],c:'<p>B est à 2 unités à gauche de O (abscisse $-2$) et 3 unités au-dessus (ordonnée 3). Donc $B(-2\\,;3)$.</p>'},
+{id:'r1b',lvl:1,q:'Le point $D(0\\,;-4)$.',parts:[{p:'Où est ce point ?',t:'qcm',o:['Sur l’axe vertical, sous l’origine','Sur l’axe horizontal, à gauche de l’origine','Sur l’axe horizontal, à droite de l’origine','Ce n’est pas sur un axe']}],c:'<p>Son abscisse est 0 : il est sur l’axe vertical. Son ordonnée est $-4$ : il est 4 unités sous O.</p>'}
+])}`},
+
+{id:'r-vecteurs',g:'rap',n:'R2 · Vecteurs',t:'Les coordonnées d’un vecteur',lead:'Vu en seconde. Un vecteur décrit un déplacement. Dans ce chapitre, on utilise des vecteurs pour donner la direction d’une droite.',h:()=>`
+${card('Ce qu’est un vecteur',`<p>Un vecteur est un déplacement. On le dessine avec une flèche. Il a :</p>${ul(['une <b>direction</b> (la droite sur laquelle il est posé) ;','un <b>sens</b> (là où pointe la flèche) ;','une <b>longueur</b>, appelée norme.'])}
+<p>Le vecteur $\\vec{u}(x\\,;y)$ veut dire : j’avance de $x$ unités horizontalement, puis de $y$ unités verticalement.</p>`)}
+${ret(`<p>Pour deux points $A(x_A\\,;y_A)$ et $B(x_B\\,;y_B)$ :</p>$$\\overrightarrow{AB}(x_B-x_A\\,;y_B-y_A)$$<p>On calcule toujours « arrivée moins départ ».</p>`,'À retenir')}
+${fig({xr:[-1,6],yr:[-1,6],segs:[VEC(1,1,4,3,'cm','u'),{x1:1,y1:1,x2:5,y2:1,c:'ck',dash:'4 4',st:2,t:'+4',tx:3,ty:1,dy:22},{x1:5,y1:1,x2:5,y2:4,c:'ck',dash:'4 4',st:2,t:'+3',tx:5,ty:2.5,anchor:'start'}],pts:[{x:1,y:1,t:'A',pos:'sw'},{x:5,y:4,t:'B',pos:'ne'}],aria:'Vecteur de A(1 ; 1) à B(5 ; 4)',
+steps:['La flèche verte va du point $A(1\\,;1)$ au point $B(5\\,;4)$.','Pour aller de A à B, on avance de $5-1=4$ et on monte de $4-1=3$. Donc $\\overrightarrow{AB}(4\\,;3)$.'],
+expl:'<p>La flèche verte représente le vecteur $\\overrightarrow{AB}$. Les deux pointillés noirs montrent le déplacement : 4 unités vers la droite, puis 3 unités vers le haut.</p>'})}
+${card('Calculer avec des vecteurs',`${ul(['Deux vecteurs sont égaux quand ils ont les mêmes coordonnées.','Multiplier par un nombre : si $\\vec{u}(2\\,;-1)$, alors $3\\vec{u}(6\\,;-3)$ et $-\\vec{u}(-2\\,;1)$.','Le vecteur $-\\vec{u}$ a la même direction que $\\vec{u}$, mais le sens contraire.'])}`)}
+${attn('Pour $\\overrightarrow{AB}$, on fait « B moins A ». Si on fait « A moins B », on obtient $\\overrightarrow{BA}$, qui a le sens contraire.')}
+${XS('Je vérifie que je sais',[
+{id:'r2a',lvl:1,q:'Soit $B(5\\,;3)$ et $C(1\\,;-3)$.',parts:[{p:'Donne les coordonnées de $\\overrightarrow{BC}$.',t:'pair',a:[-4,-6],pre:'BC→ ('}],c:'<p>$\\overrightarrow{BC}(x_C-x_B\\,;y_C-y_B)=(1-5\\,;-3-3)=(-4\\,;-6)$.</p>'},
+{id:'r2b',lvl:1,q:'Soit $A(-2\\,;4)$ et $B(3\\,;1)$.',parts:[{p:'Donne les coordonnées de $\\overrightarrow{AB}$.',t:'pair',a:[5,-3],pre:'AB→ ('}],c:'<p>$\\overrightarrow{AB}(3-(-2)\\,;1-4)=(5\\,;-3)$. Attention : $3-(-2)=3+2=5$.</p>'},
+{id:'r2c',lvl:2,q:'Soit $\\vec{u}(-1\\,;3)$.',parts:[{p:'Donne les coordonnées de $-2\\vec{u}$.',t:'pair',a:[2,-6],pre:'('}],c:'<p>On multiplie chaque coordonnée par $-2$ : $(-2\\times(-1)\\,;-2\\times3)=(2\\,;-6)$.</p>'}
+])}`},
+
+{id:'r-distance',g:'rap',n:'R3 · Distance et milieu',t:'La distance entre deux points et le milieu d’un segment',lead:'Vu en seconde. Ces deux formules servent beaucoup pour les cercles : le rayon est une distance, le centre est souvent un milieu.',h:()=>`
+${ret(`<p>Dans un repère orthonormé, pour $A(x_A\\,;y_A)$ et $B(x_B\\,;y_B)$ :</p>$$AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$$<p>Le milieu $M$ du segment $[AB]$ a pour coordonnées :</p>$$M\\left(\\frac{x_A+x_B}{2}\\,;\\frac{y_A+y_B}{2}\\right)$$`,'Les deux formules')}
+${card('D’où vient la formule de la distance ?',`<p>Elle vient du théorème de Pythagore (classe de 4e). On construit un triangle rectangle : un côté horizontal de longueur $|x_B-x_A|$ et un côté vertical de longueur $|y_B-y_A|$. Le segment $[AB]$ est l’hypoténuse.</p>
+${fig({xr:[-1,6],yr:[-1,6],segs:[{x1:1,y1:1,x2:5,y2:4,c:'cf'},{x1:1,y1:1,x2:5,y2:1,c:'cm',t:'4',tx:3,ty:1,dy:22},{x1:5,y1:1,x2:5,y2:4,c:'cm',t:'3',tx:5,ty:2.5,anchor:'start'}],ras:[{x:5,y:1,d1:[-1,0],d2:[0,1]}],pts:[{x:1,y:1,t:'A',pos:'sw'},{x:5,y:4,t:'B',pos:'ne'}],aria:'Triangle rectangle pour calculer AB',
+expl:'<p>Le segment bleu $[AB]$ est l’hypoténuse d’un triangle rectangle. Les deux côtés verts mesurent 4 et 3. Le petit carré noir marque l’angle droit.</p><p>Avec Pythagore : $AB^2=4^2+3^2=16+9=25$, donc $AB=\\sqrt{25}=5$.</p>'})}`)}
+${card('Un exemple de ton manuel',`<p>$A(4\\,;-1)$ et $B(3\\,;5)$.</p><ol><li>$x_B-x_A=3-4=-1$ et $y_B-y_A=5-(-1)=6$.</li><li>$AB^2=(-1)^2+6^2=1+36=37$.</li><li>$AB=\\sqrt{37}$.</li></ol>`)}
+${attn('Un carré est toujours positif : $(-1)^2=1$. Et souvent on garde $AB^2$ sans racine : c’est le cas pour l’équation d’un cercle, où on a besoin de $r^2$.')}
+${XS('Je vérifie que je sais',[
+{id:'r3a',lvl:1,q:'Soit $A(3\\,;1)$ et $B(-3\\,;3)$.',parts:[{p:'Donne les coordonnées du milieu M de $[AB]$.',t:'pair',a:[0,2],pre:'M('}],c:'<p>$x_M=\\frac{3+(-3)}{2}=\\frac{0}{2}=0$ et $y_M=\\frac{1+3}{2}=2$. Donc $M(0\\,;2)$.</p>'},
+{id:'r3b',lvl:1,q:'Soit $A(1\\,;2)$ et $B(4\\,;6)$.',parts:[{p:'Calcule $AB$.',t:'num',a:5}],c:'<p>$AB=\\sqrt{(4-1)^2+(6-2)^2}=\\sqrt{9+16}=\\sqrt{25}=5$.</p>'},
+{id:'r3c',lvl:2,q:'Soit $A(-2\\,;3)$ et $B(1\\,;0)$.',parts:[{p:'Calcule $AB^2$.',t:'num',a:18},{p:'Donne $AB$. Tu peux écrire √18 ou une valeur exacte simplifiée.',t:'num',a:Math.sqrt(18)}],c:'<p>$AB^2=(1-(-2))^2+(0-3)^2=3^2+(-3)^2=9+9=18$. Donc $AB=\\sqrt{18}=3\\sqrt{2}$.</p>'}
+])}`},
+
+{id:'r-colin',g:'rap',n:'R4 · Colinéarité',t:'Vecteurs colinéaires, points alignés, droites parallèles',lead:'Vu en seconde. Un seul calcul permet de savoir si deux vecteurs ont la même direction.',h:()=>`
+${ret(`<p>Les vecteurs $\\vec{u}(x\\,;y)$ et $\\vec{v}(x\'\\,;y\')$ sont <b>colinéaires</b> si et seulement si :</p>$$xy\'-yx\'=0$$<p>Ce nombre s’appelle le déterminant de $\\vec{u}$ et $\\vec{v}$.</p>`,'Propriété')}
+${card('Comment faire le calcul',`<p>On écrit les deux vecteurs l’un à côté de l’autre, puis on fait « produit en croix » :</p>
+<p>$\\vec{u}(2\\,;3)$ et $\\vec{v}(4\\,;6)$ : $2\\times6-3\\times4=12-12=0$. Les vecteurs sont colinéaires.</p>
+<p>$\\vec{u}(2\\,;3)$ et $\\vec{w}(3\\,;2)$ : $2\\times2-3\\times3=4-9=-5$. Ce n’est pas 0 : les vecteurs ne sont pas colinéaires.</p>`)}
+${card('Deux utilisations',`${ul(['<b>Points alignés</b> : A, B et C sont alignés si et seulement si $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires.','<b>Droites parallèles</b> : deux droites sont parallèles si et seulement si leurs vecteurs directeurs sont colinéaires.'])}`)}
+${card('Le défi de ton manuel',`<p>Sur un dessin, des points peuvent <b>sembler</b> alignés sans l’être. Le calcul est la seule preuve.</p>
+${fig({xr:[0,20],yr:[0,11],gs:1,ls:2,lsy:2,segs:[{x1:0,y1:10,x2:19,y2:2,c:'cf',dash:'6 5'}],pts:[{x:0,y:10,t:'A',pos:'ne'},{x:19,y:2,t:'B',pos:'n'},{x:12,y:5,t:'C',pos:'n'}],aria:'Points A(0 ; 10), B(19 ; 2) et C(12 ; 5)',
+expl:'<p>Les points $A(0\\,;10)$, $B(19\\,;2)$ et $C(12\\,;5)$ sont noirs. Les tirets bleus relient A et B. Le point C semble être sur ces tirets.</p><p>Calcul : $\\overrightarrow{AB}(19\\,;-8)$ et $\\overrightarrow{AC}(12\\,;-5)$. Puis $19\\times(-5)-(-8)\\times12=-95+96=1$. Le résultat n’est pas 0 : les points <b>ne sont pas</b> alignés. C est très légèrement au-dessus de la droite $(AB)$.</p>'})}`)}
+${XS('Je vérifie que je sais',[
+{id:'r4a',lvl:1,q:'Soit $\\vec{u}(-1\\,;3)$ et $\\vec{v}(2\\,;-6)$.',parts:[{p:'Calcule $xy\'-yx\'$.',t:'num',a:0},{p:'Les vecteurs sont-ils colinéaires ?',t:'qcm',o:['Oui','Non']}],c:'<p>$(-1)\\times(-6)-3\\times2=6-6=0$. Les vecteurs sont colinéaires. On remarque que $\\vec{v}=-2\\vec{u}$.</p>'},
+{id:'r4b',lvl:2,q:'Soit $A(1\\,;2)$, $B(3\\,;6)$ et $C(4\\,;9)$.',parts:[{p:'Les points A, B et C sont-ils alignés ?',t:'qcm',o:['Non, car $2\\times7-4\\times3=2$, qui n’est pas 0','Oui, car $2\\times7-4\\times3=0$','Oui, car ils sont presque sur la même droite']}],c:'<p>$\\overrightarrow{AB}(2\\,;4)$ et $\\overrightarrow{AC}(3\\,;7)$. Calcul : $2\\times7-4\\times3=14-12=2$. Ce n’est pas 0 : les points ne sont pas alignés.</p>'}
+])}`},
+
+{id:'r-droites',g:'rap',n:'R5 · Équations de droites',t:'Les équations de droites (seconde)',lead:'Une droite peut s’écrire de deux façons : avec une équation réduite ou avec une équation cartésienne. Ce chapitre utilise surtout l’équation cartésienne.',h:()=>`
+${card('L’équation réduite',`<p>Une droite qui n’est pas verticale a une équation réduite $y=mx+p$.</p>${ul(['$m$ est le <b>coefficient directeur</b> : quand on avance de 1, on monte de $m$ (ou on descend si $m$ est négatif).','$p$ est l’<b>ordonnée à l’origine</b> : la droite coupe l’axe vertical au point $(0\\,;p)$.'])}<p>Une droite verticale a une équation de la forme $x=k$.</p>`)}
+${ret(`<p>Toute droite a une <b>équation cartésienne</b> de la forme :</p>$$ax+by+c=0$$<p>avec $a$ et $b$ qui ne sont pas tous les deux nuls.</p><p>Un <b>vecteur directeur</b> de cette droite est $\\vec{u}(-b\\,;a)$.</p>`,'L’équation cartésienne')}
+${card('Passer d’une écriture à l’autre',`<p>De la forme cartésienne à la forme réduite, on isole $y$ :</p>$$5x+y-16=0\\iff y=-5x+16$$<p>De la forme réduite à la forme cartésienne, on met tout à gauche :</p>$$y=2x-3\\iff 2x-y-3=0$$`)}
+${ret(`<p>Un point est sur la droite si et seulement si ses coordonnées vérifient l’équation.</p><p>Exemple : la droite $d$ a pour équation $5x+y-16=0$. Le point $A(3\\,;1)$ : $5\\times3+1-16=15+1-16=0$. Donc A est sur $d$.</p>`,'Un point est-il sur la droite ?')}
+${attn('Une droite a <b>plusieurs</b> équations cartésiennes. Si on multiplie toute l’équation par un même nombre non nul, on obtient la même droite : $x+2y-10=0$ et $2x+4y-20=0$ représentent la même droite.')}
+${XS('Je vérifie que je sais',[
+{id:'r5a',lvl:1,q:'Soit la droite $d$ d’équation $3x-2y+5=0$.',parts:[{p:'Donne un vecteur directeur de $d$ (formule $(-b\\,;a)$).',t:'pair',a:[2,3],prop:true,pre:'u→ ('}],c:'<p>Ici $a=3$ et $b=-2$. Donc $\\vec{u}(-b\\,;a)=(2\\,;3)$. Tout vecteur colinéaire, comme $(4\\,;6)$, est aussi juste.</p>'},
+{id:'r5b',lvl:1,q:'Soit la droite $d$ d’équation $x-3y-4=0$.',parts:[{p:'Le point $B(7\\,;1)$ est-il sur $d$ ?',t:'qcm',o:['Oui, car $7-3\\times1-4=0$','Non, car $7-3-4=-0$','Non, car $7\\times1=7$']}],c:'<p>On remplace : $7-3\\times1-4=7-3-4=0$. L’équation est vérifiée : B est sur $d$.</p>'},
+{id:'r5c',lvl:2,q:'Soit la droite $d$ d’équation $2x+4y-20=0$.',parts:[{p:'Écris l’équation réduite de $d$ (elle commence par y =).',t:'eqxy',a:'y=-0.5x+5',yform:1}],c:'<p>$4y=-2x+20$, donc $y=\\frac{-2x+20}{4}=-0{,}5x+5$.</p>'}
+])}`},
+
+{id:'r-systemes',g:'rap',n:'R6 · Systèmes',t:'Résoudre un système de deux équations',lead:'Vu en seconde. On en a besoin pour trouver le point d’intersection de deux droites, et donc le projeté orthogonal.',h:()=>`
+${card('Le principe',`<p>Un système est formé de deux équations avec deux inconnues $x$ et $y$. On cherche le couple $(x\\,;y)$ qui vérifie les deux équations <b>en même temps</b>.</p><p>Si les deux équations sont celles de deux droites, la solution donne les coordonnées du point où les droites se coupent.</p>`)}
+${meth('La méthode par substitution',['Dans une des équations, j’isole une inconnue (de préférence celle qui n’a pas de nombre devant).','Je remplace cette inconnue dans l’autre équation.','Je résous l’équation obtenue : elle n’a plus qu’une inconnue.','Je calcule l’autre inconnue avec l’expression de l’étape 1.','Je vérifie dans les deux équations.'])}
+${card('Exemple (ton manuel, exercice-type 4)',`<p>Résoudre le système : $x+3y-4=0$ et $-3x+y+2=0$.</p>
+<ol><li>J’isole $x$ dans la première équation : $x=-3y+4$.</li>
+<li>Je remplace dans la deuxième : $-3(-3y+4)+y+2=0$.</li>
+<li>Je développe : $9y-12+y+2=0$, donc $10y-10=0$, donc $y=1$.</li>
+<li>Je calcule $x$ : $x=-3\\times1+4=1$.</li>
+<li>Vérification : $1+3\\times1-4=0$ et $-3\\times1+1+2=0$. C’est juste.</li></ol><p>La solution est le couple $(1\\,;1)$.</p>`)}
+${attn('Quand on remplace, on met des parenthèses : $-3(-3y+4)$. Le $-3$ multiplie les deux termes : $-3\\times(-3y)=9y$ et $-3\\times4=-12$.')}
+${XS('Je vérifie que je sais',[
+{id:'r6a',lvl:1,q:'Résoudre le système : $y=2x+3$ et $x+2y-7=0$.',parts:[{p:'Donne $x$.',t:'num',a:0.2},{p:'Donne $y$.',t:'num',a:3.4}],c:'<p>Je remplace $y$ dans la deuxième équation : $x+2(2x+3)-7=0$, donc $x+4x+6-7=0$, donc $5x-1=0$, donc $x=\\frac{1}{5}=0{,}2$.</p><p>Puis $y=2\\times0{,}2+3=3{,}4$.</p>'},
+{id:'r6b',lvl:2,q:'Résoudre le système : $x+3y-6=0$ et $-3x+y+2=0$.',parts:[{p:'Donne $x$.',t:'num',a:1.2},{p:'Donne $y$.',t:'num',a:1.6}],c:'<p>La deuxième équation donne $y=3x-2$.</p><p>Je remplace : $x+3(3x-2)-6=0$, donc $x+9x-6-6=0$, donc $10x=12$, donc $x=1{,}2$.</p><p>Puis $y=3\\times1{,}2-2=3{,}6-2=1{,}6$.</p>'}
+])}`},
+
+{id:'r-carres',g:'rap',n:'R7 · Carrés et identités',t:'Identités remarquables et racines carrées',lead:'Vu en 3e et en seconde, et dans le chapitre sur le second degré. On en a besoin pour les équations de cercle.',h:()=>`
+${ret(`<p>$(a+b)^2=a^2+2ab+b^2$</p><p>$(a-b)^2=a^2-2ab+b^2$</p>`,'Les identités remarquables utiles ici')}
+${card('Développer un carré',`$$(x-4)^2=x^2-8x+16\\qquad (y+1)^2=y^2+2y+1$$`)}
+${card('Le chemin inverse : compléter le carré',`<p>Quand on voit $x^2-2x$, on reconnaît le <b>début</b> de $(x-1)^2=x^2-2x+1$. Il y a 1 en trop, donc on l’enlève :</p>$$x^2-2x=(x-1)^2-1$$
+<p>La règle : $x^2+kx=\\left(x+\\frac{k}{2}\\right)^2-\\left(\\frac{k}{2}\\right)^2$. On prend la moitié du nombre devant $x$.</p>
+<div class="def"><p>$y^2-10y$ : la moitié de $-10$ est $-5$. Donc $y^2-10y=(y-5)^2-25$.</p><p>$x^2+6x$ : la moitié de 6 est 3. Donc $x^2+6x=(x+3)^2-9$.</p></div>`)}
+${card('Racines carrées',`${ul(['$x^2=9$ a deux solutions : $x=3$ et $x=-3$.','Si $r^2=37$ et $r$ est une longueur (donc positive), alors $r=\\sqrt{37}$.','$\\sqrt{20}=\\sqrt{4\\times5}=2\\sqrt{5}$.'])}`)}
+${XS('Je vérifie que je sais',[
+{id:'r7a',lvl:1,q:'Développe.',parts:[{p:'$(x-3)^2$',t:'expr',a:'x^2-6x+9',pre:'(x−3)² ='}],c:'<p>$(x-3)^2=x^2-2\\times x\\times3+3^2=x^2-6x+9$.</p>'},
+{id:'r7b',lvl:2,q:'Complète le carré : $x^2-8x=(x-\\ldots)^2-\\ldots$',parts:[{p:'Écris $x^2-8x$ sous la forme $(x-k)^2-m$.',t:'expr',a:'(x-4)^2-16',pre:'x²−8x ='}],c:'<p>La moitié de $-8$ est $-4$. $(x-4)^2=x^2-8x+16$. Donc $x^2-8x=(x-4)^2-16$.</p>'},
+{id:'r7c',lvl:2,q:'$r$ est un rayon (donc positif) et $r^2=25$.',parts:[{p:'Donne $r$.',t:'num',a:5}],c:'<p>$r^2=25$ et $r>0$, donc $r=\\sqrt{25}=5$.</p>'}
+])}`},
+
+{id:'r-pscal',g:'rap',n:'R8 · Produit scalaire',t:'Le produit scalaire et l’orthogonalité',lead:'Vu dans le chapitre précédent de première. C’est l’outil qui permet de reconnaître un angle droit avec un calcul.',h:()=>`
+${ret(`<p>Dans un repère orthonormé, pour $\\vec{u}(x\\,;y)$ et $\\vec{v}(x\'\\,;y\')$ :</p>$$\\vec{u}\\cdot\\vec{v}=xx\'+yy\'$$<p>Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont <b>orthogonaux</b> si et seulement si $\\vec{u}\\cdot\\vec{v}=0$.</p>`,'Propriété')}
+${card('Ne pas confondre les deux calculs',`<div class="scroll"><table><thead><tr><th>Question</th><th>Calcul</th><th>Ce qu’on veut</th></tr></thead><tbody>
+<tr><td>Même direction ? (colinéaires)</td><td>$xy\'-yx\'$ (produit en croix, avec un moins)</td><td>$=0$</td></tr>
+<tr><td>Angle droit ? (orthogonaux)</td><td>$xx\'+yy\'$ (ligne par ligne, avec un plus)</td><td>$=0$</td></tr></tbody></table></div>`)}
+${card('Exemple',`<p>$\\vec{n}(2\\,;-3)$ et $\\vec{u}(3\\,;2)$ : $\\vec{n}\\cdot\\vec{u}=2\\times3+(-3)\\times2=6-6=0$. Les vecteurs sont orthogonaux.</p>
+${fig({xr:[-1,5],yr:[-4,3],segs:[VEC(0,0,3,2,'cm','u',{dy:-10}),VEC(0,0,2,-3,'cr','n',{anchor:'start',dy:6})],ras:[{x:0,y:0,d1:[3,2],d2:[2,-3]}],aria:'Deux vecteurs orthogonaux',
+expl:'<p>Le vecteur vert $\\vec{u}(3\\,;2)$ et le vecteur rouge $\\vec{n}(2\\,;-3)$ partent du même point O. Le petit carré noir montre l’angle droit entre eux.</p>'})}`)}
+${XS('Je vérifie que je sais',[
+{id:'r8a',lvl:1,q:'Soit $\\vec{u}(2\\,;5)$ et $\\vec{n}(10\\,;-4)$.',parts:[{p:'Calcule $\\vec{u}\\cdot\\vec{n}$.',t:'num',a:0}],c:'<p>$2\\times10+5\\times(-4)=20-20=0$. Les vecteurs sont orthogonaux.</p>'},
+{id:'r8b',lvl:1,q:'Soit $\\vec{u}(1\\,;2)$ et $\\vec{v}(3\\,;1)$.',parts:[{p:'Les vecteurs sont-ils orthogonaux ?',t:'qcm',o:['Non, car $1\\times3+2\\times1=5$','Oui, car $1\\times1-2\\times3$ n’est pas nul','Oui, car $1\\times3+2\\times1=5$']}],c:'<p>$\\vec{u}\\cdot\\vec{v}=1\\times3+2\\times1=5$. Ce n’est pas 0 : ils ne sont pas orthogonaux.</p>'}
+])}`}
+];
+
+/* ================= COURS ================= */
+const P_COU=[
+{id:'c-cart',g:'cou',n:'C1 · Équation cartésienne',t:'Déterminer une équation cartésienne d’une droite',lead:'Partie 1 de ton manuel (rappels de seconde). Deux situations : on connaît un point et un vecteur directeur, ou on connaît deux points.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['Lire un vecteur directeur dans une équation cartésienne.','Trouver une équation cartésienne avec un point et un vecteur directeur.','Trouver une équation cartésienne avec deux points.']),'obj')}
+${ret(`<p>Un vecteur directeur de la droite d’équation $ax+by+c=0$ est :</p>$$\\vec{u}(-b\\,;a)$$`,'Propriété (rappel)')}
+<div class="widget card notts" data-w="droite"></div>
+${meth('Méthode 1 : un point et un vecteur directeur',['J’écris : $\\vec{u}(-b\\,;a)$ est égal au vecteur donné. J’en déduis $a$ et $b$.','J’écris l’équation avec $a$ et $b$ : $ax+by+c=0$. Il reste $c$ à trouver.','Je remplace $x$ et $y$ par les coordonnées du point. Je résous pour trouver $c$.','J’écris l’équation complète.'])}
+${card('Exemple résolu (exercice-type 1)',`<p>Équation de la droite $d$ qui passe par $A(3\\,;1)$ et qui a pour vecteur directeur $\\vec{u}(-1\\,;5)$.</p>
+<ol><li>$(-b\\,;a)=(-1\\,;5)$, donc $a=5$ et $b=1$.</li>
+<li>L’équation est de la forme $5x+1y+c=0$.</li>
+<li>A est sur $d$ : $5\\times3+1\\times1+c=0$, donc $16+c=0$, donc $c=-16$.</li>
+<li>Une équation de $d$ est $5x+y-16=0$.</li></ol>
+${fig({xr:[-1,6],yr:[-2,6],lines:[LN(5,1,-16,{c:'cf',t:'d',tx:3.45,ty:-1.1,anchor:'start'})],segs:[VEC(3,1,-1,5,'cm','u',{anchor:'end',dy:0,tx:2.4})],pts:[{x:3,y:1,t:'A',pos:'e'}],aria:'Droite 5x + y − 16 = 0 passant par A(3 ; 1)',
+expl:'<p>La droite bleue $d$ passe par le point noir $A(3\\,;1)$. La flèche verte est le vecteur directeur $\\vec{u}(-1\\,;5)$ : on recule de 1 et on monte de 5. La flèche est posée sur la droite : elle donne sa direction.</p>'})}`)}
+${card('Une autre méthode : avec la colinéarité',`<p>Soit $M(x\\,;y)$ un point de $d$. Les vecteurs $\\overrightarrow{AM}(x-3\\,;y-1)$ et $\\vec{u}(-1\\,;5)$ sont colinéaires :</p>$$5(x-3)-(-1)(y-1)=0\\iff 5x-15+y-1=0\\iff 5x+y-16=0$$<p>On trouve la même équation.</p>`)}
+${meth('Méthode 2 : deux points B et C',['Je calcule $\\overrightarrow{BC}$ : c’est un vecteur directeur de la droite.','J’applique la méthode 1 avec le point B (ou C) et le vecteur $\\overrightarrow{BC}$.'])}
+${card('Exemple résolu (exercice-type 2)',`<p>Équation de la droite passant par $B(5\\,;3)$ et $C(1\\,;-3)$.</p>
+<ol><li>$\\overrightarrow{BC}(1-5\\,;-3-3)=(-4\\,;-6)$.</li><li>$(-b\\,;a)=(-4\\,;-6)$, donc $a=-6$ et $b=4$.</li><li>L’équation est de la forme $-6x+4y+c=0$.</li><li>B est sur la droite : $-6\\times5+4\\times3+c=0$, donc $-18+c=0$, donc $c=18$.</li><li>Une équation est $-6x+4y+18=0$. On peut diviser par $-2$ : $3x-2y-9=0$.</li></ol>`)}
+${attn('Vérifie toujours avec le deuxième point : $3\\times1-2\\times(-3)-9=3+6-9=0$. C est bien sur la droite.')}
+${XS('Je vérifie que j’ai compris',[
+{id:'c1a',lvl:1,q:'Soit la droite d’équation $5x-2y+2=0$.',parts:[{p:'Quel est un vecteur directeur ?',t:'qcm',o:['$\\vec{u}(2\\,;5)$','$\\vec{u}(5\\,;-2)$','$\\vec{u}(-2\\,;5)$','$\\vec{u}(2\\,;-5)$']}],c:'<p>$a=5$ et $b=-2$. Donc $\\vec{u}(-b\\,;a)=(2\\,;5)$.</p>'},
+{id:'c1b',lvl:2,q:'Équation de la droite $d$ passant par $A(1\\,;3)$, de vecteur directeur $\\vec{u}(2\\,;-4)$.',parts:[{p:'Écris une équation cartésienne de $d$.',t:'eqxy',a:'-4x-2y+10=0'}],c:'<p>$(-b\\,;a)=(2\\,;-4)$, donc $a=-4$ et $b=-2$ : $-4x-2y+c=0$.</p><p>A est sur $d$ : $-4-6+c=0$, donc $c=10$. Équation : $-4x-2y+10=0$, ou encore $2x+y-5=0$ (en divisant par $-2$).</p>'}
+])}`},
+
+{id:'c-paral',g:'cou',n:'C2 · Droites parallèles',t:'Droites parallèles et points d’une droite',lead:'Toujours dans la partie 1. On compare les vecteurs directeurs pour savoir si deux droites sont parallèles.',h:()=>`
+${ret(`<p>Dire que deux droites sont <b>parallèles</b> équivaut à dire qu’elles ont des vecteurs directeurs <b>colinéaires</b>.</p>`,'Propriété')}
+${card('Exemple (exercice 4 du manuel)',`<p>$d_1 : 6x-15y-1=0$ et $d_2 : 4x-10y-6=0$.</p><ol><li>Vecteur directeur de $d_1$ : $\\vec{u_1}(15\\,;6)$. Vecteur directeur de $d_2$ : $\\vec{u_2}(10\\,;4)$.</li><li>Colinéarité : $15\\times4-6\\times10=60-60=0$.</li><li>Les vecteurs sont colinéaires : les droites sont parallèles.</li></ol>`)}
+${card('Parallèles ou confondues ?',`<p>Deux droites parallèles peuvent être <b>confondues</b> (c’est la même droite). Pour le savoir, on prend un point de la première et on regarde s’il est sur la deuxième.</p>
+${fig({xr:[-1,7],yr:[-1,7],lines:[LN(4,-1,-1,{c:'cf',t:'(AB)',tx:1.9,ty:6.4,anchor:'end'}),LN(4,-1,-14,{c:'ct',t:'d',tx:4.9,ty:5.1,anchor:'start'})],segs:[VEC(0,-1,1,4,'cm','u',{anchor:'end',tx:0.4})],pts:[{x:0,y:-1,t:'A',pos:'w'},{x:1,y:3,t:'B',pos:'w'},{x:4,y:2,t:'C',pos:'e'}],aria:'Deux droites parallèles',
+expl:'<p>La droite bleue $(AB)$ a pour équation $4x-y-1=0$. La droite orange en tirets $d$ a pour équation $4x-y-14=0$ et passe par C.</p><p>Les deux droites ont le même vecteur directeur vert $\\vec{u}(1\\,;4)$ : elles sont parallèles. Elles ne se coupent jamais.</p>'})}`)}
+${ret(`<p>Si deux équations ont les mêmes nombres $a$ et $b$ (ou des nombres proportionnels), les droites sont parallèles. Exemple : $4x-y-1=0$ et $4x-y-14=0$.</p>`,'Une astuce')}
+${XS('Je vérifie que j’ai compris',[
+{id:'c2a',lvl:1,q:'Soit $d$ : $3x+y=0$ et le point $C(-2\\,;6)$.',parts:[{p:'C appartient-il à $d$ ?',t:'qcm',o:['Oui, car $3\\times(-2)+6=0$','Non, car $3\\times6-2=16$','Non, car $C$ n’est pas l’origine']}],c:'<p>$3\\times(-2)+6=-6+6=0$. L’équation est vérifiée : C est sur $d$.</p>'},
+{id:'c2b',lvl:2,q:'Les droites $2x-y+5=0$ et $-4x+2y+7=0$ sont :',parts:[{p:'Choisis la bonne réponse.',t:'qcm',o:['parallèles et non confondues','confondues','sécantes','perpendiculaires']}],c:'<p>Vecteurs directeurs : $(1\\,;2)$ et $(-2\\,;-4)$. Calcul : $1\\times(-4)-2\\times(-2)=-4+4=0$ : ils sont colinéaires, les droites sont parallèles.</p><p>Le point $(0\\,;5)$ est sur la première droite. Sur la deuxième : $0+10+7=17$, ce n’est pas 0. Les droites ne sont donc pas confondues.</p>'}
+])}`},
+
+{id:'c-normal',g:'cou',n:'C3 · Vecteur normal',t:'Le vecteur normal à une droite',lead:'Partie 2 de ton manuel. C’est la notion nouvelle de ce chapitre : un vecteur perpendiculaire à la droite.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['Savoir ce qu’est un vecteur normal.','Lire un vecteur normal dans une équation cartésienne.','Vérifier qu’un vecteur est normal à une droite.']),'obj')}
+${ret(`<p>Soit une droite $d$. On appelle <b>vecteur normal</b> à la droite $d$ un vecteur non nul <b>orthogonal</b> à un vecteur directeur de $d$.</p>`,'Définition')}
+${fig({xr:[-1,7],yr:[-2,5],lines:[LN(-1,3,0,{c:'cf',t:'d',tx:6.3,ty:2.1,anchor:'start'})],segs:[VEC(3,1,3,1,'cm','u',{dy:-10}),VEC(3,1,-1,3,'cr','n',{anchor:'end',tx:2.4,dy:0})],ras:[{x:3,y:1,d1:[3,1],d2:[-1,3]}],pts:[{x:3,y:1}],aria:'Droite d avec un vecteur directeur et un vecteur normal',
+steps:['La droite bleue $d$.','Le vecteur directeur vert $\\vec{u}$ est posé <b>sur</b> la droite : il a la même direction.','Le vecteur normal rouge $\\vec{n}$ est <b>perpendiculaire</b> à la droite : il forme un angle droit avec $\\vec{u}$.'],
+expl:'<p>La droite est bleue. La flèche verte $\\vec{u}$ suit la droite. La flèche rouge $\\vec{n}$ part du même point et monte de façon perpendiculaire. Le petit carré noir marque l’angle droit.</p><p>« Normal » veut dire ici « perpendiculaire ». Ce n’est pas le sens du mot dans la vie courante.</p>'})}
+${ret(`<p>Un vecteur normal d’une droite d’équation cartésienne $ax+by+c=0$ est :</p>$$\\vec{n}(a\\,;b)$$<p><b>Réciproque</b> (vraie aussi) : si $\\vec{n}(a\\,;b)$ est un vecteur normal à une droite, alors cette droite a une équation de la forme $ax+by+c=0$.</p>`,'Propriété')}
+${card('Pourquoi ça marche ?',`<p>On sait que $\\vec{u}(-b\\,;a)$ est un vecteur directeur. On calcule le produit scalaire de $\\vec{n}(a\\,;b)$ et $\\vec{u}(-b\\,;a)$ :</p>$$a\\times(-b)+b\\times a=-ab+ab=0$$<p>Le produit scalaire est nul : $\\vec{n}$ et $\\vec{u}$ sont orthogonaux.</p>`)}
+${card('Exemple du manuel',`<p>$d$ : $2x-3y-6=0$.</p>${ul(['Un vecteur normal : $\\vec{n}(2\\,;-3)$ (on lit $a$ et $b$ directement).','Un vecteur directeur : $\\vec{u}(3\\,;2)$ (avec $(-b\\,;a)$).','Vérification : $\\vec{n}\\cdot\\vec{u}=2\\times3+(-3)\\times2=0$.'])}`)}
+${ret(`<div class="scroll"><table><thead><tr><th>Équation $ax+by+c=0$</th><th>Vecteur</th><th>Comment le lire</th></tr></thead><tbody><tr><td>vecteur <b>normal</b> $\\vec{n}$</td><td>$(a\\,;b)$</td><td>on recopie $a$ et $b$</td></tr><tr><td>vecteur <b>directeur</b> $\\vec{u}$</td><td>$(-b\\,;a)$</td><td>on échange et on change un signe</td></tr></tbody></table></div>`,'Résumé')}
+${attn('Le nombre $c$ ne sert pas pour les vecteurs. Il dit seulement « où » est la droite, pas sa direction.')}
+${XS('Je vérifie que j’ai compris (questions flash du manuel)',[
+{id:'c3a',lvl:1,q:'Un vecteur normal de la droite d’équation $-x+2y-5=0$ est :',parts:[{p:'Choisis.',t:'qcm',o:['$\\vec{n}(-1\\,;2)$','$\\vec{n}(-2\\,;-1)$','$\\vec{n}(2\\,;-1)$']}],c:'<p>$a=-1$ et $b=2$, donc $\\vec{n}(-1\\,;2)$.</p>'},
+{id:'c3b',lvl:1,q:'Un vecteur directeur de la droite d’équation $5x-2y+2=0$ est :',parts:[{p:'Choisis.',t:'qcm',o:['$\\vec{u}(2\\,;5)$','$\\vec{u}(5\\,;-2)$','$\\vec{u}(-2\\,;5)$']}],c:'<p>$\\vec{u}(-b\\,;a)=(2\\,;5)$. Le vecteur $(5\\,;-2)$ est un vecteur normal, pas directeur.</p>'},
+{id:'c3c',lvl:2,q:'Soit $\\vec{u}(-1\\,;-3)$ un vecteur directeur de $d$. Un vecteur normal de $d$ est :',parts:[{p:'Choisis.',t:'qcm',o:['$\\vec{n}(-6\\,;2)$','$\\vec{n}(1\\,;-3)$','$\\vec{n}(3\\,;1)$']}],c:'<p>On cherche un produit scalaire nul. $(-1)\\times(-6)+(-3)\\times2=6-6=0$. Les autres donnent $-1+9=8$ et $-3-3=-6$.</p>'}
+])}`},
+
+{id:'c-eqnormal',g:'cou',n:'C4 · Droite et vecteur normal',t:'Équation d’une droite avec un vecteur normal ; droites perpendiculaires',lead:'On utilise la propriété $\\vec{n}(a\\,;b)$ dans l’autre sens : on connaît le vecteur normal et on cherche l’équation.',h:()=>`
+${meth('Méthode : un point A et un vecteur normal $\\vec{n}$',['Le vecteur normal $\\vec{n}(a\\,;b)$ donne directement $a$ et $b$.','J’écris $ax+by+c=0$.','Je remplace par les coordonnées de A pour trouver $c$.','J’écris l’équation complète.'])}
+${card('Exemple résolu (exercice-type 3)',`<p>Droite $d$ passant par $A(-5\\,;4)$, de vecteur normal $\\vec{n}(3\\,;-1)$.</p><ol><li>$a=3$ et $b=-1$ : l’équation est de la forme $3x-y+c=0$.</li><li>A est sur $d$ : $3\\times(-5)-4+c=0$, donc $-19+c=0$, donc $c=19$.</li><li>Une équation de $d$ est $3x-y+19=0$.</li></ol>
+${fig({xr:[-8,1],yr:[-3,7],lines:[LN(3,-1,19,{c:'cf',t:'d',tx:-4.2,ty:6.6,anchor:'start'})],segs:[VEC(-5,4,3,-1,'cr','n',{dy:-10})],ras:[{x:-5,y:4,d1:[3,-1],d2:[1,3]}],pts:[{x:-5,y:4,t:'A',pos:'w'}],aria:'Droite 3x − y + 19 = 0 et son vecteur normal',
+expl:'<p>La droite bleue passe par $A(-5\\,;4)$. La flèche rouge est le vecteur normal $\\vec{n}(3\\,;-1)$ : elle part de A et forme un angle droit avec la droite (petit carré noir).</p>'})}`)}
+${card('Autre méthode : avec le produit scalaire',`<p>Un point $M(x\\,;y)$ est sur $d$ si et seulement si $\\overrightarrow{AM}$ et $\\vec{n}$ sont orthogonaux :</p>$$\\overrightarrow{AM}\\cdot\\vec{n}=0\\iff 3(x+5)-1(y-4)=0\\iff 3x-y+19=0$$`)}
+${ret(`<p>Deux droites sont <b>perpendiculaires</b> quand un vecteur directeur de l’une est un vecteur normal de l’autre.</p><p>Avec les équations $ax+by+c=0$ et $a\'x+b\'y+c\'=0$ : les droites sont perpendiculaires si et seulement si $aa\'+bb\'=0$.</p>`,'Droites perpendiculaires')}
+${meth('Méthode : la perpendiculaire à $d$ passant par un point A',['Je lis un vecteur directeur $\\vec{u}$ de $d$.','Ce vecteur $\\vec{u}$ est un vecteur <b>normal</b> de la droite cherchée.','J’applique la méthode précédente avec le point A et ce vecteur normal.'])}
+${card('Exemple',`<p>Perpendiculaire à $d : x+3y-2=0$ passant par $A(3\\,;-1)$.</p><ol><li>Vecteur directeur de $d$ : $\\vec{u}(-3\\,;1)$.</li><li>C’est un vecteur normal de $d\'$ : $d\' : -3x+y+c=0$.</li><li>A est sur $d\'$ : $-9-1+c=0$, donc $c=10$.</li><li>$d\' : -3x+y+10=0$.</li></ol>`)}
+${XS('Je vérifie que j’ai compris',[
+{id:'c4a',lvl:1,q:'Droite $d$ passant par $A(4\\,;1)$, de vecteur normal $\\vec{n}(2\\,;-3)$.',parts:[{p:'Écris une équation cartésienne de $d$.',t:'eqxy',a:'2x-3y-5=0'}],c:'<p>$2x-3y+c=0$. A est sur $d$ : $8-3+c=0$, donc $c=-5$. Équation : $2x-3y-5=0$.</p>'},
+{id:'c4b',lvl:2,q:'Les droites $3x-4y+1=0$ et $4x+3y-7=0$ sont-elles perpendiculaires ?',parts:[{p:'Choisis.',t:'qcm',o:['Oui, car $3\\times4+(-4)\\times3=0$','Non, car $3\\times3-4\\times4=-7$','Oui, car elles ont le même $c$']}],c:'<p>$aa\'+bb\'=3\\times4+(-4)\\times3=12-12=0$. Les vecteurs normaux sont orthogonaux : les droites sont perpendiculaires.</p>'}
+])}`},
+
+{id:'c-projete',g:'cou',n:'C5 · Projeté orthogonal',t:'Le projeté orthogonal d’un point sur une droite',lead:'Exercice-type 4 de ton manuel. C’est une question très fréquente dans les sujets de bac.',h:()=>`
+${ret(`<p>Le <b>projeté orthogonal</b> du point A sur la droite $d$ est le point H de $d$ tel que la droite $(AH)$ est perpendiculaire à $d$.</p><p>H est le point de $d$ le plus proche de A. La longueur $AH$ est la <b>distance du point A à la droite</b> $d$.</p>`,'Définition')}
+${meth('Méthode en deux étapes',['<b>Étape 1</b> : je cherche une équation de la droite $(AH)$. Elle est perpendiculaire à $d$, donc un vecteur directeur de $d$ est un vecteur normal de $(AH)$. Et $(AH)$ passe par A.','<b>Étape 2</b> : H est sur $d$ et sur $(AH)$. Je résous le système formé par les deux équations.','Je vérifie que H est bien sur les deux droites.'])}
+${card('Exemple résolu (exercice-type 4)',`<p>$d : x+3y-4=0$ et $A(2\\,;4)$. Trouver H, projeté orthogonal de A sur $d$.</p>
+${fig({xr:[-1,7],yr:[-2,5],lines:[LN(1,3,-4,{c:'cf',t:'d',tx:5.6,ty:-0.3,anchor:'start'}),LN(-3,1,2,{c:'ct',st:2,t:'(AH)',tx:2.2,ty:4.6,anchor:'start'})],segs:[VEC(4,0,-3,1,'cm','u',{st:2,dy:22})],ras:[{x:1,y:1,d1:[3,-1],d2:[1,3],st:3}],pts:[{x:2,y:4,t:'A',pos:'e'},{x:1,y:1,t:'H',pos:'sw',c:'cm',st:3}],aria:'Projeté orthogonal H de A sur la droite d',
+steps:['La droite bleue $d : x+3y-4=0$ et le point $A(2\\,;4)$, qui n’est pas sur $d$.','Le vecteur directeur vert de $d$ est $\\vec{u}(-3\\,;1)$. La droite orange $(AH)$ passe par A et est perpendiculaire à $d$.','Le point vert H est le point où les deux droites se coupent. Le petit carré noir marque l’angle droit.'],
+expl:'<p>On cherche le point de la droite bleue qui est le plus proche de A. On « descend » de A perpendiculairement à la droite : on arrive en H.</p>'})}
+<h4>Étape 1 : équation de $(AH)$</h4><ol><li>$d : x+3y-4=0$, donc $\\vec{u}(-3\\,;1)$ est un vecteur directeur de $d$.</li><li>$(AH)$ est perpendiculaire à $d$, donc $\\vec{u}(-3\\,;1)$ est un vecteur normal de $(AH)$ : $-3x+y+c=0$.</li><li>A est sur $(AH)$ : $-3\\times2+4+c=0$, donc $c=2$.</li><li>$(AH) : -3x+y+2=0$.</li></ol>
+<h4>Étape 2 : le système</h4><p>$x+3y-4=0$ et $-3x+y+2=0$. On a vu ce système dans le rappel R6 : la solution est $x=1$ et $y=1$.</p><p>Le projeté orthogonal de A sur $d$ est $H(1\\,;1)$.</p>
+<h4>Bonus : la distance de A à $d$</h4><p>$AH=\\sqrt{(1-2)^2+(1-4)^2}=\\sqrt{1+9}=\\sqrt{10}$.</p>`)}
+<div class="widget card notts" data-w="projete"></div>
+${attn('Le vecteur normal de $(AH)$ est le vecteur <b>directeur</b> de $d$ (et pas son vecteur normal). C’est l’erreur la plus fréquente.')}
+${XS('Je vérifie que j’ai compris',[
+{id:'c5a',lvl:2,q:'Soit $d : 2x-y+3=0$ et $A(3\\,;2)$. On cherche H, projeté orthogonal de A sur $d$.',parts:[{p:'Écris une équation de la droite $(AH)$.',t:'eqxy',a:'x+2y-7=0'},{p:'Donne l’abscisse de H.',t:'num',a:0.2},{p:'Donne l’ordonnée de H.',t:'num',a:3.4}],c:'<p>Vecteur directeur de $d$ : $\\vec{u}(1\\,;2)$. C’est un vecteur normal de $(AH)$ : $x+2y+c=0$. A : $3+4+c=0$, $c=-7$. $(AH) : x+2y-7=0$.</p><p>Système : $d$ donne $y=2x+3$. Alors $x+2(2x+3)-7=0$, $5x-1=0$, $x=0{,}2$ et $y=3{,}4$. $H\\left(\\frac{1}{5}\\,;\\frac{17}{5}\\right)$.</p>'}
+])}`},
+
+{id:'c-cercle',g:'cou',n:'C6 · Équation de cercle',t:'L’équation d’un cercle',lead:'Partie 3 de ton manuel. Un cercle a aussi une équation, qui vient de la formule de la distance.',h:()=>`
+${card('Ce que tu vas apprendre',ul(['Écrire l’équation d’un cercle quand on connaît son centre et son rayon.','Trouver le rayon quand on connaît un point du cercle.','Écrire l’équation d’un cercle de diamètre $[AB]$.']),'obj')}
+${ret(`<p>Une équation du cercle de centre $A(x_A\\,;y_A)$ et de rayon $r$ est :</p>$$(x-x_A)^2+(y-y_A)^2=r^2$$`,'Propriété')}
+${card('Pourquoi ?',`<p>Un point $M(x\\,;y)$ est sur le cercle si et seulement si $AM=r$. Comme les distances sont positives, c’est la même chose que $AM^2=r^2$. Avec la formule de la distance : $AM^2=(x-x_A)^2+(y-y_A)^2$.</p>`)}
+<div class="widget card notts" data-w="cercle"></div>
+${attn('Les signes sont « inversés » : le centre $(4\\,;-1)$ donne $(x-4)^2+(y+1)^2$. En effet, $y-(-1)=y+1$. Et à droite, on écrit $r^2$, pas $r$ : un rayon 3 donne $=9$.')}
+${meth('Méthode : centre A et un point B du cercle',['J’écris $(x-x_A)^2+(y-y_A)^2=r^2$ avec les coordonnées du centre.','Le rayon est la distance $AB$. Je calcule $r^2=AB^2=(x_B-x_A)^2+(y_B-y_A)^2$.','Je remplace $r^2$ dans l’équation.'])}
+${card('Exemple résolu (exercice-type 5)',`<p>Cercle de centre $A(4\\,;-1)$ passant par $B(3\\,;5)$.</p><ol><li>L’équation est de la forme $(x-4)^2+(y+1)^2=r^2$.</li><li>$r^2=AB^2=(3-4)^2+(5-(-1))^2=(-1)^2+6^2=37$.</li><li>Une équation du cercle est $(x-4)^2+(y+1)^2=37$.</li></ol>`)}
+${ret(`<p>Le cercle de diamètre $[AB]$ a :</p>${ul(['pour centre le <b>milieu</b> M de $[AB]$ ;','pour rayon $r=\\frac{AB}{2}$, donc $r^2=\\frac{AB^2}{4}$.'])}`,'Le cercle de diamètre [AB]')}
+${card('Exemple (sujet de bac 2020)',`<p>$A(3\\,;1)$ et $B(-3\\,;3)$.</p><ol><li>Milieu : $M(0\\,;2)$.</li><li>$AB^2=(-6)^2+2^2=40$, donc $r^2=\\frac{40}{4}=10$.</li><li>Équation : $(x-0)^2+(y-2)^2=10$, soit $x^2+(y-2)^2=10$.</li></ol>
+${fig({xr:[-5,5],yr:[-2,6],circs:[{cx:0,cy:2,r:Math.sqrt(10),c:'cs'}],segs:[{x1:3,y1:1,x2:-3,y2:3,c:'ct'}],pts:[{x:3,y:1,t:'A',pos:'e'},{x:-3,y:3,t:'B',pos:'w'},{x:0,y:2,t:'M',pos:'n',c:'cm'}],aria:'Cercle de diamètre [AB]',
+expl:'<p>Le cercle violet passe par A et par B. Le segment orange $[AB]$ passe par le centre : c’est un diamètre. Le centre est le point vert M, milieu de $[AB]$.</p>'})}`)}
+${card('Pour aller plus loin (lien avec le produit scalaire)',`<p>Le cercle de diamètre $[AB]$ est aussi l’ensemble des points M tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ (formulaire de ton manuel). Cela donne l’équation $(x-x_A)(x-x_B)+(y-y_A)(y-y_B)=0$.</p>`)}
+${XS('Je vérifie que j’ai compris',[
+{id:'c6a',lvl:1,q:'Cercle de centre $A(5\\,;-1)$ et de rayon 5.',parts:[{p:'Écris une équation du cercle.',t:'eqxy',a:'(x-5)^2+(y+1)^2=25',err:[['(x+5)^2+(y-1)^2=25','Attention aux signes : le centre $(5\\,;-1)$ donne $(x-5)$ et $(y+1)$.'],['(x-5)^2+(y+1)^2=5','À droite, il faut le rayon au carré : $5^2=25$.']]}],c:'<p>$(x-5)^2+(y-(-1))^2=5^2$, soit $(x-5)^2+(y+1)^2=25$.</p>'},
+{id:'c6b',lvl:2,q:'Cercle de centre $A(-2\\,;3)$ passant par $B(1\\,;0)$.',parts:[{p:'Calcule $r^2$.',t:'num',a:18},{p:'Écris une équation du cercle.',t:'eqxy',a:'(x+2)^2+(y-3)^2=18'}],c:'<p>$r^2=AB^2=(1+2)^2+(0-3)^2=9+9=18$. Équation : $(x+2)^2+(y-3)^2=18$.</p>'}
+])}`},
+
+{id:'c-reconnaitre',g:'cou',n:'C7 · Reconnaître un cercle',t:'Reconnaître une équation de cercle',lead:'Exercice-type 6. Parfois l’équation est développée. Il faut retrouver le centre et le rayon en complétant les carrés.',h:()=>`
+${meth('Méthode',['Je regroupe les termes en $x$ ensemble et les termes en $y$ ensemble.','Je complète le carré pour $x$ : $x^2+kx=\\left(x+\\frac{k}{2}\\right)^2-\\left(\\frac{k}{2}\\right)^2$.','Je fais pareil pour $y$.','Je mets tous les nombres seuls à droite du signe égal.','Je lis le résultat : $(x-x_A)^2+(y-y_A)^2=k$.'])}
+${ret(`${ul(['Si $k>0$ : c’est un cercle de centre $(x_A\\,;y_A)$ et de rayon $\\sqrt{k}$.','Si $k=0$ : c’est un seul point, le point $(x_A\\,;y_A)$.','Si $k<0$ : aucun point (une somme de carrés ne peut pas être négative).'])}`,'Lire la conclusion')}
+${card('Exemple résolu (exercice-type 6)',`<p>$x^2+y^2-2x-10y+17=0$ est-elle une équation de cercle ?</p>
+<ol><li>Je regroupe : $(x^2-2x)+(y^2-10y)+17=0$.</li>
+<li>$x^2-2x=(x-1)^2-1$.</li>
+<li>$y^2-10y=(y-5)^2-25$.</li>
+<li>Donc : $(x-1)^2-1+(y-5)^2-25+17=0$, soit $(x-1)^2+(y-5)^2=9$.</li>
+<li>$9>0$ et $9=3^2$ : c’est le cercle de centre $A(1\\,;5)$ et de rayon 3.</li></ol>`)}
+${attn('Pour que ce soit un cercle, les nombres devant $x^2$ et devant $y^2$ doivent être égaux. Dans $4x^2+y^2+8x-4y-5=0$, ils sont différents (4 et 1) : ce n’est pas un cercle.')}
+${XS('Je vérifie que j’ai compris',[
+{id:'c7a',lvl:2,q:'$x^2+y^2-6x-2y-10=0$.',parts:[{p:'Abscisse du centre.',t:'num',a:3},{p:'Ordonnée du centre.',t:'num',a:1},{p:'Rayon (valeur exacte, par exemple √20).',t:'num',a:Math.sqrt(20)}],c:'<p>$x^2-6x=(x-3)^2-9$ et $y^2-2y=(y-1)^2-1$.</p><p>$(x-3)^2-9+(y-1)^2-1-10=0$, donc $(x-3)^2+(y-1)^2=20$.</p><p>Centre $(3\\,;1)$, rayon $\\sqrt{20}=2\\sqrt{5}$.</p>'}
+])}`},
+
+{id:'c-intersections',g:'cou',n:'C8 · Intersections et disques',t:'Points d’un cercle, intersections et disques',lead:'Pour utiliser les équations : savoir si un point est sur un cercle, chercher où une droite coupe un cercle, colorier une zone du plan.',h:()=>`
+${ret(`<p>Un point est <b>sur</b> le cercle quand ses coordonnées vérifient l’équation du cercle.</p><p>Exemple : le cercle $(x+4)^2+(y+2)^2=20$ passe-t-il par l’origine ? $(0+4)^2+(0+2)^2=16+4=20$. Oui.</p>`,'Un point est-il sur le cercle ?')}
+${meth('Méthode : intersection d’une droite et d’un cercle',['Dans l’équation de la droite, j’isole $y$ (ou $x$).','Je remplace dans l’équation du cercle. J’obtiens une équation du second degré.','Je la résous (discriminant ou factorisation). Chaque solution donne une abscisse.','Pour chaque abscisse, je calcule l’ordonnée avec l’équation de la droite.'])}
+${card('Exemple (exercice 24 du manuel)',`<p>Droite $x+y-2=0$ et cercle $(x+1)^2+(y+1)^2=16$.</p>
+<ol><li>La droite donne $y=2-x$.</li>
+<li>Je remplace : $(x+1)^2+(2-x+1)^2=16$, soit $(x+1)^2+(3-x)^2=16$.</li>
+<li>Je développe : $x^2+2x+1+9-6x+x^2=16$, donc $2x^2-4x-6=0$, donc $x^2-2x-3=0$.</li>
+<li>$\\Delta=4+12=16$, $x_1=\\frac{2-4}{2}=-1$ et $x_2=\\frac{2+4}{2}=3$.</li>
+<li>$y_1=2-(-1)=3$ et $y_2=2-3=-1$.</li></ol><p>Deux points d’intersection : $(-1\\,;3)$ et $(3\\,;-1)$.</p>
+${fig({xr:[-6,4],yr:[-6,4],circs:[{cx:-1,cy:-1,r:4,c:'cs'}],lines:[LN(1,1,-2,{c:'cf',t:'droite',tx:0.3,ty:2.3,anchor:'start'})],pts:[{x:-1,y:-1,t:'centre',pos:'s'},{x:-1,y:3,c:'cm',t:'(−1 ; 3)',pos:'ne'},{x:3,y:-1,c:'cm',t:'(3 ; −1)',pos:'ne'}],aria:'Droite et cercle qui se coupent en deux points',
+expl:'<p>Le cercle violet a pour centre $(-1\\,;-1)$ et pour rayon 4. La droite bleue le coupe en deux points verts.</p><p>Si $\\Delta<0$, la droite ne coupe pas le cercle. Si $\\Delta=0$, elle le touche en un seul point : c’est une tangente.</p>'})}`)}
+${ret(`${ul(['$(x-x_A)^2+(y-y_A)^2\\leqslant r^2$ : le point est <b>dans le disque</b> (à l’intérieur du cercle ou sur le cercle).','$(x-x_A)^2+(y-y_A)^2\\geqslant r^2$ : le point est <b>à l’extérieur</b> du cercle (ou sur le cercle).'])}<p>Avec deux inéquations en même temps, on cherche la zone commune aux deux.</p>`,'Disques et inéquations (exercice 29)')}
+<div class="widget card notts" data-w="disque"></div>
+${card('La zone commune à deux disques',`${fig({xr:[2,11],yr:[2,14],ls:2,lsy:2,circs:[{cx:7,cy:10,r:3,c:'cs',fill:1},{cx:6,cy:6,r:2,c:'cf',fill:1}],pts:[{x:7,y:10,t:'(7 ; 10)',pos:'n'},{x:6,y:6,t:'(6 ; 6)',pos:'s'}],aria:'Deux disques qui se recouvrent en partie',
+expl:'<p>Le disque violet : $(x-7)^2+(y-10)^2\\leqslant9$, centre $(7\\,;10)$, rayon 3. Le disque bleu : $(x-6)^2+(y-6)^2\\leqslant4$, centre $(6\\,;6)$, rayon 2.</p><p>La zone qui vérifie les deux inéquations est la petite partie où les deux couleurs se superposent (elle est plus foncée), entre $y=7$ et $y=8$ environ.</p>'})}`)}
+${XS('Je vérifie que j’ai compris',[
+{id:'c8a',lvl:1,q:'Cercle $(x-5)^2+(y+1)^2=25$.',parts:[{p:'Passe-t-il par l’origine $O(0\\,;0)$ ?',t:'qcm',o:['Non, car $25+1=26$','Oui, car $5^2=25$','Oui, car $(0-5)^2=25$']}],c:'<p>On remplace : $(0-5)^2+(0+1)^2=25+1=26$. Ce n’est pas 25 : O n’est pas sur ce cercle.</p>'},
+{id:'c8b',lvl:2,q:'Le point $P(8\\,;5{,}5)$ et le disque $(x-8)^2+(y-5)^2\\leqslant1$.',parts:[{p:'P est-il dans le disque ?',t:'qcm',o:['Oui, car $0+0{,}25\\leqslant1$','Non, car $8>1$','Non, car $5{,}5>5$']}],c:'<p>$(8-8)^2+(5{,}5-5)^2=0+0{,}25=0{,}25$. C’est inférieur à 1 : P est dans le disque.</p>'}
+])}`}
+];
+
+/* ================= FAMILLES D’EXERCICES ================= */
+const FAM=[
+{id:'ex-vecteurs',n:'E1 · Vecteurs, distance, milieu',t:'Famille 1 · Coordonnées de vecteurs, distances et milieux',lead:'Les calculs de base, utilisés dans presque toutes les questions du chapitre.',
+meth:['Vecteur : $\\overrightarrow{AB}(x_B-x_A\\,;y_B-y_A)$, « arrivée moins départ ».','Distance : $AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$. Je calcule d’abord $AB^2$.','Milieu : je fais la moyenne des abscisses, puis la moyenne des ordonnées.','Je mets des parenthèses autour des nombres négatifs.'],
+w:[{t:'Exemple résolu',q:'Soit $A(3\\,;1)$ et $B(-3\\,;3)$. Calculer $\\overrightarrow{AB}$, la distance $AB$ et le milieu M de $[AB]$.',steps:[
+{t:'Étape 1 · Le vecteur',h:'<p>$\\overrightarrow{AB}(-3-3\\,;3-1)=(-6\\,;2)$.</p>'},
+{t:'Étape 2 · La distance',h:'<p>$AB^2=(-6)^2+2^2=36+4=40$, donc $AB=\\sqrt{40}=2\\sqrt{10}$.</p>'},
+{t:'Étape 3 · Le milieu',h:'<p>$x_M=\\frac{3+(-3)}{2}=0$ et $y_M=\\frac{1+3}{2}=2$. Donc $M(0\\,;2)$.</p>'}]}],
+ex:[
+{id:'e1a',lvl:1,q:'Soit $A(2\\,;-1)$ et $B(6\\,;2)$.',parts:[{p:'Coordonnées de $\\overrightarrow{AB}$.',t:'pair',a:[4,3],pre:'AB→ ('},{p:'Distance $AB$.',t:'num',a:5}],c:'<p>$\\overrightarrow{AB}(4\\,;3)$. $AB=\\sqrt{16+9}=\\sqrt{25}=5$.</p>'},
+{id:'e1b',lvl:1,q:'Soit $A(-4\\,;5)$ et $B(2\\,;-1)$.',parts:[{p:'Coordonnées du milieu M de $[AB]$.',t:'pair',a:[-1,2],pre:'M('}],c:'<p>$x_M=\\frac{-4+2}{2}=-1$ et $y_M=\\frac{5+(-1)}{2}=2$.</p>'},
+{id:'e1c',lvl:2,q:'Soit $A(3\\,;1)$ et $C(2\\,;4)$.',parts:[{p:'Calcule $AC^2$.',t:'num',a:10},{p:'Donne $AC$ (valeur exacte).',t:'num',a:Math.sqrt(10)}],c:'<p>$\\overrightarrow{AC}(-1\\,;3)$. $AC^2=1+9=10$, donc $AC=\\sqrt{10}$.</p>'},
+{id:'e1d',lvl:2,q:'M est le milieu de $[AB]$, avec $A(1\\,;4)$ et $M(3\\,;1)$.',parts:[{p:'Coordonnées de B.',t:'pair',a:[5,-2],pre:'B('}],c:'<p>$\\frac{1+x_B}{2}=3$, donc $1+x_B=6$, donc $x_B=5$. $\\frac{4+y_B}{2}=1$, donc $4+y_B=2$, donc $y_B=-2$.</p>'},
+{id:'e1e',lvl:3,q:'Soit $A(2\\,;1)$, $B(4\\,;2)$ et $H\\left(\\frac{7}{2}\\,;\\frac{1}{2}\\right)$ (sujet de bac 2020).',parts:[{p:'Calcule $AB^2$.',t:'num',a:5},{p:'Calcule $AH^2+HB^2$.',t:'num',a:5},{p:'Que peut-on dire du triangle AHB ?',t:'qcm',o:['Il est rectangle en H (réciproque de Pythagore)','Il est isocèle en A','On ne peut rien dire']}],c:'<p>$AB^2=2^2+1^2=5$. $AH^2=1{,}5^2+(-0{,}5)^2=2{,}25+0{,}25=2{,}5$. $HB^2=0{,}5^2+1{,}5^2=2{,}5$. Donc $AH^2+HB^2=5=AB^2$.</p><p>Par la réciproque du théorème de Pythagore, le triangle est rectangle en H. Donc H est sur le cercle de diamètre $[AB]$.</p>'}
+]},
+
+{id:'ex-colin',n:'E2 · Colinéarité et parallélisme',t:'Famille 2 · Colinéarité, alignement, parallélisme',lead:'Savoir si deux vecteurs ont la même direction, si trois points sont alignés, si deux droites sont parallèles.',
+meth:['J’écris les coordonnées des deux vecteurs : $\\vec{u}(x\\,;y)$ et $\\vec{v}(x\'\\,;y\')$.','Je calcule $xy\'-yx\'$.','Si le résultat est 0 : colinéaires. Sinon : pas colinéaires.','Pour des points alignés, j’utilise $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$. Pour des droites, j’utilise leurs vecteurs directeurs.'],
+w:[{t:'Exemple résolu',q:'Les droites $d_1 : 6x-15y-1=0$ et $d_2 : 4x-10y-6=0$ sont-elles parallèles ?',steps:[
+{t:'Étape 1 · Les vecteurs directeurs',h:'<p>$\\vec{u_1}(-b\\,;a)=(15\\,;6)$ et $\\vec{u_2}=(10\\,;4)$.</p>'},
+{t:'Étape 2 · Le calcul',h:'<p>$15\\times4-6\\times10=60-60=0$.</p>'},
+{t:'Conclusion',h:'<p>Les vecteurs directeurs sont colinéaires : les droites sont parallèles.</p>'}]}],
+ex:[
+{id:'e2a',lvl:1,q:'Soit $\\vec{u}(3\\,;-2)$ et $\\vec{v}(-6\\,;4)$.',parts:[{p:'Calcule $xy\'-yx\'$.',t:'num',a:0},{p:'Conclusion.',t:'qcm',o:['Les vecteurs sont colinéaires','Les vecteurs sont orthogonaux','On ne peut pas savoir']}],c:'<p>$3\\times4-(-2)\\times(-6)=12-12=0$. Colinéaires ($\\vec{v}=-2\\vec{u}$).</p>'},
+{id:'e2b',lvl:1,q:'Soit $\\vec{u}(1\\,;4)$ et $\\vec{v}(2\\,;7)$.',parts:[{p:'Calcule $xy\'-yx\'$.',t:'num',a:-1}],c:'<p>$1\\times7-4\\times2=7-8=-1$. Ce n’est pas 0 : pas colinéaires.</p>'},
+{id:'e2c',lvl:2,q:'Le défi du manuel : $A(0\\,;10)$, $B(19\\,;2)$ et $C(12\\,;5)$.',parts:[{p:'Calcule le déterminant de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$.',t:'num',a:1},{p:'Les points sont-ils alignés ?',t:'qcm',o:['Non','Oui']}],c:'<p>$\\overrightarrow{AB}(19\\,;-8)$ et $\\overrightarrow{AC}(12\\,;-5)$. $19\\times(-5)-(-8)\\times12=-95+96=1$. Ce n’est pas 0 : les points ne sont pas alignés, même s’ils semblent l’être sur un dessin.</p>'},
+{id:'e2d',lvl:2,q:'Soit $A(-1\\,;-1)$, $B(1\\,;3)$ et $C(3\\,;7)$.',parts:[{p:'Les points sont-ils alignés ?',t:'qcm',o:['Oui, car $2\\times8-4\\times4=0$','Non, car $2\\times8+4\\times4=32$','Non, car les coordonnées sont différentes']}],c:'<p>$\\overrightarrow{AB}(2\\,;4)$ et $\\overrightarrow{AC}(4\\,;8)$. $2\\times8-4\\times4=16-16=0$. Les points sont alignés.</p>'},
+{id:'e2e',lvl:3,q:'On cherche $m$ pour que les droites $2x+my-1=0$ et $4x-6y+3=0$ soient parallèles.',parts:[{p:'Donne $m$.',t:'num',a:-3}],hint:'<p>Vecteurs directeurs : $(-m\\,;2)$ et $(6\\,;4)$. Écris la condition de colinéarité.</p>',c:'<p>$\\vec{u_1}(-m\\,;2)$ et $\\vec{u_2}(6\\,;4)$. Colinéaires : $-m\\times4-2\\times6=0$, donc $-4m=12$, donc $m=-3$.</p><p>Vérification : $2x-3y-1=0$ et $4x-6y+3=0$ ont des coefficients proportionnels.</p>'}
+]},
+
+{id:'ex-cart',n:'E3 · Équation d’une droite',t:'Famille 3 · Trouver une équation cartésienne (vecteur directeur ou deux points)',lead:'Les exercices 1, 2, 3, 5 et 6 de ton manuel.',
+meth:['Si on donne deux points B et C, je calcule $\\overrightarrow{BC}$ : c’est un vecteur directeur.','Avec $\\vec{u}(-b\\,;a)$, je trouve $a$ et $b$.','J’écris $ax+by+c=0$, je remplace par les coordonnées d’un point et je trouve $c$.','Je vérifie avec un autre point si j’en ai un.'],
+w:[{t:'Exemple résolu',q:'Équation de la droite passant par $A(3\\,;-4)$ et $B(1\\,;-1)$.',steps:[
+{t:'Étape 1 · Un vecteur directeur',h:'<p>$\\overrightarrow{AB}(1-3\\,;-1-(-4))=(-2\\,;3)$.</p>'},
+{t:'Étape 2 · Les nombres a et b',h:'<p>$(-b\\,;a)=(-2\\,;3)$, donc $a=3$ et $b=2$. L’équation est de la forme $3x+2y+c=0$.</p>'},
+{t:'Étape 3 · Le nombre c',h:'<p>A est sur la droite : $3\\times3+2\\times(-4)+c=0$, donc $9-8+c=0$, donc $c=-1$.</p>'},
+{t:'Conclusion et vérification',h:'<p>$3x+2y-1=0$. Avec B : $3\\times1+2\\times(-1)-1=0$. C’est juste.</p>'}]}],
+ex:[
+{id:'e3a',lvl:1,q:'Droite passant par $A(-4\\,;3)$, de vecteur directeur $\\vec{u}(3\\,;1)$.',parts:[{p:'Équation cartésienne.',t:'eqxy',a:'x-3y+13=0'}],c:'<p>$(-b\\,;a)=(3\\,;1)$, donc $a=1$, $b=-3$ : $x-3y+c=0$. A : $-4-9+c=0$, donc $c=13$. Équation : $x-3y+13=0$.</p>'},
+{id:'e3b',lvl:1,q:'Droite de vecteur directeur $\\vec{u}(-2\\,;5)$ qui passe par l’origine.',parts:[{p:'Équation cartésienne.',t:'eqxy',a:'5x+2y=0'}],c:'<p>$a=5$, $b=2$ : $5x+2y+c=0$. O : $0+0+c=0$, donc $c=0$. Équation : $5x+2y=0$.</p>'},
+{id:'e3c',lvl:2,q:'Droite passant par $A(2\\,;4)$ et $B(-2\\,;6)$.',parts:[{p:'Équation cartésienne.',t:'eqxy',a:'x+2y-10=0'}],c:'<p>$\\overrightarrow{AB}(-4\\,;2)$. $a=2$, $b=4$ : $2x+4y+c=0$. A : $4+16+c=0$, $c=-20$. Équation : $2x+4y-20=0$, ou $x+2y-10=0$.</p>'},
+{id:'e3d',lvl:2,q:'Soit $A(0\\,;-1)$, $B(1\\,;3)$ et $C(4\\,;2)$.',parts:[{p:'Équation de la droite $(AB)$.',t:'eqxy',a:'4x-y-1=0'},{p:'Équation de la droite $d$ passant par C et parallèle à $(AB)$.',t:'eqxy',a:'4x-y-14=0'}],c:'<p>$\\overrightarrow{AB}(1\\,;4)$ : $a=4$, $b=-1$. $(AB) : 4x-y+c=0$ ; A : $0+1+c=0$, $c=-1$. $(AB) : 4x-y-1=0$.</p><p>$d$ est parallèle : même vecteur directeur, donc $4x-y+c=0$. C : $16-2+c=0$, $c=-14$. $d : 4x-y-14=0$.</p>'},
+{id:'e3e',lvl:3,q:'Droite passant par $A(5\\,;-3)$ et $B\\left(4\\,;-\\frac{3}{5}\\right)$.',parts:[{p:'Équation cartésienne (sans fraction si possible).',t:'eqxy',a:'12x+5y-45=0'}],hint:'<p>$\\overrightarrow{AB}\\left(-1\\,;\\frac{12}{5}\\right)$. Tu peux multiplier ce vecteur par 5 pour enlever la fraction : $(-5\\,;12)$ est aussi un vecteur directeur.</p>',c:'<p>$\\overrightarrow{AB}\\left(-1\\,;-\\frac{3}{5}+3\\right)=\\left(-1\\,;\\frac{12}{5}\\right)$. Le vecteur $5\\overrightarrow{AB}(-5\\,;12)$ est aussi directeur.</p><p>$a=12$, $b=5$ : $12x+5y+c=0$. A : $60-15+c=0$, $c=-45$. Équation : $12x+5y-45=0$.</p>'},
+{id:'e3f',lvl:3,q:'Soit $A(5\\,;-2)$ et $B(4\\,;1)$. La droite $d\'$ est parallèle à $(AB)$ et passe par l’origine.',parts:[{p:'Équation de $d\'$.',t:'eqxy',a:'3x+y=0'},{p:'Le point $C(-2\\,;6)$ appartient-il à $d\'$ ?',t:'qcm',o:['Oui','Non']}],c:'<p>$\\overrightarrow{AB}(-1\\,;3)$ : $a=3$, $b=1$. $d\' : 3x+y+c=0$ et O donne $c=0$ : $3x+y=0$.</p><p>C : $3\\times(-2)+6=0$. Oui, C est sur $d\'$.</p>'}
+]},
+
+{id:'ex-normal',n:'E4 · Vecteur normal',t:'Famille 4 · Lire et vérifier un vecteur normal',lead:'Les exercices 7, 8, 9 et 10 de ton manuel.',
+meth:['Pour $ax+by+c=0$ : vecteur normal $\\vec{n}(a\\,;b)$, vecteur directeur $\\vec{u}(-b\\,;a)$.','Pour vérifier qu’un vecteur est normal : son produit scalaire avec un vecteur directeur doit être 0.','Tous les vecteurs colinéaires à $\\vec{n}$ (non nuls) sont aussi des vecteurs normaux.'],
+w:[{t:'Exemple résolu',q:'Soit une droite $d$ de vecteur directeur $\\vec{u}(2\\,;5)$. Justifier que $\\vec{n}(10\\,;-4)$ est normal à $d$, puis donner deux autres vecteurs normaux.',steps:[
+{t:'Étape 1 · Le produit scalaire',h:'<p>$\\vec{u}\\cdot\\vec{n}=2\\times10+5\\times(-4)=20-20=0$.</p>'},
+{t:'Étape 2 · Conclusion',h:'<p>Les vecteurs sont orthogonaux : $\\vec{n}$ est un vecteur normal à $d$.</p>'},
+{t:'Étape 3 · D’autres vecteurs normaux',h:'<p>On multiplie $\\vec{n}$ par un nombre non nul : $\\frac{1}{2}\\vec{n}(5\\,;-2)$ et $-\\vec{n}(-10\\,;4)$.</p>'}]}],
+ex:[
+{id:'e4a',lvl:1,q:'Soit $d_1 : -2x+3y-5=0$.',parts:[{p:'Un vecteur normal de $d_1$.',t:'pair',a:[-2,3],prop:true,pre:'n→ ('}],c:'<p>$\\vec{n}(a\\,;b)=(-2\\,;3)$.</p>'},
+{id:'e4b',lvl:1,q:'Soit $d_3 : 4y+x-5=0$.',parts:[{p:'Un vecteur normal de $d_3$.',t:'pair',a:[1,4],prop:true,pre:'n→ ('}],c:'<p>On range l’équation : $x+4y-5=0$. Donc $a=1$, $b=4$ et $\\vec{n}(1\\,;4)$.</p>'},
+{id:'e4c',lvl:1,q:'Soit $d : 4x-5y+1=0$.',parts:[{p:'Un vecteur directeur de $d$.',t:'pair',a:[5,4],prop:true,pre:'u→ ('}],c:'<p>$\\vec{u}(-b\\,;a)=(5\\,;4)$.</p>'},
+{id:'e4d',lvl:2,q:'Proposer une équation d’une droite $d$ telle que $\\vec{n}(2\\,;-3)$ soit un vecteur normal à $d$.',parts:[{p:'Le nombre $c$ peut être choisi librement. Choisis $c=0$.',t:'eqxy',a:'2x-3y=0'}],c:'<p>$2x-3y+c=0$ convient pour tout $c$. Avec $c=0$ : $2x-3y=0$. Avec $c=1$, on obtient une autre droite parallèle : $2x-3y+1=0$.</p>'},
+{id:'e4e',lvl:2,q:'Lecture graphique.',g:{xr:[-1,6],yr:[-2,5],lines:[{m:0.5,p:-1,c:'cf',t:'d',tx:5.5,ty:2,anchor:'start'}],pts:[{x:0,y:-1,t:'(0 ; −1)',pos:'e'},{x:2,y:0,t:'(2 ; 0)',pos:'s'}],aria:'Droite passant par (0 ; −1) et (2 ; 0)',expl:'<p>La droite bleue $d$ passe par les points noirs $(0\\,;-1)$ et $(2\\,;0)$.</p>'},parts:[{p:'Un vecteur directeur de $d$.',t:'pair',a:[2,1],prop:true,pre:'u→ ('},{p:'Un vecteur normal de $d$.',t:'pair',a:[1,-2],prop:true,pre:'n→ ('}],c:'<p>Entre les deux points, on avance de 2 et on monte de 1 : $\\vec{u}(2\\,;1)$.</p><p>Un vecteur normal : on cherche $\\vec{n}$ avec $\\vec{u}\\cdot\\vec{n}=0$. $\\vec{n}(1\\,;-2)$ convient : $2\\times1+1\\times(-2)=0$.</p>'}
+]},
+
+{id:'ex-eqnormal',n:'E5 · Vecteur normal et perpendiculaires',t:'Famille 5 · Droite donnée par un vecteur normal ; perpendiculaires ; médiatrice',lead:'Les exercices 11, 12 et 13 de ton manuel, plus la médiatrice.',
+meth:['Avec un vecteur normal $\\vec{n}(a\\,;b)$ : j’écris directement $ax+by+c=0$.','Je remplace par les coordonnées du point pour trouver $c$.','Pour une perpendiculaire à $d$ : le vecteur directeur de $d$ devient le vecteur normal de la nouvelle droite.','Pour une médiatrice de $[AB]$ : elle passe par le milieu de $[AB]$ et $\\overrightarrow{AB}$ est un vecteur normal.'],
+w:[{t:'Exemple résolu',q:'Droite $d\'$ perpendiculaire à $d : x+3y-2=0$ et passant par $A(3\\,;-1)$.',steps:[
+{t:'Étape 1 · Vecteur directeur de d',h:'<p>$\\vec{u}(-b\\,;a)=(-3\\,;1)$.</p>'},
+{t:'Étape 2 · C’est un vecteur normal de d′',h:'<p>$d\'$ est perpendiculaire à $d$. Donc $\\vec{u}(-3\\,;1)$ est un vecteur normal de $d\'$ : $-3x+y+c=0$.</p>'},
+{t:'Étape 3 · Le nombre c',h:'<p>A : $-3\\times3+(-1)+c=0$, donc $-10+c=0$, donc $c=10$.</p>'},
+{t:'Conclusion',h:'<p>$d\' : -3x+y+10=0$.</p>'}]},
+{t:'Deuxième exemple résolu : la médiatrice',q:'Équation de la médiatrice du segment $[AB]$ avec $A(1\\,;2)$ et $B(5\\,;4)$.',g:{xr:[-1,7],yr:[-1,7],segs:[{x1:1,y1:2,x2:5,y2:4,c:'ck'}],lines:[LN(2,1,-9,{c:'cf',t:'médiatrice',tx:4.6,ty:0.6,anchor:'start'})],ras:[{x:3,y:3,d1:[2,1],d2:[-1,2]}],pts:[{x:1,y:2,t:'A',pos:'w'},{x:5,y:4,t:'B',pos:'e'},{x:3,y:3,t:'M',pos:'ne',c:'cm'}],aria:'Médiatrice du segment [AB]',expl:'<p>Le segment noir $[AB]$. Son milieu est le point vert M. La droite bleue est la médiatrice : elle passe par M et forme un angle droit avec $[AB]$.</p>'},steps:[
+{t:'Étape 1 · Le milieu',h:'<p>$M\\left(\\frac{1+5}{2}\\,;\\frac{2+4}{2}\\right)=(3\\,;3)$.</p>'},
+{t:'Étape 2 · Le vecteur normal',h:'<p>La médiatrice est perpendiculaire à $[AB]$ : $\\overrightarrow{AB}(4\\,;2)$ est un vecteur normal. Équation : $4x+2y+c=0$.</p>'},
+{t:'Étape 3 · Le nombre c',h:'<p>M : $12+6+c=0$, donc $c=-18$. Équation : $4x+2y-18=0$, ou $2x+y-9=0$.</p>'}]}],
+ex:[
+{id:'e5a',lvl:1,q:'Droite passant par $A(-3\\,;2)$, de vecteur normal $\\vec{n}(-4\\,;1)$.',parts:[{p:'Équation cartésienne.',t:'eqxy',a:'-4x+y-14=0'}],c:'<p>$-4x+y+c=0$. A : $12+2+c=0$, donc $c=-14$. Équation : $-4x+y-14=0$.</p>'},
+{id:'e5b',lvl:1,q:'Droite passant par $A(-5\\,;4)$, de vecteur normal $\\vec{n}(3\\,;-1)$.',parts:[{p:'Équation cartésienne.',t:'eqxy',a:'3x-y+19=0'}],c:'<p>$3x-y+c=0$. A : $-15-4+c=0$, donc $c=19$.</p>'},
+{id:'e5c',lvl:2,q:'Soit $(d_1) : 3x-4y+1=0$. La droite $(d_2)$ est perpendiculaire à $(d_1)$ et passe par $A(1\\,;1)$ (bac 2020).',parts:[{p:'Équation de $(d_2)$.',t:'eqxy',a:'4x+3y-7=0'}],c:'<p>Vecteur directeur de $d_1$ : $(4\\,;3)$. C’est un vecteur normal de $d_2$ : $4x+3y+c=0$. A : $4+3+c=0$, $c=-7$. $(d_2) : 4x+3y-7=0$.</p>'},
+{id:'e5d',lvl:2,q:'Soit $\\mathscr{D} : x+3y-5=0$ et $B(4\\,;2)$. La droite $\\mathscr{D}\'$ passe par B et est perpendiculaire à $\\mathscr{D}$ (bac 2020).',parts:[{p:'Équation de $\\mathscr{D}\'$.',t:'eqxy',a:'3x-y-10=0'}],c:'<p>Vecteur directeur de $\\mathscr{D}$ : $(-3\\,;1)$, donc vecteur normal de $\\mathscr{D}\'$ : $-3x+y+c=0$. B : $-12+2+c=0$, $c=10$. $-3x+y+10=0$, soit $3x-y-10=0$.</p>'},
+{id:'e5e',lvl:3,q:'Soit $A(-2\\,;1)$ et $B(4\\,;3)$.',parts:[{p:'Équation de la médiatrice de $[AB]$.',t:'eqxy',a:'3x+y-5=0'}],hint:'<p>Le milieu de $[AB]$ est $(1\\,;2)$ et $\\overrightarrow{AB}(6\\,;2)$ est un vecteur normal.</p>',c:'<p>Milieu $M(1\\,;2)$. $\\overrightarrow{AB}(6\\,;2)$ : $6x+2y+c=0$. M : $6+4+c=0$, $c=-10$. $6x+2y-10=0$, soit $3x+y-5=0$.</p>'}
+]},
+
+{id:'ex-projete',n:'E6 · Projeté orthogonal',t:'Famille 6 · Projeté orthogonal et distance d’un point à une droite',lead:'Les exercices 14 et 15 de ton manuel, et des questions de bac.',
+meth:['Je lis un vecteur directeur $\\vec{u}$ de $d$.','$\\vec{u}$ est un vecteur normal de $(AH)$. Avec A, j’écris l’équation de $(AH)$.','Je résous le système formé par $d$ et $(AH)$ : la solution donne H.','Je vérifie H dans les deux équations.','Si on demande la distance de A à $d$, je calcule $AH$.'],
+w:[{t:'Exemple résolu',q:'Soit $d : x-3y-4=0$ et $A(3\\,;1)$. Trouver H, projeté orthogonal de A sur $d$, puis la distance de A à $d$ (bac, La Réunion 2020).',steps:[
+{t:'Étape 1 · Équation de (AH)',h:'<p>Vecteur directeur de $d$ : $\\vec{u}(3\\,;1)$. C’est un vecteur normal de $(AH)$ : $3x+y+c=0$. A : $9+1+c=0$, $c=-10$. $(AH) : 3x+y-10=0$.</p>'},
+{t:'Étape 2 · Le système',h:'<p>$d$ donne $x=3y+4$. Je remplace : $3(3y+4)+y-10=0$, donc $10y+2=0$, donc $y=-0{,}2$. Puis $x=3\\times(-0{,}2)+4=3{,}4$.</p><p>$H(3{,}4\\,;-0{,}2)$.</p>'},
+{t:'Étape 3 · La distance',h:'<p>$AH^2=(3{,}4-3)^2+(-0{,}2-1)^2=0{,}16+1{,}44=1{,}6$. $AH=\\sqrt{1{,}6}\\approx1{,}26$.</p><p>C’est la plus courte distance entre le point A et la droite $d$.</p>'}]}],
+ex:[
+{id:'e6a',lvl:2,q:'Soit $d : -3x+2y-1=0$ et $P(-1\\,;3)$. K est le projeté orthogonal de P sur $d$.',parts:[{p:'Équation de $(PK)$.',t:'eqxy',a:'2x+3y-7=0'},{p:'Abscisse de K (tu peux écrire une fraction).',t:'num',a:11/13},{p:'Ordonnée de K.',t:'num',a:23/13}],c:'<p>Vecteur directeur de $d$ : $(-2\\,;-3)$, ou $(2\\,;3)$. Vecteur normal de $(PK)$ : $(2\\,;3)$. $2x+3y+c=0$ ; P : $-2+9+c=0$, $c=-7$.</p><p>$d$ donne $y=\\frac{3x+1}{2}$. Alors $2x+\\frac{3(3x+1)}{2}-7=0$. Je multiplie par 2 : $4x+9x+3-14=0$, $13x=11$, $x=\\frac{11}{13}$. Puis $y=\\frac{3\\times\\frac{11}{13}+1}{2}=\\frac{46}{26}=\\frac{23}{13}$.</p>'},
+{id:'e6b',lvl:2,q:'Soit $\\mathscr{D} : x+3y-5=0$ et $\\mathscr{D}\' : 3x-y-10=0$ (bac 2020). H est le projeté orthogonal de $B(4\\,;2)$ sur $\\mathscr{D}$.',parts:[{p:'Abscisse de H.',t:'num',a:3.5},{p:'Ordonnée de H.',t:'num',a:0.5}],c:'<p>H est l’intersection de $\\mathscr{D}$ et $\\mathscr{D}\'$. $\\mathscr{D}\'$ donne $y=3x-10$. Alors $x+3(3x-10)-5=0$, $10x-35=0$, $x=3{,}5$ et $y=0{,}5$.</p>'},
+{id:'e6c',lvl:3,q:'Soit $d : x+3y-6=0$ et $C(2\\,;4)$ (bac 2020). K est le projeté orthogonal de C sur $d$.',parts:[{p:'Abscisse de K.',t:'num',a:1.2},{p:'Ordonnée de K.',t:'num',a:1.6},{p:'Distance de C à $d$ (valeur exacte ou approchée à 0,01).',t:'num',a:Math.sqrt(6.4),tol:0.01}],c:'<p>$(CK)$ : normal $(-3\\,;1)$, $-3x+y+c=0$, C : $-6+4+c=0$, $c=2$.</p><p>Système (voir rappel R6) : $K(1{,}2\\,;1{,}6)$.</p><p>$CK^2=0{,}8^2+2{,}4^2=0{,}64+5{,}76=6{,}4$, donc $CK=\\sqrt{6{,}4}\\approx2{,}53$.</p>'}
+]},
+
+{id:'ex-cercle',n:'E7 · Équation de cercle',t:'Famille 7 · Écrire l’équation d’un cercle',lead:'Les exercices 16, 19 et 20 de ton manuel, et le cercle de diamètre $[AB]$.',
+meth:['Je repère le centre $(x_A\\,;y_A)$ : il donne $(x-x_A)^2+(y-y_A)^2$.','Je trouve $r^2$ : c’est le rayon au carré, ou la distance au carré entre le centre et un point du cercle.','Pour un diamètre $[AB]$ : centre = milieu de $[AB]$, et $r^2=\\frac{AB^2}{4}$.','J’écris $(x-x_A)^2+(y-y_A)^2=r^2$.'],
+w:[{t:'Exemple résolu',q:'Cercle de centre $A(2\\,;-3)$ passant par $B(2\\,;-1)$.',g:{xr:[-2,6],yr:[-6,1],circs:[{cx:2,cy:-3,r:2,c:'cs'}],segs:[{x1:2,y1:-3,x2:2,y2:-1,c:'cm',t:'r = 2',tx:2,ty:-2,anchor:'start'}],pts:[{x:2,y:-3,t:'A',pos:'s'},{x:2,y:-1,t:'B',pos:'n'}],aria:'Cercle de centre A passant par B',expl:'<p>Le cercle violet a pour centre A. Il passe par B. Le segment vert $[AB]$ est un rayon : il mesure 2.</p>'},steps:[
+{t:'Étape 1 · La forme',h:'<p>$(x-2)^2+(y+3)^2=r^2$.</p>'},
+{t:'Étape 2 · Le rayon au carré',h:'<p>$r^2=AB^2=(2-2)^2+(-1+3)^2=0+4=4$.</p>'},
+{t:'Conclusion',h:'<p>$(x-2)^2+(y+3)^2=4$.</p>'}]}],
+ex:[
+{id:'e7a',lvl:1,q:'Cercle de centre $B(-4\\,;-2)$ et de rayon $\\sqrt{20}$.',parts:[{p:'Équation du cercle.',t:'eqxy',a:'(x+4)^2+(y+2)^2=20'}],c:'<p>$(x+4)^2+(y+2)^2=(\\sqrt{20})^2=20$.</p>'},
+{id:'e7b',lvl:1,q:'Cercle d’équation $(x-1)^2+(y+5)^2=49$.',parts:[{p:'Coordonnées du centre.',t:'pair',a:[1,-5],pre:'('},{p:'Rayon.',t:'num',a:7}],c:'<p>Centre $(1\\,;-5)$ : attention au signe de $y+5=y-(-5)$. Rayon $\\sqrt{49}=7$.</p>'},
+{id:'e7c',lvl:2,q:'Cercle de centre $A(-2\\,;3)$ passant par $B(1\\,;0)$.',parts:[{p:'Équation du cercle.',t:'eqxy',a:'(x+2)^2+(y-3)^2=18'}],c:'<p>$r^2=3^2+(-3)^2=18$. $(x+2)^2+(y-3)^2=18$.</p>'},
+{id:'e7d',lvl:2,q:'Cercle de diamètre $[AB]$ avec $A(3\\,;1)$ et $B(-3\\,;3)$ (bac 2020).',parts:[{p:'Équation du cercle.',t:'eqxy',a:'x^2+(y-2)^2=10'}],c:'<p>Centre $M(0\\,;2)$. $AB^2=36+4=40$, $r^2=10$. Équation : $x^2+(y-2)^2=10$.</p>'},
+{id:'e7e',lvl:3,q:'Cercle de diamètre $[AB]$ avec $A(2\\,;1)$ et $B(4\\,;2)$ (bac 2020).',parts:[{p:'Coordonnées du centre $\\Omega$.',t:'pair',a:[3,1.5],pre:'Ω('},{p:'Valeur de $r^2$.',t:'num',a:1.25},{p:'Équation du cercle.',t:'eqxy',a:'(x-3)^2+(y-1.5)^2=1.25'}],c:'<p>$\\Omega\\left(3\\,;\\frac{3}{2}\\right)$. $AB^2=4+1=5$, donc $r^2=\\frac{5}{4}=1{,}25$ et $r=\\frac{\\sqrt5}{2}$.</p><p>$(x-3)^2+(y-1{,}5)^2=1{,}25$.</p>'},
+{id:'e7f',lvl:3,q:'On donne quatre cercles de rayon 2 (exercice 17 du manuel).',g:{xr:[-4,4],yr:[-4,4],circs:[{cx:1,cy:-1,r:2,c:'cf',t:'𝒞1',tx:2.7,ty:-3.2},{cx:-1,cy:-1,r:2,c:'cm',dash:'12 6',t:'𝒞2',tx:-3.4,ty:-3.2},{cx:-1,cy:1,r:2,c:'ct',dash:'5 5',t:'𝒞3',tx:-3.4,ty:3.2},{cx:1,cy:1,r:2,c:'cs',dash:'2 6',t:'𝒞4',tx:2.7,ty:3.2}],aria:'Quatre cercles de rayon 2',expl:'<p>Quatre cercles de rayon 2. $\\mathscr{C}_1$ : bleu, trait plein, en bas à droite. $\\mathscr{C}_2$ : vert, tirets longs, en bas à gauche. $\\mathscr{C}_3$ : orange, tirets courts, en haut à gauche. $\\mathscr{C}_4$ : violet, pointillés, en haut à droite.</p>'},parts:[{p:'Quel cercle a pour équation $(x+1)^2+(y-1)^2=4$ ?',t:'qcm',o:['$\\mathscr{C}_3$','$\\mathscr{C}_1$','$\\mathscr{C}_2$','$\\mathscr{C}_4$']},{p:'Quel cercle a pour équation $(x-1)^2+(y+1)^2=4$ ?',t:'qcm',o:['$\\mathscr{C}_1$','$\\mathscr{C}_3$','$\\mathscr{C}_2$','$\\mathscr{C}_4$']}],c:'<p>$(x+1)^2+(y-1)^2=4$ : centre $(-1\\,;1)$, en haut à gauche, c’est $\\mathscr{C}_3$.</p><p>$(x-1)^2+(y+1)^2=4$ : centre $(1\\,;-1)$, en bas à droite, c’est $\\mathscr{C}_1$.</p>'}
+]},
+
+{id:'ex-reconnaitre',n:'E8 · Reconnaître un cercle',t:'Famille 8 · Retrouver le centre et le rayon (compléter les carrés)',lead:'Les exercices 21, 22 et 23 de ton manuel.',
+meth:['Je vérifie que $x^2$ et $y^2$ ont le même nombre devant (souvent 1).','Je complète le carré pour $x$, puis pour $y$.','Je mets les nombres seuls à droite.','Je conclus avec le signe du nombre de droite.'],
+w:[{t:'Exemple résolu',q:'$x^2+y^2+2x-4y-5=0$ est-elle une équation de cercle ?',steps:[
+{t:'Étape 1 · Je regroupe',h:'<p>$(x^2+2x)+(y^2-4y)-5=0$.</p>'},
+{t:'Étape 2 · Je complète les carrés',h:'<p>$x^2+2x=(x+1)^2-1$ et $y^2-4y=(y-2)^2-4$.</p>'},
+{t:'Étape 3 · Je simplifie',h:'<p>$(x+1)^2-1+(y-2)^2-4-5=0$, donc $(x+1)^2+(y-2)^2=10$.</p>'},
+{t:'Conclusion',h:'<p>$10>0$ : c’est le cercle de centre $(-1\\,;2)$ et de rayon $\\sqrt{10}$.</p>'}]}],
+ex:[
+{id:'e8a',lvl:1,q:'Complète le carré.',parts:[{p:'$x^2+6x=(x+3)^2-\\ldots$ Donne le nombre manquant.',t:'num',a:9}],c:'<p>$(x+3)^2=x^2+6x+9$, donc $x^2+6x=(x+3)^2-9$.</p>'},
+{id:'e8b',lvl:2,q:'$x^2+y^2-4x+6y-3=0$.',parts:[{p:'Coordonnées du centre.',t:'pair',a:[2,-3],pre:'('},{p:'Rayon.',t:'num',a:4}],c:'<p>$(x-2)^2-4+(y+3)^2-9-3=0$, donc $(x-2)^2+(y+3)^2=16$. Centre $(2\\,;-3)$, rayon 4.</p>'},
+{id:'e8c',lvl:2,q:'$x^2+y^2-8x+2y+17=0$.',parts:[{p:'Quel est cet ensemble de points ?',t:'qcm',o:['Un seul point : $(4\\,;-1)$','Un cercle de centre $(4\\,;-1)$ et de rayon 17','Un cercle de centre $(-4\\,;1)$','Aucun point']}],c:'<p>$(x-4)^2-16+(y+1)^2-1+17=0$, donc $(x-4)^2+(y+1)^2=0$. Une somme de deux carrés est nulle seulement si les deux carrés sont nuls : un seul point, $(4\\,;-1)$.</p>'},
+{id:'e8d',lvl:3,q:'$x^2+y^2+2x+4y+9=0$.',parts:[{p:'Quel est cet ensemble de points ?',t:'qcm',o:['Aucun point','Un cercle de rayon 2','Un cercle de rayon 3','Le point $(-1\\,;-2)$']}],c:'<p>$(x+1)^2-1+(y+2)^2-4+9=0$, donc $(x+1)^2+(y+2)^2=-4$. Une somme de carrés ne peut pas être négative : aucun point.</p>'},
+{id:'e8e',lvl:3,q:'$4x^2+y^2+8x-4y-5=0$ (exercice 23 du manuel).',parts:[{p:'Est-ce une équation de cercle ?',t:'qcm',o:['Non, car $x^2$ et $y^2$ n’ont pas le même nombre devant','Oui, de centre $(-1\\,;2)$','Oui, de centre $(-4\\,;2)$']}],c:'<p>Devant $x^2$ il y a 4, devant $y^2$ il y a 1. Une équation de cercle a le même nombre devant $x^2$ et $y^2$. Ce n’est pas un cercle.</p>'}
+]},
+
+{id:'ex-intersections',n:'E9 · Intersections et disques',t:'Famille 9 · Appartenance, intersections droite-cercle, tangente, disques',lead:'L’exercice 24 et l’exercice 29 de ton manuel, avec la tangente à un cercle.',
+meth:['Un point est sur une courbe si ses coordonnées vérifient son équation.','Droite et cercle : j’isole $y$ dans la droite, je remplace dans le cercle, je résous l’équation du second degré.','Axe des abscisses : je remplace $y$ par 0. Axe des ordonnées : je remplace $x$ par 0.','Tangente au cercle en T : le rayon $\\overrightarrow{\\Omega T}$ est un vecteur normal de la tangente.'],
+w:[{t:'Exemple résolu : la tangente',q:'Cercle de centre $\\Omega(3\\,;4)$ passant par $T(6\\,;8)$. Équation de la tangente au cercle en T.',g:{xr:[-1,11],yr:[-1,11],circs:[{cx:3,cy:4,r:5,c:'cs'}],lines:[LN(3,4,-50,{c:'cf',t:'tangente',tx:3.2,ty:10.5,anchor:'start'})],segs:[VEC(3,4,3,4,'cr','ΩT',{anchor:'end',tx:4.4,dy:0})],ras:[{x:6,y:8,d1:[-3,-4],d2:[4,-3]}],pts:[{x:3,y:4,t:'Ω',pos:'sw'},{x:6,y:8,t:'T',pos:'ne'}],aria:'Tangente à un cercle',expl:'<p>Le cercle violet a pour centre $\\Omega$. La flèche rouge va de $\\Omega$ à T : c’est un rayon. La droite bleue touche le cercle seulement en T : c’est la tangente. Elle forme un angle droit avec le rayon.</p>'},steps:[
+{t:'Étape 1 · Le vecteur normal',h:'<p>La tangente est perpendiculaire au rayon $[\\Omega T]$. Donc $\\overrightarrow{\\Omega T}(3\\,;4)$ est un vecteur normal : $3x+4y+c=0$.</p>'},
+{t:'Étape 2 · Le nombre c',h:'<p>T est sur la tangente : $18+32+c=0$, donc $c=-50$.</p>'},
+{t:'Conclusion',h:'<p>La tangente a pour équation $3x+4y-50=0$.</p>'}]}],
+ex:[
+{id:'e9a',lvl:1,q:'Cercle $(x+4)^2+(y+2)^2=20$.',parts:[{p:'Passe-t-il par l’origine ?',t:'qcm',o:['Oui, car $16+4=20$','Non, car $-4-2=-6$','Non, car $0$ n’est pas $20$']}],c:'<p>$(0+4)^2+(0+2)^2=16+4=20$. L’équation est vérifiée : le cercle passe par l’origine.</p>'},
+{id:'e9b',lvl:2,q:'Cercle de centre $(3\\,;4)$ et de rayon 5 : $(x-3)^2+(y-4)^2=25$.',parts:[{p:'Abscisses des points d’intersection avec l’axe des abscisses (sépare par un point-virgule).',t:'nums',a:[0,6]},{p:'Ordonnées des points d’intersection avec l’axe des ordonnées.',t:'nums',a:[0,8]}],c:'<p>Axe des abscisses, $y=0$ : $(x-3)^2+16=25$, $(x-3)^2=9$, $x-3=3$ ou $x-3=-3$, donc $x=6$ ou $x=0$.</p><p>Axe des ordonnées, $x=0$ : $9+(y-4)^2=25$, $(y-4)^2=16$, donc $y=8$ ou $y=0$.</p>'},
+{id:'e9c',lvl:2,q:'Droite $x+y-2=0$ et cercle $(x+1)^2+(y+1)^2=16$.',parts:[{p:'Abscisses des points d’intersection.',t:'nums',a:[-1,3]},{p:'Ordonnée du point d’abscisse 3.',t:'num',a:-1}],c:'<p>$y=2-x$, donc $(x+1)^2+(3-x)^2=16$, $2x^2-4x-6=0$, $x^2-2x-3=0$, $x=-1$ ou $x=3$. Pour $x=3$ : $y=-1$.</p>'},
+{id:'e9d',lvl:3,q:'Cercle de centre $\\Omega(1\\,;2)$ passant par $T(4\\,;6)$.',parts:[{p:'Rayon du cercle.',t:'num',a:5},{p:'Équation de la tangente au cercle en T.',t:'eqxy',a:'3x+4y-36=0'}],c:'<p>$\\overrightarrow{\\Omega T}(3\\,;4)$, $r=\\sqrt{9+16}=5$.</p><p>Tangente : $3x+4y+c=0$, T : $12+24+c=0$, $c=-36$. $3x+4y-36=0$.</p>'},
+{id:'e9e',lvl:3,q:'Droite $y=x+5$ et cercle $x^2+y^2=4$.',parts:[{p:'Combien de points d’intersection ?',t:'qcm',o:['Aucun','Un','Deux']}],hint:'<p>Remplace $y$ par $x+5$ et calcule le discriminant.</p>',c:'<p>$x^2+(x+5)^2=4$, donc $2x^2+10x+21=0$. $\\Delta=100-168=-68<0$. Pas de solution : la droite ne coupe pas le cercle.</p>'},
+{id:'e9f',lvl:3,q:'Exercice 29 : l’ensemble E est défini par $(x-7)^2+(y-10)^2\\leqslant9$ et $(x-6)^2+(y-6)^2\\leqslant4$.',parts:[{p:'Le point $(6{,}5\\,;7{,}5)$ est-il dans E ?',t:'qcm',o:['Oui : $6{,}5\\leqslant9$ et $2{,}5\\leqslant4$','Non : il est seulement dans le premier disque','Non : il est seulement dans le deuxième disque']},{p:'Le symétrique de E par rapport à la droite $x=8$ : quelles sont les abscisses des deux centres ?',t:'nums',a:[9,10]}],c:'<p>$(6{,}5-7)^2+(7{,}5-10)^2=0{,}25+6{,}25=6{,}5\\leqslant9$ et $(6{,}5-6)^2+(7{,}5-6)^2=0{,}25+2{,}25=2{,}5\\leqslant4$. Le point est dans E.</p><p>Par la symétrie d’axe $x=8$, l’abscisse $x$ devient $16-x$ : 7 devient 9 et 6 devient 10. E′ : $(x-9)^2+(y-10)^2\\leqslant9$ et $(x-10)^2+(y-6)^2\\leqslant4$.</p>'}
+]},
+
+{id:'ex-synthese',n:'E10 · Problèmes de synthèse',t:'Famille 10 · Problèmes de synthèse (sujets de bac)',lead:'Les exercices 25 à 28 de ton manuel : des problèmes complets, comme dans les contrôles. Prends le temps de faire un dessin.',
+meth:['Je lis tout l’énoncé et je fais un dessin à main levée dans un repère.','Je traite les questions dans l’ordre : chaque réponse sert pour la suivante.','Pour chaque question, je reconnais la méthode : équation de droite, vecteur normal, projeté, cercle.','Je vérifie chaque résultat (un point doit vérifier l’équation de sa droite).'],
+w:[{t:'Problème résolu (bac 2020, sujet 1)',q:'$A(3\\,;1)$, $B(-3\\,;3)$ et $C(2\\,;4)$. 1. Montrer que $x+3y-6=0$ est une équation de $(AB)$. 2. Équation de $d$, perpendiculaire à $(AB)$ passant par C. 3. Coordonnées de K, projeté orthogonal de C sur $(AB)$. 4. Équation du cercle de diamètre $[AB]$.',g:{xr:[-4,5],yr:[-1,6],lines:[LN(1,3,-6,{c:'cf',t:'(AB)',tx:4.3,ty:0.2,anchor:'start'}),LN(-3,1,2,{c:'ct',t:'d',tx:2.6,ty:5.6,anchor:'start'})],circs:[{cx:0,cy:2,r:Math.sqrt(10),c:'cs',dash:'2 6'}],ras:[{x:1.2,y:1.6,d1:[3,-1],d2:[1,3]}],pts:[{x:3,y:1,t:'A',pos:'se'},{x:-3,y:3,t:'B',pos:'nw'},{x:2,y:4,t:'C',pos:'e'},{x:1.2,y:1.6,t:'K',pos:'sw',c:'cm'}],aria:'Figure du problème de bac',expl:'<p>La droite bleue $(AB)$, la droite orange en tirets $d$ qui passe par C, le point vert K où elles se coupent, et le cercle violet en pointillés de diamètre $[AB]$.</p>'},steps:[
+{t:'1. A et B sont sur la droite',h:'<p>A : $3+3\\times1-6=0$. B : $-3+3\\times3-6=0$. Les deux points vérifient l’équation, donc $x+3y-6=0$ est une équation de $(AB)$.</p>'},
+{t:'2. La perpendiculaire d',h:'<p>$\\overrightarrow{AB}(-6\\,;2)$ est un vecteur normal de $d$ : $-6x+2y+c=0$. C : $-12+8+c=0$, $c=4$. $-6x+2y+4=0$, soit $-3x+y+2=0$.</p>'},
+{t:'3. Le projeté K',h:'<p>K est l’intersection de $(AB)$ et $d$. $d$ donne $y=3x-2$. Alors $x+3(3x-2)-6=0$, $10x=12$, $x=1{,}2$, $y=1{,}6$. $K(1{,}2\\,;1{,}6)$.</p>'},
+{t:'4. Le cercle de diamètre [AB]',h:'<p>Centre : milieu $M(0\\,;2)$. $AB^2=40$, $r^2=10$. Équation : $x^2+(y-2)^2=10$.</p>'}]}],
+ex:[
+{id:'e10a',lvl:2,title:'QCM (bac, La Réunion 2020)',q:'Pour chaque question, une seule réponse est juste.',parts:[{p:'Question 1. ABCD est un parallélogramme avec $AB=3$, $AD=4$ et $\\widehat{BAD}=\\frac{\\pi}{3}$. $\\overrightarrow{DA}\\cdot\\overrightarrow{DC}$ est égal à :',t:'qcm',o:['$-6$','$12$','$-12$','$6$']},{p:'Question 2. La droite $(d_2)$ perpendiculaire à $(d_1) : 3x-4y+1=0$ passant par $A(1\\,;1)$ a pour équation :',t:'qcm',o:['$4x+3y-7=0$','$4x+3y=0$','$x+y-2=0$','$-4x+3y+1=0$']},{p:'Question 3. Les droites $2x-y+5=0$ et $-4x+2y+7=0$ sont :',t:'qcm',o:['parallèles','confondues','sécantes','perpendiculaires']}],c:'<p>Q1 : $\\overrightarrow{DC}=\\overrightarrow{AB}$ et $\\overrightarrow{DA}=-\\overrightarrow{AD}$. Donc $\\overrightarrow{DA}\\cdot\\overrightarrow{DC}=-\\overrightarrow{AD}\\cdot\\overrightarrow{AB}=-4\\times3\\times\\cos\\frac{\\pi}{3}=-12\\times\\frac{1}{2}=-6$.</p><p>Q2 : normal $(4\\,;3)$, $4+3+c=0$, $c=-7$.</p><p>Q3 : vecteurs normaux $(2\\,;-1)$ et $(-4\\,;2)$ colinéaires ; le point $(0\\,;5)$ de la première n’est pas sur la deuxième : parallèles.</p>'},
+{id:'e10b',lvl:3,title:'Problème (bac 2020, sujet 4)',q:'$\\mathscr{D} : x+3y-5=0$, $A(2\\,;1)$, $B(4\\,;2)$. $\\mathscr{D}\'$ passe par B et est perpendiculaire à $\\mathscr{D}$. H est le projeté orthogonal de B sur $\\mathscr{D}$. $\\mathscr{C}$ est le cercle de diamètre $[AB]$.',parts:[{p:'A est-il sur $\\mathscr{D}$ ?',t:'qcm',o:['Oui, car $2+3-5=0$','Non']},{p:'Équation de $\\mathscr{D}\'$.',t:'eqxy',a:'3x-y-10=0'},{p:'Coordonnées de H.',t:'pair',a:[3.5,0.5],pre:'H('},{p:'Équation de $\\mathscr{C}$.',t:'eqxy',a:'(x-3)^2+(y-1.5)^2=1.25'},{p:'H appartient-il à $\\mathscr{C}$ ?',t:'qcm',o:['Oui, car $0{,}25+1=1{,}25$','Non, car $3{,}5\\neq3$']}],c:'<p>$\\mathscr{D}\' : 3x-y-10=0$ (vecteur normal $(3\\,;-1)$, et B : $12-2-10=0$).</p><p>H : $y=3x-10$, $x+9x-30-5=0$, $x=3{,}5$, $y=0{,}5$.</p><p>$\\mathscr{C}$ : centre $\\Omega(3\\,;1{,}5)$, $r^2=\\frac{5}{4}$. $(x-3)^2+(y-1{,}5)^2=1{,}25$.</p><p>H : $(0{,}5)^2+(-1)^2=1{,}25$. H est sur le cercle. C’est normal : l’angle $\\widehat{AHB}$ est droit, donc H est sur le cercle de diamètre $[AB]$.</p>'},
+{id:'e10c',lvl:3,title:'Problème (bac, La Réunion 2020)',q:'$A(3\\,;1)$ et $(d) : x-3y-4=0$.',parts:[{p:'Coordonnées du point B de $(d)$ d’abscisse 7.',t:'pair',a:[7,1],pre:'B('},{p:'Un vecteur normal de $(d)$.',t:'pair',a:[1,-3],prop:true,pre:'n→ ('},{p:'Équation de $(\\Delta)$, perpendiculaire à $(d)$ passant par A.',t:'eqxy',a:'3x+y-10=0'},{p:'Coordonnées du projeté orthogonal H de A sur $(d)$.',t:'pair',a:[3.4,-0.2],pre:'H('},{p:'Distance AH (approchée à 0,01).',t:'num',a:Math.sqrt(1.6),tol:0.01}],c:'<p>B : $7-3y-4=0$, $y=1$. $\\vec{n}(1\\,;-3)$. $(\\Delta) : 3x+y-10=0$. $H(3{,}4\\,;-0{,}2)$. $AH=\\sqrt{1{,}6}\\approx1{,}26$ : c’est la distance du point A à la droite $(d)$.</p>'},
+{id:'e10d',lvl:3,title:'Problème : le cercle qui passe par trois points',q:'$A(-1\\,;0)$, $B(5\\,;0)$ et $C(0\\,;-5)$. On cherche le centre $\\Omega$ du cercle qui passe par A, B et C.',parts:[{p:'Équation de la médiatrice de $[AB]$ (c’est une droite verticale).',t:'eqxy',a:'x=2'},{p:'Équation de la médiatrice de $[AC]$.',t:'eqxy',a:'x-5y-12=0'},{p:'Coordonnées de $\\Omega$.',t:'pair',a:[2,-2],pre:'Ω('},{p:'Rayon du cercle (valeur exacte).',t:'num',a:Math.sqrt(13)}],hint:'<p>Le centre du cercle qui passe par trois points est à la même distance des trois points : il est sur les médiatrices des côtés.</p>',c:'<p>Milieu de $[AB]$ : $(2\\,;0)$. $\\overrightarrow{AB}(6\\,;0)$ est un vecteur normal : $6x+c=0$, et $12+c=0$ donne $c=-12$. Donc $6x-12=0$, soit $x=2$.</p><p>Milieu de $[AC]$ : $(-0{,}5\\,;-2{,}5)$. $\\overrightarrow{AC}(1\\,;-5)$ est un vecteur normal : $x-5y+c=0$ ; $-0{,}5+12{,}5+c=0$, donc $c=-12$. Équation : $x-5y-12=0$.</p><p>$\\Omega$ est sur les deux médiatrices : $x=2$, puis $2-5y-12=0$, donc $y=-2$. $\\Omega(2\\,;-2)$.</p><p>Rayon : $\\Omega A^2=(-1-2)^2+(0+2)^2=9+4=13$, donc $r=\\sqrt{13}$. Vérification avec C : $(0-2)^2+(-5+2)^2=4+9=13$.</p>'}
+]}
+];
+
+/* ================= FICHE MÉMO ================= */
+const P_MEMO={id:'memo',g:'cou',n:'Fiche mémo',t:'Fiche mémo : tout le chapitre sur une page',lead:'À relire avant un contrôle. Tu peux l’imprimer.',h:()=>`
+<div class="row2" style="margin:0 0 14px"><button class="btn" data-act="print">Imprimer la fiche</button></div>
+${card('1. Les formules de base',`<div class="scroll"><table class="form"><tbody>
+<tr><td>Vecteur $\\overrightarrow{AB}$</td><td>$(x_B-x_A\\,;y_B-y_A)$</td></tr>
+<tr><td>Distance</td><td>$AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$</td></tr>
+<tr><td>Milieu de $[AB]$</td><td>$\\left(\\frac{x_A+x_B}{2}\\,;\\frac{y_A+y_B}{2}\\right)$</td></tr>
+<tr><td>Colinéaires</td><td>$xy\'-yx\'=0$</td></tr>
+<tr><td>Orthogonaux</td><td>$xx\'+yy\'=0$</td></tr></tbody></table></div>`)}
+${card('2. Droite $ax+by+c=0$',ul(['Vecteur directeur : $\\vec{u}(-b\\,;a)$. Vecteur normal : $\\vec{n}(a\\,;b)$.','Avec un point et $\\vec{u}$ (ou deux points) : je trouve $a$ et $b$ avec $(-b\\,;a)$, puis $c$ avec le point.','Avec un point et $\\vec{n}$ : $a$ et $b$ sont les coordonnées de $\\vec{n}$, puis $c$ avec le point.','Parallèles : vecteurs directeurs colinéaires. Perpendiculaires : $aa\'+bb\'=0$.','Perpendiculaire à $d$ : le vecteur directeur de $d$ devient le vecteur normal.']))}
+${card('3. Projeté orthogonal H de A sur $d$',ul(['Équation de $(AH)$ : vecteur normal = vecteur directeur de $d$, et passe par A.','H = solution du système formé par $d$ et $(AH)$.','Distance de A à $d$ = $AH$.']))}
+${card('4. Cercles',ul(['Centre $(x_A\\,;y_A)$, rayon $r$ : $(x-x_A)^2+(y-y_A)^2=r^2$.','Si on connaît un point B du cercle : $r^2=AB^2$.','Diamètre $[AB]$ : centre = milieu, $r^2=\\frac{AB^2}{4}$.','Équation développée : compléter les carrés, $x^2+kx=\\left(x+\\frac{k}{2}\\right)^2-\\frac{k^2}{4}$.','Nombre de droite positif : cercle ; nul : un point ; négatif : aucun point.']))}
+${card('5. Intersections et zones',ul(['Point sur une droite ou un cercle : il vérifie l’équation.','Droite et cercle : isoler $y$, remplacer, équation du second degré.','Tangente en T : $\\overrightarrow{\\Omega T}$ est un vecteur normal.','$\\leqslant r^2$ : dans le disque ; $\\geqslant r^2$ : à l’extérieur.']))}`};
+
+/* ================= QUIZ FLASH ================= */
+/* o[0] est la bonne réponse (les choix sont mélangés à l’affichage) ; to : partie du cours à revoir */
+const QZ=[
+{q:'Les coordonnées de $\\overrightarrow{AB}$ avec $A(1\\,;2)$ et $B(4\\,;-1)$ sont :',o:['$(3\\,;-3)$','$(-3\\,;3)$','$(5\\,;1)$','$(3\\,;1)$'],to:'r-vecteurs'},
+{q:'Le milieu de $[AB]$ avec $A(2\\,;5)$ et $B(4\\,;-1)$ est :',o:['$(3\\,;2)$','$(1\\,;-3)$','$(6\\,;4)$','$(3\\,;3)$'],to:'r-distance'},
+{q:'La distance entre $A(0\\,;0)$ et $B(3\\,;4)$ est :',o:['$5$','$7$','$25$','$\\sqrt{7}$'],to:'r-distance'},
+{q:'$\\vec{u}(2\\,;3)$ et $\\vec{v}(4\\,;6)$ sont :',o:['colinéaires','orthogonaux','ni l’un ni l’autre'],to:'r-colin'},
+{q:'$\\vec{u}(2\\,;-3)$ et $\\vec{v}(3\\,;2)$ sont :',o:['orthogonaux','colinéaires','égaux'],to:'r-pscal'},
+{q:'Un vecteur directeur de $ax+by+c=0$ est :',o:['$\\vec{u}(-b\\,;a)$','$\\vec{u}(a\\,;b)$','$\\vec{u}(b\\,;a)$','$\\vec{u}(a\\,;c)$'],to:'c-cart'},
+{q:'Un vecteur normal de $ax+by+c=0$ est :',o:['$\\vec{n}(a\\,;b)$','$\\vec{n}(-b\\,;a)$','$\\vec{n}(b\\,;-a)$','$\\vec{n}(a\\,;c)$'],to:'c-normal'},
+{q:'Un vecteur normal de $-x+2y-5=0$ est :',o:['$(-1\\,;2)$','$(2\\,;-1)$','$(-2\\,;-1)$','$(2\\,;1)$'],to:'c-normal'},
+{q:'Un vecteur directeur de $5x-2y+2=0$ est :',o:['$(2\\,;5)$','$(5\\,;-2)$','$(-2\\,;5)$','$(2\\,;-5)$'],to:'c-cart'},
+{q:'Un vecteur normal est un vecteur :',o:['perpendiculaire à la droite','posé sur la droite','de longueur 1','qui passe par l’origine'],to:'c-normal'},
+{q:'Le point $(3\\,;1)$ est-il sur la droite $5x+y-16=0$ ?',o:['oui','non'],to:'r-droites'},
+{q:'Les droites $4x-y-1=0$ et $4x-y-14=0$ sont :',o:['parallèles','perpendiculaires','sécantes','confondues'],to:'c-paral'},
+{q:'Les droites $3x-4y+1=0$ et $4x+3y-7=0$ sont :',o:['perpendiculaires','parallèles','confondues'],to:'c-eqnormal'},
+{q:'La droite de vecteur normal $\\vec{n}(3\\,;-1)$ passant par $(0\\,;0)$ a pour équation :',o:['$3x-y=0$','$-x+3y=0$','$x+3y=0$','$3x-y+1=0$'],to:'c-eqnormal'},
+{q:'Pour la perpendiculaire à $d$, le vecteur normal est :',o:['un vecteur directeur de $d$','un vecteur normal de $d$','le vecteur nul','$(c\\,;0)$'],to:'c-eqnormal'},
+{q:'Le projeté orthogonal de A sur $d$ est :',o:['le point de $d$ le plus proche de A','le symétrique de A','le milieu entre A et O','un point quelconque de $d$'],to:'c-projete'},
+{q:'Pour trouver H, projeté orthogonal, on résout :',o:['le système formé par $d$ et $(AH)$','l’équation $d=0$','le discriminant','$AH=0$'],to:'c-projete'},
+{q:'Le cercle de centre $(2\\,;-3)$ et de rayon 4 a pour équation :',o:['$(x-2)^2+(y+3)^2=16$','$(x+2)^2+(y-3)^2=16$','$(x-2)^2+(y+3)^2=4$','$(x-2)^2+(y-3)^2=16$'],to:'c-cercle'},
+{q:'Le centre du cercle $(x+1)^2+(y-5)^2=9$ est :',o:['$(-1\\,;5)$','$(1\\,;-5)$','$(1\\,;5)$','$(-1\\,;-5)$'],to:'c-cercle'},
+{q:'Le rayon du cercle $(x-4)^2+(y+1)^2=37$ est :',o:['$\\sqrt{37}$','$37$','$37^2$','$\\frac{37}{2}$'],to:'c-cercle'},
+{q:'Le centre du cercle de diamètre $[AB]$ est :',o:['le milieu de $[AB]$','le point A','le point B','l’origine'],to:'c-cercle'},
+{q:'$x^2-2x$ est égal à :',o:['$(x-1)^2-1$','$(x-1)^2+1$','$(x-2)^2-4$','$(x+1)^2-1$'],to:'r-carres'},
+{q:'$x^2+y^2-2x-10y+17=0$ est le cercle de centre :',o:['$(1\\,;5)$','$(-1\\,;-5)$','$(2\\,;10)$','$(1\\,;-5)$'],to:'c-reconnaitre'},
+{q:'$(x-2)^2+(y+1)^2=-3$ représente :',o:['aucun point','un cercle de rayon $\\sqrt{3}$','le point $(2\\,;-1)$'],to:'c-reconnaitre'},
+{q:'$4x^2+y^2-5=0$ est une équation de cercle ?',o:['non','oui'],to:'c-reconnaitre'},
+{q:'Le cercle $(x+4)^2+(y+2)^2=20$ passe par l’origine ?',o:['oui','non'],to:'c-intersections'},
+{q:'Pour trouver l’intersection d’une droite et d’un cercle, on obtient souvent :',o:['une équation du second degré','une équation sans solution','un vecteur normal'],to:'c-intersections'},
+{q:'La tangente au cercle de centre $\\Omega$ au point T a pour vecteur normal :',o:['$\\overrightarrow{\\Omega T}$','$\\overrightarrow{OT}$','le vecteur directeur du rayon tourné','$(0\\,;1)$'],to:'c-intersections'},
+{q:'Le point M est dans le disque de centre A et de rayon $r$ quand :',o:['$(x-x_A)^2+(y-y_A)^2\\leqslant r^2$','$(x-x_A)^2+(y-y_A)^2\\geqslant r^2$','$x\\leqslant r$'],to:'c-intersections'},
+{q:'Résoudre $x+3y-4=0$ et $-3x+y+2=0$ donne :',o:['$(1\\,;1)$','$(4\\,;0)$','$(0\\,;2)$','$(2\\,;4)$'],to:'r-systemes'}
+];
+
+/* ================= ACCUEIL ================= */
+const homeP={id:'accueil',g:'home',n:'Accueil',t:'La géométrie repérée · Première spécialité mathématiques',lead:'Bonjour Noor. Cet outil t’aide à comprendre, à mémoriser et à utiliser tout le chapitre sur la géométrie repérée.',h:()=>`
+${card('Le parcours conseillé',`<div class="g2">
+<a class="tile k-rap" href="#r-repere"><b>1. Les rappels</b><p>Ce qu’il faut savoir du collège et de la seconde : repère, vecteurs, distance, milieu, colinéarité, équations de droites, systèmes, identités, produit scalaire.</p></a>
+<a class="tile k-cou" href="#c-cart"><b>2. Le cours</b><p>Huit parties courtes, dans l’ordre de ton manuel (chapitre 9), avec des graphiques expliqués et des questions de vérification.</p></a>
+<a class="tile k-exo" href="#ex-vecteurs"><b>3. Les exercices</b><p>Dix familles. Dans chaque famille : la méthode, un exemple résolu, puis des exercices de plus en plus difficiles, jusqu’aux sujets de bac.</p></a>
+<a class="tile k-qz" href="#quiz"><b>4. Le quiz flash</b><p>Dix questions rapides pour vérifier ce que tu as retenu.</p></a></div>`)}
+${card('Comment utiliser l’outil',ul([
+'Les mots <span class="gl" style="pointer-events:none">soulignés en pointillés</span> sont dans le glossaire. Clique dessus pour lire leur définition.',
+'Le bouton « Lire la page » lit le texte à voix haute. Le bouton « Cliquer pour écouter » permet d’écouter un mot ou une phrase en cliquant dessus. Les réglages de la voix sont dans « Réglages ».',
+'Sur chaque graphique, le bouton en haut à droite l’agrandit. Sous chaque graphique, un texte explique ce qu’il montre. Certains graphiques se construisent étape par étape.',
+'Dans les graphiques : la droite principale est en <span class="cu">bleu, trait plein</span> ; une deuxième droite est en <span class="ct">orange, tirets</span> ; le cercle est en <span class="cs">violet</span> ; le vecteur directeur est une <span class="cg">flèche verte</span> ; le vecteur normal est une <span class="cr">flèche rouge</span> ; un petit carré noir marque un angle droit.',
+'Pour écrire des coordonnées : tape deux nombres séparés par un point-virgule, par exemple <b>-4 ; 6</b> ou <b>3,5 ; -0,2</b>.',
+'Pour écrire une équation : tape par exemple <b>5x + y - 16 = 0</b> ou <b>(x-4)^2 + (y+1)^2 = 37</b> (le signe ^ veut dire « puissance »). Toutes les équations équivalentes sont acceptées : <b>2x+y-5=0</b> et <b>-4x-2y+10=0</b> sont toutes les deux justes.',
+'Ta progression est enregistrée sur cet appareil.']))}
+${card('Ma progression',`<div id="homeprog"></div>`)}
+${card('L’objectif',`<p>À la fin, tu dois savoir résoudre des problèmes complets : trouver l’équation d’une droite (avec un vecteur directeur ou un vecteur normal), une perpendiculaire, un projeté orthogonal, l’équation d’un cercle, son centre et son rayon, et des points d’intersection. Ce sont les questions des contrôles et de l’épreuve anticipée de mathématiques de fin de première.</p><p class="note">Ce chapitre suit l’ordre du chapitre 9 « Géométrie repérée » de ton manuel : rappels de seconde, vecteur normal à une droite, équations de cercle.</p>`)}`};
+
+const LV={1:['Niveau 1 · Je commence','Des exercices courts, proches de l’exemple résolu.'],2:['Niveau 2 · Je m’entraîne','Des calculs un peu plus longs.'],3:['Niveau 3 · Je vais plus loin','Des exercices qui ressemblent aux contrôles.']};
+const stars=n=>`<span class="lvl" aria-label="niveau ${n} sur 3">${'★'.repeat(n)}<span class="d">${'★'.repeat(3-n)}</span></span>`;
+function workedHTML(w,k){return `<section class="worked" data-wk="${k}"><h3>${w.t}</h3><div class="ex-q"><p>${w.q}</p></div>${w.g?fig(w.g):''}<div class="wsteps">${w.steps.map((s,i)=>`<div class="wstep"${i?' hidden':''}><h4>${s.t}</h4>${s.h}</div>`).join('')}</div><div class="row2"><button class="btn pri" data-act="w-next">Étape suivante</button><button class="btn" data-act="w-all">Tout afficher</button></div></section>`}
+function famHTML(f){
+  let h=meth('La méthode',f.meth);
+  h+=f.w.map((w,i)=>workedHTML(w,f.id+i)).join('');
+  h+=`<div class="card notts"><p class="score" data-fprog="${f.id}"></p><div class="prog"><i data-fbar="${f.id}" style="width:0"></i></div></div>`;
+  [1,2,3].forEach(l=>{const xs=f.ex.filter(e=>e.lvl===l);if(!xs.length)return;h+=`<div class="lv-h"><h3>${LV[l][0]}</h3><p>${LV[l][1]}</p></div>`+xs.map(X).join('')});
+  return h;
+}
+const quizP={id:'quiz',g:'qz',n:'Quiz flash',t:'Quiz flash',lead:'Dix questions tirées au hasard dans tout le chapitre. Une question à la fois.',h:()=>`<div id="quizbox"></div>`};
+const glossP={id:'glossaire',g:'gl',n:'Glossaire',t:'Glossaire',lead:'Tous les mots difficiles du chapitre, avec une phrase simple et un exemple.',h:()=>{const letters=[...new Set(GL.map(g=>g.t[0].toUpperCase().normalize('NFD')[0]))].sort();const sorted=GL.slice().sort((a,b)=>a.t.localeCompare(b.t,'fr'));return `<input class="gsearch notts" id="gsearch" type="search" placeholder="Chercher un mot…" aria-label="Chercher un mot dans le glossaire"><nav class="alpha notts" aria-label="Lettres">${letters.map(l=>`<a href="#glossaire" data-act="alpha" data-l="${l}">${l}</a>`).join('')}</nav><div class="card nogl" id="glist">${sorted.map(g=>`<div class="gitem" id="g-${g.id}" data-l="${g.t[0].toUpperCase().normalize('NFD')[0]}" data-s="${esc((g.t+' '+g.d).toLowerCase().replace(/\$/g,''))}"><h4>${g.t}</h4><p>${g.d}</p><p><b>Exemple :</b> ${g.ex}</p><button class="btn sm" data-act="say-g" data-g="${g.id}">Écouter</button></div>`).join('')}</div>`}};
+const S=[homeP,...P_RAP,...P_COU,P_MEMO,...FAM.map(f=>({id:f.id,g:'exo',n:f.n,t:f.t,lead:f.lead,fam:f,h:()=>famHTML(f)})),quizP,glossP];
+const GROUPS=[['home','Commencer'],['rap','Rappels (3e, seconde)'],['cou','Cours'],['exo','Exercices par famille'],['qz','S’évaluer'],['gl','Outils']];
+const KIND={rap:'Rappel',cou:'Cours',exo:'Exercices',qz:'Quiz',gl:'Glossaire',home:'Accueil'};
+/* repérer les exercices de chaque page */
+const PAGE_EX={};S.forEach(p=>{const before=new Set(Object.keys(EX));try{p.h()}catch(e){console.error(p.id,e)}PAGE_EX[p.id]=Object.keys(EX).filter(k=>!before.has(k))});
+let RES=store.get('res',{});
+const pageDone=id=>(PAGE_EX[id]||[]).filter(k=>RES[k]).length;
+
+/* ================= navigation ================= */
+const view=$('#view'),nav=$('#nav');let cur=null;
+function buildNav(){nav.innerHTML=GROUPS.map(([g,l])=>{const ps=S.filter(p=>p.g===g||(g==='cou'&&p.id==='memo'));return `<h2>${l}</h2>`+ps.map(p=>{const n=(PAGE_EX[p.id]||[]).length;return `<a href="#${p.id}" class="k-${p.g}${p.id===cur?' on':''}" data-id="${p.id}"${p.id===cur?' aria-current="page"':''}><span class="n">${p.n}</span>${n?`<span class="bd">${pageDone(p.id)}/${n}</span>`:''}</a>`}).join('')}).join('')}
+function go(id){
+  const i=S.findIndex(p=>p.id===id);if(i<0)return go('accueil');const p=S[i];cur=id;
+  if(TTS.state!=='idle'&&!TTS.autoNav)TTS.stop();
+  const prev=S[i-1],next=S[i+1];
+  view.innerHTML=`<div class="wrap"><span class="pnum k-${p.g}">${KIND[p.g]}</span><h2 class="pt">${MX(p.t)}</h2><p class="lead">${MX(p.lead)}</p>${MX(p.h())}<nav class="pnav notts">${prev?`<a class="btn" href="#${prev.id}">← ${prev.n}</a>`:'<span></span>'}${next?`<a class="btn pri" href="#${next.id}">${next.n} →</a>`:''}</nav></div>`;
+  document.title=p.n+' · Géométrie repérée';
+  afterRender(view);
+  if(id==='quiz')quizStart();
+  if(id==='accueil')homeProg();
+  if(p.fam)famProg(p.fam.id);
+  buildNav();window.scrollTo(0,0);$('#main').focus({preventScroll:true});
+  nav.classList.remove('open');$('#bd').hidden=true;
+}
+function afterRender(root){renderMath(root);linkGloss(root);initFigs(root);initWidgets(root);$$('[data-ex]',root).forEach(b=>{if(RES[b.dataset.ex])markDone(b)});$$('.ans',root).forEach(updPreview)}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'accueil'));
+
+/* ================= glossaire cliquable ================= */
+const GBY=Object.fromEntries(GL.map(g=>[g.id,g]));
+const norm=s=>s.toLowerCase().replace(/’/g,"'");
+const VMAP=new Map();GL.forEach(g=>{if(!g.nolink)g.v.forEach(v=>VMAP.set(norm(v),g))});
+const ALTS=[...VMAP.keys()].sort((a,b)=>b.length-a.length).map(v=>v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]"));
+const GRX=new RegExp("(^|[^\\p{L}\\p{N}\\-])("+ALTS.join('|')+")(?![\\p{L}\\p{N}\\-])","giu");
+const SCOPE='.card,.ex,.worked,.retenir,.meth,.attn,.cor,.hint,.fig';
+function linkScope(sc){if(sc.closest('.nogl'))return;const used=new Set();const tw=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('button,.gl,h1,h2,h3,h4,input,select,label,.nogl,.notts,a,.m,svg,.lvl'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+for(const n of nodes){const t=n.nodeValue;GRX.lastIndex=0;let m,last=0,frag=null;while((m=GRX.exec(t))){const word=m[2],start=m.index+m[1].length;const g=VMAP.get(norm(word));if(!g||used.has(g.id))continue;used.add(g.id);frag=frag||document.createDocumentFragment();frag.append(t.slice(last,start));const b=document.createElement('button');b.type='button';b.className='gl';b.dataset.g=g.id;b.textContent=word;b.title='Voir la définition';frag.append(b);last=start+word.length}if(frag){frag.append(t.slice(last));n.replaceWith(frag)}}}
+function linkGloss(root){const all=$$(SCOPE,root);const tops=all.filter(el=>!el.parentElement.closest(SCOPE));if(root.matches&&root.matches(SCOPE))linkScope(root);else tops.forEach(linkScope)}
+const pop=$('#pop');
+function showPop(g,btn){pop.innerHTML=MX(`<h4>${g.t}</h4><p>${g.d}</p><p><b>Exemple :</b> ${g.ex}</p><div class="row2"><button class="btn sm" data-act="say-g" data-g="${g.id}">Écouter</button><button class="btn sm" data-act="go-g" data-g="${g.id}">Voir le glossaire</button><button class="btn sm" data-act="close-pop">Fermer</button></div>`);renderMath(pop);pop.hidden=false;const r=btn.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';pop.style.top=(r.bottom+h+8<innerHeight?r.bottom+6:Math.max(60,r.top-h-6))+'px';$('button',pop).focus({preventScroll:true})}
+function closePop(){pop.hidden=true}
+const sayOf=html=>{const d=document.createElement('div');d.innerHTML=MX(html);$$('.m',d).forEach(m=>m.replaceWith(' '+m.dataset.say+' '));return d.textContent.replace(/\s+/g,' ').trim()};
+
+/* ================= figures : étapes, agrandissement ================= */
+function initFigs(root){$$('figure.fig[data-k]',root).forEach(f=>stepFig(f,1))}
+function stepFig(f,k){const n=+$('.stepper',f).dataset.n;k=Math.max(1,Math.min(n,k));f.dataset.k=k;$$('[data-st]',f).forEach(g=>g.style.display=(+g.dataset.st<=k)?'':'none');const li=$$('.st-list li',f)[k-1];const t=$('.st-t',f);t.innerHTML=`Étape ${k} sur ${n} : `;if(li){const c=li.cloneNode(true);t.append(...c.childNodes)}const [bp,bn]=[$('[data-act=st-prev]',f),$('[data-act=st-next]',f)];bp.disabled=k<=1;bn.disabled=k>=n}
+function zoom(btn){const svg=btn.closest('.fwrap').querySelector('svg').cloneNode(true);svg.removeAttribute('id');$$('[data-st]',svg).forEach(g=>{});const d=document.createElement('div');d.id='zoomdlg';d.setAttribute('role','dialog');d.setAttribute('aria-label','Graphique agrandi');d.innerHTML=`<div class="in"><div class="row2" style="justify-content:flex-end;margin:0 0 6px"><button class="btn" data-act="zclose">Fermer</button></div></div>`;$('.in',d).append(svg);const ex=btn.closest('figure').querySelector('.expl');if(ex)$('.in',d).append(ex.cloneNode(true));document.body.append(d);$('[data-act=zclose]',d).focus()}
+
+/* ================= outils interactifs ================= */
+const f2=v=>fr(Math.round(v*100)/100);
+function initWidgets(root){$$('.widget[data-w]',root).forEach(w=>{if(w.dataset.on)return;w.dataset.on=1;(WIDGETS[w.dataset.w]||(()=>{}))(w)})}
+const WIDGETS={
+droite(w){
+  w.innerHTML=MX(`<h4 class="notts">Manipule la droite $ax+by+c=0$</h4>
+<div class="slid notts"><label for="wa">valeur de $a$</label><input type="range" id="wa" min="-4" max="4" value="1"><output id="wao"></output></div>
+<div class="slid notts"><label for="wb">valeur de $b$</label><input type="range" id="wb" min="-4" max="4" value="3"><output id="wbo"></output></div>
+<div class="slid notts"><label for="wc">valeur de $c$</label><input type="range" id="wc" min="-6" max="6" value="-4"><output id="wco"></output></div>
+<div class="wplot"></div><div class="live" aria-live="polite"></div>`);
+  renderMath(w);const ia=$('#wa',w),ib=$('#wb',w),ic=$('#wc',w);
+  function draw(){const a=+ia.value,b=+ib.value,c=+ic.value;$('#wao',w).textContent=fr(a);$('#wbo',w).textContent=fr(b);$('#wco',w).textContent=fr(c);
+    if(a===0&&b===0){$('.wplot',w).innerHTML='';$('.live',w).innerHTML=MX('<p><b>Attention :</b> si $a=0$ et $b=0$, ce n’est pas l’équation d’une droite. Change $a$ ou $b$.</p>');renderMath($('.live',w));return}
+    const k=-c/(a*a+b*b),x0=k*a,y0=k*b;
+    $('.wplot',w).innerHTML=`<div class="fwrap">${plot({xr:[-7,7],yr:[-7,7],lines:[LN(a,b,c,{c:'cf'})],segs:[VEC(x0,y0,-b,a,'cm','u'),VEC(x0,y0,a,b,'cr','n',{anchor:'start'})],ras:[{x:x0,y:y0,d1:[-b,a],d2:[a,b]}],pts:[{x:x0,y:y0}],aria:`Droite ${a}x + ${b}y + ${c} = 0 avec ses vecteurs`})}</div>`;
+    const eq=texLin(a,b,c);
+    let t=`<p>Équation : $${eq}=0$.</p><p>Vecteur directeur (flèche verte, posée sur la droite) : $\\vec{u}(-b\\,;a)=(${texn(-b)}\\,;${texn(a)})$.</p><p>Vecteur normal (flèche rouge, perpendiculaire à la droite) : $\\vec{n}(a\\,;b)=(${texn(a)}\\,;${texn(b)})$.</p><p>Vérification : $\\vec{u}\\cdot\\vec{n}=${texn(-b)}\\times${P(a)}+${P(a)}\\times${P(b)}=0$. Le petit carré noir montre l’angle droit.</p>`;
+    t+=b===0?`<p>Ici $b=0$ : la droite est verticale, d’équation $x=${texF(-c,a)}$.</p>`:`<p>Équation réduite : $y=${a===0?texF(-c,b):(a===-b?'':a===b?'-':texF(-a,b))+'x'+(c===0?'':((-c/b)>0?'+':'')+texF(-c,b))}$.</p>`;
+    t+=`<p>Change seulement $c$ : la droite se déplace, mais elle reste parallèle. Les vecteurs ne changent pas.</p>`;
+    $('.live',w).innerHTML=MX(t);renderMath($('.live',w))}
+  [ia,ib,ic].forEach(i=>i.addEventListener('input',draw));draw()},
+cercle(w){
+  w.innerHTML=MX(`<h4 class="notts">Manipule le cercle de centre $A(x_A\\,;y_A)$ et de rayon $r$</h4>
+<div class="slid notts"><label for="kx">abscisse $x_A$</label><input type="range" id="kx" min="-4" max="4" value="1"><output id="kxo"></output></div>
+<div class="slid notts"><label for="ky">ordonnée $y_A$</label><input type="range" id="ky" min="-4" max="4" value="-2"><output id="kyo"></output></div>
+<div class="slid notts"><label for="kr">rayon $r$</label><input type="range" id="kr" min="1" max="5" value="3"><output id="kro"></output></div>
+<div class="wplot"></div><div class="live" aria-live="polite"></div>`);
+  renderMath(w);const ix=$('#kx',w),iy=$('#ky',w),ir=$('#kr',w);
+  function draw(){const xa=+ix.value,ya=+iy.value,r=+ir.value;$('#kxo',w).textContent=fr(xa);$('#kyo',w).textContent=fr(ya);$('#kro',w).textContent=fr(r);
+    $('.wplot',w).innerHTML=`<div class="fwrap">${plot({xr:[-9,9],yr:[-9,9],ls:2,lsy:2,circs:[{cx:xa,cy:ya,r,c:'cs'}],segs:[{x1:xa,y1:ya,x2:xa+r,y2:ya,c:'cm',t:'r = '+r,tx:xa+r/2,ty:ya,dy:-9}],pts:[{x:xa,y:ya,t:'A',pos:'sw'}],aria:`Cercle de centre (${xa} ; ${ya}) et de rayon ${r}`})}</div>`;
+    const sq=(v,k)=>k===0?`${v}^2`:`(${v}${k>0?'-':'+'}${Math.abs(k)})^2`;
+    const K=xa*xa+ya*ya-r*r;
+    $('.live',w).innerHTML=MX(`<p>Équation : $${sq('x',xa)}+${sq('y',ya)}=${r*r}$.</p><p>Le centre est le point noir $A(${xa}\\,;${ya})$. Le segment vert est un rayon : il mesure ${r}. À droite du signe égal, on lit $r^2=${r}^2=${r*r}$.</p><p>${xa!==0||ya!==0?`Attention aux signes : ${[[xa,'x','abscisse'],[ya,'y','ordonnée']].map(([v,l,n])=>v===0?`l’${n} du centre est nulle, donc on lit $${l}^2$`:`l’${n} du centre est ${v<0?'négative':'positive'} (${v}), donc on lit $(${l}${v<0?'+'+(-v):'-'+v})$`).join(' ; ')}.`:'Le centre est l’origine : l’équation est $x^2+y^2=r^2$.'}</p><p>Forme développée : $x^2+y^2${xa?(xa>0?'-':'+')+Math.abs(2*xa)+'x':''}${ya?(ya>0?'-':'+')+Math.abs(2*ya)+'y':''}${K?(K>0?'+':'-')+Math.abs(K):''}=0$.</p>`);renderMath($('.live',w))}
+  [ix,iy,ir].forEach(i=>i.addEventListener('input',draw));draw()},
+projete(w){
+  w.innerHTML=MX(`<h4 class="notts">Déplace le point A : le projeté H suit</h4><p class="note">La droite $d$ a pour équation $x+3y-4=0$.</p>
+<div class="slid notts"><label for="px">abscisse de A</label><input type="range" id="px" min="-8" max="12" value="4"><output id="pxo"></output></div>
+<div class="slid notts"><label for="py">ordonnée de A</label><input type="range" id="py" min="-8" max="10" value="8"><output id="pyo"></output></div>
+<div class="wplot"></div><div class="live" aria-live="polite"></div>`);
+  renderMath(w);const ix=$('#px',w),iy=$('#py',w);
+  function draw(){const xa=+ix.value/2,ya=+iy.value/2;$('#pxo',w).textContent=fr(xa);$('#pyo',w).textContent=fr(ya);
+    const t=(xa+3*ya-4)/10,hx=xa-t,hy=ya-3*t,on=Math.abs(t)<1e-9;
+    $('.wplot',w).innerHTML=`<div class="fwrap">${plot({xr:[-5,7],yr:[-5,6],lines:[LN(1,3,-4,{c:'cf',t:'d',tx:-4.5,ty:3.3,anchor:'start'})],segs:on?[]:[{x1:xa,y1:ya,x2:hx,y2:hy,c:'ct',dash:'8 5'}],ras:on?[]:[{x:hx,y:hy,d1:[3,-1],d2:[xa-hx,ya-hy]}],pts:[{x:xa,y:ya,t:'A',pos:'ne'},{x:hx,y:hy,t:'H',pos:'sw',c:'cm'}],aria:'Projeté orthogonal de A sur d'})}</div>`;
+    const AH=Math.sqrt((xa-hx)**2+(ya-hy)**2);
+    $('.live',w).innerHTML=MX(on?`<p>A est sur la droite $d$ : son projeté orthogonal est A lui-même. La distance de A à $d$ est 0.</p>`:`<p>A a pour coordonnées $(${texn(xa)}\\,;${texn(ya)})$. Le point vert H a pour coordonnées environ $(${texn(Math.round(hx*100)/100)}\\,;${texn(Math.round(hy*100)/100)})$.</p><p>Les tirets orange relient A et H. Ils forment un angle droit avec la droite bleue (petit carré noir).</p><p>La distance de A à la droite $d$ est $AH\\approx${texn(Math.round(AH*100)/100)}$. Aucun autre point de $d$ n’est plus proche de A.</p>`);renderMath($('.live',w))}
+  [ix,iy].forEach(i=>i.addEventListener('input',draw));draw()},
+disque(w){
+  w.innerHTML=MX(`<h4 class="notts">Le point M est-il dans le disque $(x-1)^2+(y-1)^2\\leqslant9$ ?</h4>
+<div class="slid notts"><label for="mx">abscisse de M</label><input type="range" id="mx" min="-10" max="12" value="6"><output id="mxo"></output></div>
+<div class="slid notts"><label for="my">ordonnée de M</label><input type="range" id="my" min="-10" max="12" value="4"><output id="myo"></output></div>
+<div class="wplot"></div><div class="live" aria-live="polite"></div>`);
+  renderMath(w);const ix=$('#mx',w),iy=$('#my',w);
+  function draw(){const x=+ix.value/2,y=+iy.value/2;$('#mxo',w).textContent=fr(x);$('#myo',w).textContent=fr(y);
+    const S=(x-1)**2+(y-1)**2;
+    $('.wplot',w).innerHTML=`<div class="fwrap">${plot({xr:[-5,7],yr:[-5,7],circs:[{cx:1,cy:1,r:3,c:'cs',fill:1}],pts:[{x:1,y:1,t:'A',pos:'sw'},{x,y,t:'M',pos:'ne',c:S<=9?'cm':'ct'}],aria:'Disque de centre (1 ; 1) et de rayon 3, et un point M'})}</div>`;
+    const rel=Math.abs(S-9)<1e-9?'égal à':S<9?'inférieur à':'supérieur à';
+    $('.live',w).innerHTML=MX(`<p>$M(${texn(x)}\\,;${texn(y)})$ : $(${texn(x)}-1)^2+(${texn(y)}-1)^2=${texn(Math.round(S*100)/100)}$.</p><p>Ce nombre est ${rel} 9. ${Math.abs(S-9)<1e-9?'M est <b>sur le cercle</b>, donc dans le disque.':S<9?'M est <b>dans le disque</b> (zone violette) : le point est vert.':'M est <b>à l’extérieur</b> du disque : le point est orange.'}</p>`);renderMath($('.live',w))}
+  [ix,iy].forEach(i=>i.addEventListener('input',draw));draw()}
+};
+/* écriture d’une expression linéaire : ax+by+c, ou mx+p si a=b=0 */
+const P=n=>n<0?`(${texn(n)})`:texn(n);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function texF(n,d){if(d<0){n=-n;d=-d}const g=gcd(Math.abs(n),d)||1;n/=g;d/=g;if(d===1)return texn(n);return (n<0?'-':'')+`\\frac{${Math.abs(n)}}{${d}}`}
+function texLin(a,b,c,m,p){if(m!==undefined){let s='';if(m!==0)s=(m===1?'':m===-1?'-':texn(m))+'x';if(p!==0||!s)s+=(s&&p>0?'+':'')+texn(p);return s}let s='';const t=(k,v)=>{if(k===0)return;const ak=Math.abs(k);s+=(s?(k<0?'-':'+'):(k<0?'-':''))+(ak===1&&v?'':texn(ak))+v};t(a,'x');t(b,'y');t(c,'');return s||'0'}
+
+/* ================= vérification des équations en x et y, et des couples ================= */
+function eqFun(s){s=s.replace(/Y/g,'y');const i=s.indexOf('=');if(i<0||s.indexOf('=',i+1)>=0)return null;const L=s.slice(0,i),R=s.slice(i+1);if(!L.trim()||!R.trim())return null;let fl,fr2;try{fl=parseExpr(L,['x','y']);fr2=parseExpr(R,['x','y'])}catch(e){try{fl=parseExpr(L,['x','y'],true);fr2=parseExpr(R,['x','y'],true)}catch(e2){return null}}return e=>fl(e)-fr2(e)}
+const P2=[[0.37,1.21],[1.7,-0.63],[-2.31,0.93],[2.9,3.13],[-1.13,-2.71],[0.53,4.3],[3.71,-1.9],[-3.3,2.27],[1.13,0.41],[5.2,-4.4]];
+function sameEq(u,ex){const F=eqFun(u),G=eqFun(ex);if(!F)return null;let k=null,best=0;for(const [x,y] of P2){const g=G({x,y});if(Math.abs(g)>best){best=Math.abs(g);k=F({x,y})/g}}if(k==null||!isFinite(k)||Math.abs(k)<1e-9)return false;return P2.every(([x,y])=>{const g=G({x,y}),f=F({x,y});return isFinite(f)&&Math.abs(f-k*g)<=1e-6*Math.max(1,Math.abs(k*g))})}
+function pairOf(raw){const s=raw.replace(/[()\[\]{}]/g,'').trim();const ps=s.split(';');if(ps.length!==2)return null;const a=numOf(ps[0]),b=numOf(ps[1]);return a==null||b==null?null:[a,b]}
+
+/* ================= exercices ================= */
+function partHTML(pt,i){
+  const fb=`<div class="pfb" hidden aria-live="polite"></div>`;
+  if(pt.t==='tab'){const n=pt.xs.length,isV=pt.kind==='var';let h=`<div class="part" data-p="${i}"><div class="pq">${pt.p}</div><div class="scroll"><table class="tsig${isV?' tvar':''}"><tbody><tr><th>$x$</th>`;pt.xs.forEach((v,j)=>{h+=(j?'<td class="sp"></td>':'')+`<td class="xv">$${v}$</td>`});h+=`</tr><tr><th>${pt.lab||(isV?'$f$':'signe')}</th>`;pt.xs.forEach((v,j)=>{if(j)h+=`<td class="vm"><button type="button" class="cyc notts" data-act="cyc" aria-label="Choisir ${isV?'le sens de variation':'le signe'}">?</button></td>`;const fx=pt.v?pt.v[j]:(!isV&&j>0&&j<n-1?'<b>0</b>':'');h+=`<td class="${isV?(j>0&&j<n-1?(pt.a[j-1]==='u'?'vh':'vb'):'vm'):''}">${fx||''}</td>`});h+=`</tr></tbody></table></div><p class="note notts">Clique sur chaque case « ? » pour choisir ${isV?'↗ (la fonction monte) ou ↘ (la fonction descend)':'+ (positif) ou − (négatif)'}.</p><div class="row2 notts"><button class="btn sm" data-act="chk">Vérifier</button></div>${fb}</div>`;return h}
+  if(pt.t==='qcm'){const order=shuffle(pt.o.map((o,j)=>j));return `<div class="part" data-p="${i}"><div class="pq">${pt.p}</div>${order.map(j=>`<button class="opt" data-act="qcm" data-i="${j}">${pt.o[j]}</button>`).join('')}${fb}</div>`}
+  if(pt.t==='pair')return `<div class="part" data-p="${i}"><div class="pq">${pt.p}</div><div class="ansrow">${pt.pre?`<span class="pre">${esc(pt.pre)}</span>`:''}<input class="ans short" type="text" autocomplete="off" spellcheck="false" aria-label="Ta réponse : deux nombres séparés par un point-virgule" placeholder="x ; y"><span class="pre">${pt.pre?')':''}</span><button class="btn sm" data-act="chk">Vérifier</button></div><p class="note notts">Écris deux nombres séparés par un point-virgule, par exemple : -4 ; 6</p>${fb}</div>`;
+  if(pt.t==='eqxy'){const kb=`<div class="kb notts" aria-label="Aide à l’écriture">${[['x','x'],['y','y'],['²','^2'],['( )','()'],['=','='],['−','-'],['+','+'],['/','/'],['√( )','√()']].map(([l,ins])=>`<button type="button" data-act="kb" data-ins="${esc(ins)}" aria-label="insérer ${esc(l)}">${esc(l)}</button>`).join('')}</div><div class="preview notts" aria-hidden="true"></div>`;return `<div class="part" data-p="${i}"><div class="pq">${pt.p}</div><div class="ansrow"><input class="ans" data-t="eqxy" type="text" autocomplete="off" spellcheck="false" aria-label="Ta réponse : une équation" placeholder="${pt.yform?'y = …':'… = 0'}"><button class="btn sm" data-act="chk">Vérifier</button></div>${kb}${fb}</div>`}
+  const isE=pt.t==='expr'||pt.t==='eq',v=pt.v||'x';
+  const kb=isE?`<div class="kb notts" aria-label="Aide à l’écriture">${[[v,v],['²','^2'],['³','^3'],['^','^'],['√( )','√()'],['/','/'],['( )','()'],['−','-'],['+','+']].map(([l,ins])=>`<button type="button" data-act="kb" data-ins="${esc(ins)}" aria-label="insérer ${esc(l)}">${esc(l)}</button>`).join('')}</div><div class="preview notts" aria-hidden="true"></div>`:'';
+  return `<div class="part" data-p="${i}"><div class="pq">${pt.p}</div><div class="ansrow">${pt.pre?`<span class="pre">${esc(pt.pre)}</span>`:''}<input class="ans${isE?'':' short'}" type="text" autocomplete="off" spellcheck="false" aria-label="Ta réponse" data-v="${v}"><button class="btn sm" data-act="chk">Vérifier</button></div>${kb}${fb}</div>`;
+}
+function exHTML(ex){const n=ex.parts.length;return `<div class="ex" data-ex="${ex.id}"><div class="ex-h notts"><span>${ex.title||'Exercice'}</span>${stars(ex.lvl||1)}<span class="stt"></span></div><div class="ex-q">${/^\s*</.test(ex.q)?ex.q:`<p>${ex.q}</p>`}</div>${ex.g?fig(ex.g):''}${ex.parts.map(partHTML).join('')}<div class="row2 notts">${ex.hint?'<button class="btn" data-act="hint">Un indice</button>':''}<button class="btn" data-act="cor">Voir la correction détaillée</button><button class="btn" data-act="retry">Recommencer</button></div>${ex.hint?`<div class="hint" hidden><p><b>Indice.</b></p>${ex.hint}</div>`:''}<div class="cor" hidden><h4>Correction détaillée</h4>${ex.c}</div></div>`}
+function tex4(s){s=normIn(s);return s.replace(/sqrt\(([^()]*)\)/g,'\\sqrt{$1}').replace(/sqrt([a-z0-9])/g,'\\sqrt{$1}').replace(/\^\(([^()]*)\)/g,'^{$1}').replace(/\^(-?[0-9.]+)/g,'^{$1}').replace(/\*/g,'\\times ').replace(/\./g,'{,}')}
+function updPreview(inp){const pv=inp.closest('.part')&&$('.preview',inp.closest('.part'));if(!pv)return;const v=inp.value.trim();if(!v){pv.textContent='';return}pv.innerHTML='Tu as écrit : '+mspan(tex4(inp.dataset.t==='eqxy'?v:v.replace(/^\s*y\s*=\s*/i,'')),false);renderMath(pv)}
+function pfb(part,ok,html){const f=$('.pfb',part);f.hidden=false;f.className='pfb'+(ok===true?' good':ok===false?' bad':'');f.innerHTML=MX(html);renderMath(f)}
+function partState(box){return box._st||(box._st={})}
+function checkPart(box,ex,i){
+  const part=$(`.part[data-p="${i}"]`,box),pt=ex.parts[i];
+  if(pt.t==='tab'){const bs=$$('.cyc',part);if(bs.some(b=>!b.dataset.v)){pfb(part,null,'<p>Choisis une réponse dans chaque case « ? ».</p>');return}const M={'+':'+','-':'−','u':'↗','d':'↘'};const ok=bs.every((b,j)=>b.dataset.v===M[pt.a[j]]);partState(box)[i]=ok;pfb(part,ok,ok?'<p><b>Juste !</b></p>':'<p><b>Pas encore.</b> Relis la méthode, ou regarde la correction.</p>');afterCheck(box,ex);return}
+  const inp=$('.ans',part);let raw=inp.value.trim().replace(/^\s*[ΔD]\s*=\s*/,'');
+  if(!raw){pfb(part,null,'<p>Écris ta réponse dans la case.</p>');return}
+  let ok=false,msg='';
+  if(pt.t==='pair'){const u=pairOf(raw);if(!u){pfb(part,null,'<p>Écris deux nombres séparés par un point-virgule. Exemple : -4 ; 6. Pour un nombre à virgule, écris 3,5.</p>');return}const [ea,eb]=pt.a,tol=pt.tol||1e-6;if(pt.prop){ok=Math.abs(u[0]*eb-u[1]*ea)<=1e-6&&(Math.abs(u[0])>1e-9||Math.abs(u[1])>1e-9);if(!ok&&Math.abs(u[0]*ea+u[1]*eb)<=1e-6)msg='Ton vecteur est perpendiculaire à celui qu’on attend. Relis : vecteur directeur $(-b\\,;a)$, vecteur normal $(a\\,;b)$.'}else{ok=Math.abs(u[0]-ea)<=tol&&Math.abs(u[1]-eb)<=tol;if(!ok&&Math.abs(u[0]-eb)<=tol&&Math.abs(u[1]-ea)<=tol)msg='Tu as inversé les deux nombres. On écrit d’abord l’abscisse, puis l’ordonnée.';else if(!ok&&Math.abs(u[0]+ea)<=tol&&Math.abs(u[1]+eb)<=tol)msg='Les signes sont inversés. Pour un vecteur, on calcule « arrivée moins départ ».'}}
+  else if(pt.t==='eqxy'){if(pt.yform&&!/^\s*y\s*=/i.test(raw)){pfb(part,null,'<p>L’équation réduite commence par « y = ».</p>');return}const r=sameEq(normIn(raw),normIn(pt.a));if(r===null){pfb(part,null,'<p>Je ne comprends pas ce que tu as écrit. Écris une équation avec un seul signe =, par exemple : 5x + y - 16 = 0 ou (x-4)^2 + (y+1)^2 = 37.</p>');return}ok=r;if(!ok&&pt.err)for(const [e,m] of pt.err){try{if(sameEq(normIn(raw),normIn(e))){msg=m;break}}catch(er){}}}
+  else if(pt.t==='num'){const v=numOf(raw);if(v==null){pfb(part,null,'<p>Écris un nombre. Tu peux écrire une fraction comme 1/2 ou un nombre à virgule comme 0,5.</p>');return}ok=Math.abs(v-pt.a)<=(pt.tol||1e-6)}
+  else if(pt.t==='nums'){const none=/aucun|pas de|vide|∅|impossible/i.test(raw);if(!pt.a.length){ok=none}else if(none){ok=false;msg='Il y a au moins une solution.'}else{const vs=raw.split(/;|\bet\b|\bou\b/).map(s=>s.trim()).filter(Boolean).map(numOf);if(vs.some(v=>v==null)||!vs.length){pfb(part,null,'<p>Écris des nombres séparés par un point-virgule. Exemple : −3 ; 1. S’il n’y a pas de solution, écris « aucune ».</p>');return}const tol=pt.tol||1e-6;const a=pt.a.slice().sort((p,q)=>p-q),b=[...new Set(vs.map(v=>Math.round(v*1e9)/1e9))].sort((p,q)=>p-q);ok=a.length===b.length&&a.every((x,j)=>Math.abs(x-b[j])<=tol);if(!ok&&b.length!==a.length)msg=`Il faut ${a.length===1?'un seul nombre':a.length+' nombres'}.`}}
+  else{let s=raw.replace(/^\s*y\s*=\s*/i,'').replace(/^\s*[a-zA-Z]\s*[′']?\s*\(\s*[a-z]\s*\)\s*=\s*/,'').replace(/^\s*[a-zA-Z]\s*\(\s*[a-z0-9+\-\s]*\)\s*[−-]\s*\(?[^=]*=\s*/,'');const r=sameExpr(s,pt.a,pt.v||'x');if(r===null){pfb(part,null,'<p>Je ne comprends pas ce que tu as écrit. Vérifie les parenthèses et les signes. Exemple d’écriture : 3x^2 - 4x + 1</p>');return}ok=r;if(!ok&&pt.err)for(const [e,m] of pt.err){try{if(sameExpr(s,e,pt.v||'x')){msg=m;break}}catch(er){}}}
+  partState(box)[i]=ok;
+  pfb(part,ok,ok?'<p><b>Juste !</b></p>':`<p><b>Pas encore.</b> ${msg||'Relis ton calcul. Tu peux demander un indice ou regarder la correction.'}</p>`);
+  afterCheck(box,ex);
+}
+function afterCheck(box,ex){const st=partState(box);if(ex.parts.every((p,i)=>st[i]===true)){RES[ex.id]=1;store.set('res',RES);markDone(box);buildNav();if(cur&&S.find(p=>p.id===cur&&p.fam))famProg(cur)}}
+function markDone(box){box.classList.add('done');const s=$('.stt',box);if(s){s.textContent='Réussi ✓';s.classList.add('ok')}}
+function famProg(id){const ids=PAGE_EX[id]||[],d=ids.filter(k=>RES[k]).length;const p=$(`[data-fprog="${id}"]`),b=$(`[data-fbar="${id}"]`);if(p)p.textContent=`Exercices réussis : ${d} sur ${ids.length}`;if(b)b.style.width=(ids.length?100*d/ids.length:0)+'%'}
+function homeProg(){const el=$('#homeprog');if(!el)return;const grp=[['rap','Rappels'],['cou','Cours'],['exo','Exercices']];el.innerHTML=grp.map(([g,l])=>{const ids=S.filter(p=>p.g===g).flatMap(p=>PAGE_EX[p.id]||[]);const d=ids.filter(k=>RES[k]).length;return `<p><b>${l}</b> : ${d} sur ${ids.length} réussis</p><div class="prog"><i style="width:${ids.length?100*d/ids.length:0}%"></i></div>`}).join('')+`<div class="row2"><button class="btn sm" data-act="reset">Effacer ma progression</button></div>`}
+
+/* ================= quiz ================= */
+let QS=null;
+function quizStart(){QS={list:shuffle(QZ).slice(0,10),i:0,ok:0,miss:[]};quizShow()}
+function quizShow(){const box=$('#quizbox');if(!box)return;if(QS.i>=QS.list.length){const to=[...new Set(QS.miss.map(q=>q.to))];box.innerHTML=MX(`<div class="card"><h3>Résultat</h3><p class="score">${QS.ok} bonnes réponses sur ${QS.list.length}.</p>${to.length?`<p>Parties du cours à revoir :</p><ul>${to.map(t=>{const p=S.find(s=>s.id===t);return `<li><a href="#${t}">${p?p.n:t}</a></li>`}).join('')}</ul>`:'<p>Bravo, tout est juste.</p>'}<div class="row2"><button class="btn pri" data-act="qz-new">Nouvelle série de 10 questions</button></div></div>`);renderMath(box);return}
+  const q=QS.list[QS.i],order=shuffle(q.o.map((o,j)=>j));box.innerHTML=MX(`<div class="ex" data-qz="1"><div class="ex-h notts"><span>Question ${QS.i+1} sur ${QS.list.length}</span><span class="stt">${QS.ok} juste${QS.ok>1?'s':''}</span></div><div class="pq"><p>${q.q}</p></div>${order.map(j=>`<button class="opt" data-act="qz" data-i="${j}">${q.o[j]}</button>`).join('')}<div class="pfb" hidden></div><div class="row2"><button class="btn pri" data-act="qz-next" hidden>Question suivante</button></div></div>`);renderMath(box);linkGloss(box)}
+
+/* ================= synthèse vocale ================= */
+const synth=window.speechSynthesis;const HL=!!(window.CSS&&CSS.highlights&&window.Highlight);
+const TTS={s:Object.assign({voice:'',rate:0.9,pitch:1,vol:1,hs:true,hw:true,click:'mot',auto:false},store.get('tts',{})),voices:[],items:[],i:0,state:'idle',tok:0,single:false,clickOn:false,autoNav:false,
+score(v){let s=0;const n=v.name;if(/^fr[-_]FR/i.test(v.lang))s+=20;else if(/^fr/i.test(v.lang))s+=10;if(/natural|neural/i.test(n))s+=60;if(/online/i.test(n))s+=30;if(/google/i.test(n))s+=35;if(/premium|enhanced|améliorée|siri/i.test(n))s+=40;if(/denise|henri|vivienne|eloise|remy|rémy|amélie|amelie|thomas|audrey|aurélie|marie|daniel/i.test(n))s+=8;return s},
+load(){if(!synth)return;TTS.voices=synth.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>TTS.score(b)-TTS.score(a));fillVoices()},
+voice(){return TTS.voices.find(v=>v.voiceURI===TTS.s.voice)||TTS.voices[0]||null},
+utter(text){const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';const v=TTS.voice();if(v){u.voice=v;u.lang=v.lang}u.rate=TTS.s.rate;u.pitch=TTS.s.pitch;u.volume=TTS.s.vol;return u},
+blocks(){const SEL='h2,h3,h4,p,li,th,td,.opt,.pq,.st-t';return $$(SEL+',.m.dm',view).filter(el=>!el.closest('.notts,.st-list,svg')&&el.getClientRects().length&&(el.matches('.dm')?!el.parentElement.closest(SEL):!el.querySelector(SEL)))},
+build(){const items=[];for(const el of TTS.blocks()){const map=tmap(el);const re=/[^.!?…]*[.!?…]+[»")\]]*|[^.!?…]+$/g;let m;while((m=re.exec(map.t))){const raw=m[0];if(!/[\p{L}\p{N}]/u.test(raw))continue;const lead=raw.length-raw.trimStart().length;const s=m.index+lead,e=m.index+raw.trimEnd().length;items.push({el,map,s,e,text:map.t.slice(s,e)})}}return items},
+ok(){if(!synth){msgTTS('La synthèse vocale n’est pas disponible dans ce navigateur. Essaie avec Edge, Chrome ou Safari.');return false}if(synth.getVoices().length&&!TTS.voices.length){msgTTS('Aucune voix française n’est installée sur cet appareil. Ajoute une voix française dans les réglages du système (langue et voix), puis recharge la page.');return false}return true},
+read(){if(!TTS.ok())return;TTS.stop();TTS.items=TTS.build();TTS.i=0;TTS.single=false;TTS.state='play';TTS.next();ui()},
+next(){if(TTS.state!=='play')return;if(TTS.i>=TTS.items.length){TTS.finish();return}const it=TTS.items[TTS.i];const tok=++TTS.tok;hlSent(it);const u=TTS.utter(it.text);u.onboundary=e=>{if(tok!==TTS.tok)return;if(e.name&&e.name!=='word')return;hlWord(it,e.charIndex,e.charLength)};u.onend=()=>{if(tok!==TTS.tok)return;TTS.i++;TTS.next()};u.onerror=e=>{if(tok!==TTS.tok)return;if(e.error==='interrupted'||e.error==='canceled')return;TTS.i++;TTS.next()};synth.speak(u)},
+pause(){if(TTS.state==='play'){TTS.state='pause';TTS.tok++;synth.cancel()}else if(TTS.state==='pause'){TTS.state='play';TTS.next()}ui()},
+stop(){TTS.state='idle';TTS.tok++;if(synth)synth.cancel();clearHL();TTS.items=[];ui()},
+finish(){clearHL();TTS.state='idle';ui();if(TTS.s.auto&&!TTS.single){const i=S.findIndex(s=>s.id===cur);const nx=S[i+1];if(nx){TTS.autoNav=true;location.hash=nx.id;setTimeout(()=>{TTS.autoNav=false;TTS.read()},600)}}},
+say(text){if(!TTS.ok())return;TTS.stop();synth.speak(TTS.utter(text))}};
+function msgTTS(t){openSet();const m=$('#ttsmsg');m.hidden=false;m.textContent=t}
+function tmap(el){if(el.classList.contains('m')){const say=' '+(el.dataset.say||el.textContent)+' ';return{t:say,nodes:[{el,a:0,L:say.length}]}}const nodes=[];let t='';(function walk(n){for(const c of n.childNodes){if(c.nodeType===3){nodes.push({n:c,a:t.length,L:c.nodeValue.length});t+=c.nodeValue}else if(c.nodeType===1){if(c.classList.contains('m')){const say=' '+(c.dataset.say||c.textContent)+' ';nodes.push({el:c,a:t.length,L:say.length});t+=say}else if(c.matches('.notts,svg,script,style,.kb,.preview,input'))continue;else walk(c)}}})(el);return{t,nodes}}
+function mkRange(map,s,e){const r=document.createRange();let ok1=false,ok2=false;for(const x of map.nodes){if(!ok1&&s>=x.a&&s<x.a+x.L){if(x.n)r.setStart(x.n,s-x.a);else r.setStartBefore(x.el);ok1=true}if(!ok2&&e>x.a&&e<=x.a+x.L){if(x.n)r.setEnd(x.n,e-x.a);else r.setEndAfter(x.el);ok2=true}}return ok1&&ok2?r:null}
+function hlSent(it){clearHL();if(TTS.s.hs){let done=false;if(HL){try{const r=mkRange(it.map,it.s,it.e);if(r){CSS.highlights.set('tts-sent',new Highlight(r));done=true}}catch(e){}}if(!done)it.el.classList.add('reading')}const b=it.el.getBoundingClientRect();if(b.top<70||b.bottom>innerHeight-20)it.el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function hlWord(it,ci,cl){if(!TTS.s.hw||!HL||ci==null)return;let len=cl;if(!len){const mm=/^[\p{L}\p{N}'’-]+/u.exec(it.text.slice(ci));len=mm?mm[0].length:0}if(!len)return;try{const r=mkRange(it.map,it.s+ci,it.s+ci+len);if(r)CSS.highlights.set('tts-word',new Highlight(r))}catch(e){}}
+function clearHL(){if(HL){CSS.highlights.delete('tts-sent');CSS.highlights.delete('tts-word')}$$('.reading').forEach(e=>e.classList.remove('reading'))}
+const BLK='h2,h3,h4,p,li,th,td,.opt,.pq,.st-t';
+function readAt(x,y,target){const mel=target.closest('.m');if(mel){TTS.say(mel.dataset.say);return}let node=null,off=0;if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){node=p.offsetNode;off=p.offset}}else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){node=r.startContainer;off=r.startOffset}}if(!node||node.nodeType!==3)return;const blk=node.parentElement.closest(BLK)||node.parentElement;const map=tmap(blk);const base=map.nodes.find(z=>z.n===node);if(!base)return;const abs=base.a+off;let a=abs,b=abs;const W=/[\p{L}\p{N}'’-]/u;if(TTS.s.click==='mot'){while(a>0&&W.test(map.t[a-1]))a--;while(b<map.t.length&&W.test(map.t[b]))b++}else{while(a>0&&!/[.!?…]/.test(map.t[a-1]))a--;while(b<map.t.length&&!/[.!?…]/.test(map.t[b]))b++;if(b<map.t.length)b++;while(a<b&&/\s/.test(map.t[a]))a++}if(b<=a)return;TTS.stop();TTS.items=[{el:blk,map,s:a,e:b,text:map.t.slice(a,b)}];TTS.i=0;TTS.single=true;TTS.state='play';TTS.next();ui()}
+function ui(){$('#bRead').disabled=false;$('#bPause').disabled=TTS.state==='idle';$('#bStop').disabled=TTS.state==='idle';$('#bPauseL').textContent=TTS.state==='pause'?'Reprendre':'Pause';$('#bClick').setAttribute('aria-pressed',String(TTS.clickOn))}
+function fillVoices(){const sel=$('#sVoice');$('#noSynth').hidden=!!synth;$('#noVoice').hidden=!synth||TTS.voices.length>0;sel.innerHTML=TTS.voices.map((v,i)=>`<option value="${esc(v.voiceURI)}">${i<3&&TTS.score(v)>=40?'★ ':''}${esc(v.name)} (${esc(v.lang)})</option>`).join('');const cv=TTS.voice();if(cv)sel.value=cv.voiceURI}
+function saveTTS(){store.set('tts',TTS.s)}
+const DISP=Object.assign({size:'n',airy:false,font:'noto',theme:'auto',hc:false},store.get('disp',{}));
+function applyDisp(){const h=document.documentElement;h.classList.toggle('big',DISP.size==='b');h.classList.toggle('xbig',DISP.size==='x');h.classList.toggle('airy',!!DISP.airy);h.classList.toggle('atk',DISP.font==='atk');h.classList.toggle('hc',!!DISP.hc);if(DISP.theme==='auto')h.removeAttribute('data-theme');else h.dataset.theme=DISP.theme}
+function openSet(){const s=TTS.s;$('#sRate').value=s.rate;$('#sPitch').value=s.pitch;$('#sVol').value=s.vol;$('#sHs').checked=s.hs;$('#sHw').checked=s.hw;$('#sClick').value=s.click;$('#sAuto').checked=s.auto;$('#dSize').value=DISP.size;$('#dAiry').checked=DISP.airy;$('#dFont').value=DISP.font;$('#dTheme').value=DISP.theme;$('#dHc').checked=DISP.hc;outs();$('#set').hidden=false;$('#sVoice').focus()}
+function outs(){$('#oRate').textContent=String(TTS.s.rate).replace('.',',');$('#oPitch').textContent=String(TTS.s.pitch).replace('.',',');$('#oVol').textContent=Math.round(TTS.s.vol*100)+' %'}
+$('#sVoice').addEventListener('change',e=>{TTS.s.voice=e.target.value;saveTTS()});
+[['sRate','rate'],['sPitch','pitch'],['sVol','vol']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{TTS.s[k]=+e.target.value;outs();saveTTS()}));
+[['sHs','hs'],['sHw','hw'],['sAuto','auto']].forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{TTS.s[k]=e.target.checked;saveTTS()}));
+$('#sClick').addEventListener('change',e=>{TTS.s.click=e.target.value;saveTTS()});
+[['dSize','size','value'],['dAiry','airy','checked'],['dFont','font','value'],['dTheme','theme','value'],['dHc','hc','checked']].forEach(([id,k,p])=>$('#'+id).addEventListener('change',e=>{DISP[k]=e.target[p];store.set('disp',DISP);applyDisp()}));
+$('#sTest').addEventListener('click',()=>TTS.say('Bonjour Noor. Voici la voix choisie. Un vecteur normal à la droite a x plus b y plus c égale zéro a pour coordonnées a et b.'));
+$('#sClose').addEventListener('click',()=>{$('#set').hidden=true;$('#bSet').focus()});
+$('#bRead').addEventListener('click',()=>TTS.read());$('#bPause').addEventListener('click',()=>TTS.pause());$('#bStop').addEventListener('click',()=>TTS.stop());
+$('#bClick').addEventListener('click',()=>{TTS.clickOn=!TTS.clickOn;ui()});
+$('#bGloss').addEventListener('click',()=>{location.hash='glossaire'});$('#bSet').addEventListener('click',()=>{$('#set').hidden?openSet():($('#set').hidden=true)});
+$('#bMenu').addEventListener('click',()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);$('#bd').hidden=!o});
+$('#bd').addEventListener('click',()=>{nav.classList.remove('open');$('#bd').hidden=true});
+
+/* ================= interactions ================= */
+document.addEventListener('input',e=>{const t=e.target;if(t.matches('.ans'))updPreview(t);if(t.id==='gsearch'){const q=t.value.toLowerCase().trim();$$('#glist .gitem').forEach(g=>g.hidden=q&&!g.dataset.s.includes(q))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const z=$('#zoomdlg');if(z){z.remove();return}if(!pop.hidden)closePop();else if(!$('#set').hidden)$('#set').hidden=true}if(e.key==='Enter'&&e.target.matches('.ans')){e.preventDefault();$('[data-act=chk]',e.target.closest('.part')).click()}});
+document.addEventListener('click',e=>{const t=e.target;
+if(t.id==='zoomdlg'){t.remove();return}
+if(!pop.hidden&&!t.closest('#pop')&&!t.closest('.gl'))closePop();
+const gl=t.closest('.gl');if(gl&&gl.dataset.g){e.preventDefault();showPop(GBY[gl.dataset.g],gl);return}
+const btn=t.closest('[data-act]');
+if(!btn){if(TTS.clickOn&&t.closest('#view')&&!t.closest('a,input,textarea,select,label,svg'))readAt(e.clientX,e.clientY,t);return}
+const act=btn.dataset.act,box=btn.closest('[data-ex]'),ex=box&&EX[box.dataset.ex];
+switch(act){
+case 'chk':checkPart(box,ex,+btn.closest('.part').dataset.p);break;
+case 'cyc':{const pt=ex.parts[+btn.closest('.part').dataset.p];const o=pt.kind==='var'?['↗','↘']:['+','−'];const k=(o.indexOf(btn.dataset.v)+1)%o.length;btn.dataset.v=o[k];btn.textContent=o[k];btn.setAttribute('aria-label',(pt.kind==='var'?(o[k]==='↗'?'monte':'descend'):(o[k]==='+'?'positif':'négatif'))+'. Cliquer pour changer');break}
+case 'qcm':{const part=btn.closest('.part'),i=+part.dataset.p,pt=ex.parts[i];if(part.dataset.done)return;part.dataset.done=1;const j=+btn.dataset.i,ok=j===0;$$('.opt',part).forEach(o=>{o.disabled=true;if(+o.dataset.i===0)o.classList.add('good');else if(o===btn)o.classList.add('bad')});partState(box)[i]=ok;pfb(part,ok,ok?'<p><b>Juste !</b></p>':`<p><b>Pas encore.</b> La bonne réponse est encadrée en vert.</p>`);afterCheck(box,ex);break}
+case 'kb':{const inp=$('.ans',btn.closest('.part'));const ins=btn.dataset.ins;const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??inp.value.length;inp.value=inp.value.slice(0,s)+ins+inp.value.slice(en);const pos=s+(ins.endsWith('()')?ins.length-1:ins.length);inp.focus();inp.setSelectionRange(pos,pos);updPreview(inp);break}
+case 'hint':{const h=$('.hint',box);h.hidden=!h.hidden;if(!h.hidden&&!h.dataset.r){h.dataset.r=1;renderMath(h)}break}
+case 'cor':{const c=$('.cor',box);c.hidden=!c.hidden;btn.textContent=c.hidden?'Voir la correction détaillée':'Cacher la correction';if(!c.hidden&&!c.dataset.r){c.dataset.r=1;renderMath(c);linkScope(c)}break}
+case 'retry':{const d=document.createElement('div');d.innerHTML=MX(exHTML(ex));const nb=d.firstElementChild;box.replaceWith(nb);afterRender(nb);if(RES[ex.id])markDone(nb);break}
+case 'w-next':{const w=btn.closest('.worked');const h=$$('.wstep[hidden]',w)[0];if(h){h.hidden=false;h.scrollIntoView({block:'nearest'})}if(!$$('.wstep[hidden]',w).length)btn.disabled=true;break}
+case 'w-all':{const w=btn.closest('.worked');$$('.wstep',w).forEach(s=>s.hidden=false);$('[data-act=w-next]',w).disabled=true;break}
+case 'st-prev':case 'st-next':case 'st-all':{const f=btn.closest('figure');const n=+$('.stepper',f).dataset.n;stepFig(f,act==='st-all'?n:(+f.dataset.k+(act==='st-next'?1:-1)));break}
+case 'zoom':zoom(btn);break;
+case 'zclose':$('#zoomdlg').remove();break;
+case 'say-g':{const g=GBY[btn.dataset.g];TTS.say(sayOf(`${g.t}. ${g.d} Exemple : ${g.ex}`));break}
+case 'go-g':{closePop();const id=btn.dataset.g;location.hash='glossaire';setTimeout(()=>{const el=document.getElementById('g-'+id);if(el){el.scrollIntoView({block:'center'});el.style.background='var(--hls)'}},80);break}
+case 'close-pop':closePop();break;
+case 'alpha':{e.preventDefault();const el=$(`#glist .gitem[data-l="${btn.dataset.l}"]`);if(el)el.scrollIntoView({block:'start'});break}
+case 'qz':{const card=btn.closest('.ex');if(card.dataset.done)return;card.dataset.done=1;const q=QS.list[QS.i],ok=+btn.dataset.i===0;if(ok)QS.ok++;else QS.miss.push(q);$$('.opt',card).forEach(o=>{o.disabled=true;if(+o.dataset.i===0)o.classList.add('good');else if(o===btn)o.classList.add('bad')});const p=S.find(s=>s.id===q.to);const f=$('.pfb',card);f.hidden=false;f.className='pfb '+(ok?'good':'bad');f.innerHTML=ok?'<p><b>Juste !</b></p>':`<p><b>Pas encore.</b> La bonne réponse est encadrée en vert. Pour revoir : <a href="#${q.to}">${p?p.n:''}</a>.</p>`;const nb=$('[data-act=qz-next]',card);nb.hidden=false;nb.focus();break}
+case 'qz-next':QS.i++;quizShow();break;
+case 'qz-new':quizStart();break;
+case 'print':try{window.print()}catch(er){}break;
+case 'reset':if(confirmReset()){RES={};store.set('res',RES);buildNav();homeProg()}break}});
+function confirmReset(){const b=$('[data-act=reset]');if(b.dataset.sure){return true}b.dataset.sure=1;b.textContent='Clique encore pour confirmer';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Effacer ma progression'}},4000);return false}
+
+/* ================= démarrage ================= */
+applyDisp();
+if(synth){TTS.load();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=TTS.load;setTimeout(TTS.load,700);setTimeout(TTS.load,2000)}else fillVoices();
+ui();go(location.hash.slice(1)||'accueil');
+window.addEventListener('load',()=>{if(window.katex)renderMath(document.body)});
+
+</script>
+</body>
+</html>
