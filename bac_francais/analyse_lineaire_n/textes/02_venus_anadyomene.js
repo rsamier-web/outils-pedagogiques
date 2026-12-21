@@ -25,7 +25,7 @@ AL_ENREGISTRER({
   forme: "vers",
   texte: [
     { strophe: "Premier quatrain", vers: [
-      "Comme d’un cercueil vert en fer-blanc, une tête",
+      "Comme d’un cercueil vert en fer blanc, une tête",
       "De femme à cheveux bruns fortement pommadés",
       "D’une vieille baignoire émerge, lente et bête,",
       "Avec des déficits assez mal ravaudés ;"
@@ -84,10 +84,10 @@ AL_ENREGISTRER({
           texte: "« Anadyomène » est un mot grec qui signifie « qui sort de l’eau ». Le titre fait référence au mythe de la naissance de Vénus, déesse de la beauté et de l’amour. Le lecteur s’attend donc à la description d’une femme très belle. Le poème va faire le contraire. C’est une [[parodie]] : Rimbaud imite un modèle célèbre pour s’en moquer. Cela montre que Rimbaud veut surprendre et choquer son lecteur dès le titre."
         },
         {
-          citation: "Comme d’un cercueil vert en fer-blanc",
+          citation: "Comme d’un cercueil vert en fer blanc",
           vers: [1],
           procedes: ["Comparaison", "Antithèse"],
-          texte: "Le poème commence par une [[comparaison]] avec le mot « Comme » : la baignoire est comparée à un « cercueil ». Un cercueil est la boîte dans laquelle on enterre les morts. Dans le mythe, Vénus naît de la mer, c’est-à-dire de la vie. Ici, elle sort d’un objet lié à la mort. C’est une [[antithese]] entre la naissance et la mort. Le « fer-blanc » est un métal bon marché. Cela montre que la scène est pauvre et triste, et non divine. Cela peut aussi annoncer que cette femme va bientôt mourir."
+          texte: "Le poème commence par une [[comparaison]] avec le mot « Comme » : la baignoire est comparée à un « cercueil ». Un cercueil est la boîte dans laquelle on enterre les morts. Dans le mythe, Vénus naît de la mer, c’est-à-dire de la vie. Ici, elle sort d’un objet lié à la mort. C’est une [[antithese]] entre la naissance et la mort. Le « fer blanc » est un métal bon marché. Cela montre que la scène est pauvre et triste, et non divine. Cela peut aussi annoncer que cette femme va bientôt mourir."
         },
         {
           citation: "une tête / De femme",
@@ -265,7 +265,7 @@ AL_ENREGISTRER({
 
   procedes: [
     { nom: "Parodie", citation: "Le titre et tout le poème", vers: "1-14", explication: "Imitation d’un modèle célèbre pour s’en moquer.", effet: "Le mythe de la naissance de Vénus est détruit." },
-    { nom: "Comparaison", citation: "Comme d’un cercueil vert en fer-blanc", vers: "1", explication: "Rapprochement avec un mot de comparaison (« comme »).", effet: "La baignoire devient un cercueil : la naissance est remplacée par la mort." },
+    { nom: "Comparaison", citation: "Comme d’un cercueil vert en fer blanc", vers: "1", explication: "Rapprochement avec un mot de comparaison (« comme »).", effet: "La baignoire devient un cercueil : la naissance est remplacée par la mort." },
     { nom: "Contre-rejet", citation: "une tête / De femme", vers: "1-2", explication: "Mots placés à la fin d’un vers, alors que la phrase continue au vers suivant.", effet: "Attente du lecteur ; la tête paraît séparée du corps." },
     { nom: "Animalisation", citation: "bête ; échine ; croupe", vers: "3, 9, 13", explication: "On décrit une personne avec des mots qui servent pour les animaux.", effet: "La déesse est rabaissée au rang d’un animal." },
     { nom: "Ironie", citation: "assez mal ravaudés ; prendre l’essor ; à la loupe", vers: "4, 7, 11", explication: "Moquerie qui fait semblant d’être sérieuse.", effet: "Le poète se moque du corps et de la vieillesse de la femme." },
@@ -283,8 +283,8 @@ AL_ENREGISTRER({
 
   glossaire: [
     { id: "anadyomene", terme: "Anadyomène", cat: "Mots du poème", definition: "Mot grec qui signifie « qui sort de l’eau ». On l’emploie pour Vénus, née de la mer selon le mythe.", exemples: ["« Vénus Anadyomène » : Vénus qui sort de l’eau.", "Le titre annonce un tableau célèbre de la naissance de Vénus."] },
-    { id: "cercueil", terme: "Cercueil", cat: "Mots du poème", definition: "Boîte allongée dans laquelle on met le corps d’un mort pour l’enterrer.", exemples: ["« Comme d’un cercueil vert en fer-blanc » (v. 1).", "Le cercueil a été porté jusqu’au cimetière."] },
-    { id: "fer-blanc", terme: "Fer-blanc", cat: "Mots du poème", definition: "Métal mince et bon marché, utilisé autrefois pour les boîtes de conserve et les baignoires.", exemples: ["« En fer-blanc » (v. 1) : la baignoire est pauvre.", "Une boîte en fer-blanc."] },
+    { id: "cercueil", terme: "Cercueil", cat: "Mots du poème", definition: "Boîte allongée dans laquelle on met le corps d’un mort pour l’enterrer.", exemples: ["« Comme d’un cercueil vert en fer blanc » (v. 1).", "Le cercueil a été porté jusqu’au cimetière."] },
+    { id: "fer-blanc", terme: "Fer blanc (ou fer-blanc)", cat: "Mots du poème", definition: "Métal mince et bon marché, utilisé autrefois pour les boîtes de conserve et les baignoires.", exemples: ["« En fer blanc » (v. 1) : la baignoire est pauvre.", "Une boîte en fer-blanc."] },
     { id: "pommade", terme: "Pommadé", cat: "Mots du poème", definition: "Couvert de pommade, une crème grasse qu’on met sur les cheveux.", exemples: ["« Cheveux bruns fortement pommadés » (v. 2).", "Il avait les cheveux pommadés et brillants."] },
     { id: "emerger", terme: "Émerger", cat: "Mots du poème", definition: "Sortir de l’eau, apparaître à la surface.", exemples: ["« D’une vieille baignoire émerge » (v. 3).", "Le sous-marin émerge au milieu de la mer."] },
     { id: "deficit", terme: "Déficit", cat: "Mots du poème", definition: "Manque. Ici : défaut du corps, imperfection.", exemples: ["« Avec des déficits assez mal ravaudés » (v. 4).", "Un déficit budgétaire : il manque de l’argent."] },
@@ -301,7 +301,7 @@ AL_ENREGISTRER({
     { id: "croupe", terme: "Croupe", cat: "Mots du poème", definition: "Partie arrière d’un cheval, au-dessus des pattes arrière.", exemples: ["« Tend sa large croupe » (v. 13).", "Le cavalier monte en croupe derrière son ami."] },
     { id: "hideusement", terme: "Hideusement", cat: "Mots du poème", definition: "D’une manière hideuse, c’est-à-dire très laide.", exemples: ["« Belle hideusement » (v. 14).", "Le masque était hideusement déformé."] },
     { id: "ulcere", terme: "Ulcère", cat: "Mots du poème", definition: "Plaie qui ne guérit pas, sur la peau ou à l’intérieur du corps.", exemples: ["« D’un ulcère à l’anus » (v. 14).", "Un ulcère à l’estomac."] },
-    { id: "comparaison", terme: "Comparaison", cat: "Figures et procédés", definition: "Rapprochement de deux éléments avec un mot de comparaison (comme, tel, pareil à, ressembler à…).", exemples: ["« Comme d’un cercueil vert en fer-blanc » (v. 1).", "Il est fort comme un lion."] },
+    { id: "comparaison", terme: "Comparaison", cat: "Figures et procédés", definition: "Rapprochement de deux éléments avec un mot de comparaison (comme, tel, pareil à, ressembler à…).", exemples: ["« Comme d’un cercueil vert en fer blanc » (v. 1).", "Il est fort comme un lion."] },
     { id: "antithese", terme: "Antithèse", cat: "Figures et procédés", definition: "Opposition de deux mots ou de deux idées contraires.", exemples: ["« qui rentre et qui ressort » (v. 6).", "La naissance de Vénus / le cercueil."] },
     { id: "animalisation", terme: "Animalisation", cat: "Figures et procédés", definition: "On décrit une personne avec des mots qui s’emploient pour les animaux.", exemples: ["« bête » (v. 3), « échine » (v. 9), « croupe » (v. 13).", "« Il mange comme un cochon. »"] },
     { id: "reification", terme: "Réification", cat: "Figures et procédés", definition: "On présente une personne comme une chose, un objet.", exemples: ["« le tout » (v. 9) désigne le corps comme une chose.", "Un patron qui appelle ses employés « le matériel »."] },
@@ -327,7 +327,7 @@ AL_ENREGISTRER({
   quiz: [
     { q: "Que signifie « Anadyomène » ?", options: ["Qui sort de l’eau", "Qui est vieille", "Qui est laide", "Qui est malade"], bonne: 0, justification: "C’est un mot grec. Selon le mythe, Vénus naît de la mer." },
     { q: "Qui est Vénus dans la mythologie ?", options: ["La déesse de la beauté et de l’amour", "La déesse de la guerre", "La déesse de la mer", "La déesse de la sagesse"], bonne: 0, justification: "Vénus est la déesse romaine de la beauté et de l’amour. Les Grecs l’appellent Aphrodite." },
-    { q: "À quoi la baignoire est-elle comparée au vers 1 ?", options: ["À un cercueil", "À un coquillage", "À un bateau", "À un lit"], bonne: 0, justification: "« Comme d’un cercueil vert en fer-blanc » : la naissance de la déesse devient une image de mort." },
+    { q: "À quoi la baignoire est-elle comparée au vers 1 ?", options: ["À un cercueil", "À un coquillage", "À un bateau", "À un lit"], bonne: 0, justification: "« Comme d’un cercueil vert en fer blanc » : la naissance de la déesse devient une image de mort." },
     { q: "« une tête / De femme » : comment s’appelle « une tête » placé à la fin du vers 1 ?", options: ["Un contre-rejet", "Une rime", "Une césure", "Une anaphore"], bonne: 0, justification: "Les mots isolés en fin de vers commencent une phrase qui continue au vers suivant : c’est un contre-rejet." },
     { q: "Pourquoi les « cheveux bruns » s’opposent-ils au mythe ?", options: ["Vénus est traditionnellement blonde", "Vénus n’a pas de cheveux", "Les cheveux bruns sont interdits", "Vénus a les cheveux roux"], bonne: 0, justification: "Dans les tableaux, Vénus est blonde. Rimbaud refuse ce modèle." },
     { q: "Quel est le seul mot du vers 3 qui rappelle le mythe ?", options: ["« émerge »", "« baignoire »", "« lente »", "« bête »"], bonne: 0, justification: "« Émerger », c’est sortir de l’eau, comme Vénus qui sort de la mer. Mais il est suivi de « lente et bête »." },
@@ -364,7 +364,7 @@ AL_ENREGISTRER({
       },
       items: [
         { niveau: 1, type: "qcm", consigne: "Combien de syllabes compte le vers 14 : « Belle hideusement d’un ulcère à l’anus. » ?", options: ["12", "11", "13", "10"], bonne: 0, correction: "Bel¹ le² hi³ deu⁴ se⁵ ment⁶ // d’un⁷ ul⁸ cè⁹ r‿à¹⁰ l’a¹¹ nus¹². Le e de « Belle » compte, car le h de « hideusement » est aspiré : on ne fait pas d’élision. Le e de « ulcère » ne compte pas, car il est suivi d’une voyelle (« à ») : il s’élide." },
-        { niveau: 1, type: "multi", consigne: "Où faut-il faire attention en lisant ? (plusieurs réponses)", options: ["Ne pas s’arrêter longtemps après « une tête » (v. 1)", "Faire une pause au tiret du vers 13", "Ralentir sur les points de suspension du vers 11", "Couper « fer-blanc » en deux"], bonnes: [0, 1, 2], correction: "La phrase continue après « une tête ». Le tiret et les points de suspension demandent une pause. On ne coupe jamais un mot composé." },
+        { niveau: 1, type: "multi", consigne: "Où faut-il faire attention en lisant ? (plusieurs réponses)", options: ["Ne pas s’arrêter longtemps après « une tête » (v. 1)", "Faire une pause au tiret du vers 13", "Ralentir sur les points de suspension du vers 11", "S’arrêter longtemps entre « fer » et « blanc »"], bonnes: [0, 1, 2], correction: "La phrase continue après « une tête ». Le tiret et les points de suspension demandent une pause. On ne sépare pas « fer blanc », qui forme un seul nom." },
         { niveau: 2, type: "ordre", consigne: "Remets dans l’ordre les éléments de l’introduction.", elements: ["Accroche : Vénus, modèle de beauté depuis l’Antiquité", "Présentation de Rimbaud et du Cahier de Douai", "Le mythe et les tableaux de Botticelli et de Cabanel", "Lecture du poème", "Problématique", "Annonce des trois mouvements"], correction: "On présente, on situe, on lit, puis on pose la problématique et on annonce le plan." },
         { niveau: 3, type: "redaction", consigne: "Rédige la situation du poème en 3 ou 4 phrases.", aide: ["Que promet le titre ?", "Que décrit réellement le poème ?", "Dans quel ordre la description avance-t-elle ?", "Quel mot résume ce type de poème ?"], modele: "Le titre annonce la naissance de Vénus, déesse de la beauté. Mais le poème décrit une vieille femme laide qui sort d’une baignoire. Rimbaud décrit son corps de la tête jusqu’au bas du dos, et chaque partie est enlaidie. C’est un contre-blason.", criteres: ["J’ai expliqué le titre.", "J’ai dit ce que décrit le poème.", "J’ai parlé de l’ordre de la description.", "J’ai employé le mot « contre-blason »."] }
       ]
@@ -405,7 +405,7 @@ AL_ENREGISTRER({
         reponse: "Animalisation, qui continue avec « croupe » au vers 13."
       },
       items: [
-        { niveau: 1, type: "associer", consigne: "Associe chaque citation à son procédé.", paires: [["Comme d’un cercueil vert en fer-blanc", "Comparaison"], ["Belle hideusement", "Oxymore"], ["Clara Venus", "Antiphrase"], ["le col gras et gris", "Allitération"], ["le tout sent un goût", "Synesthésie"]], correction: "Comparaison : mot « comme ». Oxymore : deux mots contraires. Antiphrase : dire le contraire. Allitération : son [gr]. Synesthésie : odorat et goût." },
+        { niveau: 1, type: "associer", consigne: "Associe chaque citation à son procédé.", paires: [["Comme d’un cercueil vert en fer blanc", "Comparaison"], ["Belle hideusement", "Oxymore"], ["Clara Venus", "Antiphrase"], ["le col gras et gris", "Allitération"], ["le tout sent un goût", "Synesthésie"]], correction: "Comparaison : mot « comme ». Oxymore : deux mots contraires. Antiphrase : dire le contraire. Allitération : son [gr]. Synesthésie : odorat et goût." },
         { niveau: 2, type: "multi", consigne: "Quels mots participent à l’animalisation de la femme ? (plusieurs réponses)", options: ["bête", "échine", "croupe", "baignoire", "loupe"], bonnes: [0, 1, 2], correction: "« Bête », « échine » et « croupe » s’emploient pour les animaux. « Baignoire » et « loupe » sont des objets." },
         { niveau: 2, type: "qcm", consigne: "Pourquoi parle-t-on de « contre-blason » ?", options: ["Le poème décrit les parties du corps une par une, mais en les enlaidissant", "Le poème parle d’un bouclier", "Le poème fait l’éloge de la beauté", "Le poème n’a pas de rimes"], bonne: 0, correction: "Le blason fait l’éloge du corps ; le contre-blason fait l’inverse." },
         { niveau: 3, type: "reperage", consigne: "Clique sur les vers où une partie du corps est nommée.", bonnes: [1, 2, 5, 6, 7, 8, 9, 12, 13, 14], correction: "tête (v. 1), cheveux (v. 2), col et omoplates (v. 5), dos (v. 6), reins (v. 7 et 12), peau (v. 8), échine (v. 9), croupe (v. 13), anus (v. 14)." }
@@ -417,11 +417,11 @@ AL_ENREGISTRER({
       critere: "Explication : interprétation, lien forme / sens (8 points)",
       objectif: "Citer, nommer, puis expliquer l’effet (méthode C-N-I : Citer, Nommer, Interpréter).",
       exemple: {
-        consigne: "Analyser « Comme d’un cercueil vert en fer-blanc » (v. 1).",
+        consigne: "Analyser « Comme d’un cercueil vert en fer blanc » (v. 1).",
         etapes: [
-          { titre: "Citer", texte: "« Comme d’un cercueil vert en fer-blanc »" },
+          { titre: "Citer", texte: "« Comme d’un cercueil vert en fer blanc »" },
           { titre: "Nommer", texte: "Comparaison avec « comme » ; antithèse entre la naissance de Vénus et le cercueil." },
-          { titre: "Interpréter", texte: "La naissance devient une image de mort. Le fer-blanc montre une scène pauvre. Rimbaud détruit le mythe dès le premier vers." }
+          { titre: "Interpréter", texte: "La naissance devient une image de mort. Le fer blanc montre une scène pauvre. Rimbaud détruit le mythe dès le premier vers." }
         ],
         reponse: "La comparaison avec un cercueil transforme la naissance de Vénus en image de mort et de pauvreté."
       },

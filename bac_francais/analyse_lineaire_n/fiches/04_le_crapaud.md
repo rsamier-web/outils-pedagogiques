@@ -41,7 +41,7 @@
 
 `14`  Bonsoir — ce crapaud-là c’est moi.  
 
-*(Ce soir, 20 Juillet.) — Tristan Corbière, Les Amours jaunes, 1873*
+*Ce soir, 20 Juillet. — Tristan Corbière, Les Amours jaunes, 1873*
 
 ## 4. L’analyse linéaire
 
@@ -150,7 +150,7 @@ Le dernier vers commence par une formule de politesse : « Bonsoir ». Le poète
 
 Le poète dit enfin : « ce crapaud-là c’est moi ». Le présentatif « c’est » et le pronom « moi » identifient le poète au crapaud. C’est la chute du sonnet : le lecteur comprend que tout le poème parlait du poète lui-même. Il doit relire le poème autrement. Le poème est un autoportrait. Le poème commençait par « Un chant » et se termine par « c’est moi » : le chant du début, c’était le poète. Cela montre que Corbière se présente comme un poète laid, rejeté et solitaire. C’est de l’autodérision : il se moque de lui-même.
 
-**« (Ce soir, 20 Juillet.) »** (v. 14) · *Date, Effet de réel*
+**« Ce soir, 20 Juillet. »** (v. 14) · *Date, Effet de réel*
 
 Le poème se termine par une date, comme une page de journal intime. Cela montre que le poète parle d’une expérience personnelle et réelle. Le poème est donc vraiment un portrait de Corbière.
 

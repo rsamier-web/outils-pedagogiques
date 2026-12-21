@@ -1,7 +1,7 @@
 /* =====================================================================
    Analyse linéaire · Rimbaud, « Le Forgeron » (extrait, 1870)
-   Texte : édition du Cahier de Douai (« Mais je sais, maintenant ! »,
-   « Mon gars, ensemence ma terre ; »). Vérifier sur la photocopie de classe.
+   Texte : version distribuée par la professeure (« Oh je sais, maintenant ! »,
+   « dague sous le manteau », « Maraud, ensemence ma terre ! »).
    Règle d'écriture : phrases courtes, tout est dit explicitement.
    Balisage : **gras**, *italique*, [[id]] ou [[id|texte affiché]].
    ===================================================================== */
@@ -26,21 +26,21 @@ AL_ENREGISTRER({
   forme: "vers",
   texte: [
     { strophe: "Première partie du discours", vers: [
-      "Mais je sais, maintenant ! Moi, je ne peux plus croire,",
-      "Quand j’ai deux bonnes mains, mon front et mon marteau,",
-      "Qu’un homme vienne là, dague sur le manteau,",
-      "Et me dise : Mon gars, ensemence ma terre ;",
+      "« Oh je sais, maintenant ! Moi, je ne peux plus croire,",
+      "Quand j’ai deux bonnes mains, mon front et mon marteau",
+      "Qu’un homme vienne là, dague sous le manteau,",
+      "Et me dise : « Maraud, ensemence ma terre ! »",
       "Que l’on arrive encor, quand ce serait la guerre,",
       "Me prendre mon garçon comme cela, chez moi !",
       "— Moi, je serais un homme, et toi, tu serais roi,",
-      "Tu me dirais : Je veux !… — Tu vois bien, c’est stupide."
+      "Tu me dirais : Je veux ! — Tu vois bien, c’est stupide."
     ]},
     { strophe: "Seconde partie du discours", vers: [
-      "Tu crois que j’aime voir ta baraque splendide,",
+      "Tu crois que j’aime à voir ta baraque splendide,",
       "Tes officiers dorés, tes mille chenapans,",
       "Tes palsembleu bâtards tournant comme des paons :",
       "Ils ont rempli ton nid de l’odeur de nos filles",
-      "Et de petits billets pour nous mettre aux Bastilles,",
+      "Et de petits billets pour nous mettre aux Bastilles",
       "Et nous dirons : C’est bien : les pauvres à genoux !",
       "Nous dorerons ton Louvre en donnant nos gros sous !",
       "Et tu te soûleras, tu feras belle fête.",
@@ -52,9 +52,9 @@ AL_ENREGISTRER({
   lecture: [
     "C’est un discours : le forgeron parle au roi Louis XVI. Lis avec la voix d’un homme en colère, fort et sûr de lui, mais sans crier.",
     "Les vers sont des alexandrins (12 syllabes). Ils riment deux par deux : ce sont des rimes plates (AABB).",
-    "Vers 1 : marque bien les deux pauses, après « maintenant ! » et après « Moi, ».",
-    "Vers 4 et 8 : les paroles rapportées (« Mon gars, ensemence ma terre » ; « Je veux ! ») peuvent être dites avec une voix différente, plus autoritaire, comme si tu imitais le maître ou le roi.",
-    "Vers 8 : fais une pause aux points de suspension et au tiret, puis dis « c’est stupide » avec mépris.",
+    "Vers 1 : dis « Oh » avec force. Marque bien les deux pauses, après « maintenant ! » et après « Moi, ».",
+    "Vers 4 et 8 : les paroles rapportées (« Maraud, ensemence ma terre ! » ; « Je veux ! ») peuvent être dites avec une voix différente, plus autoritaire, comme si tu imitais le maître ou le roi.",
+    "Vers 8 : fais une pause au tiret, puis dis « c’est stupide » avec mépris.",
     "Vers 14 à 17 : le ton devient moqueur. Dis « C’est bien » avec ironie, c’est-à-dire en faisant comprendre que tu penses le contraire.",
     "Prononciation : « encor » se dit comme « encore » ; « palsembleu » se dit pal-san-bleu ; « soûleras » se dit sou-le-ras."
   ],
@@ -78,10 +78,10 @@ AL_ENREGISTRER({
       idee: "Le forgeron affirme sa force et sa dignité. Il refuse que les puissants lui prennent sa terre et son fils. Il montre que le roi n’est qu’un homme, comme lui.",
       points: [
         {
-          citation: "Mais je sais, maintenant !",
+          citation: "« Oh je sais, maintenant !",
           vers: [1],
-          procedes: ["Connecteur d’opposition", "Exclamation", "Adverbe de temps"],
-          texte: "Le discours commence par « Mais », un mot qui exprime une opposition. Le forgeron s’oppose à sa situation passée. L’adverbe « maintenant » marque un changement : avant, il ne savait pas ; aujourd’hui, il a compris. La phrase est exclamative. Cela montre que le forgeron a pris conscience de l’injustice et qu’il est en colère."
+          procedes: ["Interjection", "Exclamation", "Adverbe de temps"],
+          texte: "Les guillemets montrent que le forgeron commence à parler : c’est un discours direct. Il commence par « Oh ». C’est une [[interjection]] : un petit mot qui exprime une émotion forte. L’adverbe « maintenant » marque un changement : avant, il ne savait pas ; aujourd’hui, il a compris. La phrase est exclamative. Cela montre que le forgeron a pris conscience de l’injustice et qu’il est en colère."
         },
         {
           citation: "Moi, je ne peux plus croire",
@@ -96,16 +96,16 @@ AL_ENREGISTRER({
           texte: "Le forgeron cite ce qu’il possède : ses « mains », son « front » et son « marteau ». C’est une [[enumeration]]. Le [[determinant-possessif|déterminant possessif]] « mon » est répété. On entend aussi plusieurs fois le son [m] : « mains », « mon », « marteau ». C’est une [[alliteration]]. Les mains et le marteau représentent le travail. Le front représente l’intelligence. Cela montre que le forgeron est fort, travailleur et capable de penser seul. Il représente le peuple qui travaille."
         },
         {
-          citation: "Qu’un homme vienne là, dague sur le manteau",
+          citation: "Qu’un homme vienne là, dague sous le manteau",
           vers: [3],
           procedes: ["Article indéfini", "Menace"],
-          texte: "Le forgeron parle d’« un homme ». L’article indéfini « un » montre que ce maître est un homme ordinaire, comme lui. Il n’a donc aucune raison d’être supérieur. Cet homme porte une « dague », c’est-à-dire un poignard. Cela montre que les puissants commandent le peuple par la menace et la violence."
+          texte: "Le forgeron parle d’« un homme ». L’article indéfini « un » montre que ce maître est un homme ordinaire, comme lui. Il n’a donc aucune raison d’être supérieur. Cet homme cache une « dague », c’est-à-dire un poignard, « sous le manteau ». L’arme ne se voit pas, mais elle est prête à servir. Cela montre que les puissants commandent le peuple par la menace et par une violence cachée."
         },
         {
-          citation: "Et me dise : Mon gars, ensemence ma terre",
+          citation: "Et me dise : « Maraud, ensemence ma terre ! »",
           vers: [4],
           procedes: ["Discours direct", "Impératif", "Déterminant possessif"],
-          texte: "Le forgeron rapporte les paroles du maître : c’est le [[discours-direct|discours direct]]. Le maître dit « Mon gars » : c’est une manière familière et méprisante de s’adresser à quelqu’un d’inférieur. Le verbe « ensemence » est à l’[[imperatif]] : c’est un ordre. « Ensemencer » signifie « mettre des graines dans la terre pour la cultiver ». Le maître dit « ma terre » : la terre appartient au seigneur, mais c’est le paysan qui travaille. Cela montre l’injustice de la société d’avant la Révolution."
+          texte: "Le forgeron rapporte les paroles du maître : c’est le [[discours-direct|discours direct]]. Le maître dit « Maraud » : c’est une insulte ancienne qui signifie « vaurien, coquin ». Le maître méprise le paysan. Le verbe « ensemence » est à l’[[imperatif]] et la phrase est exclamative : c’est un ordre brutal. « Ensemencer » signifie « mettre des graines dans la terre pour la cultiver ». Le maître dit « ma terre » : la terre appartient au seigneur, mais c’est le paysan qui travaille. Cela montre l’injustice de la société d’avant la Révolution."
         },
         {
           citation: "Que l’on arrive encor, quand ce serait la guerre, / Me prendre mon garçon comme cela, chez moi !",
@@ -120,7 +120,7 @@ AL_ENREGISTRER({
           texte: "Le vers est construit en deux parties semblables : « Moi, je serais un homme » et « toi, tu serais roi ». C’est un [[parallelisme]]. Les mots « Moi » et « toi », « homme » et « roi » s’opposent : c’est une [[antithese]]. Le forgeron tutoie le roi : il lui parle comme à un égal. Le mot « roi » rime avec « moi » à la fin du vers 6. Cette rime rapproche deux mots que la société sépare. Cela montre que, pour le forgeron, le roi n’est qu’un homme comme lui."
         },
         {
-          citation: "Tu me dirais : Je veux !… — Tu vois bien, c’est stupide.",
+          citation: "Tu me dirais : Je veux ! — Tu vois bien, c’est stupide.",
           vers: [7, 8],
           procedes: ["Conditionnel", "Discours direct", "Jugement"],
           texte: "Les verbes « serais » et « dirais » sont au [[conditionnel]] : le forgeron imagine une situation. Il imite le roi, qui donne des ordres avec seulement deux mots : « Je veux ! ». Puis il revient au présent de l’indicatif : « Tu vois bien, c’est stupide ». Le passage du conditionnel au présent sépare la situation imaginée et la réalité. Cela montre que le forgeron trouve absurde qu’un homme commande à un autre homme seulement parce qu’il est roi."
@@ -135,7 +135,7 @@ AL_ENREGISTRER({
       idee: "Le forgeron se moque du palais, des nobles et de leurs privilèges. Il montre que le peuple paie pour le luxe et les fêtes du roi, et qu’il est écrasé par les nobles.",
       points: [
         {
-          citation: "Tu crois que j’aime voir ta baraque splendide",
+          citation: "Tu crois que j’aime à voir ta baraque splendide",
           vers: [9],
           procedes: ["Niveaux de langue", "Antithèse", "Ironie"],
           texte: "Le forgeron appelle le palais du roi une « baraque ». C’est un mot familier qui désigne une maison de mauvaise qualité. Il est associé à l’adjectif « splendide », qui est un mot élogieux. Ces deux mots s’opposent. Ce mélange des [[niveaux-de-langue|niveaux de langue]] crée un effet d’[[ironie]]. Cela montre que le forgeron n’est pas impressionné par la richesse du roi : il la méprise."
@@ -233,10 +233,10 @@ AL_ENREGISTRER({
   ],
 
   procedes: [
-    { nom: "Exclamation", citation: "Mais je sais, maintenant ! ; chez moi ! ; Je veux !", vers: "1, 6, 8", explication: "Phrase qui se termine par un point d’exclamation et exprime une émotion forte.", effet: "La colère et l’indignation du forgeron." },
+    { nom: "Exclamation", citation: "Oh je sais, maintenant ! ; Maraud, ensemence ma terre ! ; chez moi ! ; Je veux !", vers: "1, 4, 6, 8", explication: "Phrase qui se termine par un point d’exclamation et exprime une émotion forte.", effet: "La colère et l’indignation du forgeron." },
     { nom: "Pronoms de la 1re personne", citation: "Moi, je ; Moi, je serais", vers: "1, 7", explication: "Le locuteur parle de lui-même (je, moi, me).", effet: "Le forgeron affirme son identité et sa dignité." },
     { nom: "Énumération et allitération en [m]", citation: "deux bonnes mains, mon front et mon marteau", vers: "2", explication: "Suite de mots ; répétition du son [m].", effet: "Le forgeron est fort, travailleur et intelligent : il représente le peuple." },
-    { nom: "Discours direct", citation: "Mon gars, ensemence ma terre ; Je veux !", vers: "4, 8", explication: "On rapporte exactement les paroles de quelqu’un.", effet: "Le forgeron imite les maîtres et le roi pour montrer leur autorité injuste." },
+    { nom: "Discours direct", citation: "Maraud, ensemence ma terre ! ; Je veux !", vers: "4, 8", explication: "On rapporte exactement les paroles de quelqu’un.", effet: "Le forgeron imite les maîtres et le roi pour montrer leur autorité injuste." },
     { nom: "Impératif", citation: "ensemence ma terre", vers: "4", explication: "Mode du verbe qui sert à donner un ordre.", effet: "Le maître commande et le paysan travaille pour lui." },
     { nom: "Pronom indéfini « on »", citation: "Que l’on arrive encor", vers: "5", explication: "Pronom qui ne désigne personne de précis.", effet: "Le pouvoir est sans visage ; il s’oppose au « moi » du forgeron." },
     { nom: "Licence poétique", citation: "encor", vers: "5", explication: "Modification d’un mot pour respecter le nombre de syllabes.", effet: "« Encor » insiste sur la répétition des injustices." },
@@ -254,8 +254,10 @@ AL_ENREGISTRER({
 
   glossaire: [
     { id: "forgeron", terme: "Forgeron", cat: "Mots du texte", definition: "Artisan qui travaille le fer chauffé avec un marteau, pour fabriquer des outils, des fers à cheval ou des armes.", exemples: ["Le forgeron frappe le fer sur l’enclume.", "Dans le poème, le forgeron représente le peuple qui travaille."] },
-    { id: "dague", terme: "Dague", cat: "Mots du texte", definition: "Poignard, couteau de combat à lame courte.", exemples: ["« Dague sur le manteau » (v. 3).", "Le chevalier portait une dague à la ceinture."] },
-    { id: "ensemencer", terme: "Ensemencer", cat: "Mots du texte", definition: "Mettre des graines dans la terre pour la cultiver.", exemples: ["« Mon gars, ensemence ma terre » (v. 4).", "Au printemps, le paysan ensemence son champ."] },
+    { id: "dague", terme: "Dague", cat: "Mots du texte", definition: "Poignard, couteau de combat à lame courte.", exemples: ["« Dague sous le manteau » (v. 3).", "Le chevalier portait une dague à la ceinture."] },
+    { id: "maraud", terme: "Maraud", cat: "Mots du texte", definition: "Insulte ancienne : vaurien, coquin, personne qui ne vaut rien.", exemples: ["« Maraud, ensemence ma terre ! » (v. 4).", "On trouve ce mot dans les comédies de Molière."] },
+    { id: "aimer-a", terme: "Aimer à (+ infinitif)", cat: "Mots du texte", definition: "Tournure ancienne et littéraire de « aimer (+ infinitif) ».", exemples: ["« Tu crois que j’aime à voir ta baraque splendide » (v. 9) = tu crois que j’aime voir…", "« J’aime à croire que tu as raison. »"] },
+    { id: "ensemencer", terme: "Ensemencer", cat: "Mots du texte", definition: "Mettre des graines dans la terre pour la cultiver.", exemples: ["« Maraud, ensemence ma terre ! » (v. 4).", "Au printemps, le paysan ensemence son champ."] },
     { id: "encor", terme: "Encor", cat: "Mots du texte", definition: "Orthographe ancienne et poétique de « encore ».", exemples: ["« Que l’on arrive encor » (v. 5).", "On l’écrit sans e pour compter une syllabe de moins."] },
     { id: "baraque", terme: "Baraque", cat: "Mots du texte", definition: "Mot familier : maison mal construite, cabane. Employé avec mépris pour une maison.", exemples: ["« Ta baraque splendide » (v. 9) désigne le palais du roi.", "Ils vivaient dans une baraque en bois."] },
     { id: "chenapan", terme: "Chenapan", cat: "Mots du texte", definition: "Vaurien, personne malhonnête ou qui ne fait rien de bien.", exemples: ["« Tes mille chenapans » (v. 10).", "Ce petit chenapan a encore volé des bonbons."] },
@@ -267,6 +269,7 @@ AL_ENREGISTRER({
     { id: "louvre", terme: "Louvre", cat: "Mots du texte", definition: "Palais des rois de France à Paris. C’est aujourd’hui un musée.", exemples: ["« Nous dorerons ton Louvre » (v. 15).", "La Joconde est exposée au Louvre."] },
     { id: "se-souler", terme: "Se soûler", cat: "Mots du texte", definition: "Boire de l’alcool jusqu’à être ivre.", exemples: ["« Et tu te soûleras » (v. 16).", "Il s’est soûlé pendant la fête."] },
     { id: "privilege", terme: "Privilège", cat: "Mots du texte", definition: "Avantage réservé à certaines personnes. Avant la Révolution, les nobles et le clergé avaient des privilèges : par exemple, ils ne payaient pas certains impôts.", exemples: ["La nuit du 4 août 1789, les privilèges sont abolis.", "Le forgeron dénonce les privilèges du roi et des nobles."] },
+    { id: "interjection", terme: "Interjection", cat: "Figures et procédés", definition: "Petit mot invariable qui exprime une émotion forte : oh, ah, hélas, fi…", exemples: ["« Oh je sais, maintenant ! » (v. 1).", "« Hélas ! il est parti. »"] },
     { id: "enumeration", terme: "Énumération", cat: "Figures et procédés", definition: "Suite de plusieurs mots ou groupes de mots.", exemples: ["« deux bonnes mains, mon front et mon marteau » (v. 2).", "« Tes officiers dorés, tes mille chenapans » (v. 10)."] },
     { id: "alliteration", terme: "Allitération", cat: "Figures et procédés", definition: "Répétition d’un même son consonne dans des mots proches.", exemples: ["[m] : « mains », « mon », « marteau » (v. 2).", "« Pour qui sont ces serpents qui sifflent sur vos têtes ? » : [s]."] },
     { id: "parallelisme", terme: "Parallélisme", cat: "Figures et procédés", definition: "Deux groupes de mots construits de la même façon.", exemples: ["« Moi, je serais un homme, et toi, tu serais roi » (v. 7).", "« Qui vivra verra. »"] },
@@ -281,7 +284,7 @@ AL_ENREGISTRER({
     { id: "licence-poetique", terme: "Licence poétique", cat: "Versification", definition: "Liberté que le poète prend avec l’orthographe ou la grammaire pour respecter le nombre de syllabes ou la rime.", exemples: ["« encor » au lieu de « encore » (v. 5).", "« je voi » au lieu de « je vois » dans la poésie ancienne."] },
     { id: "alexandrin", terme: "Alexandrin", cat: "Versification", definition: "Vers de 12 syllabes.", exemples: ["« Moi¹ je² se³ rais⁴ un⁵ homme⁶ // et⁷ toi⁸ tu⁹ se¹⁰ rais¹¹ roi¹² » : le e de « homme » s’élide devant « et ».", "Tout le poème est en alexandrins."] },
     { id: "rimes-plates", terme: "Rimes plates (ou suivies)", cat: "Versification", definition: "Les vers riment deux par deux : AABB.", exemples: ["« marteau / manteau » (v. 2-3), « terre / guerre » (v. 4-5).", "« moi / roi » (v. 6-7)."] },
-    { id: "discours-direct", terme: "Discours direct", cat: "Grammaire", definition: "On rapporte les paroles de quelqu’un exactement, souvent après deux-points.", exemples: ["« Et me dise : Mon gars, ensemence ma terre » (v. 4).", "Il m’a dit : « Je viendrai demain. »"] },
+    { id: "discours-direct", terme: "Discours direct", cat: "Grammaire", definition: "On rapporte les paroles de quelqu’un exactement, souvent après deux-points.", exemples: ["Et me dise : « Maraud, ensemence ma terre ! » (v. 4).", "Il m’a dit : « Je viendrai demain. »"] },
     { id: "imperatif", terme: "Impératif", cat: "Grammaire", definition: "Mode du verbe qui sert à donner un ordre ou un conseil. Il n’a pas de sujet exprimé.", exemples: ["« ensemence ma terre » (v. 4).", "« Ferme la porte ! »"] },
     { id: "conditionnel", terme: "Conditionnel", cat: "Grammaire", definition: "Mode du verbe qui exprime une situation imaginée, une hypothèse ou un souhait.", exemples: ["« je serais un homme », « tu serais roi » (v. 7).", "« Si j’étais riche, je voyagerais. »"] },
     { id: "determinant-possessif", terme: "Déterminant possessif", cat: "Grammaire", definition: "Petit mot placé devant le nom qui indique à qui appartient quelque chose : mon, ton, son, notre, nos, votre…", exemples: ["« mon front et mon marteau » (v. 2).", "« ton Louvre » / « nos gros sous » (v. 15)."] },
@@ -294,7 +297,7 @@ AL_ENREGISTRER({
     { q: "À qui parle le forgeron dans le poème ?", options: ["Au roi Louis XVI", "À l’empereur Napoléon III", "À son fils", "À Dieu"], bonne: 0, justification: "Le poème se passe en 1792. Le forgeron s’adresse au roi Louis XVI et le tutoie." },
     { q: "Dans quel lieu et à quelle époque se passe la scène ?", options: ["Au palais des Tuileries, pendant la Révolution", "À Charleville, en 1870", "À Versailles, sous Louis XIV", "Sur un champ de bataille, en 1870"], bonne: 0, justification: "Le poème porte l’indication « Palais des Tuileries, vers le 10 août 92 »." },
     { q: "Pourquoi Rimbaud parle-t-il de 1792 en 1870 ?", options: ["Pour critiquer aussi le pouvoir de son époque", "Parce qu’il a vécu en 1792", "Parce qu’il aime Louis XVI", "Pour faire un cours d’histoire"], bonne: 0, justification: "Il était dangereux de critiquer directement Napoléon III. L’histoire de la Révolution permet de critiquer tous les pouvoirs injustes." },
-    { q: "Quel mot commence le discours et exprime une opposition ?", options: ["Mais", "Moi", "Quand", "Et"], bonne: 0, justification: "« Mais » est un connecteur d’opposition. Le forgeron s’oppose à sa situation passée." },
+    { q: "Quel mot commence le discours et exprime une émotion forte ?", options: ["Oh", "Moi", "Quand", "Et"], bonne: 0, justification: "« Oh » est une interjection : un petit mot qui exprime une émotion forte, ici la colère." },
     { q: "Que représentent « deux bonnes mains, mon front et mon marteau » ?", options: ["Le travail et l’intelligence du forgeron", "Les armes du roi", "Les richesses de la cour", "La religion"], bonne: 0, justification: "Les mains et le marteau représentent le travail ; le front représente la pensée." },
     { q: "Quel son est répété au vers 2 ?", options: ["[m]", "[s]", "[k]", "[r] uniquement"], bonne: 0, justification: "« mains », « mon », « mon », « marteau » : allitération en [m]." },
     { q: "« ensemence ma terre » : à quel mode est le verbe ?", options: ["À l’impératif", "Au conditionnel", "Au subjonctif", "À l’infinitif"], bonne: 0, justification: "L’impératif sert à donner un ordre : le maître commande au paysan." },
@@ -330,7 +333,7 @@ AL_ENREGISTRER({
       },
       items: [
         { niveau: 1, type: "qcm", consigne: "Comment riment les vers de ce texte ?", options: ["Deux par deux (rimes plates : AABB)", "En alternance (ABAB)", "Ils ne riment pas", "En rimes embrassées (ABBA)"], bonne: 0, correction: "« marteau / manteau », « terre / guerre », « moi / roi » : les vers riment deux par deux." },
-        { niveau: 1, type: "multi", consigne: "Quelles paroles peut-on lire avec une autre voix, plus autoritaire ? (plusieurs réponses)", options: ["Mon gars, ensemence ma terre", "Je veux !", "Moi, je ne peux plus croire", "les reins sur notre tête"], bonnes: [0, 1], correction: "« Mon gars, ensemence ma terre » et « Je veux ! » sont les paroles du maître et du roi, rapportées au discours direct." },
+        { niveau: 1, type: "multi", consigne: "Quelles paroles peut-on lire avec une autre voix, plus autoritaire ? (plusieurs réponses)", options: ["Maraud, ensemence ma terre !", "Je veux !", "Moi, je ne peux plus croire", "les reins sur notre tête"], bonnes: [0, 1], correction: "« Maraud, ensemence ma terre ! » et « Je veux ! » sont les paroles du maître et du roi, rapportées au discours direct." },
         { niveau: 2, type: "ordre", consigne: "Remets dans l’ordre les étapes du début de l’oral.", elements: ["Présenter Rimbaud et le Cahier de Douai", "Expliquer le contexte : 1792 et 1870", "Situer l’extrait : le forgeron parle au roi", "Lire le texte", "Poser la problématique", "Annoncer les deux mouvements"], correction: "On présente, on situe, on lit, puis on pose la question et on annonce le plan." },
         { niveau: 3, type: "redaction", consigne: "Rédige le contexte en 3 ou 4 phrases, comme à l’oral.", aide: ["Quand et où se passe la scène ?", "Quel fait réel a inspiré Rimbaud ?", "Pourquoi parler de 1792 en 1870 ?"], modele: "Le poème se passe en 1792, pendant la Révolution française, au palais des Tuileries. Rimbaud s’inspire d’un fait réel : un boucher a parlé avec violence au roi Louis XVI. Rimbaud remplace ce boucher par un forgeron. En 1870, il utilise cette histoire pour critiquer aussi le pouvoir de Napoléon III.", criteres: ["J’ai donné la date et le lieu.", "J’ai parlé du fait réel.", "J’ai fait le lien avec 1870.", "Mes phrases sont courtes."] }
       ]
@@ -371,7 +374,7 @@ AL_ENREGISTRER({
         reponse: "Opposition des possessifs, antithèse richesse / pauvreté, exclamation."
       },
       items: [
-        { niveau: 1, type: "associer", consigne: "Associe chaque citation à son procédé.", paires: [["Mon gars, ensemence ma terre", "Discours direct et impératif"], ["tournant comme des paons", "Comparaison"], ["ton nid", "Métaphore"], ["C’est bien : les pauvres à genoux !", "Antiphrase"], ["tes mille chenapans", "Hyperbole"]], correction: "Chaque procédé est expliqué dans l’onglet « Procédés »." },
+        { niveau: 1, type: "associer", consigne: "Associe chaque citation à son procédé.", paires: [["Maraud, ensemence ma terre !", "Discours direct et impératif"], ["tournant comme des paons", "Comparaison"], ["ton nid", "Métaphore"], ["C’est bien : les pauvres à genoux !", "Antiphrase"], ["tes mille chenapans", "Hyperbole"]], correction: "Chaque procédé est expliqué dans l’onglet « Procédés »." },
         { niveau: 2, type: "multi", consigne: "Quels mots sont familiers ou injurieux ? (plusieurs réponses)", options: ["baraque", "chenapans", "bâtards", "splendide", "dorés"], bonnes: [0, 1, 2], correction: "« Baraque », « chenapans » et « bâtards » sont familiers ou injurieux. « Splendide » et « dorés » sont élogieux." },
         { niveau: 2, type: "qcm", consigne: "Au vers 7, pourquoi la rime « moi / roi » est-elle importante ?", options: ["Elle rapproche deux mots que la société sépare : le roi n’est qu’un homme", "Elle est pauvre", "Elle montre que le forgeron est roi", "Elle n’a aucune importance"], bonne: 0, correction: "La rime associe le forgeron et le roi : ils sont égaux." },
         { niveau: 3, type: "reperage", consigne: "Clique sur les vers qui commencent par « Et ».", bonnes: [4, 13, 14, 16, 17], correction: "v. 4, 13, 14, 16 et 17. Dans la seconde partie (v. 13 à 17), l’anaphore de « Et » accumule les injustices." }
@@ -414,7 +417,7 @@ AL_ENREGISTRER({
       },
       items: [
         { niveau: 1, type: "multi", consigne: "Quels connecteurs indiquent une progression ? (plusieurs réponses)", options: ["D’abord", "Ensuite", "Puis", "Enfin", "Bon bah"], bonnes: [0, 1, 2, 3], correction: "« Bon bah » est oral et familier." },
-        { niveau: 2, type: "ordre", consigne: "Remets dans l’ordre l’explication du premier mouvement.", elements: ["« Mais je sais, maintenant ! » : la prise de conscience", "« deux bonnes mains, mon front et mon marteau » : le travail", "« Mon gars, ensemence ma terre » : l’ordre du maître", "« Me prendre mon garçon » : le fils pris pour la guerre", "« Moi, je serais un homme, et toi, tu serais roi » : l’égalité", "« c’est stupide » : l’absurdité du pouvoir"], correction: "On suit l’ordre des vers." },
+        { niveau: 2, type: "ordre", consigne: "Remets dans l’ordre l’explication du premier mouvement.", elements: ["« Oh je sais, maintenant ! » : la prise de conscience", "« deux bonnes mains, mon front et mon marteau » : le travail", "« Maraud, ensemence ma terre ! » : l’ordre du maître", "« Me prendre mon garçon » : le fils pris pour la guerre", "« Moi, je serais un homme, et toi, tu serais roi » : l’égalité", "« c’est stupide » : l’absurdité du pouvoir"], correction: "On suit l’ordre des vers." },
         { niveau: 2, type: "qcm", consigne: "Quelle transition convient entre les deux mouvements ?", options: ["« Le forgeron a dénoncé la misère du peuple. Il attaque maintenant le luxe du roi et de sa cour. »", "« Je passe au vers 9. »", "« Le roi est méchant. »", "« Voilà pour la première partie. »"], bonne: 0, correction: "Une transition résume et annonce." },
         { niveau: 3, type: "redaction", consigne: "Rédige l’explication des vers 12 à 15 comme à l’oral (5 à 7 phrases).", aide: ["v. 12 : métaphore du nid, « nos filles ».", "v. 13 : double sens de « billets », Bastille.", "v. 14 : antiphrase.", "v. 15 : ton Louvre / nos gros sous."], modele: "Ensuite, le forgeron accuse les nobles. Au vers 12, le palais est appelé « ton nid » : cette métaphore continue l’image des oiseaux. Les nobles y ont amené « nos filles » : ils ont profité des jeunes filles du peuple. Au vers 13, les « petits billets » ont deux sens : les lettres d’amour et les ordres d’emprisonnement, qui menaient à la Bastille. Au vers 14, « C’est bien » est une antiphrase : le forgeron refuse la soumission des pauvres. Enfin, au vers 15, « ton Louvre » s’oppose à « nos gros sous » : le luxe du roi est payé par le peuple.", criteres: ["J’ai suivi l’ordre.", "J’ai utilisé des connecteurs.", "J’ai analysé quatre procédés.", "Mes phrases sont courtes."] }
       ]
@@ -446,7 +449,7 @@ AL_ENREGISTRER({
       critere: "Question de grammaire (2 points)",
       objectif: "Analyser une phrase courte du texte selon les notions du programme de première.",
       exemple: {
-        consigne: "Analyser la proposition « que j’aime voir ta baraque splendide » (v. 9).",
+        consigne: "Analyser la proposition « que j’aime à voir ta baraque splendide » (v. 9).",
         etapes: [
           { titre: "1. Je repère le mot introducteur", texte: "« que » est une conjonction de subordination. Il ne reprend aucun nom." },
           { titre: "2. Je donne la nature", texte: "C’est une proposition subordonnée conjonctive complétive." },

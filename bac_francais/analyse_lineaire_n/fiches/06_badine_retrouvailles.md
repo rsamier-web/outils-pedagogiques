@@ -21,15 +21,15 @@
 ### On ne badine pas avec l’amour, acte I, scène 2
 
 ` 1`  (Perdican entre d’un côté, Camille de l’autre.)  
-` 2`  LE BARON. — Bonjour, mes enfants ; bonjour, ma chère Camille, mon cher Perdican ! embrassez-moi, et embrassez-vous.  
-` 3`  PERDICAN. — Bonjour, mon père, ma sœur bien-aimée ! Quel bonheur ! que je suis heureux !  
+` 2`  LE BARON. — Bonjour, mes enfants ; bonjour, ma chère Camille, mon cher Perdican ! Embrassez-moi, et embrassez-vous.  
+` 3`  PERDICAN. — Bonjour, mon père, ma sœur bien-aimée ! Quel bonheur ! Que je suis heureux !  
 ` 4`  CAMILLE. — Mon père et mon cousin, je vous salue.  
-` 5`  PERDICAN. — Comme te voilà grande, Camille ! et belle comme le jour.  
+` 5`  PERDICAN. — Comme te voilà grande, Camille ! Et belle comme le jour !  
 ` 6`  LE BARON. — Quand as-tu quitté Paris, Perdican ?  
 ` 7`  PERDICAN. — Mercredi, je crois, ou mardi. Comme te voilà métamorphosée en femme ! Je suis donc un homme, moi ?  
 ` 8`  Il me semble que c’est hier que je t’ai vue pas plus haute que cela.  
 ` 9`  LE BARON. — Vous devez être fatigués ; la route est longue, et il fait chaud.  
-`10`  PERDICAN. — Oh ! mon Dieu, non. Regardez donc, mon père, comme Camille est jolie !  
+`10`  PERDICAN. — Oh ! Mon Dieu, non. Regardez donc, mon père, comme Camille est jolie !  
 
 `11`  LE BARON. — Allons, Camille, embrasse ton cousin.  
 `12`  CAMILLE. — Excusez-moi.  
@@ -38,24 +38,24 @@
 `15`  l’amour peut voler un baiser, mais non pas l’amitié.  
 `16`  CAMILLE. — L’amitié ni l’amour ne doivent recevoir que ce qu’ils peuvent rendre.  
 
-`17`  LE BARON, à maître Bridaine. — Voilà un commencement de mauvais augure, hé ?  
-`18`  MAÎTRE BRIDAINE, au baron. — Trop de pudeur est sans doute un défaut ; mais le mariage lève bien des scrupules.  
-`19`  LE BARON, à maître Bridaine. — Je suis choqué, — blessé. — Cette réponse m’a déplu. — Excusez-moi ! Avez-vous vu  
-`20`  qu’elle a fait mine de se signer ? — Venez ici, que je vous parle. — Cela m’est pénible au dernier point. Ce moment,  
-`21`  qui devait m’être si doux, est complètement gâté. — Je suis vexé, piqué. — Diable ! voilà qui est fort mauvais.  
-`22`  MAÎTRE BRIDAINE. — Dites-leur quelques mots ; les voilà qui se tournent le dos.  
-`23`  LE BARON. — Eh bien ! mes enfants, à quoi pensez-vous donc ? Que fais-tu là, Camille, devant cette tapisserie ?  
-`24`  CAMILLE, regardant un tableau. — Voilà un beau portrait, mon oncle ! N’est-ce pas une grand’tante à nous ?  
-`25`  LE BARON. — Oui, mon enfant, c’est ta bisaïeule, — ou du moins la sœur de ton bisaïeul, — car la chère dame n’a jamais  
-`26`  concouru, — pour sa part, je crois, autrement qu’en prières, — à l’accroissement de la famille. C’était, ma foi, une sainte femme.  
-`27`  CAMILLE. — Oh ! oui, une sainte ! c’est ma grand’tante Isabelle. Comme ce costume religieux lui va bien !  
-`28`  LE BARON. — Et toi, Perdican, que fais-tu là devant ce pot de fleurs ?  
-`29`  PERDICAN. — Voilà une fleur charmante, mon père. C’est un héliotrope.  
-`30`  LE BARON. — Te moques-tu ? elle est grosse comme une mouche.  
-`31`  PERDICAN. — Cette petite fleur grosse comme une mouche a bien son prix.  
-`32`  MAÎTRE BRIDAINE. — Sans doute ! le docteur a raison. Demandez-lui à quel sexe, à quelle classe elle appartient, de quels éléments  
-`33`  elle se forme, d’où lui viennent sa sève et sa couleur ; il vous ravira en extase en vous détaillant les phénomènes de ce brin d’herbe, depuis la racine jusqu’à la fleur.  
-`34`  PERDICAN. — Je n’en sais pas si long, mon révérend. Je trouve qu’elle sent bon, voilà tout.  
+`17`  LE BARON, à maître Bridaine. — Voilà un commencement de mauvais augure ; hé ?  
+`18`  MAÎTRE BRIDAINE, au baron. — Trop de pudeur est sans doute un défaut ;  
+`19`  mais le mariage lève bien des scrupules.  
+`20`  LE BARON, à maître Bridaine. — Je suis choqué, blessé. Cette réponse m’a déplu. Excusez-moi ! Avez-vous vu  
+`21`  qu’elle a fait mine de se signer ? Venez ici, que je vous parle. Cela m’est pénible au dernier point.  
+`22`  Ce moment, qui devait m’être si doux, est complètement gâté. Je suis vexé, piqué.  
+`23`  Diable ! Voilà qui est fort mauvais.  
+`24`  MAÎTRE BRIDAINE. — Dites-leur quelques mots ; les voilà qui se tournent le dos.  
+`25`  LE BARON. — Eh bien ! Mes enfants, à quoi pensez-vous donc ? Que fais-tu là, Camille, devant cette tapisserie ?  
+`26`  CAMILLE, regardant un tableau. — Voilà un beau portrait, mon oncle ! N’est-ce pas une grand’tante à nous ?  
+`27`  LE BARON. — Oui, mon enfant, c’est ta bisaïeule, – ou du moins la sœur de ton bisaïeul, car la chère dame  
+`28`  n’a jamais concouru, – pour sa part, je crois, autrement qu’en prières, – à l’accroissement de la famille.  
+`29`  – C’était, ma foi, une sainte femme.  
+`30`  CAMILLE. — Oh ! Oui, une sainte ! C’est ma grand’tante Isabelle. Comme ce costume religieux lui va bien !  
+`31`  LE BARON. — Et toi, Perdican, que fais-tu là devant ce pot de fleurs ?  
+`32`  PERDICAN. — Voilà une fleur charmante, mon père. C’est un héliotrope.  
+`33`  LE BARON. — Te moques-tu ? Elle est grosse comme une mouche.  
+`34`  PERDICAN. — Cette petite fleur grosse comme une mouche a bien son prix.  
 
 *Alfred de Musset, On ne badine pas avec l’amour, acte I, scène 2, 1834*
 
@@ -86,9 +86,9 @@ Le baron a tout organisé pour leurs retrouvailles : chacun entre par une porte 
 - Quatre personnages parlent : le baron, Perdican, Camille et maître Bridaine. Change de voix pour chacun. Ne lis pas les noms à voix haute, ou lis-les très vite et plus bas.
 - Perdican : une voix joyeuse, pleine d’élan, avec beaucoup d’exclamations.
 - Camille : une voix sèche, froide et polie. Ses phrases sont courtes. Dis « Excusez-moi. » (l. 12) calmement, sans émotion.
-- Le baron : une voix un peu pompeuse. Aux lignes 19 à 21, fais une pause à chaque tiret : ses phrases sont hachées parce qu’il est vexé.
+- Le baron : une voix un peu pompeuse. Aux lignes 20 à 23, fais une pause à chaque point : ses phrases sont très courtes parce qu’il est vexé.
 - Maître Bridaine : une voix de prêtre qui fait un sermon, un peu solennelle.
-- La dernière réplique de Perdican (l. 34) se lit simplement, avec un ton naturel : « Je trouve qu’elle sent bon, voilà tout. »
+- La dernière réplique de Perdican (l. 34) se lit simplement, avec un ton calme : « Cette petite fleur grosse comme une mouche a bien son prix. »
 
 ### Mouvement 1 : Des retrouvailles déséquilibrées (l. 1-10)
 
@@ -98,19 +98,19 @@ Le baron a tout organisé pour leurs retrouvailles : chacun entre par une porte 
 
 Cette phrase entre parenthèses est une didascalie : une indication de mise en scène. Les deux jeunes gens entrent en même temps, par deux côtés opposés. C’est une entrée symétrique, voulue par le baron. Mais cette disposition les place face à face, comme deux adversaires. Cela montre que l’espace de la scène annonce déjà un affrontement.
 
-**« Bonjour, mes enfants ; bonjour, ma chère Camille, mon cher Perdican ! embrassez-moi, et embrassez-vous. »** (l. 2) · *Répétition, Possessifs affectueux, Impératifs parallèles*
+**« Bonjour, mes enfants ; bonjour, ma chère Camille, mon cher Perdican ! Embrassez-moi, et embrassez-vous. »** (l. 2) · *Répétition, Possessifs affectueux, Impératifs parallèles*
 
-Le baron répète « Bonjour ». Il utilise des déterminants possessifs affectueux : « mes enfants », « ma chère », « mon cher ». Puis il donne deux ordres à l’impératif, construits de la même façon : « embrassez-moi, et embrassez-vous ». C’est un parallélisme. Le baron se comporte comme un metteur en scène, c’est-à-dire la personne qui organise une pièce de théâtre. Il veut commander les émotions, comme il a commandé les entrées. Cela montre que le baron est un personnage comique : on ne peut pas ordonner à quelqu’un d’aimer.
+Le baron répète « Bonjour ». Il utilise des déterminants possessifs affectueux : « mes enfants », « ma chère », « mon cher ». Puis il donne deux ordres à l’impératif, construits de la même façon : « Embrassez-moi, et embrassez-vous ». C’est un parallélisme. Le baron se comporte comme un metteur en scène, c’est-à-dire la personne qui organise une pièce de théâtre. Il veut commander les émotions, comme il a commandé les entrées. Cela montre que le baron est un personnage comique : on ne peut pas ordonner à quelqu’un d’aimer.
 
-**« Bonjour, mon père, ma sœur bien-aimée ! Quel bonheur ! que je suis heureux ! »** (l. 3) · *Phrases exclamatives, Champ lexical du bonheur, Terme affectueux*
+**« Bonjour, mon père, ma sœur bien-aimée ! Quel bonheur ! Que je suis heureux ! »** (l. 3) · *Phrases exclamatives, Champ lexical du bonheur, Terme affectueux*
 
 Perdican répond avec trois phrases exclamatives. Les mots « bonheur » et « heureux » forment le champ lexical du bonheur. Il appelle Camille « ma sœur bien-aimée ». Ce n’est pas sa sœur, mais sa cousine : ce mot affectueux rappelle leur enfance, passée ensemble comme un frère et une sœur. Cela montre que Perdican est spontané et sincère : il exprime sa joie sans retenue.
 
 **« Mon père et mon cousin, je vous salue. »** (l. 4) · *Phrase déclarative, Vocabulaire froid, Vouvoiement*
 
-Camille répond par une phrase déclarative courte, sans exclamation. « Mon père » s’adresse sans doute à maître Bridaine, le curé, car Camille appelle le baron « mon oncle » plus loin (l. 24). Elle salue donc d’abord l’homme d’Église : c’est un signe de son éducation au couvent. Elle dit « mon cousin », un mot exact mais froid, alors que Perdican a dit « ma sœur bien-aimée ». Le verbe « saluer » est solennel. Le vouvoiement (« vous ») met tout le monde à distance. Cela montre que Camille est froide et qu’elle refuse l’émotion.
+Camille répond par une phrase déclarative courte, sans exclamation. « Mon père » s’adresse sans doute à maître Bridaine, le curé, car Camille appelle le baron « mon oncle » plus loin (l. 26). Elle salue donc d’abord l’homme d’Église : c’est un signe de son éducation au couvent. Elle dit « mon cousin », un mot exact mais froid, alors que Perdican a dit « ma sœur bien-aimée ». Le verbe « saluer » est solennel. Le vouvoiement (« vous ») met tout le monde à distance. Cela montre que Camille est froide et qu’elle refuse l’émotion.
 
-**« Comme te voilà grande, Camille ! et belle comme le jour. »** (l. 5) · *Tutoiement, Exclamation, Comparaison*
+**« Comme te voilà grande, Camille ! Et belle comme le jour ! »** (l. 5) · *Tutoiement, Exclamation, Comparaison*
 
 Perdican ne remarque pas la froideur de Camille, ou il fait semblant de ne pas la remarquer. Il la tutoie (« te »), alors qu’elle l’a vouvoyé. Il fait un compliment avec une phrase exclamative. « Belle comme le jour » est une comparaison très simple et très connue. Cela montre que Perdican continue d’exprimer son admiration, malgré la réponse froide de Camille.
 
@@ -126,7 +126,7 @@ Le mot « métamorphosée » signifie « complètement transformée ». Perdican
 
 Perdican se souvient de Camille enfant. « Pas plus haute que cela » est sans doute accompagné d’un geste de la main, qui montre la taille d’un enfant. Le mot « hier » montre que, pour lui, l’enfance est encore toute proche. Cela montre la nostalgie de Perdican, c’est-à-dire le regret d’un temps passé et heureux. L’enfance perdue est un thème important chez Musset.
 
-**« Oh ! mon Dieu, non. Regardez donc, mon père, comme Camille est jolie ! »** (l. 9-10) · *Impératif, Exclamation, Troisième personne*
+**« Oh ! Mon Dieu, non. Regardez donc, mon père, comme Camille est jolie ! »** (l. 9-10) · *Impératif, Exclamation, Troisième personne*
 
 Le baron parle de la fatigue du voyage. Perdican refuse cette idée et prend son père comme témoin, avec l’impératif « Regardez donc ». La phrase exclamative montre qu’il ne pense qu’à Camille. Mais il parle d’elle à la troisième personne (« Camille est jolie ») : il ne s’adresse plus directement à elle. Cela montre que Camille ne lui a toujours pas répondu : le dialogue entre les deux jeunes gens n’existe pas encore.
 
@@ -170,53 +170,45 @@ En quelques répliques, les retrouvailles deviennent un affrontement de mots. Le
 
 *Le portrait et la fleur.* Le baron et le curé sont comiques. Camille et Perdican se séparent : Camille admire le portrait d’une religieuse, Perdican admire une fleur vivante. Ces deux objets montrent ce que chacun préfère : la vie religieuse pour Camille, la vie et la nature pour Perdican.
 
-**« Voilà un commencement de mauvais augure, hé ? »** (l. 17) · *Aparté entre adultes, Annonce de la fin*
+**« Voilà un commencement de mauvais augure ; hé ? »** (l. 17) · *Aparté entre adultes, Annonce de la fin*
 
 La didascalie « à maître Bridaine » indique que le baron parle seulement au curé : les jeunes gens ne sont pas censés entendre. Un « augure » est un signe qui annonce l’avenir. Un « mauvais augure » annonce un malheur. Le baron ne pense qu’à son projet de mariage. Mais le spectateur peut comprendre une annonce plus grave : la pièce se terminera mal. Cela montre que cette phrase comique annonce, sans le savoir, la fin tragique.
 
-**« Trop de pudeur est sans doute un défaut ; mais le mariage lève bien des scrupules. »** (l. 18) · *Maxime, Comique, Concession*
+**« Trop de pudeur est sans doute un défaut ; mais le mariage lève bien des scrupules. »** (l. 18-19) · *Maxime, Comique, Concession*
 
 Bridaine répond aussi par une maxime au présent de vérité générale. Il admet d’abord que la pudeur peut être un défaut, puis il ajoute avec « mais » que le mariage fait disparaître les « scrupules », c’est-à-dire les hésitations morales. C’est une concession. Dans la bouche d’un curé, cette remarque est un peu grivoise, c’est-à-dire légèrement indécente. Cela crée un effet comique et montre que les adultes ne comprennent pas Camille.
 
-**« Je suis choqué, — blessé. — Cette réponse m’a déplu. — Excusez-moi ! […] — Je suis vexé, piqué. — Diable ! »** (l. 19-21) · *Tirets, Accumulation de synonymes, Répétition comique*
+**« Je suis choqué, blessé. Cette réponse m’a déplu. Excusez-moi ! […] Je suis vexé, piqué. Diable ! »** (l. 20-23) · *Phrases courtes, Accumulation de synonymes, Répétition comique*
 
-Les tirets coupent la réplique en petits morceaux. Ils montrent que le baron est agité. Il accumule des mots de même sens : « choqué », « blessé », « déplu », « pénible », « gâté », « vexé », « piqué ». C’est une accumulation. Il répète avec indignation le « Excusez-moi ! » de Camille. Cela montre que le baron est ridicule : il est vexé parce que son projet échoue, et non parce qu’il est triste pour son fils. Il répète les mêmes mots de façon automatique : c’est un personnage comique.
+La réplique du baron est faite de phrases très courtes, séparées par des points. Elles montrent que le baron est agité. Il accumule des mots de même sens : « choqué », « blessé », « déplu », « pénible », « gâté », « vexé », « piqué ». C’est une accumulation. Il répète avec indignation le « Excusez-moi ! » de Camille. Cela montre que le baron est ridicule : il est vexé parce que son projet échoue, et non parce qu’il est triste pour son fils. Il répète les mêmes mots de façon automatique : c’est un personnage comique.
 
-**« Avez-vous vu qu’elle a fait mine de se signer ? »** (l. 19-20) · *Détail révélateur, Religion*
+**« Avez-vous vu qu’elle a fait mine de se signer ? »** (l. 20-21) · *Détail révélateur, Religion*
 
 « Faire mine de se signer » signifie « commencer à faire le signe de croix ». Les catholiques font ce geste pour prier ou pour se protéger du mal. Camille réagit au baiser comme s’il était un péché, une tentation dangereuse. Cela montre que l’éducation religieuse de Camille explique son refus.
 
-**« Dites-leur quelques mots ; les voilà qui se tournent le dos. »** (l. 22) · *Didascalie interne, Image scénique de la rupture*
+**« Dites-leur quelques mots ; les voilà qui se tournent le dos. »** (l. 24) · *Didascalie interne, Image scénique de la rupture*
 
 La réplique de Bridaine indique ce que font les personnages : ils « se tournent le dos ». C’est une didascalie interne : une indication de mise en scène placée dans les paroles d’un personnage. Au début, ils étaient face à face. Maintenant, ils sont dos à dos. Cela montre que la séparation est déjà visible sur la scène. La symétrie organisée par le baron se retourne contre lui.
 
-**« Voilà un beau portrait, mon oncle ! N’est-ce pas une grand’tante à nous ? »** (l. 24) · *Changement de sujet, Question*
+**« Voilà un beau portrait, mon oncle ! N’est-ce pas une grand’tante à nous ? »** (l. 26) · *Changement de sujet, Question*
 
 Camille parle d’un tableau accroché au mur. Elle change de sujet pour éviter de parler de Perdican. Elle appelle le baron « mon oncle ». Cela montre que Camille fuit la situation et s’intéresse à autre chose qu’à son cousin.
 
-**« c’est ta bisaïeule, — ou du moins la sœur de ton bisaïeul, — car la chère dame n’a jamais concouru, […] autrement qu’en prières, — à l’accroissement de la famille. »** (l. 25-26) · *Digression comique, Euphémisme, Tirets*
+**« c’est ta bisaïeule, – ou du moins la sœur de ton bisaïeul, car la chère dame n’a jamais concouru, – pour sa part, je crois, autrement qu’en prières, – à l’accroissement de la famille. »** (l. 27-28) · *Digression comique, Euphémisme, Tirets*
 
 Le baron se trompe, puis il se corrige : ce n’est pas l’arrière-grand-mère de Camille, mais la sœur de son arrière-grand-père. Les tirets coupent la phrase : c’est une digression, c’est-à-dire un détour dans le discours. Puis il dit que cette femme n’a participé « à l’accroissement de la famille » qu’« en prières ». C’est un euphémisme : une façon douce de dire une chose. Il veut dire qu’elle n’a pas eu d’enfants, car elle était religieuse. Cela montre que le baron parle de façon compliquée et comique.
 
-**« Oh ! oui, une sainte ! c’est ma grand’tante Isabelle. Comme ce costume religieux lui va bien ! »** (l. 27) · *Seul enthousiasme de Camille, Exclamations, Reprise de « sainte »*
+**« Oh ! Oui, une sainte ! C’est ma grand’tante Isabelle. Comme ce costume religieux lui va bien ! »** (l. 30) · *Seul enthousiasme de Camille, Exclamations, Reprise de « sainte »*
 
-C’est la seule fois de l’extrait où Camille s’exclame et montre de l’enthousiasme. Et c’est pour une religieuse. Elle reprend le mot « sainte » du baron et admire le « costume religieux ». Cela montre l’idéal de Camille : la vie religieuse, loin de l’amour et du mariage. Ce portrait annonce que Camille voudra retourner au couvent.
+C’est la seule fois de l’extrait où Camille s’exclame et montre de l’enthousiasme. Et c’est pour une religieuse. Elle reprend le mot « sainte » du baron (l. 29) et admire le « costume religieux ». Cela montre l’idéal de Camille : la vie religieuse, loin de l’amour et du mariage. Ce portrait annonce que Camille voudra retourner au couvent.
 
-**« Voilà une fleur charmante, mon père. C’est un héliotrope. »** (l. 29) · *Opposition des objets, Symbole*
+**« Voilà une fleur charmante, mon père. C’est un héliotrope. »** (l. 32) · *Opposition des objets, Symbole*
 
 Perdican, lui, regarde une fleur vivante. Le mot « héliotrope » vient du grec et signifie « qui se tourne vers le soleil ». C’est un symbole : Perdican est tourné vers la vie, la lumière et la nature. On peut aussi penser qu’il est tourné vers Camille, qui le fuit. Cela montre l’opposition entre les deux personnages : Camille regarde une image du passé, Perdican regarde une plante vivante.
 
-**« Te moques-tu ? elle est grosse comme une mouche. — Cette petite fleur grosse comme une mouche a bien son prix. »** (l. 30-31) · *Comparaison, Reprise des mots*
+**« Te moques-tu ? Elle est grosse comme une mouche. — Cette petite fleur grosse comme une mouche a bien son prix. »** (l. 33-34) · *Comparaison, Reprise des mots, Dernière réplique*
 
-Le baron ne voit que la petite taille de la fleur : « grosse comme une mouche » est une comparaison familière. Perdican reprend exactement ses mots pour défendre la fleur : elle « a bien son prix », c’est-à-dire qu’elle a de la valeur. Cela montre que Perdican est sensible à la beauté des petites choses. Il a une sensibilité de poète.
-
-**« Demandez-lui à quel sexe, à quelle classe elle appartient, de quels éléments elle se forme […] »** (l. 32-33) · *Énumération, Vocabulaire savant, Ironie*
-
-Bridaine se moque de Perdican, qui vient d’obtenir son diplôme de docteur. Il énumère des questions scientifiques sur la fleur : son sexe, sa classe, ses éléments, sa sève. C’est une énumération de mots savants. Il dit que Perdican pourrait en parler pendant longtemps. Cela montre que Bridaine imagine Perdican comme un savant prétentieux, qui parle trop.
-
-**« Je n’en sais pas si long, mon révérend. Je trouve qu’elle sent bon, voilà tout. »** (l. 34) · *Simplicité, Sensation*
-
-Perdican répond avec des mots très simples. Il refuse le discours savant. Il parle seulement de ce qu’il sent : la fleur « sent bon ». L’expression « voilà tout » termine la réplique de façon nette. Cela montre que Perdican préfère les sensations et la vie aux grands discours. Il s’oppose à la fois à Bridaine, qui se moque, et à Camille, qui admire une image religieuse.
+Le baron ne voit que la petite taille de la fleur : « grosse comme une mouche » est une comparaison familière. Perdican reprend exactement ses mots pour défendre la fleur : elle « a bien son prix », c’est-à-dire qu’elle a de la valeur. C’est la dernière réplique de l’extrait. Elle est simple et calme. Cela montre que Perdican est sensible à la beauté des petites choses : il a une sensibilité de poète. On peut aussi comprendre que Perdican pense à Camille : comme cette fleur, elle a de la valeur, même si elle se montre froide.
 
 ### Conclusion
 
@@ -255,21 +247,20 @@ Dans les deux pièces, la parole sert à jouer avec les sentiments. Dom Juan uti
 | Procédé | Citation | Explication | Analyse (effet) |
 |---|---|---|---|
 | **Didascalie** | « (Perdican entre d’un côté, Camille de l’autre.) » (l. 1) | Indication de mise en scène écrite par l’auteur. | Les personnages sont face à face, comme deux adversaires. |
-| **Impératifs du baron** | « embrassez-moi, et embrassez-vous ; embrasse ton cousin ; embrasse-la » (l. 2, 11, 13) | Ordres. | Le baron veut commander les sentiments : il est comique. |
-| **Exclamations et champ lexical du bonheur** | « Quel bonheur ! que je suis heureux ! » (l. 3) | Phrases exclamatives ; mots du même thème. | La joie spontanée et sincère de Perdican. |
+| **Impératifs du baron** | « Embrassez-moi, et embrassez-vous ; embrasse ton cousin ; embrasse-la » (l. 2, 11, 13) | Ordres. | Le baron veut commander les sentiments : il est comique. |
+| **Exclamations et champ lexical du bonheur** | « Quel bonheur ! Que je suis heureux ! » (l. 3) | Phrases exclamatives ; mots du même thème. | La joie spontanée et sincère de Perdican. |
 | **Opposition des termes d’adresse** | « ma sœur bien-aimée / mon cousin » (l. 3-4) | Deux façons opposées de nommer l’autre. | Perdican est affectueux, Camille est froide et exacte. |
 | **Tutoiement / vouvoiement** | « Comme te voilà grande / je vous salue » (l. 4-5) | « Tu » montre la proximité, « vous » la distance. | Perdican se rapproche, Camille met de la distance. |
-| **Comparaison** | « belle comme le jour ; grosse comme une mouche » (l. 5, 30) | Rapprochement avec le mot « comme ». | Compliment simple de Perdican ; regard étroit du baron. |
+| **Comparaison** | « belle comme le jour ; grosse comme une mouche » (l. 5, 33) | Rapprochement avec le mot « comme ». | Compliment simple de Perdican ; regard étroit du baron. |
 | **Décalage comique** | « Mercredi, je crois, ou mardi. » (l. 7) | La réponse ne correspond pas à l’intérêt de la question. | Perdican ne pense qu’à Camille. |
 | **Maxime au présent de vérité générale** | « Un compliment vaut un baiser ; l’amour peut voler un baiser… ; L’amitié ni l’amour ne doivent… » (l. 13, 15, 16) | Phrase courte qui ressemble à une règle générale. | Les personnages cachent leurs sentiments derrière des formules. |
-| **Reprise des mots de l’autre** | « Excusez-moi (l. 12, 14, 19) ; l’amour… l’amitié / L’amitié ni l’amour » (l. 12-19) | Un personnage répète les mots d’un autre. | Affrontement verbal : chacun renvoie à l’autre ses propres mots. |
+| **Reprise des mots de l’autre** | « Excusez-moi (l. 12, 14, 20) ; l’amour… l’amitié / L’amitié ni l’amour » (l. 12-20) | Un personnage répète les mots d’un autre. | Affrontement verbal : chacun renvoie à l’autre ses propres mots. |
 | **Antithèse et personnification** | « l’amour peut voler un baiser, mais non pas l’amitié » (l. 15) | Opposition amour / amitié ; l’amour agit comme une personne. | Perdican montre sa fierté et son esprit. |
 | **Négation restrictive** | « ne doivent recevoir que ce qu’ils peuvent rendre » (l. 16) | « ne… que » = seulement. | Une règle morale stricte : Camille refuse de s’engager. |
-| **Accumulation et tirets** | « choqué, — blessé. — […] vexé, piqué. — Diable ! » (l. 19-21) | Suite de mots de même sens ; phrase hachée. | Le baron est ridicule : il répète les mêmes mots de façon automatique. |
-| **Didascalie interne** | « les voilà qui se tournent le dos » (l. 22) | Indication de mise en scène dans les paroles d’un personnage. | La séparation des jeunes gens est visible sur scène. |
-| **Euphémisme** | « n’a jamais concouru […] autrement qu’en prières, — à l’accroissement de la famille » (l. 25-26) | Façon douce et détournée de dire une chose. | La grand-tante religieuse n’a pas eu d’enfants : effet comique. |
-| **Symbole** | « ce costume religieux / un héliotrope » (l. 27, 29) | Un objet représente une idée. | Camille préfère la vie religieuse ; Perdican préfère la vie et la nature. |
-| **Énumération savante** | « à quel sexe, à quelle classe […] de quels éléments […] sa sève et sa couleur » (l. 32-33) | Suite de termes scientifiques. | Bridaine se moque du savoir de Perdican. |
+| **Accumulation et phrases courtes** | « choqué, blessé. […] vexé, piqué. Diable ! » (l. 20-23) | Suite de mots de même sens ; phrases très courtes. | Le baron est ridicule : il répète les mêmes mots de façon automatique. |
+| **Didascalie interne** | « les voilà qui se tournent le dos » (l. 24) | Indication de mise en scène dans les paroles d’un personnage. | La séparation des jeunes gens est visible sur scène. |
+| **Euphémisme** | « n’a jamais concouru […] autrement qu’en prières, – à l’accroissement de la famille » (l. 27-28) | Façon douce et détournée de dire une chose. | La grand-tante religieuse n’a pas eu d’enfants : effet comique. |
+| **Symbole** | « ce costume religieux / un héliotrope » (l. 30, 32) | Un objet représente une idée. | Camille préfère la vie religieuse ; Perdican préfère la vie et la nature. |
 
 ## 6. Glossaire
 
@@ -294,19 +285,16 @@ Dans les deux pièces, la parole sert à jouer avec les sentiments. Dom Juan uti
 *Exemples :* « Trop de pudeur est sans doute un défaut » (l. 18). · Par pudeur, elle n’a pas parlé de ses sentiments.
 
 **Scrupule** : Hésitation morale, peur de mal faire.  
-*Exemples :* « Le mariage lève bien des scrupules » (l. 18). · Il a menti sans scrupule.
+*Exemples :* « Le mariage lève bien des scrupules » (l. 19). · Il a menti sans scrupule.
 
 **Se signer** : Faire le signe de croix, un geste religieux des chrétiens. « Faire mine de » : commencer à faire, faire semblant de faire.  
-*Exemples :* « Elle a fait mine de se signer » (l. 19-20). · La vieille dame se signa en entrant dans l’église.
+*Exemples :* « Elle a fait mine de se signer » (l. 20-21). · La vieille dame se signa en entrant dans l’église.
 
 **Bisaïeul, bisaïeule** : Arrière-grand-père, arrière-grand-mère.  
-*Exemples :* « C’est ta bisaïeule, — ou du moins la sœur de ton bisaïeul » (l. 25). · Mon bisaïeul était boulanger.
+*Exemples :* « C’est ta bisaïeule, — ou du moins la sœur de ton bisaïeul » (l. 27). · Mon bisaïeul était boulanger.
 
 **Héliotrope** : Petite plante aux fleurs violettes très parfumées. Son nom vient du grec et signifie « qui se tourne vers le soleil ».  
-*Exemples :* « C’est un héliotrope » (l. 29). · L’héliotrope sent la vanille.
-
-**Révérend** : Titre respectueux donné à un prêtre.  
-*Exemples :* « Je n’en sais pas si long, mon révérend » (l. 34). · Le révérend père a béni les enfants.
+*Exemples :* « C’est un héliotrope » (l. 32). · L’héliotrope sent la vanille.
 
 **Couvent** : Maison où vivent des religieuses ou des religieux. Autrefois, des jeunes filles y étaient élevées.  
 *Exemples :* Camille sort du couvent au début de la pièce. · Elle voudra y retourner.
@@ -317,7 +305,7 @@ Dans les deux pièces, la parole sert à jouer avec les sentiments. Dom Juan uti
 *Exemples :* « mes enfants », « ma chère Camille », « mon cher Perdican » (l. 2). · « ma sœur bien-aimée » (l. 3).
 
 **Impératif** : Mode du verbe qui sert à donner un ordre ou un conseil.  
-*Exemples :* « embrassez-moi, et embrassez-vous » (l. 2). · « Regardez donc » (l. 10).
+*Exemples :* « Embrassez-moi, et embrassez-vous » (l. 2). · « Regardez donc » (l. 10).
 
 **Présent de vérité générale** : Présent qui exprime une idée vraie à toutes les époques, comme dans les proverbes.  
 *Exemples :* « Un compliment vaut un baiser » (l. 13). · « La Terre tourne autour du Soleil. »
@@ -328,13 +316,13 @@ Dans les deux pièces, la parole sert à jouer avec les sentiments. Dom Juan uti
 ### Figures et procédés
 
 **Parallélisme** : Deux groupes de mots construits de la même manière.  
-*Exemples :* « embrassez-moi, et embrassez-vous » (l. 2). · « Bonjour, mon père, ma sœur bien-aimée » / « Mon père et mon cousin ».
+*Exemples :* « Embrassez-moi, et embrassez-vous » (l. 2). · « Bonjour, mon père, ma sœur bien-aimée » / « Mon père et mon cousin ».
 
 **Champ lexical** : Ensemble des mots d’un texte qui se rapportent au même thème.  
 *Exemples :* Le bonheur : « bonheur », « heureux » (l. 3). · La religion : « se signer », « prières », « sainte », « religieux ».
 
 **Comparaison** : Rapprochement de deux éléments avec un mot de comparaison (comme, tel, pareil à…).  
-*Exemples :* « belle comme le jour » (l. 5). · « grosse comme une mouche » (l. 30).
+*Exemples :* « belle comme le jour » (l. 5). · « grosse comme une mouche » (l. 33).
 
 **Antithèse** : Opposition de deux mots ou de deux idées contraires.  
 *Exemples :* « l’amour » / « l’amitié » (l. 15). · Le portrait d’une religieuse / une fleur vivante.
@@ -343,16 +331,16 @@ Dans les deux pièces, la parole sert à jouer avec les sentiments. Dom Juan uti
 *Exemples :* « l’amour peut voler un baiser » (l. 15). · « Le vent hurle. »
 
 **Concession** : On reconnaît d’abord une idée, puis on la limite ou on la rejette avec « mais », « pourtant »…  
-*Exemples :* « Trop de pudeur est sans doute un défaut ; mais le mariage lève bien des scrupules » (l. 18). · « Certes il est jeune, mais il est sérieux. »
+*Exemples :* « Trop de pudeur est sans doute un défaut ; mais le mariage lève bien des scrupules » (l. 18-19). · « Certes il est jeune, mais il est sérieux. »
 
 **Accumulation** : Suite de nombreux mots de même nature ou de même sens.  
-*Exemples :* « choqué », « blessé », « déplu », « pénible », « gâté », « vexé », « piqué » (l. 19-21). · Une accumulation produit un effet d’insistance ou de comique.
+*Exemples :* « choqué », « blessé », « déplu », « pénible », « gâté », « vexé », « piqué » (l. 20-23). · Une accumulation produit un effet d’insistance ou de comique.
 
 **Euphémisme** : Façon douce ou détournée de dire une chose désagréable ou gênante.  
-*Exemples :* « n’a jamais concouru […] autrement qu’en prières […] à l’accroissement de la famille » = n’a pas eu d’enfants (l. 25-26). · « Il nous a quittés » = il est mort.
+*Exemples :* « n’a jamais concouru […] autrement qu’en prières […] à l’accroissement de la famille » = n’a pas eu d’enfants (l. 27-28). · « Il nous a quittés » = il est mort.
 
 **Énumération** : Suite de plusieurs mots ou groupes de mots.  
-*Exemples :* « à quel sexe, à quelle classe […] de quels éléments […] sa sève et sa couleur » (l. 32-33). · Il a acheté du pain, du lait et des œufs.
+*Exemples :* « choqué », « blessé », « déplu », « pénible », « gâté », « vexé », « piqué » (l. 20-23). · Il a acheté du pain, du lait et des œufs.
 
 ### Théâtre
 
@@ -360,7 +348,7 @@ Dans les deux pièces, la parole sert à jouer avec les sentiments. Dom Juan uti
 *Exemples :* « (Perdican entre d’un côté, Camille de l’autre.) » (l. 1). · « à maître Bridaine » (l. 17).
 
 **Didascalie interne** : Indication de mise en scène placée dans les paroles d’un personnage.  
-*Exemples :* « les voilà qui se tournent le dos » (l. 22). · « pas plus haute que cela » (l. 8) suggère un geste.
+*Exemples :* « les voilà qui se tournent le dos » (l. 24). · « pas plus haute que cela » (l. 8) suggère un geste.
 
 **Réplique** : Ce que dit un personnage entre deux prises de parole d’un autre personnage.  
 *Exemples :* « Excusez-moi. » (l. 12) est la réplique la plus courte. · La dernière réplique de Perdican (l. 34).
@@ -471,7 +459,7 @@ b) Un début rapide
 c) Un début religieux  
 d) Un début qui annonce un malheur  
 
-**17. Que montrent les tirets dans la réplique du baron (l. 19-21) ?**  
+**17. Que montrent les phrases très courtes du baron (l. 20-23) ?**  
 a) Son agitation : il est vexé  
 b) Une liste de courses  
 c) Un dialogue avec Camille  
@@ -561,7 +549,7 @@ Réponse **c) Doivent recevoir seulement**
 Réponse **d) Un début qui annonce un malheur**  
 *Justification :* Le spectateur peut y voir l’annonce de la fin tragique de la pièce.
 
-**17. Que montrent les tirets dans la réplique du baron (l. 19-21) ?**  
+**17. Que montrent les phrases très courtes du baron (l. 20-23) ?**  
 Réponse **a) Son agitation : il est vexé**  
 *Justification :* Les phrases hachées et l’accumulation de synonymes rendent le baron ridicule.
 

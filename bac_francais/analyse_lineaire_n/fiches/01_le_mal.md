@@ -25,7 +25,7 @@
 ` 3`  Qu’écarlates ou verts, près du Roi qui les raille,  
 ` 4`  Croulent les bataillons en masse dans le feu ;  
 
-` 5`  Tandis qu’une folie épouvantable, broie  
+` 5`  Tandis qu’une folie épouvantable broie  
 ` 6`  Et fait de cent milliers d’hommes un tas fumant ;  
 ` 7`  — Pauvres morts ! dans l’été, dans l’herbe, dans ta joie,  
 ` 8`  Nature ! ô toi qui fis ces hommes saintement !…  
@@ -104,7 +104,7 @@ Une seule personne est désignée avec une majuscule : le « Roi ». Il se tient
 
 Le verbe « Croulent » est placé avant son sujet « les bataillons ». C’est une inversion du sujet. Le verbe est ainsi mis en valeur au début du vers. « Crouler » se dit d’un bâtiment qui tombe. Les soldats tombent « en masse », comme un tas de choses. Cela montre que les soldats ne sont plus traités comme des êtres humains. Le « feu » rappelle l’enfer, le lieu de souffrance dans la religion chrétienne. Cela montre que la bataille est un enfer sur la terre.
 
-**« une folie épouvantable, broie »** (v. 5) · *Anaphore, Personnification*
+**« une folie épouvantable broie »** (v. 5) · *Anaphore, Personnification*
 
 « Tandis que » revient au début du second quatrain. C’est une anaphore : un mot est répété au début de plusieurs vers. Cela montre que les deux quatrains forment une seule description de la guerre. La guerre est appelée « une folie épouvantable ». Elle « broie » les hommes, c’est-à-dire qu’elle les écrase complètement. C’est une personnification : la folie agit comme une personne. Cela montre que la guerre n’a aucune raison et qu’elle détruit tout.
 
@@ -227,7 +227,7 @@ Le sonnet est une forme courte et noble, qui se termine par un dernier vers fort
 | **Hyperbole** | « tout le jour ; l’infini du ciel ; cent milliers d’hommes » (v. 2, 6) | Exagération. | La guerre paraît sans fin et le nombre de morts est énorme. |
 | **Métonymie** | « écarlates ou verts » (v. 3) | On désigne une chose par un élément lié à elle (la couleur de l’uniforme). | Les soldats perdent leur identité ; les deux camps sont des victimes. |
 | **Inversion du sujet** | « Croulent les bataillons » (v. 4) | Le verbe est placé avant le sujet. | Le verbe « croulent » est mis en valeur : les soldats tombent comme des choses. |
-| **Personnification** | « une folie épouvantable, broie ; Nature ! ô toi qui fis ces hommes » (v. 5, 8) | On donne des actions humaines à une chose ou à une idée. | La guerre est une force folle qui écrase ; la Nature est une mère qui crée. |
+| **Personnification** | « une folie épouvantable broie ; Nature ! ô toi qui fis ces hommes » (v. 5, 8) | On donne des actions humaines à une chose ou à une idée. | La guerre est une force folle qui écrase ; la Nature est une mère qui crée. |
 | **Métaphore** | « un tas fumant » (v. 6) | Les cadavres sont comparés à un tas d’objets qui brûlent. | Les hommes sont traités comme des choses. |
 | **Apostrophe** | « Nature ! ô toi » (v. 8) | Le poète s’adresse directement à quelqu’un ou à quelque chose. | La voix du poète apparaît : il exprime son émotion (registre lyrique). |
 | **Rythme ternaire** | « dans l’été, dans l’herbe, dans ta joie » (v. 7) | Groupe de trois éléments construits de la même façon. | La vie et le bonheur de la nature s’opposent à la mort des soldats. |
@@ -257,7 +257,7 @@ Le sonnet est une forme courte et noble, qui se termine par un dernier vers fort
 *Exemples :* « Croulent les bataillons » (v. 4). · Le vieux mur a croulé pendant l’orage.
 
 **Broyer** : Écraser complètement, réduire en petits morceaux.  
-*Exemples :* « Une folie épouvantable, broie » (v. 5). · La machine broie le grain pour faire de la farine.
+*Exemples :* « Une folie épouvantable broie » (v. 5). · La machine broie le grain pour faire de la farine.
 
 **Saintement** : D’une manière sainte, sacrée, pure.  
 *Exemples :* « Ô toi qui fis ces hommes saintement » (v. 8). · Elle a vécu saintement, en aidant les pauvres.
@@ -310,7 +310,7 @@ Le sonnet est une forme courte et noble, qui se termine par un dernier vers fort
 *Exemples :* « Tandis que » (v. 1 et 5). · « dans l’été, dans l’herbe, dans ta joie » (v. 7).
 
 **Personnification** : On donne à une chose, un animal ou une idée des caractéristiques humaines.  
-*Exemples :* « Une folie épouvantable, broie » (v. 5). · « Nature ! ô toi qui fis ces hommes » (v. 8).
+*Exemples :* « Une folie épouvantable broie » (v. 5). · « Nature ! ô toi qui fis ces hommes » (v. 8).
 
 **Antithèse** : Opposition de deux mots ou de deux idées contraires dans un même passage.  
 *Exemples :* « s’endort » / « se réveille » (v. 11-12). · « grands calices d’or » / « un gros sou » (v. 10 et 14).

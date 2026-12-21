@@ -38,7 +38,7 @@ AL_ENREGISTRER({
       "Croulent les bataillons en masse dans le feu ;"
     ]},
     { strophe: "Second quatrain", vers: [
-      "Tandis qu’une folie épouvantable, broie",
+      "Tandis qu’une folie épouvantable broie",
       "Et fait de cent milliers d’hommes un tas fumant ;",
       "— Pauvres morts ! dans l’été, dans l’herbe, dans ta joie,",
       "Nature ! ô toi qui fis ces hommes saintement !…"
@@ -130,7 +130,7 @@ AL_ENREGISTRER({
           texte: "Le verbe « Croulent » est placé avant son sujet « les bataillons ». C’est une [[inversion-du-sujet|inversion du sujet]]. Le verbe est ainsi mis en valeur au début du vers. « Crouler » se dit d’un bâtiment qui tombe. Les soldats tombent « en masse », comme un tas de choses. Cela montre que les soldats ne sont plus traités comme des êtres humains. Le « feu » rappelle l’enfer, le lieu de souffrance dans la religion chrétienne. Cela montre que la bataille est un enfer sur la terre."
         },
         {
-          citation: "une folie épouvantable, broie",
+          citation: "une folie épouvantable broie",
           vers: [5],
           procedes: ["Anaphore", "Personnification"],
           texte: "« Tandis que » revient au début du second quatrain. C’est une [[anaphore]] : un mot est répété au début de plusieurs vers. Cela montre que les deux quatrains forment une seule description de la guerre. La guerre est appelée « une folie épouvantable ». Elle « broie » les hommes, c’est-à-dire qu’elle les écrase complètement. C’est une [[personnification]] : la folie agit comme une personne. Cela montre que la guerre n’a aucune raison et qu’elle détruit tout."
@@ -302,7 +302,7 @@ AL_ENREGISTRER({
     { nom: "Hyperbole", citation: "tout le jour ; l’infini du ciel ; cent milliers d’hommes", vers: "2, 6", explication: "Exagération.", effet: "La guerre paraît sans fin et le nombre de morts est énorme." },
     { nom: "Métonymie", citation: "écarlates ou verts", vers: "3", explication: "On désigne une chose par un élément lié à elle (la couleur de l’uniforme).", effet: "Les soldats perdent leur identité ; les deux camps sont des victimes." },
     { nom: "Inversion du sujet", citation: "Croulent les bataillons", vers: "4", explication: "Le verbe est placé avant le sujet.", effet: "Le verbe « croulent » est mis en valeur : les soldats tombent comme des choses." },
-    { nom: "Personnification", citation: "une folie épouvantable, broie ; Nature ! ô toi qui fis ces hommes", vers: "5, 8", explication: "On donne des actions humaines à une chose ou à une idée.", effet: "La guerre est une force folle qui écrase ; la Nature est une mère qui crée." },
+    { nom: "Personnification", citation: "une folie épouvantable broie ; Nature ! ô toi qui fis ces hommes", vers: "5, 8", explication: "On donne des actions humaines à une chose ou à une idée.", effet: "La guerre est une force folle qui écrase ; la Nature est une mère qui crée." },
     { nom: "Métaphore", citation: "un tas fumant", vers: "6", explication: "Les cadavres sont comparés à un tas d’objets qui brûlent.", effet: "Les hommes sont traités comme des choses." },
     { nom: "Apostrophe", citation: "Nature ! ô toi", vers: "8", explication: "Le poète s’adresse directement à quelqu’un ou à quelque chose.", effet: "La voix du poète apparaît : il exprime son émotion (registre lyrique)." },
     { nom: "Rythme ternaire", citation: "dans l’été, dans l’herbe, dans ta joie", vers: "7", explication: "Groupe de trois éléments construits de la même façon.", effet: "La vie et le bonheur de la nature s’opposent à la mort des soldats." },
@@ -321,7 +321,7 @@ AL_ENREGISTRER({
     { id: "ecarlate", terme: "Écarlate", cat: "Mots du poème", definition: "Rouge très vif.", exemples: ["« Qu’écarlates ou verts » (v. 3) : la couleur des uniformes.", "Il est devenu écarlate de honte."] },
     { id: "bataillon", terme: "Bataillon", cat: "Mots du poème", definition: "Groupe de plusieurs centaines de soldats.", exemples: ["« Croulent les bataillons en masse » (v. 4).", "Le bataillon a reçu l’ordre d’attaquer."] },
     { id: "crouler", terme: "Crouler", cat: "Mots du poème", definition: "Tomber, s’effondrer (se dit d’abord d’un bâtiment).", exemples: ["« Croulent les bataillons » (v. 4).", "Le vieux mur a croulé pendant l’orage."] },
-    { id: "broyer", terme: "Broyer", cat: "Mots du poème", definition: "Écraser complètement, réduire en petits morceaux.", exemples: ["« Une folie épouvantable, broie » (v. 5).", "La machine broie le grain pour faire de la farine."] },
+    { id: "broyer", terme: "Broyer", cat: "Mots du poème", definition: "Écraser complètement, réduire en petits morceaux.", exemples: ["« Une folie épouvantable broie » (v. 5).", "La machine broie le grain pour faire de la farine."] },
     { id: "saintement", terme: "Saintement", cat: "Mots du poème", definition: "D’une manière sainte, sacrée, pure.", exemples: ["« Ô toi qui fis ces hommes saintement » (v. 8).", "Elle a vécu saintement, en aidant les pauvres."] },
     { id: "damasse", terme: "Damassé", cat: "Mots du poème", definition: "Se dit d’un tissu précieux avec des motifs brillants tissés dedans.", exemples: ["« Aux nappes damassées » (v. 9).", "Une nappe damassée pour les jours de fête."] },
     { id: "autel", terme: "Autel", cat: "Mots du poème", definition: "Table d’une église où le prêtre célèbre la messe.", exemples: ["« Des autels » (v. 10).", "Le prêtre se tient devant l’autel."] },
@@ -339,7 +339,7 @@ AL_ENREGISTRER({
     { id: "metonymie", terme: "Métonymie", cat: "Figures et procédés", definition: "Figure qui désigne une chose ou une personne par un élément qui lui est lié (sa couleur, son lieu, son objet…).", exemples: ["« Écarlates ou verts » désigne les soldats par la couleur de leur uniforme.", "« Boire un verre » : on boit le contenu, pas le verre."] },
     { id: "inversion-du-sujet", terme: "Inversion du sujet", cat: "Figures et procédés", definition: "Le sujet est placé après le verbe, alors qu’il est normalement placé avant.", exemples: ["« Croulent les bataillons » au lieu de « les bataillons croulent ».", "« Sur la place passe une voiture. »"] },
     { id: "anaphore", terme: "Anaphore", cat: "Figures et procédés", definition: "Répétition d’un mot ou d’un groupe de mots au début de plusieurs vers ou de plusieurs phrases.", exemples: ["« Tandis que » (v. 1 et 5).", "« dans l’été, dans l’herbe, dans ta joie » (v. 7)."] },
-    { id: "personnification", terme: "Personnification", cat: "Figures et procédés", definition: "On donne à une chose, un animal ou une idée des caractéristiques humaines.", exemples: ["« Une folie épouvantable, broie » (v. 5).", "« Nature ! ô toi qui fis ces hommes » (v. 8)."] },
+    { id: "personnification", terme: "Personnification", cat: "Figures et procédés", definition: "On donne à une chose, un animal ou une idée des caractéristiques humaines.", exemples: ["« Une folie épouvantable broie » (v. 5).", "« Nature ! ô toi qui fis ces hommes » (v. 8)."] },
     { id: "antithese", terme: "Antithèse", cat: "Figures et procédés", definition: "Opposition de deux mots ou de deux idées contraires dans un même passage.", exemples: ["« s’endort » / « se réveille » (v. 11-12).", "« grands calices d’or » / « un gros sou » (v. 10 et 14)."] },
     { id: "apostrophe", terme: "Apostrophe", cat: "Figures et procédés", definition: "Le locuteur s’adresse directement à une personne ou à une chose, en la nommant.", exemples: ["« Nature ! ô toi » (v. 8).", "« Ô temps, suspends ton vol ! » (Lamartine)."] },
     { id: "rythme-ternaire", terme: "Rythme ternaire", cat: "Figures et procédés", definition: "Groupe de trois éléments de construction semblable.", exemples: ["« dans l’été, dans l’herbe, dans ta joie » (v. 7).", "« Je suis venu, j’ai vu, j’ai vaincu. »"] },

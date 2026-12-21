@@ -48,7 +48,7 @@ AL_ENREGISTRER({
       "Bonsoir — ce crapaud-là c’est moi."
     ]}
   ],
-  signature: "(Ce soir, 20 Juillet.) — Tristan Corbière, Les Amours jaunes, 1873",
+  signature: "Ce soir, 20 Juillet. — Tristan Corbière, Les Amours jaunes, 1873",
 
   lecture: [
     "Les vers sont des octosyllabes : 8 syllabes. Ils sont courts : lis lentement, avec beaucoup de pauses.",
@@ -186,7 +186,7 @@ AL_ENREGISTRER({
           texte: "Le poète dit enfin : « ce crapaud-là c’est moi ». Le présentatif « c’est » et le pronom « moi » identifient le poète au crapaud. C’est la [[chute]] du sonnet : le lecteur comprend que tout le poème parlait du poète lui-même. Il doit relire le poème autrement. Le poème est un [[autoportrait]]. Le poème commençait par « Un chant » et se termine par « c’est moi » : le chant du début, c’était le poète. Cela montre que Corbière se présente comme un poète laid, rejeté et solitaire. C’est de l’[[autoderision]] : il se moque de lui-même."
         },
         {
-          citation: "(Ce soir, 20 Juillet.)",
+          citation: "Ce soir, 20 Juillet.",
           vers: [14],
           procedes: ["Date", "Effet de réel"],
           texte: "Le poème se termine par une date, comme une page de journal intime. Cela montre que le poète parle d’une expérience personnelle et réelle. Le poème est donc vraiment un portrait de Corbière."

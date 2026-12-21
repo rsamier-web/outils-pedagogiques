@@ -20,7 +20,7 @@
 
 ### Vénus Anadyomène
 
-` 1`  Comme d’un cercueil vert en fer-blanc, une tête  
+` 1`  Comme d’un cercueil vert en fer blanc, une tête  
 ` 2`  De femme à cheveux bruns fortement pommadés  
 ` 3`  D’une vieille baignoire émerge, lente et bête,  
 ` 4`  Avec des déficits assez mal ravaudés ;  
@@ -80,9 +80,9 @@ Le titre annonce une déesse magnifique. Mais le poème décrit une vieille femm
 
 « Anadyomène » est un mot grec qui signifie « qui sort de l’eau ». Le titre fait référence au mythe de la naissance de Vénus, déesse de la beauté et de l’amour. Le lecteur s’attend donc à la description d’une femme très belle. Le poème va faire le contraire. C’est une parodie : Rimbaud imite un modèle célèbre pour s’en moquer. Cela montre que Rimbaud veut surprendre et choquer son lecteur dès le titre.
 
-**« Comme d’un cercueil vert en fer-blanc »** (v. 1) · *Comparaison, Antithèse*
+**« Comme d’un cercueil vert en fer blanc »** (v. 1) · *Comparaison, Antithèse*
 
-Le poème commence par une comparaison avec le mot « Comme » : la baignoire est comparée à un « cercueil ». Un cercueil est la boîte dans laquelle on enterre les morts. Dans le mythe, Vénus naît de la mer, c’est-à-dire de la vie. Ici, elle sort d’un objet lié à la mort. C’est une antithèse entre la naissance et la mort. Le « fer-blanc » est un métal bon marché. Cela montre que la scène est pauvre et triste, et non divine. Cela peut aussi annoncer que cette femme va bientôt mourir.
+Le poème commence par une comparaison avec le mot « Comme » : la baignoire est comparée à un « cercueil ». Un cercueil est la boîte dans laquelle on enterre les morts. Dans le mythe, Vénus naît de la mer, c’est-à-dire de la vie. Ici, elle sort d’un objet lié à la mort. C’est une antithèse entre la naissance et la mort. Le « fer blanc » est un métal bon marché. Cela montre que la scène est pauvre et triste, et non divine. Cela peut aussi annoncer que cette femme va bientôt mourir.
 
 **« une tête / De femme »** (v. 1-2) · *Contre-rejet, Enjambement*
 
@@ -209,7 +209,7 @@ Dans « Une charogne », Baudelaire décrit le cadavre d’un animal. Dans la pr
 | Procédé | Citation | Explication | Analyse (effet) |
 |---|---|---|---|
 | **Parodie** | « Le titre et tout le poème » (v. 1-14) | Imitation d’un modèle célèbre pour s’en moquer. | Le mythe de la naissance de Vénus est détruit. |
-| **Comparaison** | « Comme d’un cercueil vert en fer-blanc » (v. 1) | Rapprochement avec un mot de comparaison (« comme »). | La baignoire devient un cercueil : la naissance est remplacée par la mort. |
+| **Comparaison** | « Comme d’un cercueil vert en fer blanc » (v. 1) | Rapprochement avec un mot de comparaison (« comme »). | La baignoire devient un cercueil : la naissance est remplacée par la mort. |
 | **Contre-rejet** | « une tête / De femme » (v. 1-2) | Mots placés à la fin d’un vers, alors que la phrase continue au vers suivant. | Attente du lecteur ; la tête paraît séparée du corps. |
 | **Animalisation** | « bête ; échine ; croupe » (v. 3, 9, 13) | On décrit une personne avec des mots qui servent pour les animaux. | La déesse est rabaissée au rang d’un animal. |
 | **Ironie** | « assez mal ravaudés ; prendre l’essor ; à la loupe » (v. 4, 7, 11) | Moquerie qui fait semblant d’être sérieuse. | Le poète se moque du corps et de la vieillesse de la femme. |
@@ -232,10 +232,10 @@ Dans « Une charogne », Baudelaire décrit le cadavre d’un animal. Dans la pr
 *Exemples :* « Vénus Anadyomène » : Vénus qui sort de l’eau. · Le titre annonce un tableau célèbre de la naissance de Vénus.
 
 **Cercueil** : Boîte allongée dans laquelle on met le corps d’un mort pour l’enterrer.  
-*Exemples :* « Comme d’un cercueil vert en fer-blanc » (v. 1). · Le cercueil a été porté jusqu’au cimetière.
+*Exemples :* « Comme d’un cercueil vert en fer blanc » (v. 1). · Le cercueil a été porté jusqu’au cimetière.
 
-**Fer-blanc** : Métal mince et bon marché, utilisé autrefois pour les boîtes de conserve et les baignoires.  
-*Exemples :* « En fer-blanc » (v. 1) : la baignoire est pauvre. · Une boîte en fer-blanc.
+**Fer blanc (ou fer-blanc)** : Métal mince et bon marché, utilisé autrefois pour les boîtes de conserve et les baignoires.  
+*Exemples :* « En fer blanc » (v. 1) : la baignoire est pauvre. · Une boîte en fer-blanc.
 
 **Pommadé** : Couvert de pommade, une crème grasse qu’on met sur les cheveux.  
 *Exemples :* « Cheveux bruns fortement pommadés » (v. 2). · Il avait les cheveux pommadés et brillants.
@@ -288,7 +288,7 @@ Dans « Une charogne », Baudelaire décrit le cadavre d’un animal. Dans la pr
 ### Figures et procédés
 
 **Comparaison** : Rapprochement de deux éléments avec un mot de comparaison (comme, tel, pareil à, ressembler à…).  
-*Exemples :* « Comme d’un cercueil vert en fer-blanc » (v. 1). · Il est fort comme un lion.
+*Exemples :* « Comme d’un cercueil vert en fer blanc » (v. 1). · Il est fort comme un lion.
 
 **Antithèse** : Opposition de deux mots ou de deux idées contraires.  
 *Exemples :* « qui rentre et qui ressort » (v. 6). · La naissance de Vénus / le cercueil.
@@ -490,7 +490,7 @@ Réponse **b) La déesse de la beauté et de l’amour**
 
 **3. À quoi la baignoire est-elle comparée au vers 1 ?**  
 Réponse **d) À un cercueil**  
-*Justification :* « Comme d’un cercueil vert en fer-blanc » : la naissance de la déesse devient une image de mort.
+*Justification :* « Comme d’un cercueil vert en fer blanc » : la naissance de la déesse devient une image de mort.
 
 **4. « une tête / De femme » : comment s’appelle « une tête » placé à la fin du vers 1 ?**  
 Réponse **d) Un contre-rejet**  

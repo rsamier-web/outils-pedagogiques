@@ -20,31 +20,31 @@
 
 ### Dom Juan, acte II, scène 2
 
-` 1`  DOM JUAN. — Ah ! n’ayez point de honte d’entendre dire vos vérités. Sganarelle, qu’en dis-tu ? Peut-on rien voir de plus  
-` 2`  agréable ? Tournez-vous un peu, s’il vous plaît. Ah ! que cette taille est jolie ! Haussez un peu la tête, de grâce. Ah ! que  
-` 3`  ce visage est mignon ! Ouvrez vos yeux entièrement. Ah ! qu’ils sont beaux ! Que je voie un peu vos dents, je vous prie.  
-` 4`  Ah ! qu’elles sont amoureuses, et ces lèvres appétissantes ! Pour moi, je suis ravi, et je n’ai jamais vu une si charmante personne.  
+` 1`  DOM JUAN. — (…) Sganarelle, qu’en dis-tu ? Peut-on rien voir de plus agréable ? Tournez-vous un peu, s’il vous plaît.  
+` 2`  Ah ! que cette taille est jolie ! Haussez un peu la tête, de grâce. Ah ! que ce visage est mignon ! Ouvrez vos yeux  
+` 3`  entièrement. Ah ! qu’ils sont beaux ! Que je voie un peu vos dents, je vous prie. Ah ! qu’elles sont amoureuses, et  
+` 4`  ces lèvres appétissantes ! Pour moi, je suis ravi, et je n’ai jamais vu une si charmante personne.  
 ` 5`  CHARLOTTE. — Monsieur, cela vous plaît à dire, et je ne sais pas si c’est pour vous railler de moi.  
-` 6`  DOM JUAN. — Moi, me railler de vous ? Dieu m’en garde ! Je vous aime trop pour cela, et c’est du fond du cœur  
+` 6`  DOM JUAN. — Moi, me railler de vous ? Dieu m’en garde ! je vous aime trop pour cela, et c’est du fond du cœur  
 ` 7`  que je vous parle.  
 ` 8`  CHARLOTTE. — Je vous suis bien obligée, si ça est.  
-` 9`  DOM JUAN. — Point du tout, vous ne m’êtes point obligée de tout ce que je dis ; et ce n’est qu’à votre beauté  
+` 9`  DOM JUAN. — Point du tout ; vous ne m’êtes point obligée de tout ce que je dis, et ce n’est qu’à votre beauté  
 `10`  que vous en êtes redevable.  
 `11`  CHARLOTTE. — Monsieur, tout ça est trop bien dit pour moi, et je n’ai pas d’esprit pour vous répondre.  
 
 `12`  DOM JUAN. — Sganarelle, regarde un peu ses mains.  
 `13`  CHARLOTTE. — Fi ! Monsieur, elles sont noires comme je ne sais quoi.  
-`14`  DOM JUAN. — Ah ! que dites-vous là ? Elles sont les plus belles du monde ; souffrez que je les baise, je vous prie.  
-`15`  CHARLOTTE. — Monsieur, c’est trop d’honneur que vous me faites ; et si j’avais su ça tantôt, je n’aurais pas manqué  
+`14`  DOM JUAN. — Ha ! que dites-vous là ? Elles sont les plus belles du monde ; souffrez que je les baise, je vous prie.  
+`15`  CHARLOTTE. — Monsieur, c’est trop d’honneur que vous me faites, et si j’avais su ça tantôt, je n’aurais pas manqué  
 `16`  de les laver avec du son.  
 `17`  DOM JUAN. — Et dites-moi un peu, belle Charlotte, vous n’êtes pas mariée, sans doute ?  
 `18`  CHARLOTTE. — Non, Monsieur ; mais je dois bientôt l’être avec Piarrot, le fils de la voisine Simonette.  
-`19`  DOM JUAN. — Quoi ? une personne comme vous serait la femme d’un simple paysan ! Non, non, c’est profaner tant de  
-`20`  beautés, et vous n’êtes pas née pour demeurer dans un village. Vous méritez, sans doute, une meilleure fortune, et le  
+`19`  DOM JUAN. — Quoi ? une personne comme vous serait la femme d’un simple paysan ! Non, non : c’est profaner tant de  
+`20`  beautés, et vous n’êtes pas née pour demeurer dans un village. Vous méritez sans doute une meilleure fortune, et le  
 `21`  Ciel, qui le connaît bien, m’a conduit ici tout exprès pour empêcher ce mariage, et rendre justice à vos charmes ;  
 `22`  car enfin, belle Charlotte, je vous aime de tout mon cœur, et il ne tiendra qu’à vous que je vous arrache de ce  
-`23`  misérable lieu, et ne vous mette dans l’état où vous méritez d’être. Cet amour est bien prompt, sans doute ; mais  
-`24`  quoi ! c’est un effet, Charlotte, de votre grande beauté ; et l’on vous aime autant en un quart d’heure, qu’on  
+`23`  misérable lieu, et ne vous mette dans l’état où vous méritez d’être. Cet amour est bien prompt sans doute ; mais  
+`24`  quoi ? c’est un effet, Charlotte, de votre grande beauté, et l’on vous aime autant en un quart d’heure, qu’on  
 `25`  ferait une autre en six mois.  
 
 *Molière, Dom Juan ou le Festin de pierre, acte II, scène 2, 1665*
@@ -85,19 +85,15 @@ Dans cette scène, Dom Juan séduit Charlotte devant Sganarelle. Il la flatte, i
 
 *Des compliments et des ordres.* Dom Juan fait de nombreux compliments à Charlotte. Mais il l’examine comme un objet et il lui donne des ordres. Charlotte est méfiante, mais elle se sent inférieure face à ses belles paroles.
 
-**« Ah ! n’ayez point de honte d’entendre dire vos vérités. »** (l. 1) · *Impératif négatif, Mot « vérités »*
+**« (…) Sganarelle, qu’en dis-tu ? Peut-on rien voir de plus agréable ? »** (l. 1) · *Apostrophe, Question rhétorique, Superlatif*
 
-Dom Juan commence par rassurer Charlotte. L’impératif négatif « n’ayez point de honte » est un conseil. Il appelle ses compliments des « vérités ». Cela montre la ruse de Dom Juan : il fait passer la flatterie pour la vérité. Ainsi, Charlotte ne peut pas refuser les compliments.
+L’extrait commence au milieu d’une réplique de Dom Juan : le signe (…) indique qu’une partie du texte est coupée. Dom Juan s’adresse à son valet : c’est une apostrophe. Il le prend comme témoin. Il pose deux questions, mais il n’attend pas de réponse : ce sont des questions rhétoriques. La formule « rien de plus agréable » est un superlatif : Charlotte serait la plus agréable de toutes. Mais Dom Juan parle d’elle comme d’une chose que l’on regarde (« rien voir »). Cela montre que Dom Juan joue un rôle devant un spectateur, Sganarelle, et qu’il traite Charlotte comme un objet.
 
-**« Sganarelle, qu’en dis-tu ? Peut-on rien voir de plus agréable ? »** (l. 1-2) · *Apostrophe, Question rhétorique, Superlatif*
-
-Dom Juan s’adresse à son valet : c’est une apostrophe. Il le prend comme témoin. Il pose deux questions, mais il n’attend pas de réponse : ce sont des questions rhétoriques. La formule « rien de plus agréable » est un superlatif : Charlotte serait la plus agréable de toutes. Mais Dom Juan parle d’elle comme d’une chose que l’on regarde (« rien voir »). Cela montre que Dom Juan joue un rôle devant un spectateur, Sganarelle, et qu’il traite Charlotte comme un objet.
-
-**« Tournez-vous un peu… Haussez un peu la tête… Ouvrez vos yeux… Que je voie un peu vos dents »** (l. 2-3) · *Impératifs, Parallélisme, Réification*
+**« Tournez-vous un peu… Haussez un peu la tête… Ouvrez vos yeux… Que je voie un peu vos dents »** (l. 1-3) · *Impératifs, Parallélisme, Réification*
 
 Dom Juan donne une série d’ordres à l’impératif : « Tournez-vous », « Haussez », « Ouvrez ». Après chaque ordre, il fait un compliment qui commence par « Ah ! que… ». C’est un parallélisme : la même construction est répétée. Il demande même à voir ses dents. Autrefois, on regardait les dents d’un cheval avant de l’acheter. C’est une réification : Charlotte est traitée comme un objet ou comme un animal. Cela montre que Dom Juan ne s’intéresse pas à la personne de Charlotte, mais seulement à son corps.
 
-**« s’il vous plaît… de grâce… je vous prie »** (l. 2-3) · *Formules de politesse, Manipulation*
+**« s’il vous plaît… de grâce… je vous prie »** (l. 1-3) · *Formules de politesse, Manipulation*
 
 Chaque ordre est accompagné d’une formule de politesse : « s’il vous plaît », « de grâce », « je vous prie ». Ces formules sont celles d’un noble bien élevé. Elles rendent les ordres plus doux. Cela montre que Dom Juan manipule Charlotte : il la commande, mais en ayant l’air de la respecter. Une paysanne n’a pas l’habitude d’être traitée avec tant de politesse.
 
@@ -117,7 +113,7 @@ L’adjectif « appétissant » se dit d’abord d’un plat qui donne envie de 
 
 Charlotte répond avec respect : « Monsieur ». Mais elle est méfiante. « Cela vous plaît à dire » signifie « vous dites cela parce que cela vous fait plaisir ». « Railler » signifie « se moquer ». Cela montre que Charlotte n’est pas complètement naïve : elle se demande si Dom Juan se moque d’elle.
 
-**« Moi, me railler de vous ? Dieu m’en garde ! Je vous aime trop pour cela, et c’est du fond du cœur que je vous parle. »** (l. 6-7) · *Question rhétorique, Appel à Dieu, Double énonciation*
+**« Moi, me railler de vous ? Dieu m’en garde ! je vous aime trop pour cela, et c’est du fond du cœur que je vous parle. »** (l. 6-7) · *Question rhétorique, Appel à Dieu, Double énonciation*
 
 Dom Juan reprend les mots de Charlotte dans une question rhétorique : « Moi, me railler de vous ? ». Il fait semblant d’être choqué. Puis il prend Dieu comme garant de sa sincérité : « Dieu m’en garde ! ». Or, le spectateur sait que Dom Juan ne croit pas en Dieu. C’est la double énonciation : Charlotte entend une promesse, mais le spectateur comprend un mensonge. Les expressions « je vous aime trop » et « du fond du cœur » sont des hyperboles. Cela montre que Dom Juan utilise la religion et le vocabulaire de l’amour pour tromper Charlotte.
 
@@ -125,7 +121,7 @@ Dom Juan reprend les mots de Charlotte dans une question rhétorique : « Moi, m
 
 Charlotte remercie : « Je vous suis bien obligée » signifie « je vous remercie ». Mais elle ajoute « si ça est », c’est-à-dire « si c’est vrai ». Le mot « ça » appartient à la langue populaire. Cela montre que Charlotte garde un doute. Cela montre aussi la différence de langage entre la paysanne et le noble.
 
-**« Point du tout, vous ne m’êtes point obligée de tout ce que je dis ; et ce n’est qu’à votre beauté que vous en êtes redevable. »** (l. 9-10) · *Négations, Fausse modestie*
+**« Point du tout ; vous ne m’êtes point obligée de tout ce que je dis, et ce n’est qu’à votre beauté que vous en êtes redevable. »** (l. 9-10) · *Négations, Fausse modestie*
 
 Dom Juan répète la négation : « Point du tout », « ne… point ». Il refuse les remerciements. Avec la négation restrictive « ne… que », il dit que tout vient seulement de la beauté de Charlotte. Il oppose ses paroles (« ce que je dis ») et la beauté de Charlotte. Cela montre une fausse modestie : Dom Juan fait croire qu’il ne fait que dire la vérité. C’est encore une flatterie.
 
@@ -171,7 +167,7 @@ L’interjection « Quoi ? » et la phrase exclamative expriment l’indignation
 
 « Profaner » signifie « manquer de respect à une chose sacrée ». C’est un mot du vocabulaire religieux. La beauté de Charlotte devient sacrée, et son mariage avec un paysan serait un sacrilège. « Tant de beautés », au pluriel, est une hyperbole. Cela montre que Dom Juan flatte Charlotte en méprisant son milieu.
 
-**« Vous méritez, sans doute, une meilleure fortune »** (l. 20) · *Verbe « mériter », Ambition sociale*
+**« Vous méritez sans doute une meilleure fortune »** (l. 20) · *Verbe « mériter », Ambition sociale*
 
 Le verbe « mériter » revient deux fois dans la réplique (lignes 20 et 23). Une « meilleure fortune » signifie ici « un meilleur destin ». Dom Juan utilise le désir de Charlotte d’avoir une meilleure situation sociale. Cela montre qu’il joue sur la vanité et sur l’ambition de Charlotte.
 
@@ -187,9 +183,9 @@ La conjonction « car » introduit une explication. Elle donne au discours de Do
 
 « Il ne tiendra qu’à vous » signifie « cela dépend seulement de vous ». Dom Juan rend Charlotte responsable de la décision. « L’état où vous méritez d’être » désigne la situation de femme mariée à un noble. Dom Juan ne prononce pas les mots « je vous épouserai » : il laisse Charlotte le comprendre. C’est une promesse indirecte. Le verbe « arracher » est violent et l’expression « misérable lieu » est méprisante. Cela montre que Dom Juan promet le mariage sans s’engager vraiment.
 
-**« Cet amour est bien prompt, sans doute ; mais quoi ! c’est un effet, Charlotte, de votre grande beauté »** (l. 23-24) · *Concession, Anticipation de l’objection*
+**« Cet amour est bien prompt sans doute ; mais quoi ? c’est un effet, Charlotte, de votre grande beauté »** (l. 23-24) · *Concession, Anticipation de l’objection*
 
-Dom Juan reconnaît d’abord que son amour est « bien prompt », c’est-à-dire très rapide. Puis il répond avec « mais » : cet amour s’explique par la beauté de Charlotte. C’est une concession : on admet une objection pour mieux la rejeter. Dom Juan répond à l’objection avant que Charlotte ne la fasse. Cela montre qu’il est un séducteur habile, qui maîtrise l’art de convaincre.
+Dom Juan reconnaît d’abord que son amour est « bien prompt », c’est-à-dire très rapide. Puis il répond avec « mais quoi ? » : cet amour s’explique par la beauté de Charlotte. C’est une concession : on admet une objection pour mieux la rejeter. Dom Juan répond à l’objection avant que Charlotte ne la fasse. Cela montre qu’il est un séducteur habile, qui maîtrise l’art de convaincre.
 
 **« et l’on vous aime autant en un quart d’heure, qu’on ferait une autre en six mois. »** (l. 24-25) · *Comparaison de durées, Double sens, Double énonciation*
 
@@ -234,21 +230,21 @@ Sganarelle est le valet de Dom Juan. Dom Juan le prend comme témoin (« Sganare
 | Procédé | Citation | Explication | Analyse (effet) |
 |---|---|---|---|
 | **Apostrophe et témoin** | « Sganarelle, qu’en dis-tu ? ; Sganarelle, regarde un peu ses mains. » (l. 1, 12) | Dom Juan s’adresse directement à son valet. | Il joue un rôle devant un spectateur et traite Charlotte comme un objet qu’on montre. |
-| **Questions rhétoriques** | « Peut-on rien voir de plus agréable ? ; Moi, me railler de vous ? » (l. 1-2, 6) | Questions qui n’attendent pas de réponse. | Elles imposent l’idée de Dom Juan : admiration ou indignation jouées. |
-| **Impératifs et parallélisme** | « Tournez-vous… Ah ! que… Haussez… Ah ! que… Ouvrez… » (l. 2-3) | Ordres suivis chaque fois d’une exclamation, avec la même construction. | Charlotte est examinée et commandée comme un objet. |
+| **Questions rhétoriques** | « Peut-on rien voir de plus agréable ? ; Moi, me railler de vous ? » (l. 1, 6) | Questions qui n’attendent pas de réponse. | Elles imposent l’idée de Dom Juan : admiration ou indignation jouées. |
+| **Impératifs et parallélisme** | « Tournez-vous… Ah ! que… Haussez… Ah ! que… Ouvrez… » (l. 1-2) | Ordres suivis chaque fois d’une exclamation, avec la même construction. | Charlotte est examinée et commandée comme un objet. |
 | **Réification** | « Que je voie un peu vos dents » (l. 3) | On traite une personne comme un objet ou un animal. | Charlotte est examinée comme un cheval qu’on achète. |
-| **Formules de politesse** | « s’il vous plaît ; de grâce ; je vous prie » (l. 2-3) | Formules qui adoucissent les ordres. | Dom Juan manipule Charlotte en ayant l’air de la respecter. |
+| **Formules de politesse** | « s’il vous plaît ; de grâce ; je vous prie » (l. 1-3) | Formules qui adoucissent les ordres. | Dom Juan manipule Charlotte en ayant l’air de la respecter. |
 | **Champ lexical du corps et adjectifs mélioratifs** | « taille jolie, visage mignon, yeux beaux, lèvres appétissantes » (l. 2-4) | Mots du même thème ; adjectifs positifs. | La séduction repose sur l’apparence physique. |
 | **Hyperbole** | « je n’ai jamais vu une si charmante personne ; les plus belles du monde » (l. 4, 14) | Exagération. | Compliments excessifs, donc peu sincères. |
 | **Double énonciation** | « Dieu m’en garde ! ; l’on vous aime autant en un quart d’heure… » (l. 6, 24-25) | Charlotte comprend un sens, le spectateur en comprend un autre. | Le spectateur voit le mensonge et l’hypocrisie de Dom Juan. |
-| **Négations** | « Point du tout, vous ne m’êtes point obligée ; ce n’est qu’à votre beauté » (l. 9-10) | Négation totale (ne… point) et restrictive (ne… que). | Fausse modestie : tout viendrait de la beauté de Charlotte. |
+| **Négations** | « Point du tout ; vous ne m’êtes point obligée […] ce n’est qu’à votre beauté » (l. 9-10) | Négation totale (ne… point) et restrictive (ne… que). | Fausse modestie : tout viendrait de la beauté de Charlotte. |
 | **Inégalité de langage** | « si ça est ; tout ça est trop bien dit pour moi ; Piarrot » (l. 8, 11, 18) | Langue populaire de Charlotte face à la langue élégante du noble. | La parole est un instrument de pouvoir social. |
 | **Geste galant** | « souffrez que je les baise » (l. 14) | Baisemain, geste noble. | Passage de la parole au geste : premier contact physique. |
 | **Interrogation orientée** | « vous n’êtes pas mariée, sans doute ? » (l. 17) | Question à la forme négative qui pousse à répondre « non ». | Dom Juan vérifie que Charlotte est disponible. |
 | **Indignation jouée** | « Quoi ? une personne comme vous serait la femme d’un simple paysan ! » (l. 19) | Interjection, exclamation, conditionnel. | Dom Juan méprise Pierrot pour flatter Charlotte. |
 | **Vocabulaire religieux** | « profaner tant de beautés ; le Ciel… m’a conduit ici » (l. 19-21) | Mots de la religion utilisés par un homme qui ne croit pas en Dieu. | Hypocrisie : la religion sert à tromper une jeune femme croyante. |
 | **Promesse indirecte** | « il ne tiendra qu’à vous… l’état où vous méritez d’être » (l. 22-23) | Dom Juan suggère le mariage sans prononcer le mot. | Il promet sans s’engager et rend Charlotte responsable. |
-| **Concession** | « Cet amour est bien prompt, sans doute ; mais quoi ! » (l. 23-24) | On admet une objection pour mieux la rejeter. | Dom Juan répond à l’objection avant que Charlotte ne la fasse. |
+| **Concession** | « Cet amour est bien prompt sans doute ; mais quoi ? » (l. 23-24) | On admet une objection pour mieux la rejeter. | Dom Juan répond à l’objection avant que Charlotte ne la fasse. |
 
 ## 6. Glossaire
 
@@ -299,13 +295,13 @@ Sganarelle est le valet de Dom Juan. Dom Juan le prend comme témoin (« Sganare
 *Exemples :* « Sganarelle, qu’en dis-tu ? » (l. 1). · « Belle Charlotte » (l. 17).
 
 **Question rhétorique (ou oratoire)** : Question qui n’attend pas de réponse, car la réponse est évidente pour celui qui parle.  
-*Exemples :* « Peut-on rien voir de plus agréable ? » (l. 1-2). · « Moi, me railler de vous ? » (l. 6).
+*Exemples :* « Peut-on rien voir de plus agréable ? » (l. 1). · « Moi, me railler de vous ? » (l. 6).
 
 **Superlatif** : Forme qui exprime le plus haut degré : le plus, le moins, très…  
-*Exemples :* « les plus belles du monde » (l. 14). · « rien de plus agréable » (l. 1-2).
+*Exemples :* « les plus belles du monde » (l. 14). · « rien de plus agréable » (l. 1).
 
 **Parallélisme** : Deux phrases ou plus construites de la même manière.  
-*Exemples :* « Tournez-vous… Ah ! que… Haussez… Ah ! que… » (l. 2-3). · « Qui vole un œuf vole un bœuf. »
+*Exemples :* « Tournez-vous… Ah ! que… Haussez… Ah ! que… » (l. 1-2). · « Qui vole un œuf vole un bœuf. »
 
 **Réification** : Le fait de traiter une personne comme un objet.  
 *Exemples :* Dom Juan examine les dents de Charlotte (l. 3). · Un patron qui appelle ses employés « des ressources ».
@@ -323,12 +319,12 @@ Sganarelle est le valet de Dom Juan. Dom Juan le prend comme témoin (« Sganare
 *Exemples :* « je n’ai jamais vu une si charmante personne » (l. 4). · « Je vous aime trop » (l. 6).
 
 **Concession** : On reconnaît d’abord une objection, puis on la rejette avec « mais », « pourtant »…  
-*Exemples :* « Cet amour est bien prompt, sans doute ; mais quoi ! c’est un effet […] de votre grande beauté » (l. 23-24). · « Certes il pleut, mais nous sortirons. »
+*Exemples :* « Cet amour est bien prompt sans doute ; mais quoi ? c’est un effet […] de votre grande beauté » (l. 23-24). · « Certes il pleut, mais nous sortirons. »
 
 ### Grammaire
 
 **Impératif** : Mode du verbe qui sert à donner un ordre ou un conseil.  
-*Exemples :* « Tournez-vous », « Haussez », « Ouvrez » (l. 2-3). · « N’ayez point de honte » (l. 1).
+*Exemples :* « Tournez-vous », « Haussez », « Ouvrez » (l. 1-2). · « Souffrez que je les baise » (l. 14).
 
 **Conditionnel** : Mode du verbe qui exprime une situation imaginée, une hypothèse.  
 *Exemples :* « une personne comme vous serait la femme d’un simple paysan ! » (l. 19). · « Si j’avais su ça tantôt, je n’aurais pas manqué… » (l. 15).

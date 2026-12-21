@@ -20,20 +20,20 @@
 
 ### Le Forgeron (extrait)
 
-` 1`  Mais je sais, maintenant ! Moi, je ne peux plus croire,  
-` 2`  Quand j’ai deux bonnes mains, mon front et mon marteau,  
-` 3`  Qu’un homme vienne là, dague sur le manteau,  
-` 4`  Et me dise : Mon gars, ensemence ma terre ;  
+` 1`  « Oh je sais, maintenant ! Moi, je ne peux plus croire,  
+` 2`  Quand j’ai deux bonnes mains, mon front et mon marteau  
+` 3`  Qu’un homme vienne là, dague sous le manteau,  
+` 4`  Et me dise : « Maraud, ensemence ma terre ! »  
 ` 5`  Que l’on arrive encor, quand ce serait la guerre,  
 ` 6`  Me prendre mon garçon comme cela, chez moi !  
 ` 7`  — Moi, je serais un homme, et toi, tu serais roi,  
-` 8`  Tu me dirais : Je veux !… — Tu vois bien, c’est stupide.  
+` 8`  Tu me dirais : Je veux ! — Tu vois bien, c’est stupide.  
 
-` 9`  Tu crois que j’aime voir ta baraque splendide,  
+` 9`  Tu crois que j’aime à voir ta baraque splendide,  
 `10`  Tes officiers dorés, tes mille chenapans,  
 `11`  Tes palsembleu bâtards tournant comme des paons :  
 `12`  Ils ont rempli ton nid de l’odeur de nos filles  
-`13`  Et de petits billets pour nous mettre aux Bastilles,  
+`13`  Et de petits billets pour nous mettre aux Bastilles  
 `14`  Et nous dirons : C’est bien : les pauvres à genoux !  
 `15`  Nous dorerons ton Louvre en donnant nos gros sous !  
 `16`  Et tu te soûleras, tu feras belle fête.  
@@ -67,9 +67,9 @@ Dans cet extrait, le forgeron s’adresse au roi et le tutoie. Il explique qu’
 
 - C’est un discours : le forgeron parle au roi Louis XVI. Lis avec la voix d’un homme en colère, fort et sûr de lui, mais sans crier.
 - Les vers sont des alexandrins (12 syllabes). Ils riment deux par deux : ce sont des rimes plates (AABB).
-- Vers 1 : marque bien les deux pauses, après « maintenant ! » et après « Moi, ».
-- Vers 4 et 8 : les paroles rapportées (« Mon gars, ensemence ma terre » ; « Je veux ! ») peuvent être dites avec une voix différente, plus autoritaire, comme si tu imitais le maître ou le roi.
-- Vers 8 : fais une pause aux points de suspension et au tiret, puis dis « c’est stupide » avec mépris.
+- Vers 1 : dis « Oh » avec force. Marque bien les deux pauses, après « maintenant ! » et après « Moi, ».
+- Vers 4 et 8 : les paroles rapportées (« Maraud, ensemence ma terre ! » ; « Je veux ! ») peuvent être dites avec une voix différente, plus autoritaire, comme si tu imitais le maître ou le roi.
+- Vers 8 : fais une pause au tiret, puis dis « c’est stupide » avec mépris.
 - Vers 14 à 17 : le ton devient moqueur. Dis « C’est bien » avec ironie, c’est-à-dire en faisant comprendre que tu penses le contraire.
 - Prononciation : « encor » se dit comme « encore » ; « palsembleu » se dit pal-san-bleu ; « soûleras » se dit sou-le-ras.
 
@@ -77,9 +77,9 @@ Dans cet extrait, le forgeron s’adresse au roi et le tutoie. Il explique qu’
 
 *Le forgeron refuse d’obéir.* Le forgeron affirme sa force et sa dignité. Il refuse que les puissants lui prennent sa terre et son fils. Il montre que le roi n’est qu’un homme, comme lui.
 
-**« Mais je sais, maintenant ! »** (v. 1) · *Connecteur d’opposition, Exclamation, Adverbe de temps*
+**« « Oh je sais, maintenant ! »** (v. 1) · *Interjection, Exclamation, Adverbe de temps*
 
-Le discours commence par « Mais », un mot qui exprime une opposition. Le forgeron s’oppose à sa situation passée. L’adverbe « maintenant » marque un changement : avant, il ne savait pas ; aujourd’hui, il a compris. La phrase est exclamative. Cela montre que le forgeron a pris conscience de l’injustice et qu’il est en colère.
+Les guillemets montrent que le forgeron commence à parler : c’est un discours direct. Il commence par « Oh ». C’est une interjection : un petit mot qui exprime une émotion forte. L’adverbe « maintenant » marque un changement : avant, il ne savait pas ; aujourd’hui, il a compris. La phrase est exclamative. Cela montre que le forgeron a pris conscience de l’injustice et qu’il est en colère.
 
 **« Moi, je ne peux plus croire »** (v. 1) · *Pronoms de la première personne, Négation*
 
@@ -89,13 +89,13 @@ Le forgeron répète la première personne : « Moi, je ». Le pronom « Moi » 
 
 Le forgeron cite ce qu’il possède : ses « mains », son « front » et son « marteau ». C’est une énumération. Le déterminant possessif « mon » est répété. On entend aussi plusieurs fois le son [m] : « mains », « mon », « marteau ». C’est une allitération. Les mains et le marteau représentent le travail. Le front représente l’intelligence. Cela montre que le forgeron est fort, travailleur et capable de penser seul. Il représente le peuple qui travaille.
 
-**« Qu’un homme vienne là, dague sur le manteau »** (v. 3) · *Article indéfini, Menace*
+**« Qu’un homme vienne là, dague sous le manteau »** (v. 3) · *Article indéfini, Menace*
 
-Le forgeron parle d’« un homme ». L’article indéfini « un » montre que ce maître est un homme ordinaire, comme lui. Il n’a donc aucune raison d’être supérieur. Cet homme porte une « dague », c’est-à-dire un poignard. Cela montre que les puissants commandent le peuple par la menace et la violence.
+Le forgeron parle d’« un homme ». L’article indéfini « un » montre que ce maître est un homme ordinaire, comme lui. Il n’a donc aucune raison d’être supérieur. Cet homme cache une « dague », c’est-à-dire un poignard, « sous le manteau ». L’arme ne se voit pas, mais elle est prête à servir. Cela montre que les puissants commandent le peuple par la menace et par une violence cachée.
 
-**« Et me dise : Mon gars, ensemence ma terre »** (v. 4) · *Discours direct, Impératif, Déterminant possessif*
+**« Et me dise : « Maraud, ensemence ma terre ! » »** (v. 4) · *Discours direct, Impératif, Déterminant possessif*
 
-Le forgeron rapporte les paroles du maître : c’est le discours direct. Le maître dit « Mon gars » : c’est une manière familière et méprisante de s’adresser à quelqu’un d’inférieur. Le verbe « ensemence » est à l’impératif : c’est un ordre. « Ensemencer » signifie « mettre des graines dans la terre pour la cultiver ». Le maître dit « ma terre » : la terre appartient au seigneur, mais c’est le paysan qui travaille. Cela montre l’injustice de la société d’avant la Révolution.
+Le forgeron rapporte les paroles du maître : c’est le discours direct. Le maître dit « Maraud » : c’est une insulte ancienne qui signifie « vaurien, coquin ». Le maître méprise le paysan. Le verbe « ensemence » est à l’impératif et la phrase est exclamative : c’est un ordre brutal. « Ensemencer » signifie « mettre des graines dans la terre pour la cultiver ». Le maître dit « ma terre » : la terre appartient au seigneur, mais c’est le paysan qui travaille. Cela montre l’injustice de la société d’avant la Révolution.
 
 **« Que l’on arrive encor, quand ce serait la guerre, / Me prendre mon garçon comme cela, chez moi ! »** (v. 5-6) · *Pronom indéfini « on », Opposition, Licence poétique*
 
@@ -105,7 +105,7 @@ Le pronom « l’on » ne désigne personne de précis : ce sont les représenta
 
 Le vers est construit en deux parties semblables : « Moi, je serais un homme » et « toi, tu serais roi ». C’est un parallélisme. Les mots « Moi » et « toi », « homme » et « roi » s’opposent : c’est une antithèse. Le forgeron tutoie le roi : il lui parle comme à un égal. Le mot « roi » rime avec « moi » à la fin du vers 6. Cette rime rapproche deux mots que la société sépare. Cela montre que, pour le forgeron, le roi n’est qu’un homme comme lui.
 
-**« Tu me dirais : Je veux !… — Tu vois bien, c’est stupide. »** (v. 7-8) · *Conditionnel, Discours direct, Jugement*
+**« Tu me dirais : Je veux ! — Tu vois bien, c’est stupide. »** (v. 7-8) · *Conditionnel, Discours direct, Jugement*
 
 Les verbes « serais » et « dirais » sont au conditionnel : le forgeron imagine une situation. Il imite le roi, qui donne des ordres avec seulement deux mots : « Je veux ! ». Puis il revient au présent de l’indicatif : « Tu vois bien, c’est stupide ». Le passage du conditionnel au présent sépare la situation imaginée et la réalité. Cela montre que le forgeron trouve absurde qu’un homme commande à un autre homme seulement parce qu’il est roi.
 
@@ -115,7 +115,7 @@ Les verbes « serais » et « dirais » sont au conditionnel : le forgeron imagi
 
 *La cour, le luxe et le mépris.* Le forgeron se moque du palais, des nobles et de leurs privilèges. Il montre que le peuple paie pour le luxe et les fêtes du roi, et qu’il est écrasé par les nobles.
 
-**« Tu crois que j’aime voir ta baraque splendide »** (v. 9) · *Niveaux de langue, Antithèse, Ironie*
+**« Tu crois que j’aime à voir ta baraque splendide »** (v. 9) · *Niveaux de langue, Antithèse, Ironie*
 
 Le forgeron appelle le palais du roi une « baraque ». C’est un mot familier qui désigne une maison de mauvaise qualité. Il est associé à l’adjectif « splendide », qui est un mot élogieux. Ces deux mots s’opposent. Ce mélange des niveaux de langue crée un effet d’ironie. Cela montre que le forgeron n’est pas impressionné par la richesse du roi : il la méprise.
 
@@ -189,10 +189,10 @@ Le registre pathétique, quand le forgeron parle de son fils qu’on lui prend. 
 
 | Procédé | Citation | Explication | Analyse (effet) |
 |---|---|---|---|
-| **Exclamation** | « Mais je sais, maintenant ! ; chez moi ! ; Je veux ! » (v. 1, 6, 8) | Phrase qui se termine par un point d’exclamation et exprime une émotion forte. | La colère et l’indignation du forgeron. |
+| **Exclamation** | « Oh je sais, maintenant ! ; Maraud, ensemence ma terre ! ; chez moi ! ; Je veux ! » (v. 1, 4, 6, 8) | Phrase qui se termine par un point d’exclamation et exprime une émotion forte. | La colère et l’indignation du forgeron. |
 | **Pronoms de la 1re personne** | « Moi, je ; Moi, je serais » (v. 1, 7) | Le locuteur parle de lui-même (je, moi, me). | Le forgeron affirme son identité et sa dignité. |
 | **Énumération et allitération en [m]** | « deux bonnes mains, mon front et mon marteau » (v. 2) | Suite de mots ; répétition du son [m]. | Le forgeron est fort, travailleur et intelligent : il représente le peuple. |
-| **Discours direct** | « Mon gars, ensemence ma terre ; Je veux ! » (v. 4, 8) | On rapporte exactement les paroles de quelqu’un. | Le forgeron imite les maîtres et le roi pour montrer leur autorité injuste. |
+| **Discours direct** | « Maraud, ensemence ma terre ! ; Je veux ! » (v. 4, 8) | On rapporte exactement les paroles de quelqu’un. | Le forgeron imite les maîtres et le roi pour montrer leur autorité injuste. |
 | **Impératif** | « ensemence ma terre » (v. 4) | Mode du verbe qui sert à donner un ordre. | Le maître commande et le paysan travaille pour lui. |
 | **Pronom indéfini « on »** | « Que l’on arrive encor » (v. 5) | Pronom qui ne désigne personne de précis. | Le pouvoir est sans visage ; il s’oppose au « moi » du forgeron. |
 | **Licence poétique** | « encor » (v. 5) | Modification d’un mot pour respecter le nombre de syllabes. | « Encor » insiste sur la répétition des injustices. |
@@ -215,10 +215,16 @@ Le registre pathétique, quand le forgeron parle de son fils qu’on lui prend. 
 *Exemples :* Le forgeron frappe le fer sur l’enclume. · Dans le poème, le forgeron représente le peuple qui travaille.
 
 **Dague** : Poignard, couteau de combat à lame courte.  
-*Exemples :* « Dague sur le manteau » (v. 3). · Le chevalier portait une dague à la ceinture.
+*Exemples :* « Dague sous le manteau » (v. 3). · Le chevalier portait une dague à la ceinture.
+
+**Maraud** : Insulte ancienne : vaurien, coquin, personne qui ne vaut rien.  
+*Exemples :* « Maraud, ensemence ma terre ! » (v. 4). · On trouve ce mot dans les comédies de Molière.
+
+**Aimer à (+ infinitif)** : Tournure ancienne et littéraire de « aimer (+ infinitif) ».  
+*Exemples :* « Tu crois que j’aime à voir ta baraque splendide » (v. 9) = tu crois que j’aime voir… · « J’aime à croire que tu as raison. »
 
 **Ensemencer** : Mettre des graines dans la terre pour la cultiver.  
-*Exemples :* « Mon gars, ensemence ma terre » (v. 4). · Au printemps, le paysan ensemence son champ.
+*Exemples :* « Maraud, ensemence ma terre ! » (v. 4). · Au printemps, le paysan ensemence son champ.
 
 **Encor** : Orthographe ancienne et poétique de « encore ».  
 *Exemples :* « Que l’on arrive encor » (v. 5). · On l’écrit sans e pour compter une syllabe de moins.
@@ -254,6 +260,9 @@ Le registre pathétique, quand le forgeron parle de son fils qu’on lui prend. 
 *Exemples :* La nuit du 4 août 1789, les privilèges sont abolis. · Le forgeron dénonce les privilèges du roi et des nobles.
 
 ### Figures et procédés
+
+**Interjection** : Petit mot invariable qui exprime une émotion forte : oh, ah, hélas, fi…  
+*Exemples :* « Oh je sais, maintenant ! » (v. 1). · « Hélas ! il est parti. »
 
 **Énumération** : Suite de plusieurs mots ou groupes de mots.  
 *Exemples :* « deux bonnes mains, mon front et mon marteau » (v. 2). · « Tes officiers dorés, tes mille chenapans » (v. 10).
@@ -302,7 +311,7 @@ Le registre pathétique, quand le forgeron parle de son fils qu’on lui prend. 
 ### Grammaire
 
 **Discours direct** : On rapporte les paroles de quelqu’un exactement, souvent après deux-points.  
-*Exemples :* « Et me dise : Mon gars, ensemence ma terre » (v. 4). · Il m’a dit : « Je viendrai demain. »
+*Exemples :* Et me dise : « Maraud, ensemence ma terre ! » (v. 4). · Il m’a dit : « Je viendrai demain. »
 
 **Impératif** : Mode du verbe qui sert à donner un ordre ou un conseil. Il n’a pas de sujet exprimé.  
 *Exemples :* « ensemence ma terre » (v. 4). · « Ferme la porte ! »
@@ -346,11 +355,11 @@ b) Parce qu’il a vécu en 1792
 c) Parce qu’il aime Louis XVI  
 d) Pour critiquer aussi le pouvoir de son époque  
 
-**4. Quel mot commence le discours et exprime une opposition ?**  
+**4. Quel mot commence le discours et exprime une émotion forte ?**  
 a) Et  
 b) Quand  
 c) Moi  
-d) Mais  
+d) Oh  
 
 **5. Que représentent « deux bonnes mains, mon front et mon marteau » ?**  
 a) Les armes du roi  
@@ -462,9 +471,9 @@ Réponse **b) Au palais des Tuileries, pendant la Révolution**
 Réponse **d) Pour critiquer aussi le pouvoir de son époque**  
 *Justification :* Il était dangereux de critiquer directement Napoléon III. L’histoire de la Révolution permet de critiquer tous les pouvoirs injustes.
 
-**4. Quel mot commence le discours et exprime une opposition ?**  
-Réponse **d) Mais**  
-*Justification :* « Mais » est un connecteur d’opposition. Le forgeron s’oppose à sa situation passée.
+**4. Quel mot commence le discours et exprime une émotion forte ?**  
+Réponse **d) Oh**  
+*Justification :* « Oh » est une interjection : un petit mot qui exprime une émotion forte, ici la colère.
 
 **5. Que représentent « deux bonnes mains, mon front et mon marteau » ?**  
 Réponse **c) Le travail et l’intelligence du forgeron**  
