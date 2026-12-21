@@ -1,0 +1,178 @@
+// Bibliothèque d’évaluations corrigées, construites pour l’application au format des interrogations de 5e
+// (connaître · appliquer · transférer), d’après les savoirs, savoir-faire et processus du chapitre.
+const G = (cas, caption, extra = {}) => ({ diagram: "graphe", props: { cas, read: false, caption, ...extra } });
+const TAB = (lab, head, rows) => ({ lab, table: { head, rows } });
+
+export const EVALUATIONS = [
+  // ===================================================================
+  {
+    id: "ev1", titre: "Interrogation 1 · Réactions complètes et incomplètes", type: "Interrogation (partie 1)", duree: "25 min", total: 20,
+    consignes: "Réponds en phrases complètes. Justifie chaque conclusion avec une observation ou une donnée. Les équations doivent comporter les états physiques.",
+    questions: [
+      { part: "Connaître", q: "Définis une réaction complète et une réaction incomplète.", pts: 4, lignes: 4,
+        corrige: ["Une réaction complète est une réaction au cours de laquelle au moins un des réactifs réagit complètement.", "Une réaction incomplète est une réaction au cours de laquelle aucun des réactifs ne réagit complètement."],
+        bareme: "2 points par définition ; −1 si « tous les réactifs » au lieu de « au moins un des réactifs »." },
+      { q: "Quel autre adjectif associe-t-on à une réaction complète ? À une réaction incomplète ?", pts: 2, lignes: 1,
+        corrige: ["Complète : irréversible. Incomplète : réversible."], bareme: "1 point par adjectif." },
+      { part: "Appliquer", q: "On introduit un morceau de magnésium dans de l’acide chlorhydrique. a) Qu’observe-t-on ? b) Quel gaz se forme et comment l’identifier ? c) Écris l’équation de la réaction.", pts: 4, lignes: 4,
+        corrige: ["a) Une effervescence (dégagement gazeux) ; le magnésium disparaît peu à peu.", "b) Du dihydrogène : une allumette enflammée approchée de l’orifice du tube provoque un petit « pop ».", "c) {Mg(s)} + 2 {HCl(aq)} → {MgCl2(aq)} + {H2(g)}"],
+        bareme: "a) 1 point ; b) 1 point (gaz + test) ; c) 2 points (formules et pondération 1, états 1)." },
+      { q: "Quand tout le magnésium a disparu, on ajoute un 2e morceau de magnésium : l’effervescence reprend. Que peut-on en conclure ? La réaction est-elle complète ou incomplète ? Justifie.", pts: 4, lignes: 4,
+        corrige: ["La reprise de l’effervescence montre qu’il restait de l’acide chlorhydrique : l’acide était en excès.", "Le magnésium a, lui, totalement disparu : il a réagi complètement. La réaction est donc complète (au moins un réactif a réagi complètement)."],
+        bareme: "Il restait de l’acide (1) ; acide en excès (1) ; le magnésium a réagi complètement (1) ; conclusion « complète » justifiée par la définition (1)." },
+      { part: "Transférer", q: "On mélange une solution jaune de nitrate de fer(III) et une solution incolore de thiocyanate d’ammonium : la solution devient rouge. On la répartit dans trois tubes. On ajoute des ions {Fe^3+} au tube 2 et des ions {SCN^-} au tube 3 : les deux deviennent plus rouges que le tube 1. a) Quel est le rôle du tube 1 ? b) Interprète les observations des tubes 2 et 3. c) Conclus.", pts: 6, lignes: 6,
+        corrige: ["a) Le tube 1 est le témoin de coloration : il sert de référence pour comparer les couleurs.", "b) Tube 2 : les ions {Fe^3+} ajoutés ont formé davantage d’ions {FeSCN^2+} rouges ; il restait donc des ions {SCN^-} libres. Tube 3 : de même, il restait des ions {Fe^3+} libres.", "c) Il restait de chaque réactif : aucun des réactifs n’a réagi complètement. La réaction {Fe^3+(aq)} + {SCN^-(aq)} ⇌ {FeSCN^2+(aq)} est incomplète (réversible)."],
+        bareme: "a) 1 point ; b) 2 × 1,5 point (observation interprétée + réactif restant) ; c) 2 points (conclusion + justification)." },
+    ],
+  },
+
+  // ===================================================================
+  {
+    id: "ev2", titre: "Interrogation 2 · Graphiques et tableaux d’évolution", type: "Interrogation (partie 2)", duree: "30 min", total: 20,
+    consignes: "Les quantités de matière sont en mol. Écris tes calculs. Arrondis au centième.",
+    questions: [
+      { part: "Appliquer", q: "Le graphique représente l’évolution de la quantité de matière de deux espèces lors de la réaction {N2O4(g)} → 2 {NO2(g)}. a) Attribue chaque courbe à une espèce. b) Quelle quantité de réactif reste-t-il quand la réaction est terminée ? c) La réaction est-elle complète ou incomplète ? d) Vérifie que la quantité de produit formé est correcte.", pts: 7, lignes: 6,
+        docs: [G("ex6", "Évolution des quantités de matière au cours du temps.", { labels: ["courbe A", "courbe B"] })],
+        corrige: ["a) La courbe A descend : c’est le réactif {N2O4}. La courbe B monte : c’est le produit {NO2}.", "b) Il reste 0,5 mol de {N2O4}.", "c) La courbe du réactif ne rencontre pas l’abscisse : il en reste quand plus rien n’évolue. La réaction est incomplète.", "d) Il a réagi 2,0 − 0,5 = 1,5 mol de {N2O4} ; il doit se former 2 × 1,5 = 3,0 mol de {NO2}. La courbe B se stabilise bien à 3,0 mol."],
+        bareme: "a) 2 points ; b) 1 point ; c) 2 points (conclusion 1, justification 1) ; d) 2 points (calcul et comparaison)." },
+      { q: "Complète le tableau d’évolution de la réaction 2 {SO2(g)} + {O2(g)} → 2 {SO3(g)} (cases a, b et c), puis conclus quant au caractère complet ou incomplet de la réaction.", pts: 7, lignes: 6,
+        docs: [TAB("Quantités de matière (mol)", ["temps (min)", "{SO2}", "{O2}", "{SO3}"], [["0", "0,60", "0,40", "0"], ["5", "0,40", "a", "b"], ["10", "c", "0,22", "0,36"], ["20", "0,24", "0,22", "0,36"]])],
+        corrige: ["a) À 5 min, il a réagi 0,60 − 0,40 = 0,20 mol de {SO2} ⇒ 0,10 mol de {O2} : il reste 0,40 − 0,10 = 0,30 mol.", "b) Il se forme autant de {SO3} que de {SO2} qui réagit : 0,20 mol.", "c) À 10 min, 0,36 mol de {SO3} formées ⇒ 0,36 mol de {SO2} a réagi : il reste 0,60 − 0,36 = 0,24 mol.", "Conclusion : entre 10 et 20 min, plus rien ne change ; il reste 0,24 mol de {SO2} et 0,22 mol de {O2}. Aucun réactif n’a réagi complètement : la réaction est incomplète."],
+        bareme: "a, b, c : 1,5 point chacun (calcul 1, résultat 0,5) ; conclusion justifiée : 2,5 points." },
+      { part: "Transférer", q: "Synthèse du bromure d’hydrogène : {H2(g)} + {Br2(g)} → 2 {HBr(g)}. On mélange un nombre égal de moles de dihydrogène et de dibrome. Le graphique donne la quantité d’un réactif. a) La réaction est-elle complète ? Justifie. b) Quelle quantité de {HBr} s’est formée ? c) Dessine l’allure de la courbe de {HBr} (forme, valeur finale).", pts: 6, lignes: 5,
+        docs: [G("ex5", "Évolution de la quantité de {H2} (ou de {Br2}) au cours du temps.")],
+        corrige: ["a) La courbe du réactif rencontre l’abscisse : sa quantité devient nulle. Le réactif a réagi complètement : la réaction est complète.", "b) 0,8 mol de {H2} a réagi ; il se forme deux fois plus de {HBr} : 1,6 mol.", "c) La courbe de {HBr} part de 0, monte rapidement (en même temps que le réactif descend), puis forme un palier à 1,6 mol."],
+        bareme: "a) 2 points ; b) 2 points (calcul avec les coefficients) ; c) 2 points (part de 0 et monte 1, palier à 1,6 mol 1)." },
+    ],
+  },
+
+  // ===================================================================
+  {
+    id: "ev3", titre: "Interrogation 3 · L’état d’équilibre dynamique et son équation", type: "Interrogation (parties 3 et 4)", duree: "30 min", total: 20,
+    consignes: "Utilise le vocabulaire précis du cours : macroscopique, microscopique, système isolé, réaction directe, réaction inverse.",
+    questions: [
+      { part: "Connaître", q: "Définis un système chimique à l’état d’équilibre dynamique.", pts: 2, lignes: 2,
+        corrige: ["C’est un système dans lequel deux réactions inverses se déroulent à vitesse égale et où les concentrations des réactifs et des produits demeurent constantes."],
+        bareme: "Deux réactions inverses (0,5) ; à vitesse égale (0,5) ; concentrations constantes (1)." },
+      { q: "Cite les trois conditions nécessaires pour reconnaître un système à l’état d’équilibre dynamique.", pts: 3, lignes: 3,
+        corrige: ["1. Le système est isolé.", "2. Les propriétés macroscopiques du système ne varient pas.", "3. Deux réactions inverses s’y produisent en permanence, à vitesse égale."], bareme: "1 point par condition." },
+      { q: "Définis la réaction directe et la réaction inverse.", pts: 2, lignes: 2,
+        corrige: ["La réaction directe est la réaction de gauche à droite (réactifs → produits) ; la réaction inverse est celle de droite à gauche (produits → réactifs)."], bareme: "1 point chacune." },
+      { part: "Appliquer", q: "Parmi les systèmes suivants, lesquels sont à l’état d’équilibre dynamique ? Justifie pour chacun. a) une solution saturée avec excès de chlorure de sodium dans un erlenmeyer bouché, à température constante ; b) de l’essence qui brûle ; c) du sulfate de cuivre dissous sans excès dans l’eau ; d) l’eau minérale d’une bouteille fermée contenant du gaz carbonique dissous, à température constante.", pts: 6, lignes: 6,
+        corrige: ["a) Oui : système isolé, propriétés constantes, dissolution et cristallisation à la même vitesse ({NaCl(s)} ⇌ {Na^+(aq)} + {Cl^-(aq)}).", "b) Non : le système n’est pas isolé (des gaz s’échappent, de l’air entre) et ses propriétés changent ; la combustion est une réaction complète.", "c) Non : il n’y a pas de solide en excès, donc pas de cristallisation ; il n’y a pas deux réactions inverses.", "d) Oui : système isolé, propriétés constantes, et le {CO2} passe sans cesse du gaz à la solution et inversement ({CO2(g)} ⇌ {CO2(aq)})."],
+        bareme: "1,5 point par système (réponse 0,5 + justification 1)." },
+      { q: "Écris l’équation qui représente l’état d’équilibre dynamique de la solution saturée avec excès de dichromate de potassium. Que signifie le symbole utilisé entre les réactifs et les produits ?", pts: 3, lignes: 3,
+        corrige: ["{K2Cr2O7(s)} ⇌ 2 {K^+(aq)} + {Cr2O7^2-(aq)}", "Les deux flèches de même longueur, mais de sens contraire, indiquent que les deux réactions (dissolution et cristallisation) sont simultanées, inverses et s’effectuent à la même vitesse."],
+        bareme: "Équation : 1,5 point (formules et charges 0,5, coefficient 0,5, double flèche et états 0,5) ; signification : 1,5 point." },
+      { part: "Transférer", q: "Un cristal de dichromate de potassium est maintenu dans une solution saturée de ce sel, en système isolé. Observé au binoculaire, il change de forme de semaine en semaine, mais sa masse ne varie pas. Explique ces deux observations au niveau microscopique.", pts: 4, lignes: 5,
+        corrige: ["Au niveau microscopique, des ions {K^+} et {Cr2O7^2-} quittent sans cesse le cristal (dissolution) et d’autres s’y déposent (cristallisation).", "Ces deux réactions inverses se produisent à la même vitesse : autant d’ions partent qu’il en arrive, la masse du cristal reste constante.", "Les ions ne se redéposent pas forcément là où d’autres sont partis : la forme du cristal change. C’est la preuve du caractère dynamique de l’équilibre."],
+        bareme: "Dissolution et cristallisation nommées (1) ; même vitesse (1) ; masse constante expliquée (1) ; forme qui change expliquée (1)." },
+    ],
+  },
+
+  // ===================================================================
+  {
+    id: "ev4", titre: "Évaluation-bilan du chapitre", type: "Évaluation sommative (tout le chapitre)", duree: "50 min", total: 40,
+    consignes: "Cette évaluation porte sur tout le chapitre « Réactions complètes et incomplètes. Équilibre chimique dynamique ». Lis chaque question jusqu’au bout. Écris tes calculs et justifie tes conclusions.",
+    questions: [
+      { part: "Connaître (12 points)", q: "Complète : « Une réaction … est une réaction au cours de laquelle au moins un des réactifs réagit complètement. Une réaction … est une réaction au cours de laquelle aucun des réactifs ne réagit complètement. »", pts: 2, lignes: 2,
+        corrige: ["complète ; incomplète."], bareme: "1 point par mot." },
+      { q: "Définis un système chimique à l’état d’équilibre dynamique et cite les trois conditions qui permettent de le reconnaître.", pts: 5, lignes: 5,
+        corrige: ["Définition : un système dans lequel deux réactions inverses se déroulent à vitesse égale et où les concentrations des réactifs et des produits demeurent constantes.", "Conditions : 1) le système est isolé ; 2) ses propriétés macroscopiques ne varient pas ; 3) deux réactions inverses s’y produisent en permanence à vitesse égale."],
+        bareme: "Définition 2 points ; conditions 1 point chacune." },
+      { q: "Dans l’équation {H2(g)} + {I2(g)} ⇌ 2 {HI(g)}, écris la réaction directe et la réaction inverse.", pts: 2, lignes: 2,
+        corrige: ["Directe : {H2(g)} + {I2(g)} → 2 {HI(g)}.", "Inverse : 2 {HI(g)} → {H2(g)} + {I2(g)}."], bareme: "1 point chacune." },
+      { q: "Vrai ou faux ? Corrige les affirmations fausses. a) À l’équilibre, il y a autant de réactifs que de produits. b) À l’équilibre, les réactions directe et inverse s’arrêtent. c) Pour rester à l’état d’équilibre, un système chimique doit être isolé.", pts: 3, lignes: 4,
+        corrige: ["a) Faux : les quantités de réactifs et de produits sont constantes, mais pas forcément égales.", "b) Faux : elles continuent, à la même vitesse (équilibre dynamique).", "c) Vrai."], bareme: "1 point par affirmation (réponse et correction)." },
+      { part: "Appliquer (18 points)", q: "Le tableau donne l’évolution des quantités de matière lors de la réaction 2 {N2(g)} + {O2(g)} → 2 {N2O(g)}. a) Complète les cases a, b et c. b) La réaction est-elle complète ou incomplète ? Justifie. c) Quelle quantité de {N2O} y aura-t-il après 90 min ?", pts: 8, lignes: 6,
+        docs: [TAB("Quantités de matière (mol)", ["temps (min)", "{N2}", "{O2}", "{N2O}"], [["0", "0,50", "0,40", "0"], ["5", "0,30", "a", "b"], ["30", "c", "0,22", "0,36"], ["60", "0,14", "0,22", "0,36"]])],
+        corrige: ["a) À 5 min, 0,50 − 0,30 = 0,20 mol de {N2} a réagi ⇒ 0,10 mol de {O2} a réagi : a = 0,40 − 0,10 = 0,30 mol ; b = 0,20 mol de {N2O}.", "c = 0,50 − 0,36 = 0,14 mol (0,36 mol de {N2O} formées ⇒ 0,36 mol de {N2} a réagi).", "b) À partir de 30 min, les quantités ne varient plus : la réaction est terminée. Il reste 0,14 mol de {N2} et 0,22 mol de {O2} : aucun réactif n’a réagi complètement. La réaction est incomplète.", "c) Après 90 min : 0,36 mol, puisque le système est à l’état d’équilibre (quantités constantes)."],
+        bareme: "a, b, c : 1,5 point chacune ; conclusion justifiée : 2 points ; quantité à 90 min avec justification : 1,5 point." },
+      { q: "Sur les deux graphiques, la courbe bleue représente un réactif et la rouge un produit. Lequel correspond à une réaction complète ? à une réaction incomplète ? Justifie.", pts: 4, lignes: 4,
+        docs: [G("ex4a", "Graphique 1", { labels: ["réactif", "produit"] }), G("ex4b", "Graphique 2", { labels: ["réactif", "produit"] })],
+        corrige: ["Graphique 1 : la courbe du réactif se stabilise vers 1,3 mol sans rencontrer l’abscisse : il reste du réactif, la réaction est incomplète.", "Graphique 2 : la courbe du réactif rencontre l’abscisse : le réactif a réagi complètement, la réaction est complète."], bareme: "2 points par graphique (conclusion 1, justification 1)." },
+      { q: "On partage une solution rouge de {FeSCN^2+} en trois tubes. Tube 1 : rien. Tube 2 : ajout de {SCN^-}. Tube 3 : ajout de {Fe^3+}. Décris ce que tu observeras dans les tubes 2 et 3 si la réaction est incomplète, et ce que tu en concluras.", pts: 6, lignes: 5,
+        corrige: ["Les tubes 2 et 3 deviendront plus rouges que le tube 1 (témoin).", "Tube 2 : les ions {SCN^-} ajoutés ont formé davantage de {FeSCN^2+} : il restait des ions {Fe^3+} libres. Tube 3 : il restait des ions {SCN^-} libres.", "Il restait donc de chaque réactif : aucun n’a réagi complètement. La réaction est incomplète, elle aboutit à un état d’équilibre dynamique : {Fe^3+(aq)} + {SCN^-(aq)} ⇌ {FeSCN^2+(aq)}."],
+        bareme: "Observations avec comparaison au témoin (2) ; interprétation des deux tubes (2) ; conclusion (2)." },
+      { part: "Transférer (10 points)", q: "Décris, à l’aide de l’exemple d’une bouteille d’eau gazeuse fermée à température constante, le caractère dynamique d’un état d’équilibre. Explique ensuite pourquoi la boisson perd ses bulles quand on laisse la bouteille ouverte.", pts: 6, lignes: 7,
+        corrige: ["Équation : {CO2(g)} ⇌ {CO2(aq)}.", "Bouteille fermée à température constante : le système est isolé ; au niveau macroscopique, rien ne change (pas de bulles, pression constante).", "Au niveau microscopique, des molécules de {CO2} passent sans cesse du gaz vers l’eau (réaction directe) et de l’eau vers le gaz (réaction inverse), à la même vitesse : la quantité de {CO2} dissous reste constante. L’équilibre est dynamique.", "Bouteille ouverte : le système n’est plus isolé, le {CO2} gazeux s’échappe. Le {CO2} dissous quitte alors la solution plus vite qu’il n’y revient (bulles), jusqu’à ce que la boisson ne pétille plus."],
+        bareme: "Équation (1) ; système isolé et propriétés constantes (1,5) ; deux transferts inverses à la même vitesse (2) ; explication de la bouteille ouverte (1,5)." },
+      { q: "Dans la simulation des berlins, les volumes se stabilisent à 17 mL et 83 mL alors que les transvasements continuent. Explique en quoi cette simulation représente un équilibre dynamique et pourquoi les volumes ne sont pas égaux.", pts: 4, lignes: 4,
+        corrige: ["Les transvasements de gauche à droite et de droite à gauche représentent les réactions directe et inverse. Ils continuent sans arrêt, mais à l’équilibre les quantités transportées dans les deux sens sont égales : les volumes restent constants.", "Les volumes ne sont pas égaux parce que l’équilibre correspond à des « vitesses » égales, pas à des quantités égales ; les deux tubes n’ont pas le même diamètre. De même, à l’équilibre chimique, les quantités de réactifs et de produits sont constantes mais pas forcément égales."],
+        bareme: "Lien transvasements / réactions directe et inverse (1) ; quantités transportées égales ⇒ volumes constants (1,5) ; volumes non égaux expliqués (1,5)." },
+    ],
+  },
+
+  // ===================================================================
+  {
+    id: "ev5", titre: "Évaluation formative · « Prêt pour le contrôle ? »", type: "Évaluation formative", duree: "35 min", total: 25,
+    consignes: "Fais cette évaluation sans tes notes. Corrige-toi ensuite avec le barème : les questions ratées t’indiquent les leçons à revoir.",
+    questions: [
+      { part: "Connaître", q: "Associe chaque terme à sa définition : 1) réaction réversible ; 2) témoin de coloration ; 3) solution saturée avec excès ; 4) niveau macroscopique. a) échelle de ce qu’on observe à l’œil nu ; b) solution saturée au fond de laquelle reste du soluté solide ; c) réaction qui se fait dans les deux sens ; d) échantillon non modifié qui sert de référence.", pts: 4, lignes: 2,
+        corrige: ["1-c ; 2-d ; 3-b ; 4-a."], bareme: "1 point par association." },
+      { q: "Pourquoi utilise-t-on une double flèche ⇌ dans l’équation d’une réaction incomplète qui aboutit à un équilibre ?", pts: 2, lignes: 2,
+        corrige: ["Parce que deux réactions inverses (directe et inverse) se produisent en même temps, à la même vitesse."], bareme: "Deux réactions inverses (1) ; simultanées et à la même vitesse (1)." },
+      { part: "Appliquer", q: "Décomposition du dichlore à haute température : {Cl2(g)} → 2 {Cl(g)}. a) Attribue chaque courbe. b) La réaction est-elle complète ? c) Vérifie sur le graphique que la quantité de produit formé correspond à la quantité de réactif qui a réagi.", pts: 6, lignes: 5,
+        docs: [G("ex7", "Évolution des quantités de matière.", { labels: ["courbe bleue", "courbe rouge"] })],
+        corrige: ["a) La courbe bleue (qui descend) est le {Cl2} ; la rouge (qui monte) est le {Cl}.", "b) La courbe de {Cl2} se stabilise à 1,6 mol : il en reste ; la réaction est incomplète.", "c) Il a réagi 2,0 − 1,6 = 0,4 mol de {Cl2} ; il doit se former 2 × 0,4 = 0,8 mol de {Cl}. La courbe rouge se stabilise bien à 0,8 mol."],
+        bareme: "a) 2 points ; b) 2 points ; c) 2 points." },
+      { q: "{H2(g)} + {I2(g)} → 2 {HI(g)}. Au départ : 0,50 mol de {H2} et 0,50 mol de {I2}. À l’équilibre : 0,78 mol de {HI}. Calcule les quantités de {H2} et de {I2} restantes et conclus.", pts: 4, lignes: 4,
+        corrige: ["0,78 mol de {HI} formées ⇒ 0,78 ÷ 2 = 0,39 mol de chaque réactif a réagi.", "Il reste 0,50 − 0,39 = 0,11 mol de {H2} et 0,11 mol de {I2}.", "Il reste de chaque réactif : la réaction est incomplète (état d’équilibre dynamique)."],
+        bareme: "Quantité qui a réagi (1,5) ; quantités restantes (1,5) ; conclusion (1)." },
+      { part: "Transférer", q: "Une solution saturée avec excès de chlorure de sodium est placée dans un erlenmeyer ouvert, au soleil, pendant une semaine. Un élève dit : « C’est un équilibre dynamique, car il y a du sel solide au fond ». Es-tu d’accord ? Justifie.", pts: 5, lignes: 5,
+        corrige: ["Non. La présence de sel solide au fond permet la dissolution et la cristallisation, mais le système n’est pas isolé : l’erlenmeyer est ouvert (l’eau s’évapore, la masse du système diminue) et la température varie au soleil.", "Les propriétés macroscopiques changent donc (le volume de solution diminue, la masse de solide augmente) : le système ne reste pas à l’état d’équilibre. Les trois conditions doivent être réunies."],
+        bareme: "Désaccord (1) ; système non isolé : évaporation (1,5) ; température variable (1) ; propriétés qui changent / trois conditions (1,5)." },
+      { q: "Explique, à l’aide d’un exemple de ton choix, la différence entre un équilibre statique et un équilibre dynamique.", pts: 4, lignes: 4,
+        corrige: ["Équilibre statique : rien ne bouge, à aucune échelle (un livre posé sur une table, une balance immobile).", "Équilibre dynamique : rien ne change à notre échelle, mais au niveau microscopique, deux transformations inverses se produisent sans arrêt, à la même vitesse (ex. : solution saturée avec excès de sel, où dissolution et cristallisation se compensent)."],
+        bareme: "Définition statique + exemple (2) ; définition dynamique + exemple (2)." },
+    ],
+  },
+
+  // ===================================================================
+  {
+    id: "ev6", titre: "Évaluation de laboratoire · Distinguer un phénomène réversible d’un phénomène irréversible", type: "Processus C (rapport de laboratoire)", duree: "40 min", total: 20,
+    consignes: "Cette évaluation porte sur le processus : distinguer expérimentalement un phénomène chimique réversible d’un phénomène chimique irréversible. Rédige comme dans un rapport de laboratoire : but, observations (dans un tableau), interprétation, conclusion.",
+    docs: [{ lab: "Situation", t: "Deux réactions sont réalisées au laboratoire. Réaction A : un morceau de craie ({CaCO3}) dans de l’acide chlorhydrique ; effervescence de dioxyde de carbone. Réaction B : du nitrate de fer(III) (jaune) et du thiocyanate d’ammonium (incolore) dilués dans l’eau ; la solution devient rouge. Pour chaque réaction, quand plus rien ne semble se passer, on répartit le mélange dans trois tubes (tube 1 : témoin) et on ajoute un peu de chaque réactif, séparément, dans les tubes 2 et 3." }],
+    questions: [
+      { q: "Formule le but de l’expérience.", pts: 2, lignes: 2,
+        corrige: ["Déterminer expérimentalement si chaque réaction est complète (irréversible) ou incomplète (réversible), en vérifiant s’il reste de chaque réactif quand la réaction semble terminée."], bareme: "Idée de déterminer complète / incomplète (1) ; par la recherche des réactifs restants (1)." },
+      { q: "Réaction A : au tube 2, on ajoute de la craie → nouvelle effervescence ; au tube 3, on ajoute de l’acide chlorhydrique → rien ne se passe. Réaction B : au tube 2, on ajoute du nitrate de fer(III) → plus rouge que le témoin ; au tube 3, on ajoute du thiocyanate d’ammonium → plus rouge que le témoin. Présente ces observations dans un tableau, avec une colonne « interprétation ».", pts: 8, lignes: 8,
+        corrige: ["A, tube 2 (+ craie) : effervescence → il restait de l’acide chlorhydrique.", "A, tube 3 (+ acide) : aucun changement → il ne restait plus de craie.", "B, tube 2 (+ {Fe^3+}) : plus rouge que le témoin → il restait des ions {SCN^-}.", "B, tube 3 (+ {SCN^-}) : plus rouge que le témoin → il restait des ions {Fe^3+}."],
+        bareme: "Tableau correctement construit (2) ; 4 observations correctes (0,5 chacune) ; 4 interprétations correctes (1 chacune)." },
+      { q: "Conclus pour chaque réaction : complète ou incomplète ? réversible ou irréversible ? Écris l’équation de chacune avec la flèche qui convient.", pts: 6, lignes: 5,
+        corrige: ["Réaction A : la craie a réagi complètement (l’acide était en excès) : réaction complète, irréversible. {CaCO3(s)} + 2 {HCl(aq)} → {CaCl2(aq)} + {H2O(l)} + {CO2(g)}.", "Réaction B : il restait de chaque réactif : réaction incomplète, réversible, qui aboutit à un équilibre dynamique. {Fe^3+(aq)} + {SCN^-(aq)} ⇌ {FeSCN^2+(aq)}."],
+        bareme: "Conclusion A justifiée (2) ; conclusion B justifiée (2) ; équations avec la bonne flèche (1 chacune)." },
+      { q: "Pourquoi est-il indispensable d’utiliser un tube témoin dans la réaction B, mais pas vraiment dans la réaction A ?", pts: 2, lignes: 3,
+        corrige: ["Dans la réaction B, la solution est déjà rouge : il faut comparer avec une référence pour voir si la couleur s’intensifie. Dans la réaction A, l’effervescence s’arrête quand la réaction est finie : une reprise des bulles se voit directement."],
+        bareme: "Rôle du témoin pour une variation de couleur (1) ; l’effervescence se voit sans comparaison (1)." },
+      { q: "Cite une règle de sécurité à respecter pendant ces manipulations.", pts: 2, lignes: 2,
+        corrige: ["Par exemple : porter des lunettes de protection (l’acide chlorhydrique est corrosif) ; ne jamais pipeter à la bouche (utiliser une poire à pipeter) ; tenir le tube avec une pince et l’orifice dirigé loin de soi."], bareme: "Une règle pertinente et justifiée (2)." },
+    ],
+  },
+
+  // ===================================================================
+  {
+    id: "ev7", titre: "Examen blanc · Réactions incomplètes et équilibre chimique", type: "Examen blanc (type décembre / juin)", duree: "45 min", total: 30,
+    consignes: "Examen blanc mêlant toutes les compétences. Prends 5 minutes pour lire toutes les questions avant de commencer.",
+    questions: [
+      { part: "Connaître", q: "Explique la différence entre les niveaux macroscopique et microscopique, avec un exemple pris dans l’étude de la solution saturée avec excès de dichromate de potassium.", pts: 4, lignes: 4,
+        corrige: ["Macroscopique : ce qu’on observe à notre échelle. Ex. : la couleur orange et la masse de solide restent constantes.", "Microscopique : l’échelle des ions et des molécules, décrite par un modèle. Ex. : des ions {K^+} et {Cr2O7^2-} quittent le cristal et d’autres s’y déposent sans arrêt."], bareme: "2 points par niveau (définition 1, exemple 1)." },
+      { q: "Écris l’équation de l’équilibre dynamique qui s’établit entre le tétraoxyde de diazote ({N2O4}, incolore) et le dioxyde d’azote ({NO2}, brun) dans une ampoule scellée. Indique la réaction directe et la réaction inverse.", pts: 3, lignes: 3,
+        corrige: ["{N2O4(g)} ⇌ 2 {NO2(g)}", "Réaction directe : {N2O4(g)} → 2 {NO2(g)} ; réaction inverse : 2 {NO2(g)} → {N2O4(g)}."], bareme: "Équation (1) ; directe (1) ; inverse (1)." },
+      { part: "Appliquer", q: "Attribue ce graphique à l’une des trois équations, en prenant comme réactif et produit les espèces indiquées entre parenthèses. Justifie par un calcul. a) {PCl3} + {Cl2} → {PCl5} ({PCl3} ; {PCl5}) ; b) 2 {NO2} → 2 {NO} + {O2} ({NO2} ; {O2}) ; c) {N2} + 2 {O2} → 2 {NO2} ({N2} ; {NO2}).", pts: 6, lignes: 5,
+        docs: [G("ex9", "La courbe bleue représente le réactif, la rouge le produit.", { labels: ["réactif", "produit"] })],
+        corrige: ["Le réactif passe de 5,0 à 1,0 mol : 4,0 mol ont réagi. Le produit atteint 2,0 mol.", "Il se forme deux fois moins de produit que de réactif consommé : le coefficient du produit vaut la moitié de celui du réactif.", "C’est le cas de b) : 2 {NO2} donnent 1 {O2} (4,0 mol de {NO2} → 2,0 mol de {O2}). Pour a) on aurait 4,0 mol, pour c) 8,0 mol.", "La réaction est par ailleurs incomplète : il reste 1,0 mol de réactif."],
+        bareme: "Lecture des valeurs (2) ; rapport 2 : 1 (2) ; choix b justifié en écartant a et c (2)." },
+      { q: "Complète le tableau de la réaction {N2(g)} + 3 {H2(g)} → 2 {NH3(g)} (cases a à d) et conclus.", pts: 8, lignes: 6,
+        docs: [TAB("Quantités de matière (mol)", ["temps (min)", "{N2}", "{H2}", "{NH3}"], [["0", "1,50", "3,00", "0"], ["5", "1,20", "a", "b"], ["15", "c", "1,80", "d"], ["30", "1,10", "1,80", "0,80"]])],
+        corrige: ["Rapport 1 : 3 : 2.", "À 5 min : 1,50 − 1,20 = 0,30 mol de {N2} a réagi ⇒ 0,90 mol de {H2} a réagi : a = 3,00 − 0,90 = 2,10 mol ; b = 2 × 0,30 = 0,60 mol.", "À 15 min : 3,00 − 1,80 = 1,20 mol de {H2} a réagi ⇒ 0,40 mol de {N2} : c = 1,50 − 0,40 = 1,10 mol ; d = 2 × 0,40 = 0,80 mol.", "Conclusion : à partir de 15 min, les quantités ne varient plus et il reste 1,10 mol de {N2} et 1,80 mol de {H2}. La réaction est incomplète : elle aboutit à un état d’équilibre dynamique, {N2(g)} + 3 {H2(g)} ⇌ 2 {NH3(g)}."],
+        bareme: "a, b, c, d : 1,5 point chacune ; conclusion : 2 points." },
+      { part: "Transférer", q: "Un naufragé écope l’eau qui entre dans son canot. Explique pourquoi cette situation est une bonne analogie d’un état d’équilibre dynamique, et précise ce que représentent l’eau qui entre, l’eau rejetée et le niveau de l’eau.", pts: 5, lignes: 5,
+        corrige: ["L’eau qui entre représente la réaction directe ; l’eau rejetée par-dessus bord, la réaction inverse.", "Si l’eau est rejetée aussi vite qu’elle entre, le niveau reste constant : il représente les concentrations constantes des réactifs et des produits à l’équilibre.", "C’est un bon modèle de l’équilibre dynamique parce que les échanges continuent sans arrêt dans les deux sens alors que, vu de loin, rien ne change."],
+        bareme: "Eau qui entre (1) ; eau rejetée (1) ; niveau = concentrations constantes (1,5) ; caractère dynamique expliqué (1,5)." },
+      { q: "Un élève affirme : « À l’équilibre, la réaction est terminée, donc il n’y a plus de réaction inverse. » Corrige son affirmation en t’appuyant sur une expérience du cours.", pts: 4, lignes: 4,
+        corrige: ["À l’équilibre, la réaction semble terminée au niveau macroscopique, mais les réactions directe et inverse continuent au niveau microscopique, à la même vitesse.", "Preuve : le cristal de dichromate de potassium change de forme de semaine en semaine sans changer de masse : des ions le quittent (dissolution) et d’autres s’y déposent (cristallisation, la réaction inverse) en permanence."],
+        bareme: "Correction : les deux réactions continuent à la même vitesse (2) ; expérience du cours correctement exploitée (2)." },
+    ],
+  },
+];
