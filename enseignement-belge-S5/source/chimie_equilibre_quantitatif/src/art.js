@@ -6,7 +6,6 @@ export const PHOTOS = {
   no2: { f: "Nitrogen_dioxide_at_different_temperatures.jpg", t: "La même ampoule scellée de {NO2} (brun) et de {N2O4} (incolore), de −196 °C à 50 °C : la couleur change parce que {Kc} dépend de la température", a: "Eframgoldberg", l: "CC BY-SA 3.0" },
   agcl: { f: "Silver chloride (AgCl).jpg", t: "Le chlorure d’argent {AgCl}, un solide blanc très peu soluble dans l’eau", a: "Luisbrudna", l: "CC BY-SA 4.0" },
   pbi2: { f: "Lead (II) iodide precipitating out of solution.JPG", t: "L’iodure de plomb(II) {PbI2}, un précipité jaune très peu soluble", a: "PRHaney", l: "CC BY-SA 3.0" },
-  haber: { f: "Ammoniak Reaktor BASF.jpg", t: "Un ancien réacteur à haute pression (1921) pour la synthèse industrielle de l’ammoniac", a: "Drahkrub", l: "CC BY-SA 3.0" },
   detendeur: { f: "Depiction of a two-gauge pressure regulator connected to a cylinder.png", t: "Un détendeur à deux manomètres sur une bouteille de gaz : l’un mesure la pression dans la bouteille, l’autre la pression délivrée", a: "Open Critical Care et Organisation mondiale de la santé", l: "CC BY 4.0" },
   ptero: { f: "Limacina helicina 7.jpg", t: "Un ptéropode, Limacina helicina : un petit escargot marin des eaux polaires", a: "Russ Hopcroft, UAF / NOAA", l: "domaine public" },
   coquille: { f: "A pteropod shell is shown dissolving over time.jpg", t: "Infographie de la NOAA (en anglais) : le {CO2} absorbé par la mer réagit avec l’eau et avec les ions carbonate, dont les animaux à coquille ont besoin pour fabriquer leur coquille", a: "NOAA", l: "domaine public" },
@@ -15,5 +14,5 @@ export const PHOTOS = {
   nickel: { f: "Electrolytic nickel section.jpg", t: "Du nickel, un métal blanc argenté utilisé dans les alliages des pièces de monnaie", a: "Hi-Res Images of Chemical Elements", l: "CC BY 3.0" },
   bigarade: { f: "Bitter orange - Citrus aurantium 10.JPG", t: "Des oranges amères : leur arôme est imité par un ester, l’acétate d’octyle", a: "Zeynel Cebeci", l: "CC BY-SA 4.0" },
 };
-export const photoUrl = (f, w = 720) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=" + w;
+export const photoUrl = (f, w = 720) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + (w ? "?width=" + w : "");
 export const photoPage = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));

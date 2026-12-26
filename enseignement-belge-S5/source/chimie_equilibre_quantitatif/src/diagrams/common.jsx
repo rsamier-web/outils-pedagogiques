@@ -91,10 +91,10 @@ export function LabelFig({ def, mode: mode0 = "show", highlight, numbers, captio
 
 // ---------- photographie libre (chargée depuis Wikimedia Commons) ----------
 export function Photo({ k, w = 720, compact }) {
-  const p = PHOTOS[k]; const [err, setErr] = useState(false);
+  const p = PHOTOS[k]; const [err, setErr] = useState(0); // 1 : la vignette a échoué, on essaie le fichier original ; 2 : abandon
   if (!p) return null;
   return <figure className={"photo" + (compact ? " compact" : "")}>
-    {!err ? <img src={photoUrl(p.f, w)} alt={plain(p.t)} loading="lazy" onError={() => setErr(true)} />
+    {err < 2 ? <img key={err} src={photoUrl(p.f, err ? 0 : w)} alt={plain(p.t)} loading="lazy" onError={() => setErr(e => e + 1)} />
       : <div className="photo-off">Photo non affichée ici (hors connexion, ou images externes bloquées) : ouvre le lien ci-dessous pour la voir.</div>}
     <figcaption><span><F>{p.t}</F></span><a href={photoPage(p.f)} target="_blank" rel="noopener noreferrer">{p.a} · {p.l} · Wikimedia Commons</a></figcaption>
   </figure>;
