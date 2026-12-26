@@ -9,7 +9,7 @@ export const PHOTOS = {
   haber: { f: "Ammoniak Reaktor BASF.jpg", t: "Un ancien réacteur à haute pression (1921) pour la synthèse industrielle de l’ammoniac", a: "Drahkrub", l: "CC BY-SA 3.0" },
   detendeur: { f: "Depiction of a two-gauge pressure regulator connected to a cylinder.png", t: "Un détendeur à deux manomètres sur une bouteille de gaz : l’un mesure la pression dans la bouteille, l’autre la pression délivrée", a: "Open Critical Care et Organisation mondiale de la santé", l: "CC BY 4.0" },
   ptero: { f: "Limacina helicina 7.jpg", t: "Un ptéropode, Limacina helicina : un petit escargot marin des eaux polaires", a: "Russ Hopcroft, UAF / NOAA", l: "domaine public" },
-  coquille: { f: "A pteropod shell is shown dissolving over time.jpg", t: "Une coquille de ptéropode qui se dissout au fil des jours dans une eau de mer plus acide", a: "NOAA", l: "domaine public" },
+  coquille: { f: "A pteropod shell is shown dissolving over time.jpg", t: "Infographie de la NOAA (en anglais) : le {CO2} absorbé par la mer réagit avec l’eau et avec les ions carbonate, dont les animaux à coquille ont besoin pour fabriquer leur coquille", a: "NOAA", l: "domaine public" },
   corail: { f: "Gulf of Eilat (Red Sea) coral reefs.jpg", t: "Un récif corallien : le squelette des coraux est fait de carbonate de calcium", a: "Daviddarom", l: "domaine public" },
   stibine: { f: "Stibnite-stibnite china giant2.jpg", t: "La stibine {Sb2S3}, le minerai d’antimoine", a: "Robert M. Lavinsky", l: "CC BY-SA 3.0" },
   nickel: { f: "Electrolytic nickel section.jpg", t: "Du nickel, un métal blanc argenté utilisé dans les alliages des pièces de monnaie", a: "Hi-Res Images of Chemical Elements", l: "CC BY 3.0" },

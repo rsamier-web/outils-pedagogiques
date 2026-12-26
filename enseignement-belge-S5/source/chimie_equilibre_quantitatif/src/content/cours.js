@@ -472,7 +472,7 @@ export const COURS = [
               "Leur coquille est faite d’[[aragonite]], une forme de carbonate de calcium {CaCO3}. Les coraux aussi fabriquent leur squelette avec du carbonate de calcium.",
               "Le responsable : le dioxyde de carbone rejeté par les activités humaines, dont une partie se dissout dans la mer.",
             ],
-            visuel: { photos: ["ptero", "coquille", "corail"] },
+            visuel: { photos: ["ptero", "corail"] },
             retenir: ["Les coquilles d’aragonite ({CaCO3}) sont attaquées quand l’eau de mer devient plus acide."],
           },
           {
@@ -495,7 +495,7 @@ export const COURS = [
             ],
             table: { head: ["Donnée", "Manuel", "Valeur récente"], rows: [["{CO2} dans l’air", "400 ppm", "environ 425 ppm (moyenne 2025)"], ["Part du {CO2} émis absorbée par l’océan", "environ un tiers", "environ un quart"], ["Avant l’ère industrielle", "—", "environ 280 ppm"]] },
             note: "Valeurs récentes : IPSL (base SOCAT, 2026) et Agence européenne pour l’environnement.",
-            visuel: { photos: ["corail"] },
+            visuel: { photos: ["coquille"] },
             retenir: ["Plus de {CO2} dissous → plus d’acide carbonique → pH de l’océan plus bas → coquilles et coraux fragilisés."],
           },
         ],
